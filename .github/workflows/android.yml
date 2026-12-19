@@ -1,0 +1,80 @@
+# Kinetic Pro · compila el APK de Android cada vez que cambia algo en el repositorio.
+# Enlace fijo para descargarlo desde el móvil:
+# https://github.com/Guillermoaf1997/kinetic-pro/releases/latest/download/kinetic-pro.apk
+#
+# Necesita UN secreto en el repositorio: Settings → Secrets and variables → Actions →
+# New repository secret → nombre KINETIC_KEYSTORE_PASS (la contraseña de movil/android/kinetic.keystore).
+# Sin él, el APK se compila igual para comprobar que todo va bien, pero no se publica.
+name: Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+      KINETIC_KEYSTORE_PASS: ${{ secrets.KINETIC_KEYSTORE_PASS }}
+    defaults:
+      run:
+        working-directory: movil
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: movil/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Comprobar la clave de firma
+        run: |
+          if [ -z "$KINETIC_KEYSTORE_PASS" ]; then
+            echo "::warning::Falta el secreto KINETIC_KEYSTORE_PASS: el APK se compila para comprobarlo, pero no se publica."
+            keytool -genkeypair -noprompt -storetype PKCS12 -keystore "$RUNNER_TEMP/prueba.keystore" -alias kinetic \
+              -keyalg RSA -keysize 2048 -validity 30 -storepass prueba123 -keypass prueba123 -dname "CN=Prueba"
+            echo "KINETIC_KEYSTORE=$RUNNER_TEMP/prueba.keystore" >> "$GITHUB_ENV"
+            echo "KINETIC_KEYSTORE_PASS=prueba123" >> "$GITHUB_ENV"
+            echo "FIRMA=prueba" >> "$GITHUB_ENV"
+          elif keytool -list -keystore android/kinetic.keystore -storepass "$KINETIC_KEYSTORE_PASS" > /dev/null 2>&1; then
+            echo "FIRMA=fija" >> "$GITHUB_ENV"
+          else
+            echo "::error::La contraseña del secreto KINETIC_KEYSTORE_PASS no abre movil/android/kinetic.keystore. Revisa que esté copiada entera, sin espacios."
+            exit 1
+          fi
+
+      - name: Preparar la app con la última versión de la web
+        run: |
+          npm ci
+          python3 preparar_www.py
+          npx cap sync android
+
+      - name: Compilar el APK
+        working-directory: movil/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+
+      - name: Copiar el APK con un nombre fijo
+        if: env.FIRMA == 'fija'
+        run: cp android/app/build/outputs/apk/release/*.apk kinetic-pro.apk
+
+      - uses: softprops/action-gh-release@v2
+        if: env.FIRMA == 'fija'
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Kinetic Pro ${{ github.run_number }}
+          make_latest: true
+          files: movil/kinetic-pro.apk

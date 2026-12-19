@@ -1,6 +1,19 @@
-KINETIC PRO · versión instalable
+KINETIC PRO · calistenia
 
-Esta carpeta es la app completa. Súbela a un alojamiento web gratuito (Netlify Drop o GitHub Pages)
-y ábrela en el móvil para instalarla. Funciona sin conexión y guarda tus datos en el propio móvil.
+Web instalable (PWA) y app de Android de la misma base.
+- Web: https://guillermoaf1997.github.io/kinetic-pro/  (en el móvil: menú → Añadir a pantalla de inicio)
+- APK de Android: https://github.com/Guillermoaf1997/kinetic-pro/releases/latest/download/kinetic-pro.apk
+
+Estructura
+- index.html ............ esqueleto de la página
+- css/app.css ........... estilos
+- js/app.js ............. lógica de la app (progresión, sesiones, voz guía, temporizadores)
+- data/ejercicios.js .... catálogo: ejercicios, familias, escaleras de progresión y movilidad
+- data/programas.js ..... planes, plantillas, retos, evolución y desafíos
+- firebase-*.js ......... cuenta y copia en la nube
+- sw.js ................. funcionamiento sin conexión (cambia su versión con cada cambio de archivos)
+- movil/ ................ app de Android (Capacitor); ver movil/README.md
+
+El formato de cada ejercicio está explicado al principio de data/ejercicios.js.
 
 Fuentes: Anton, Oswald y Barlow (SIL Open Font License 1.1, licencias en la carpeta fonts).
