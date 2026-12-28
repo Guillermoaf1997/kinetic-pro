@@ -76,3 +76,47 @@ jobs:
         run: |
           mkdir /tmp/r && cp -r salida/. /tmp/r/ && cd /tmp/r && git init -q -b r && git config user.name p && git config user.email p@p && git add -A && git commit -qm resultados
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/prueba-2-nube
+
+  publicada:
+    if: contains(github.event.head_commit.message,'publicada')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      API: 34
+      ANDROID_AVD_HOME: /home/runner/avd
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 22}
+      - name: Web publicada
+        continue-on-error: true
+        run: |
+          mkdir -p salida; pip install playwright > /dev/null 2>&1
+          curl -sSL -o video.mp4 https://raw.githubusercontent.com/MichistaLin/mediapipe-Fitness-counter/a0c870f3836cc3edf69692f1ed2ff36d329407db/code/video-sample/pushup-sample.mp4
+          sudo apt-get install -y ffmpeg > /dev/null 2>&1; ffmpeg -v error -y -i video.mp4 -vf "scale=640:360,fps=15" -q:v 5 push.mjpeg
+          timeout 300 python3 prueba/web.py 2>&1 | tail -20
+      - name: APK publicado
+        run: |
+          export PATH=$ANDROID_HOME/platform-tools:$PATH; echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
+          curl -sSL -o nueva.apk https://github.com/${{ github.repository }}/releases/latest/download/kinetic-pro.apk
+          curl -sSL -o vieja.apk https://github.com/${{ github.repository }}/releases/download/apk-2/kinetic-pro.apk
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          for a in vieja nueva; do echo "== $a"; ls -la $a.apk; sha256sum $a.apk; $BT/aapt2 dump badging $a.apk | grep -E "^package|sdkVersion|targetSdk|uses-permission|launchable" ; $BT/apksigner verify --print-certs $a.apk | grep -i "SHA-256\|Verified\|DN"; done | tee salida/apk.txt
+      - name: Emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          SM=$ANDROID_HOME/cmdline-tools/latest/bin; mkdir -p $ANDROID_AVD_HOME
+          yes | $SM/sdkmanager --licenses > /dev/null || true
+          $SM/sdkmanager --install "platform-tools" "emulator" "system-images;android-$API;google_apis;x86_64" > /dev/null 2>&1
+          echo no | $SM/avdmanager create avd -n p -k "system-images;android-$API;google_apis;x86_64" -d pixel_5 --force 2>&1 | tail -1
+          adb start-server
+          (nohup $ANDROID_HOME/emulator/emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > salida/emulador.txt 2>&1 &)
+          for i in $(seq 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 8
+          adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
+          timeout 600 node prueba/actualiza.mjs
+      - name: Guardar resultados
+        if: always()
+        run: |
+          mkdir /tmp/r && cp -r salida/. /tmp/r/ && cd /tmp/r && git init -q -b r && git config user.name p && git config user.email p@p && git add -A && git commit -qm resultados
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/prueba-2-pub

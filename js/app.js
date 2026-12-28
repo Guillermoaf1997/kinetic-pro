@@ -1542,6 +1542,7 @@ function mainAction(el){
   var a=el.getAttribute('data-act'),id=el.getAttribute('data-id');
   if(a==='start'){startWorkout(id);}
   else if(a==='voice-toggle'){S.state.voice=el.checked;saveState();if(el.checked){unlockAudio();say('Voz activada',true);}else hush();}
+  else if(a==='estreno-cam'){closeModal();eligeCamara();}
   else if(a==='avisos-on'){var nv=nplug('Nativo');if(nv)nv.pideAvisos().then(estadoMovil).catch(function(){});}
   else if(a==='pon-widget'){var nw=nplug('Nativo');if(nw)nw.ponWidget().then(function(r){if(!r.ok)toast('Tu pantalla de inicio no deja ponerlo desde aquí');setTimeout(estadoMovil,1500);}).catch(function(){});}
   else if(a==='voice-test'){unlockAudio();beep();say('Hola. Soy la voz de tus entrenos. ¡Vamos a por ello!',true);}
@@ -1745,7 +1746,17 @@ function arranca(d){
   S.workouts=(d.workouts||[]).filter(function(w){return w&&w.id&&Array.isArray(w.sets);});sortWorkouts();applyRev();
   S.open=d.open&&d.open.items&&d.open.sets?d.open:null;
   var tb=document.querySelector('.tabbar');if(tb)tb.hidden=false;
-  route();widget();recogeDescanso();enlaces();
+  route();widget();recogeDescanso();enlaces();setTimeout(estreno,900);
+}
+/* La primera vez que se abre la versión 2 con datos de antes: qué hay de nuevo. Una sola vez */
+function estreno(){
+  if(Store.lsGet('visto2')||!S.workouts.length||S.open||S.ui.session||$('modal').innerHTML||(location.hash&&location.hash!=='#hoy'))return;Store.lsSet('visto2',1);
+  var l=[['dominadas-pronas-clasicas-pull-ups','La cámara cuenta por ti','Apoya el móvil y entrena: cuenta las repeticiones, mide el recorrido y te corrige en voz alta. Todo dentro del móvil.'],
+    ['tuck-front-lever','Un coach cada día','Te propone el entreno según tu tiempo, tus ganas, los músculos que ya han descansado y tus otros deportes.'],
+    ['l-sit-en-suelo-paralelas','Índice Kinetic','Tu nivel de 0 a 1000, qué te haría subir más y la fecha estimada de tus próximas marcas.'],
+    ['fondos-en-barras-paralelas-libres','Mapa muscular y superseries','Qué está cargado, qué está listo y entrenos más cortos por parejas.']];
+  if(NATIVE)l.push(['sentadilla-bulgara','El descanso sale de la app','Cuenta atrás en la notificación, aviso con el móvil bloqueado y un widget. Actívalos en Perfil › Ajustes.']);
+  modal('<div class="sh"><h3 class="grow">Kinetic Pro 2.0</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><div class="stack" style="gap:10px">'+l.map(function(x){return '<div class="row" style="gap:12px;align-items:flex-start">'+KPV.th(x[0])+'<div class="grow"><b>'+x[1]+'</b><p class="small muted">'+x[2]+'</p></div></div>';}).join('')+'</div><button class="btn primary big" data-act="estreno-cam">Probar la cámara</button></div>',{label:'Novedades'});
 }
 function esperandoNube(){
   $('main').innerHTML='<div class="card"><h3>Aún no han llegado tus datos</h3><p class="muted">Parece que no hay conexión. En cuanto vuelva, aparecerán solos. Si quieres, empieza ya: lo que hagas se juntará con lo que tienes en la nube, sin perder nada.</p><button class="btn primary" data-act="sin-esperar">Empezar ya</button></div>';
