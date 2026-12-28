@@ -42,7 +42,7 @@ async def hasta(f,ms=15000):
 nws=lambda p:p.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('cal1.w-')).length")
 async def main():
     async with async_playwright() as pw:
-        b=await pw.chromium.launch(channel='chrome');s,W=atleta()
+        b=await pw.chromium.launch(channel='chrome');s,W=atleta();s['aj']['vista']='lista'
         c1,p1=await disp(b,'1');T('pide entrar',await p1.locator('#lg-email').count()==1);await cl(p1,'[data-act=login-skip]');await p1.wait_for_timeout(1200)
         await p1.evaluate("([s,w])=>{localStorage.setItem('cal1.visto2','1');localStorage.setItem('cal1.visto3','1');localStorage.setItem('cal1.state',JSON.stringify(s));w.forEach(x=>localStorage.setItem('cal1.w-'+x.id,JSON.stringify(x)))}",[s,W]);await p1.reload();await p1.wait_for_timeout(1200)
         await p1.evaluate("location.hash='#perfil'");await p1.wait_for_timeout(300);await cl(p1,'[data-pftab=datos]');await p1.wait_for_timeout(200);await cl(p1,'[data-act=login-open]');await p1.wait_for_timeout(1500);await entra(p1,'login-new')
