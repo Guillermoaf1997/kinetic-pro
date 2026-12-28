@@ -57,8 +57,8 @@ public class Recordatorio extends BroadcastReceiver {
             for (int i = 0, n = 0; i < l.length() && n < MAX; i++) {
                 JSONObject o = l.optJSONObject(i);
                 if (o == null || o.optLong("t") <= ahora) continue;
-                /* No hace falta que sea al segundo: así Android lo agrupa y gasta menos batería */
-                m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, o.optLong("t"), intento(c, n++, o, PendingIntent.FLAG_UPDATE_CURRENT));
+                /* Sin alarma exacta, Android puede retrasar el aviso hasta una hora */
+                Descanso.exacta(m, o.optLong("t"), intento(c, n++, o, PendingIntent.FLAG_UPDATE_CURRENT));
             }
         } catch (JSONException e) { /* lista dañada: no se avisa */ }
     }

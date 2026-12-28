@@ -87,13 +87,14 @@ final class Descanso {
         return PendingIntent.getBroadcast(c, 1, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    private static void alarma(Context c, long fin) {
-        AlarmManager m = alarmas(c);
-        PendingIntent p = intentFin(c, fin);
+    private static void alarma(Context c, long fin) { exacta(alarmas(c), fin, intentFin(c, fin)); }
+
+    /** A su hora justa si Android lo permite; si no, lo más cerca que deje */
+    static void exacta(AlarmManager m, long t, PendingIntent p) {
         try {
-            if (Build.VERSION.SDK_INT < 31 || m.canScheduleExactAlarms()) m.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, fin, p);
-            else m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, fin, p);
-        } catch (SecurityException e) { m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, fin, p); }
+            if (Build.VERSION.SDK_INT < 31 || m.canScheduleExactAlarms()) m.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p);
+            else m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p);
+        } catch (SecurityException e) { m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p); }
     }
 
     /** Ha terminado el descanso */
