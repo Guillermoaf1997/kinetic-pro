@@ -396,16 +396,16 @@ pon('base-pierna','base','Pierna: el camino a la pistol',{sem:12,bl:[['Una piern
  A:['Una pierna',[['fue','pis',{n:4,r:[3,8],d:120,rol:'p'}],['acc',['lunge'],{n:3,r:[8,12],d:75}],['dob','elevacion-de-talones-unilateral-en-suelo',{n:3,r:[10,20],d:45}],['agu',PRO,{n:2,s:30,d:30}]]],
  B:['Isquio y glúteo',[['fue','nor',{n:4,r:[4,10],d:120,rol:'p'}],['dob',BUL,{n:3,r:[8,15],d:90}],['dob',HIP,{n:3,r:[8,12],d:75}],core(['abext'])]],
  C:['Salto y equilibrio',[['dob',SAL,{n:4,r:[6,10],d:75,rol:'p'}],['fue','shr',{n:3,r:[4,8],d:120}],['dob','sentadilla-cosaca-cossack-squats',{n:3,r:[6,10],d:60}],['acc',['lateral'],{n:2,r:[8,12],d:45}]]]}});
-pon('base-nordico','base','Isquios de hierro: el nórdico',{sem:10,bl:[['Preparar',5],['Bajar y subir',5]],pos:[4,.35],l:'El ejercicio que blinda los isquios de quien corre o juega al fútbol.',para:'Si corres, juegas o quieres piernas completas.',
+pon('base-nordico','base','Isquios de hierro: el nórdico',{sem:10,bl:[['Preparar',5],['Bajar y subir',5]],rep:1,vu:2,pos:[4,.35],l:'El ejercicio que blinda los isquios de quien corre o juega al fútbol.',para:'Si corres, juegas o quieres piernas completas.',
  entra:[[PUE,20],[BUL,8]],sale:[[NOR,3]],foco:NOR,f:['tend','acsm'],dias:{2:'AB'},ses:{
  A:['Nórdico pesado',[['fue','nor',{n:5,r:[3,6],d:150,rol:'p'}],['acc',['squat'],{n:3,r:[8,12],d:90}],core(['abext']),gem()]],
  B:['Nórdico y cadera',[['fue','nor',{n:4,r:[4,8],d:120,rol:'p'}],['dob',RDL,{n:3,r:[8,12],d:75}],['dob',HIP,{n:3,r:[8,12],d:75}],['acc',['lateral'],{n:2,r:[8,12],d:45}]]]}});
-pon('base-core','base','Core de acero',{sem:8,bl:[['Control',4],['Fuerza',4]],pos:[3,.75],l:'Un abdomen que aguanta palancas, no solo abdominales.',para:'Como segundo programa, o antes de los estáticos.',
+pon('base-core','base','Core de acero',{sem:8,bl:[['Control',4],['Fuerza',4]],rep:1,pos:[3,.75],l:'Un abdomen que aguanta palancas, no solo abdominales.',para:'Como segundo programa, o antes de los estáticos.',
  entra:[[PLA,30]],sale:[[HOL,60],[EPC,12]],foco:HOL,f:['acsm','plot'],dias:{2:'AB',3:'ABC'},ses:{
  A:['Resistir la extensión',[['agu',HOL,{n:4,s:20,d:60,rol:'p'}],['fue','rued',{n:3,r:[5,12],d:90}],['agu',LAT,{n:3,s:25,d:30}]]],
  B:['Compresión y barra',[['fue','colg',{n:4,r:[6,12],d:90,rol:'p'}],['agu',CMP,{n:4,s:10,d:45}],['agu','superman-hold',{n:2,s:30,d:30}]]],
  C:['Giro y línea',[['acc',['lateral'],{n:3,r:[8,12],d:60,rol:'p'}],['fue','dfl',{n:3,r:[5,10],d:90}],['agu',HOL,{n:3,s:20,d:45}]]]}});
-pon('base-blindaje','base','Codos, hombros y muñecas a prueba',{sem:8,bl:[['Aguantar',4],['Cargar',4]],pos:[2,1],l:'Aguantes y escápulas para que los tendones no frenen a los músculos.',para:'Antes de lastre, estáticos o pino. No sustituye a un fisio.',
+pon('base-blindaje','base','Codos, hombros y muñecas a prueba',{sem:8,bl:[['Aguantar',4],['Cargar',4]],rep:1,pos:[2,1],l:'Aguantes y escápulas para que los tendones no frenen a los músculos.',para:'Antes de lastre, estáticos o pino. No sustituye a un fisio.',
  entra:[],sale:[[COL,60],[SUP,45]],foco:COL,f:['tend','lesi'],dias:{2:'AB',3:'ABA'},ses:{
  A:['Codo y agarre',[['agu',ISO,{n:5,s:8,d:90,rol:'p'}],['dob',ESC,{n:3,r:[8,15],d:60}],['agu',COL,{n:3,s:20,d:60}],['dob','flexiones-de-muneca-palmar-rodillas',{n:3,r:[10,20],d:45}],['dob','flexiones-de-muneca-dorsal-rodillas',{n:3,r:[8,15],d:45}]]],
  B:['Hombro y muñeca',[['agu',SUP,{n:5,s:15,d:75,rol:'p'}],['dob',FES,{n:3,r:[10,20],d:45}],['dob','deslizamientos-escapulares-en-pared-wall-slides-dinamicos',{n:3,r:[10,15],d:45}],remo(),['mov',[MUN],{n:2,s:40}]]]}});
@@ -439,11 +439,11 @@ pon('res-primer-fondo','resis','Primer fondo',{sem:8,bl:[['Apoyo',4],['Bajar y s
  entra:[[FLE,12]],sale:[[FON,5]],foco:FON,f:['kota','tend'],dias:{2:'AB',3:'ABA'},ses:{
  A:['Bajadas',[['rec',FON,{n:3,d:120,b:[1],ne:1,fr:[1,2,3],fa:['Un fondo entero, con toda la calma','Dos seguidos, sin prisa','Tres seguidos']}],['dob','fondos-negativos-en-paralelas',{n:5,r:[2,5],d:120,rol:'p'}],['agu',SUP,{n:3,s:15,d:60}],remo(),pier()]],
  B:['Con ayuda',[['dob','fondos-asistidos-con-gomas',{n:4,r:[4,8],d:120,rol:'p'}],['acc',['push'],{n:3,r:[8,15],d:75}],['acc',['pull'],{n:3,r:[5,8],d:90}],core()]]}});
-pon('res-fondos-5-20','resis','Fondos: de 5 a 20',{sem:10,bl:[['Volumen',5],['Series largas',5]],pos:[2,.55],mat:['Paralelas'],l:'Volumen de empuje con los hombros en su sitio.',para:'Si ya te salen cinco y quieres llegar a veinte.',
+pon('res-fondos-5-20','resis','Fondos: de 5 a 20',{sem:10,bl:[['Volumen',5],['Series largas',5]],rep:1,pos:[2,.55],mat:['Paralelas'],l:'Volumen de empuje con los hombros en su sitio.',para:'Si ya te salen cinco y quieres llegar a veinte.',
  entra:[[FON,5]],sale:[[FON,20]],foco:FON,f:['vl25','plot'],dias:{2:'AB',3:'ABD'},ses:resis(FON,'fonf',{n:6,rf:[4,8],a:[['acc',['pull'],{n:3,r:[5,10],d:90}],pier(),core()],b:[remo(),['acc',['vpush'],{n:3,r:[6,10],d:90}],cade()],c:[pier()],d:[['acc',['row'],{n:3,r:[8,12],d:75}],['acc',['push'],{n:3,r:[10,20],d:60}],['acc',['lunge'],{n:3,r:[8,12],d:75}]]})});
 pon('res-fondos-20-50','resis','Fondos: de 20 a 50',{sem:12,bl:[['Volumen',4],['Densidad',4],['Series largas',4]],rep:1,pos:[3,.45],mat:['Paralelas'],l:'Tríceps que no se apagan en la segunda mitad.',para:'Para sets & reps, oposiciones o por orgullo.',
  entra:[[FON,20]],sale:[[FON,50]],foco:FON,f:['vl25','lor'],dias:{3:['ABC','ABC','ABD'],4:'ABCD'},ses:resis(FON,'fonf',{n:7,rf:[5,8],m:12,a:[['vol',DOM,{p:.5,n:5,d:90,s:1}],pier(),core()],b:[remo(4),['acc',['vpush'],{n:3,r:[6,10],d:90}],cade()],c:[['den',DOM,{p:.33,m:8,s:1}],['acc',['lunge'],{n:3,r:[8,12],d:75}]],d:[['lar',DOM,{p:.7,n:2,d:150,s:1}],['acc',['tri'],{n:3,r:[10,15],d:60}],gem()]})});
-pon('res-flex-10-40','resis','Flexiones: de 10 a 40',{sem:10,bl:[['Volumen',5],['Densidad',5]],pos:[2,1.25],l:'Sin material y en cualquier sitio.',para:'Si solo tienes suelo o quieres el básico más útil.',
+pon('res-flex-10-40','resis','Flexiones: de 10 a 40',{sem:10,bl:[['Volumen',5],['Densidad',5]],rep:1,pos:[2,1.25],l:'Sin material y en cualquier sitio.',para:'Si solo tienes suelo o quieres el básico más útil.',
  entra:[[FLE,10]],sale:[[FLE,40]],foco:FLE,f:['vl25','kota'],dias:{3:'ABC',4:'ABCD'},ses:resis(FLE,'flef',{n:6,rf:[5,8],m:10,a:[remo(),pier(),core(['abfloor','abext'])],b:[['acc',['row','pull'],{n:3,r:[6,10],d:90}],cade(),['acc',['lateral'],{n:2,r:[8,12],d:45}]],c:[['den',SEN,{p:.33,m:6,s:1}],['agu',HOL,{n:3,s:15,d:45}]],d:[['acc',['row'],{n:3,r:[8,12],d:75}],['acc',['lunge'],{n:3,r:[8,12],d:75}],['acc',['tri'],{n:2,r:[8,15],d:60}]]})});
 pon('res-flex-40-100','resis','Flexiones: de 40 a 100',{sem:12,bl:[['Volumen',4],['Densidad',4],['Series largas',4]],rep:1,pos:[3,1.05],l:'Cien seguidas. Suena a locura hasta que haces cuarenta y ocho.',para:'Si pasas de cuarenta y quieres el número redondo.',
  entra:[[FLE,40]],sale:[[FLE,100]],foco:FLE,f:['vl25','plot'],dias:{3:['ABC','ABC','ABD'],4:'ABCD'},ses:resis(FLE,'flef',{n:7,rf:[5,8],m:12,dl:240,a:[remo(4),pier(),core()],b:[['acc',['pull'],{n:4,r:[5,10],d:120}],cade()],c:[['den',SEN,{p:.33,m:8,s:1}],['acc',['row'],{n:3,r:[8,12],d:60}]],d:[['vol',FLE,{p:.4,n:4,d:60,s:1}],['acc',['pull'],{n:3,r:[5,10],d:90}],['acc',['tri'],{n:3,r:[10,15],d:60}]]})});
@@ -452,7 +452,7 @@ pon('res-circuito','resis','Circuitos: coger motor',{sem:8,bl:[['Ritmo',4],['Vel
  A:['Contrarreloj',[['rut','auto',{rol:'p'}],['acc',['ham','glute'],{n:2,r:[8,12],d:60}],['agu',COL,{n:2,s:30,d:45}]]],
  B:['Fuerza',[['fue','domf',{n:4,r:[4,6],d:120,rol:'p'}],['fue','fonf',{n:4,r:[4,8],d:120}],pier(),core()]],
  C:['Densidad',[['den',FLE,{p:.33,m:8}],['den',DOM,{p:.33,m:6,s:1}],['den',SEN,{p:.33,m:6,s:1}],['agu',HOL,{n:3,s:20,d:30}]]]}});
-pon('res-mu-serie','resis','Muscle-ups en serie',{sem:10,bl:[['Volumen',5],['Densidad',5]],rep:1,pos:[5,.35],mat:['Barra'],l:'De dos sueltos a ocho encadenados.',para:'Si ya te sale estricto y quieres repetirlo.',
+pon('res-mu-serie','resis','Muscle-ups en serie',{sem:10,bl:[['Volumen',5],['Densidad',5]],rep:1,vu:2,pos:[5,.35],mat:['Barra'],l:'De dos sueltos a ocho encadenados.',para:'Si ya te sale estricto y quieres repetirlo.',
  entra:[[MUE,2]],sale:[[MUE,8]],foco:MUE,f:['vl25','lor'],dias:{3:'ABC'},ses:{
  A:['Volumen',[['vol',MUE,{p:.5,n:7,d:120}],['fue','recta',{n:3,r:[6,10],d:90}],pier(),core(['abhang'])]],
  B:['Tirón explosivo',[['fue','expl',{n:5,r:[3,5],d:150,rol:'p'}],['lar',FON,{p:.7,n:3,d:120,s:1}],remo(),cade()]],
@@ -529,32 +529,32 @@ pon('est-dragon','estat','Dragon flag',{sem:8,bl:[['Bajadas',4],['Completa',4]],
  entra:[[HOL,40],[EPC,8]],sale:[[DRA,3]],foco:DRA,f:['exce','anil'],dias:{2:'AB',3:'ABA'},ses:{
  A:['Bajadas lentas',[['fue','dfl',{n:5,r:[3,6],d:120,rol:'p'}],['agu',HOL,{n:3,s:30,d:45}],['acc',['pull'],{n:3,r:[5,10],d:90}],pier()]],
  B:['Barra y línea',[['fue','colg',{n:4,r:[6,12],d:90,rol:'p'}],['fue','rued',{n:3,r:[5,10],d:90}],['acc',['push','dips'],{n:3,r:[8,12],d:90}],cade()]]}});
-pon('est-anillas','estat','Anillas: del apoyo al muscle-up',{sem:12,bl:[['Apoyo',4],['Fondos',4],['Muscle-up',4]],rep:1,pos:[3,.8],mat:['Anillas'],l:'Todo tiembla la primera semana. Luego nada vuelve a pesar igual.',para:'Si tienes anillas y haces 10 fondos en paralelas.',
+pon('est-anillas','estat','Anillas: del apoyo al muscle-up',{sem:12,bl:[['Apoyo',4],['Fondos',4],['Muscle-up',4]],rep:1,vu:2,pos:[3,.8],mat:['Anillas'],l:'Todo tiembla la primera semana. Luego nada vuelve a pesar igual.',para:'Si tienes anillas y haces 10 fondos en paralelas.',
  entra:[[FON,10],[DOM,8]],sale:[[MUA,1]],foco:MUA,f:['anil','tend'],dias:{2:'AB',3:'ABC'},ses:{
  A:['Empuje en anillas',[['agu',SUA,{n:4,s:15,d:75}],['fue','anf',{n:4,r:[5,10],d:120,rol:'p'}],remo(),pier()]],
  B:['Tirón en anillas',[['fue','ant',{n:4,r:[4,8],d:120,rol:'p'}],['acc',['scap'],{n:3,r:[8,15],d:60}],['acc',['curl'],{n:3,r:[8,12],d:60}],core(['rcore'])]],
  C:['Transición',[['rec',MUA,{n:4,d:150,b:[2],fr:[1,2],x:'Agarre falso, anillas pegadas al pecho y cabeza adelante.',fa:['Un muscle-up entero','Dos seguidos']}],['fue','anf',{n:3,r:[5,8],d:120,rol:'p'}],['vol',DOM,{p:.5,n:5,d:90,s:1}],cade()]]}});
-pon('est-flrow','estat','Front lever con fuerza',{sem:10,bl:[['Remos',5],['Palanca larga',5]],rep:1,pos:[4,-.05],mat:['Barra'],l:'No solo aguantarlo: moverte dentro de él.',para:'Si aguantas 10 segundos de tuck avanzado.',
+pon('est-flrow','estat','Front lever con fuerza',{sem:10,bl:[['Remos',5],['Palanca larga',5]],rep:1,vu:2,pos:[4,-.05],mat:['Barra'],l:'No solo aguantarlo: moverte dentro de él.',para:'Si aguantas 10 segundos de tuck avanzado.',
  entra:[['var','fl',1,10]],sale:[['remos-en-straddle-front-lever',3]],foco:'remos-en-tuck-front-lever-en-barra',f:['anil','exce'],dias:{2:'AB',3:'ABC'},ses:{
  A:['Remos en palanca',[['din','fldin',{n:5,r:[3,6],d:150,rol:'p'}],['sos','fl',{n:4,p:.6,d:120}],['acc',['push','dips'],{n:3,r:[8,12],d:90}],pier()]],
  B:['Bajadas y subidas',[['dob','ice-cream-makers-en-tuck',{n:4,r:[3,6],d:120,rol:'p'}],['fue','domf',{n:4,r:[4,6],d:120}],core(['abext']),cade()]],
  C:['Aguante largo',[['sos','fl',{n:6,p:.55,d:90}],['sig','fl',{n:3,s:4,d:120}],remo(),['acc',['vpush'],{n:3,r:[6,10],d:90}]]]}});
-pon('est-plpush','estat','Flexiones en plancha',{sem:12,bl:[['Inclinación',4],['Recogida',4],['Abrir',4]],rep:1,pos:[4,.75],mat:['Paralelas'],l:'El power move que convierte la plancha en fuerza.',para:'Si aguantas 10 segundos de tuck planche.',
+pon('est-plpush','estat','Flexiones en plancha',{sem:12,bl:[['Inclinación',4],['Recogida',4],['Abrir',4]],rep:1,vu:2,pos:[4,.75],mat:['Paralelas'],l:'El power move que convierte la plancha en fuerza.',para:'Si aguantas 10 segundos de tuck planche.',
  entra:[['var','pl',1,10]],sale:[['flexiones-en-advanced-tuck-planche',3]],foco:'flexiones-en-tuck-planche-estrictas',f:['anil','tend'],dias:{2:'AB',3:'ABA'},ses:{
  A:['Fuerza en plancha',[['din','pldin',{n:5,r:[2,5],d:180,rol:'p'}],['sos','pl',{n:4,p:.6,d:120}],['acc',['pull'],{n:3,r:[5,10],d:90}],pier()]],
  B:['Aguante y hombro',[['sos','pl',{n:5,p:.55,d:120}],['fue','pica',{n:4,r:[4,8],d:120}],remo(),core(['abext'])]]}});
-pon('est-oap','estat','Dominada a una mano',{sem:12,bl:[['Descargar peso',4],['Frenar',4],['Una mano',4]],rep:1,pos:[5,-.35],mat:['Barra'],l:'La prueba definitiva de tirón. Bloques largos y codos cuidados.',para:'Si pasas de 15 dominadas limpias.',
+pon('est-oap','estat','Dominada a una mano',{sem:12,bl:[['Descargar peso',4],['Frenar',4],['Una mano',4]],rep:1,vu:3,pos:[5,-.35],mat:['Barra'],l:'La prueba definitiva de tirón. Bloques largos y codos cuidados.',para:'Si pasas de 15 dominadas limpias.',
  entra:[[DOM,15]],sale:[[OAP,1]],foco:OAP,f:['tend','exce','lesi'],dias:{2:'AB',3:'ABC'},ses:{
  A:['Fuerza a un brazo',[['fue','oap',{n:5,r:[2,4],d:180,rol:'p'}],['agu',ISO,{n:3,s:12,d:90}],['acc',['push','dips'],{n:3,r:[8,12],d:90}],core(['abext'])]],
  B:['Bajadas',[['dob','dominadas-excentricas-a-una-mano',{n:4,r:[1,3],d:180,rol:'p'}],remo(4),['acc',['scap'],{n:3,r:[10,15],d:60}],pier()]],
  C:['Volumen y lastre',[['kg',DOM,{n:4,r:[5,4,3],p:[.8,.84,.87],d:180}],['vol',DOM,{p:.4,n:4,d:75,s:1}],['acc',['tri'],{n:2,r:[8,12],d:60}],cade()]]}});
 
 /* ---- Equilibrios ---- */
-pon('equ-pino','equil','Pino libre',{sem:12,bl:[['Pared',4],['Despegar',4],['Libre',4]],pos:[1,0],l:'Diez segundos que lo cambian todo.',para:'Si quieres aprenderlo de una vez y con método.',min:30,
+pon('equ-pino','equil','Pino libre',{sem:12,bl:[['Pared',4],['Despegar',4],['Libre',4]],rep:1,vu:1.5,pos:[1,0],l:'Diez segundos que lo cambian todo.',para:'Si quieres aprenderlo de una vez y con método.',min:30,
  entra:[[FLE,8],[HOL,20]],sale:[[PIN,10]],foco:PIN,f:['mune','pino'],dias:{3:'ABA',4:'ABAB',5:'ABABA'},ses:{
  A:['Equilibrio',[['int',PIN,{n:12,pared:PPA}],['agu',PPA,{n:3,s:25,d:60}],['acc',['vpush'],{n:3,r:[6,10],d:75}],['agu',HOL,{n:2,s:25,d:45}]]],
  B:['Línea y hombro',[['agu',PPA,{n:4,s:25,d:75,rol:'p'}],['dob','elevaciones-escapulares-en-handstand',{n:3,r:[6,12],d:60}],['int',PIN,{n:8,pared:PPA}],remo(),['mov',[MUN],{n:1,s:40}]]]}});
-pon('equ-solido','equil','Pino sólido: 45 segundos',{sem:10,bl:[['Repetir',5],['Alargar',5]],pos:[2,-.45],l:'De los días buenos a que salga siempre.',para:'Si aguantas diez segundos, pero no todos los días.',min:30,
+pon('equ-solido','equil','Pino sólido: 45 segundos',{sem:10,bl:[['Repetir',5],['Alargar',5]],rep:1,vu:2,pos:[2,-.45],l:'De los días buenos a que salga siempre.',para:'Si aguantas diez segundos, pero no todos los días.',min:30,
  entra:[[PIN,10]],sale:[[PIN,45]],foco:PIN,f:['mune','pino'],dias:{3:'ABA',4:'ABAB'},ses:{
  A:['Intentos largos',[['int',PIN,{n:12}],['dob','caminata-en-pino-handstand-walk',{n:4,r:[3,10],d:60}],['acc',['vpush'],{n:3,r:[5,8],d:90}],['agu',HOL,{n:2,s:30,d:45}]]],
  B:['Resistencia de hombro',[['agu',PPA,{n:4,s:45,d:75,rol:'p'}],['int',PIN,{n:8}],remo(),pier(2)]]}});
@@ -563,17 +563,17 @@ pon('equ-hspu','equil','Flexión a pino',{sem:10,bl:[['Pica',5],['Pared',5]],pos
  A:['Fuerza vertical',[['fue','pica',{n:5,r:[3,6],d:150,rol:'p'}],['agu',PPA,{n:3,s:30,d:60}],remo(),pier()]],
  B:['Volumen de hombro',[['fue','pica',{n:4,r:[5,8],d:120,rol:'p'}],['acc',['dips'],{n:3,r:[8,12],d:90}],['acc',['pull'],{n:3,r:[6,10],d:90}],core()]],
  C:['Bajadas',[['dob','flexiones-de-pino-excentricas-en-pared',{n:4,r:[2,4],d:120,rol:'p'}],['acc',['push'],{n:3,r:[10,15],d:75}],['acc',['scap'],{n:3,r:[10,15],d:60}],cade()]]}});
-pon('equ-hspu-libre','equil','Flexión a pino libre',{sem:12,bl:[['Fuerza que sobra',4],['Bajadas libres',4],['Libre',4]],rep:1,pos:[4,.45],l:'Fuerza y equilibrio a la vez, sin pared.',para:'Si haces ocho en la pared y aguantas 15 segundos libre.',
+pon('equ-hspu-libre','equil','Flexión a pino libre',{sem:12,bl:[['Fuerza que sobra',4],['Bajadas libres',4],['Libre',4]],rep:1,vu:2,pos:[4,.45],l:'Fuerza y equilibrio a la vez, sin pared.',para:'Si haces ocho en la pared y aguantas 15 segundos libre.',
  entra:[[HPI,8],[PIN,15]],sale:[[HPL,2]],foco:HPL,f:['mune','plot'],dias:{3:'ABC'},ses:{
  A:['Fuerza en déficit',[['fue','pica',{n:5,r:[3,6],d:180,rol:'p'}],['int',PIN,{n:6}],remo(),pier()]],
  B:['Libre',[['rec',HPL,{n:8,d:90,fu:2,ne:3,x:'Si pierdes la línea, sal de lado.',fa:['Baja en tres segundos y sal','Baja a media altura y empuja','Baja hasta que la cabeza roce y empuja','Dos seguidas sin perder la línea']}],['fue','pica',{n:3,r:[5,8],d:120}],['acc',['pull'],{n:3,r:[6,10],d:90}],core()]],
  C:['Volumen',[['int',PIN,{n:8}],['fue','pldin',{n:3,r:[4,8],d:120}],['acc',['dips'],{n:3,r:[8,12],d:90}],cade()]]}});
-pon('equ-press','equil','Press a pino',{sem:12,bl:[['Compresión',4],['Bajar',4],['Subir',4]],rep:1,pos:[3,-.7],l:'Subir sin impulso: fuerza, compresión y paciencia.',para:'Si tienes 15 segundos de pino y buena movilidad de cadera.',
+pon('equ-press','equil','Press a pino',{sem:12,bl:[['Compresión',4],['Bajar',4],['Subir',4]],rep:1,vu:2,pos:[3,-.7],l:'Subir sin impulso: fuerza, compresión y paciencia.',para:'Si tienes 15 segundos de pino y buena movilidad de cadera.',
  entra:[[PIN,15],[CMP,20]],sale:[[CUM,1]],foco:CUM,f:['mune','esti'],dias:{3:'ABC'},ses:{
  A:['Camino al press',[['fue','press',{n:5,r:[2,5],d:120,rol:'p'}],['agu',CMP,{n:4,s:12,d:45}],['int',PIN,{n:6}],remo()]],
  B:['Hombro inclinado',[['din','pldin',{n:4,r:[4,8],d:120,rol:'p'}],['fue','lsdin',{n:3,r:[5,10],d:75}],['acc',['pull'],{n:3,r:[6,10],d:90}],['mov',[PAN,PIC],{n:2,s:60}]]],
  C:['Control',[['int',PIN,{n:10}],['fue','press',{n:3,r:[2,5],d:120}],['mov',[PAN],{n:2,s:60}],pier()]]}});
-pon('equ-una','equil','Pino a una mano',{sem:12,bl:[['Pasar el peso',4],['Asistido',4],['Soltar',4]],rep:1,pos:[4,-.5],l:'Un proyecto de años. Aquí se cuenta por intentos, no por semanas.',para:'Si el pino de 45 segundos te sale casi siempre.',
+pon('equ-una','equil','Pino a una mano',{sem:12,bl:[['Pasar el peso',4],['Asistido',4],['Soltar',4]],rep:1,vu:3,pos:[4,-.5],l:'Un proyecto de años. Aquí se cuenta por intentos, no por semanas.',para:'Si el pino de 45 segundos te sale casi siempre.',
  entra:[[PIN,45]],sale:[[U1M,8]],foco:U1M,f:['mune','pino'],dias:{3:'ABA',4:'ABAB',5:'ABABA'},ses:{
  A:['Pasar el peso',[['int',PIN,{n:6}],['rec',U1M,{n:10,d:45,fu:3,ne:4,x:'Cuenta si no caes.',fa:['Pasa el peso a un brazo y aguanta tres segundos','Despega los dedos de la otra mano','Un segundo a una mano','Tres segundos a una mano','Cinco segundos a una mano']}],['dob','caminatas-laterales-en-pino-contra-pared',{n:3,r:[4,8],d:75}],['agu',LAT,{n:3,s:30,d:30}]]],
  B:['Hombro y línea',[['agu',PPA,{n:4,s:50,d:75,rol:'p'}],['fue','pica',{n:4,r:[4,8],d:120}],remo(),['mov',[MUN],{n:2,s:40}]]]}});
