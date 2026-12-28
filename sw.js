@@ -1,13 +1,15 @@
-// Kinetic Pro · funciona sin conexión. Versión d01332d4
-// Solo borra sus propias cachés antiguas (kinetic-pro-*): en github.io comparte origen con tus otras apps.
-var CACHE='kinetic-pro-a6662d04',FILES=["./", "index.html", "manifest.json", "css/app.css", "js/app.js", "data/ejercicios.js", "data/programas.js", "firebase-bundle.js", "firebase-config.js", "fonts/anton-latin-400-normal.woff2", "fonts/barlow-latin-400-normal.woff2", "fonts/barlow-latin-500-normal.woff2", "fonts/barlow-latin-600-normal.woff2", "fonts/barlow-latin-700-normal.woff2", "fonts/oswald-latin-500-normal.woff2", "fonts/oswald-latin-600-normal.woff2", "fonts/oswald-latin-700-normal.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}).then(function(){return self.skipWaiting();}));});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('kinetic-pro-')===0&&k!==CACHE;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+// Kinetic Pro · funciona sin conexión y abre al instante.
+// V se calcula con herramientas/version.py a partir del contenido de los archivos: hay que ejecutarlo antes de subir cambios.
+// Solo borra sus propias cachés antiguas (kinetic-pro-*, kinetic-ia-*): en github.io comparte origen con tus otras apps.
+var V='ecd2cfd1',CACHE='kinetic-pro-'+V,IA='kinetic-ia-0.10.35';
+var FILES=['./','index.html','manifest.json','firebase-bundle.js','firebase-config.js','css/app.css','js/app.js','js/camara.js','js/coach.js','js/contador.js','js/cuerpo.js','js/figura.js','js/sync.js','js/vistas.js','data/cuerpo.js','data/ejercicios.js','data/movimientos.js','data/patrones.js','data/programas.js','fonts/anton-latin-400-normal.woff2','fonts/barlow-latin-400-normal.woff2','fonts/barlow-latin-500-normal.woff2','fonts/barlow-latin-600-normal.woff2','fonts/barlow-latin-700-normal.woff2','fonts/oswald-latin-500-normal.woff2','fonts/oswald-latin-600-normal.woff2','fonts/oswald-latin-700-normal.woff2','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(FILES.map(function(f){return fetch(new Request(f,{cache:'reload'})).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return c.put(f,r);});}));}).then(function(){return self.skipWaiting();}));});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return (k.indexOf('kinetic-pro-')===0&&k!==CACHE)||(k.indexOf('kinetic-ia-')===0&&k!==IA);}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(e){
   if(e.request.method!=='GET')return;
   var u=new URL(e.request.url);if(u.origin!==location.origin)return;
-  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(function(r){var cp=r.clone();caches.open(CACHE).then(function(c){c.put('index.html',cp);});return r;}).catch(function(){return caches.match('index.html');}));return;}
-  /* Código y datos: primero la red (para coger las versiones nuevas) y, sin conexión, la caché */
-  if(/\/(js|data|css)\//.test(u.pathname)){e.respondWith(fetch(e.request).then(function(r){var cp=r.clone();caches.open(CACHE).then(function(c){c.put(e.request,cp);});return r;}).catch(function(){return caches.match(e.request);}));return;}
-  e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request);}));
+  /* Entrenador con cámara: pesa unos 10 MB, se guarda la primera vez que se usa */
+  if(/\/ia\/[^/]+$/.test(u.pathname)){e.respondWith(caches.open(IA).then(function(c){return c.match(e.request.url).then(function(r){return r||fetch(e.request).then(function(n){if(n.ok)c.put(e.request.url,n.clone());return n;});});}));return;}
+  /* Lo demás sale de la copia de esta versión, completa y coherente. Las novedades llegan con el siguiente sw.js */
+  e.respondWith(caches.open(CACHE).then(function(c){return c.match(e.request.mode==='navigate'?'index.html':e.request,{ignoreSearch:true}).then(function(r){return r||fetch(e.request);});}));
 });

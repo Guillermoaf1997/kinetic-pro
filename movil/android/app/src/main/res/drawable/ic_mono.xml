@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono en un solo color para los iconos temáticos de Android 13 o posterior -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M26,32.75h56v4.75H26zM36.75,37h4.75v11h-4.75zM66.5,37h4.75v11H66.5z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M31.85,54.25a7.25,7.25 0,1 0,14.5 0a7.25,7.25 0,1 0,-14.5 0zM36.7,54.25a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0zM61.650000000000006,54.25a7.25,7.25 0,1 0,14.5 0a7.25,7.25 0,1 0,-14.5 0zM66.5,54.25a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M42.99 83.5V62.25H47.2V70.76L49.18 62.25H53.45L51.07 71.98L53.95 83.5H49.54L47.22 73.21V83.5ZM54.67 83.5V62.25H60.28Q62.05 62.25 63.08 63.03Q64.11 63.82 64.56 65.27Q65.01 66.72 65.01 68.72Q65.01 70.65 64.63 72.08Q64.26 73.51 63.3 74.3Q62.34 75.08 60.57 75.08H58.85V83.5ZM58.85 71.27H59.09Q60.27 71.27 60.54 70.61Q60.8 69.94 60.8 68.65Q60.8 67.44 60.54 66.78Q60.28 66.13 59.32 66.13H58.85Z"/>
+</vector>

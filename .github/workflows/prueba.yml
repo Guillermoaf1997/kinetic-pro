@@ -1,0 +1,51 @@
+# Rama temporal de pruebas en un emulador de Android. No llega a main.
+name: Prueba
+on:
+  push:
+    branches: [prueba-2]
+permissions:
+  contents: write
+jobs:
+  emulador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VERSION_CODE: 2
+      API: 34
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 22, cache: npm, cache-dependency-path: movil/package-lock.json}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: 21, cache: gradle}
+      - name: Compilar
+        run: |
+          mkdir -p salida
+          keytool -genkeypair -noprompt -storetype PKCS12 -keystore "$RUNNER_TEMP/p.keystore" -alias kinetic -keyalg RSA -keysize 2048 -validity 30 -storepass prueba123 -keypass prueba123 -dname "CN=Prueba"
+          export KINETIC_KEYSTORE="$RUNNER_TEMP/p.keystore" KINETIC_KEYSTORE_PASS=prueba123
+          set -o pipefail
+          (cd movil && npm ci && python3 preparar_www.py && npx cap sync android && cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug lintDebug) 2>&1 | tee salida/compila.txt | tail -60
+          cp movil/android/app/build/outputs/apk/debug/*.apk kinetic.apk
+          cp movil/android/app/build/reports/lint-results-debug.txt salida/lint.txt || true
+      - name: Preparar el emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          SM=$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | $SM/sdkmanager --licenses > /dev/null || true
+          $SM/sdkmanager --install "platform-tools" "emulator" "system-images;android-$API;google_apis;x86_64" > salida/sdk.txt 2>&1
+          echo no | $SM/avdmanager create avd -n p -k "system-images;android-$API;google_apis;x86_64" -d pixel_5 --force >> salida/sdk.txt 2>&1
+          (nohup $ANDROID_HOME/emulator/emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-front emulated -camera-back emulated -change-locale es-ES > salida/emulador.txt 2>&1 &)
+          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+          adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
+          curl -sSL -o video.mp4 https://raw.githubusercontent.com/MichistaLin/mediapipe-Fitness-counter/a0c870f3836cc3edf69692f1ed2ff36d329407db/code/video-sample/pushup-sample.mp4
+          (cd prueba && python3 -c "import json,datos;s,w=datos.atleta();json.dump({'s':s,'w':w},open('../datos.json','w'))")
+      - name: Probar
+        run: timeout 1200 node prueba/prueba.mjs
+      - name: Guardar resultados
+        if: always()
+        run: |
+          adb logcat -d > salida/logcat.txt || true
+          adb logcat -d -b crash > salida/crash.txt || true
+          mkdir /tmp/r && cp -r salida/. /tmp/r/ && cd /tmp/r && git init -q -b r && git config user.name p && git config user.email p@p && git add -A && git commit -qm resultados
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/prueba-2-res

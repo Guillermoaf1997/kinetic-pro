@@ -6,7 +6,7 @@ W = 'www'
 shutil.rmtree(W, ignore_errors=True); os.makedirs(W)
 for f in ['index.html', 'firebase-bundle.js', 'firebase-config.js']:
     shutil.copy('../' + f, W + '/' + f)
-for d in ['css', 'js', 'data', 'fonts', 'icons']:
+for d in ['css', 'js', 'data', 'fonts', 'icons', 'ia']:
     shutil.copytree('../' + d, W + '/' + d)
 shutil.copy('node_modules/@capacitor/core/dist/capacitor.js', W + '/capacitor.js')
 s = open(W + '/index.html', encoding='utf-8').read()

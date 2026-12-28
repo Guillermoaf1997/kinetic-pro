@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="camara" android:enabled="true" android:icon="@drawable/sc_camara" android:shortcutShortLabel="@string/sc_camara" android:shortcutLongLabel="@string/contar_camara">
+        <intent android:action="android.intent.action.VIEW" android:data="kinetic://camara" android:targetPackage="com.guillermo.kineticpro" android:targetClass="com.guillermo.kineticpro.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="rapido" android:enabled="true" android:icon="@drawable/sc_rapido" android:shortcutShortLabel="@string/sc_rapido" android:shortcutLongLabel="@string/sc_rapido">
+        <intent android:action="android.intent.action.VIEW" android:data="kinetic://rapido" android:targetPackage="com.guillermo.kineticpro" android:targetClass="com.guillermo.kineticpro.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="hoy" android:enabled="true" android:icon="@drawable/sc_hoy" android:shortcutShortLabel="@string/sc_hoy" android:shortcutLongLabel="@string/sc_hoy">
+        <intent android:action="android.intent.action.VIEW" android:data="kinetic://hoy" android:targetPackage="com.guillermo.kineticpro" android:targetClass="com.guillermo.kineticpro.MainActivity"/>
+    </shortcut>
+</shortcuts>
