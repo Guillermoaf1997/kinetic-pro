@@ -1739,7 +1739,7 @@ var iniciado=false;
 function estadoNuevo(){return {v:2,updatedAt:0,m:{},aj:{},prog:{},plan:null,evo:{},des:{},rev:{},body:[],challenges:['primera-dominada','cincuenta-flexiones'],templates:DEFAULT_TEMPLATES.map(function(t){return {id:uid('t-'),name:t.name,notes:t.notes||'',items:clone(t.items)};})};}
 function arranca(d){
   if(iniciado)return;iniciado=true;setTimeout(miraNovedad,1500);
-  if(d.state)S.state=sanitizeState(d.state);else{S.state=estadoNuevo();Store.lsSet('state',S.state);}
+  S.state=d.state?sanitizeState(d.state):estadoNuevo();Store.lsSet('state',S.state);
   Store.sombra=KPSync.foto(S.state);
   S.workouts=(d.workouts||[]).filter(function(w){return w&&w.id&&Array.isArray(w.sets);});sortWorkouts();applyRev();
   S.open=d.open&&d.open.items&&d.open.sets?d.open:null;

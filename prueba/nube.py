@@ -48,7 +48,7 @@ async def main():
         await p1.evaluate("location.hash='#perfil'");await p1.wait_for_timeout(300);await cl(p1,'[data-pftab=datos]');await p1.wait_for_timeout(200);await cl(p1,'[data-act=login-open]');await p1.wait_for_timeout(1500);await entra(p1,'login-new')
         uid=await ls(p1,'owner');log('uid',uid)
         ok=await hasta(lambda:asyncio.sleep(0,len([k for k in docs(uid) if k.startswith('w-')])==len(W) and 'state' in docs(uid)));d=docs(uid);T('sube lo que había sin cuenta',ok,(len(d),len(W)))
-        T('datos en pantalla',await nws(p1)==len(W) and 'COACH' in (await p1.evaluate("location.hash='#hoy';document.getElementById('main').innerText")).upper(),await nws(p1))
+        T('datos en pantalla',await nws(p1)==len(W) and await hasta(lambda:p1.evaluate("(location.hash='#hoy',/coach/i.test(document.getElementById('main').innerText))")),await nws(p1))
         # segundo móvil
         c2,p2=await disp(b,'2');await entra(p2,'login-email');T('el segundo móvil recibe todo',await hasta(lambda:p2.evaluate("n=>Object.keys(localStorage).filter(k=>k.startsWith('cal1.w-')).length===n",len(W))),await nws(p2));T('y las sesiones',(await ls(p2,'state'))['templates'][0]['name']=='Tirón A')
         # cambio en vivo: renombrar en el 2, se ve en el 1 sin tocar nada
