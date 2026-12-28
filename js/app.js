@@ -1783,7 +1783,8 @@ function arranca(d){
 }
 /* La primera vez que se abre la versión 3 con datos de antes: qué hay de nuevo. Una sola vez */
 function estreno(){
-  if(Store.lsGet('visto3')||!S.workouts.length||S.open||S.ui.session||$('modal').innerHTML||(location.hash&&location.hash!=='#hoy'))return;Store.lsSet('visto3',1);Store.lsSet('visto2',1);
+  if(!Store.lsGet('visto3')&&(!S.workouts.length||M3.planActivo()))Store.lsSet('visto3',1); /* quien estrena la app o ya tiene plan no necesita que le cuente las novedades */
+  if(Store.lsGet('visto3')||S.open||S.ui.session||$('modal').innerHTML||(location.hash&&location.hash!=='#hoy'))return;Store.lsSet('visto3',1);Store.lsSet('visto2',1);
   var X=M3.X,l=[[X.DOM,'Un entrenador, no una lista','Dos minutos de preguntas y tienes un programa con cada serie, repetición y kilo calculados. Después de cada entreno decide si subes, repites o bajas, y te dice por qué.'],
     ['front-lever-completo-full-front-lever',M3.E.PROGS.length+' programas en un mapa','Resistencia, streetlifting, estáticos, equilibrios, freestyle y salud. Con y sin lastre. Toca lo que sueñas y te traza la ruta con semanas.'],
     [X.PIN,'Háblale','«Me molesta el codo y tengo 25 minutos.» Y la sesión cambia al momento.'],

@@ -215,9 +215,11 @@ function accesorio(plan,key,lads,b,eq,r0,usados){
     return {s:s,l:l};}
   return null;
 }
-/* Mismo tipo de trabajo con el material que hay */
+/* Mismo tipo de trabajo con el material que hay. Para los básicos, en orden de preferencia */
+var CAMBIO={};CAMBIO[X.FON]=['fondos-en-anillas','flexiones-diamante-en-suelo','fondos-en-banco-silla','flexiones-con-rodillas-apoyadas'];CAMBIO[X.DOM]=['dominadas-en-anillas-neutras-giratorias','dominadas-en-barra-baja-con-pies-apoyados','remo-australiano-en-anillas','remo-en-pared-marroquin'];CAMBIO[X.REM]=['remo-australiano-en-anillas','remo-en-pared-marroquin'];CAMBIO[X.MUE]=['muscle-up-en-anillas'];
 function sustituto(slug,eq){var e=K.EXMAP[slug];if(!e)return null;if(tiene(slug,eq))return slug;
   if(slug===X.SQB){var q=null;(K.LADDERS.squat||[]).forEach(function(x){if(tiene(x,eq)&&est(x)>=5)q=x;});if(q)return q;} /* sin barra olímpica, la pierna más dura que ya te sale */
+  var l=(CAMBIO[slug]||[]).filter(function(x){return tiene(x,eq);});if(l.length)return l.filter(function(x){return est(x)>=4;})[0]||l[l.length-1];
   var c=K.EX.filter(function(x){return !x.hidden&&x.reviewed&&x.category===e.category&&x.measure===e.measure&&eq.indexOf(x.equipment||'Suelo')>=0&&x.difficulty<=e.difficulty+.5&&raiz.KPVistas.hayFig(x.slug);}).sort(function(a,b){return (b.fam===e.fam)-(a.fam===e.fam)||Math.abs(a.difficulty-e.difficulty)-Math.abs(b.difficulty-e.difficulty);})[0];return c?c.slug:null;}
 
 /* ===== Zonas que se cargan (0 nada, 1 algo, 2 mucho) ===== */
@@ -258,7 +260,7 @@ function pieza(c,b,i){
   if(st.u)k.u=st.u;
   if(!st.u&&bl>0&&!des){var pv=plan.it[(bl-1)+c.letra+i];if(pv&&pv.u0)k.ant=pv.u0;if(pv&&pv.kgu)k.antkg=pv.kgu;}
   if(q==='vol'||q==='lar'||q==='den'){
-    s=tiene(w,eq)?w:sustituto(w,eq);if(!s)return null;if(s!==w){k.sus=w;k.neu=1;}RM=rmDe(plan,s);if(!RM){RM=K.exLimits(s).start;k.cal=1;}k.rm=RM;if(plan.re&&plan.re[s])k.re=1;
+    s=tiene(w,eq)?w:sustituto(w,eq);if(!s)return null;if(s!==w){if(tiene(w,material())){k.sus=w;k.neu=1;}else k.en=w;}RM=rmDe(plan,s);if(!RM){RM=K.exLimits(s).start;k.cal=1;}k.rm=RM;if(plan.re&&plan.re[s])k.re=1;
     if(q==='vol'){
       r=Math.max(1,Math.round(RM*((o.p||.5)+.04*bl)));if(RM<=3)r=Math.max(1,Math.round(RM*.6));if(r>=RM&&RM>1)r=RM-1;var n0=o.n||6;if(k.ant&&!e)while(e<3&&(n0+e)*r<k.ant*1.1)e++;k.e0=e;n=n0+e;if(e>3){var cv=1+Math.floor((e-4)/3);n=n0+1+(e-4)%3;r=Math.max(r+cv,Math.round(r*(1+.1*cv)));} /* primero más series; luego, alguna menos con más repeticiones */
       if(des)n=Math.ceil(n0*.5);it=base(s,n,o.d||90,llena(n,r));
@@ -369,6 +371,7 @@ function porque(it,inf){
   if(q==='rut'){var rr=ent()['rec:'+it.rut];return rr?'Tu marca es '+K.clock(rr.t)+'. Hoy corres contra ella.':'Contrarreloj. Esta marca será tu fantasma la próxima vez.';}
   if(!u){
     if(k.pa)return deBloque(it,k.pa);
+    if(k.en)return 'No tienes '+((K.EXMAP[k.en]||{}).equipment||'ese material').toLowerCase()+': esto hace su trabajo, y sube igual.';
     if(k.cal)return 'Primera vez: hoy me sirve para medirte. Si te sobra, márcalo como fácil y ajusto.';
     if(q==='vol')return mxTxt(k)+'. Trabajas '+nom+', sin llegar al fallo.';if(q==='lar')return mxTxt(k)+'. Hoy '+nom+': aguantar cuando empieza a quemar.';if(q==='den')return 'Con un máximo de '+k.rm+', '+it.target[0]+' por minuto parece poco. Espera al minuto ocho.';
     if(q==='kg')return k.x?k.x:k.sin?'Con tu fuerza de hoy, tu propio peso ya es el '+k.pct+' % del máximo. El disco llega pronto.':'Es el '+k.pct+' % de tu máximo'+(conCuerpo(it.slug)?' total (cuerpo más lastre).':'. Baja con control y sube con ganas.');
