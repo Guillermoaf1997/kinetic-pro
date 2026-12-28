@@ -30,6 +30,16 @@
         <receiver android:name=".DescansoReceiver" android:exported="false" />
         <service android:name=".VozServicio" android:exported="false" android:foregroundServiceType="shortService" />
 
+        <!-- Aviso de los días de entreno. Se reprograma al reiniciar el móvil, al actualizar la app o al cambiar la hora -->
+        <receiver android:name=".Recordatorio" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+
         <!-- Widget de la pantalla de inicio -->
         <receiver android:name=".SemanaWidget" android:exported="false" android:label="@string/app_name">
             <intent-filter>
@@ -61,6 +71,7 @@
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- Para poder usar el motor de voz de Android -->
     <queries>

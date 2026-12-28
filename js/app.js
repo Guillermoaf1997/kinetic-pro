@@ -609,6 +609,7 @@ function widget(){
     for(var i=0;i<7;i++)if(set[dateKey(ws+i*864e5+3600e3*3)])dias[i]=1;
     var r=0,d=new Date();d.setHours(12,0,0,0);if(!set[dateKey(d.getTime())])d.setDate(d.getDate()-1);while(set[dateKey(d.getTime())]){r++;d.setDate(d.getDate()-1);}
     var c=todayCandidates()[0],x=window.KPCoach.indice(K);
+    P3.recordatorios();
     nsafe(n.widget({lunes:ws,dias:dias.join(''),racha:r,indice:x.total,rango:x.total?x.rango:'',titulo:S.open?S.open.name:tituloHoy()||(c?c.title:(window.KPCoach.diario(K)||{}).titulo||'Elige tu entreno')}));
   },1200);
 }
@@ -676,7 +677,7 @@ function weekStrip(){
     h+='<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span class="small muted">'+L[i]+'</span><span aria-label="'+L[i]+(on?' entrenado':'')+'" style="width:34px;height:34px;border-radius:3px;display:grid;place-items:center;font-weight:700;'+(on?'background:var(--accent);color:var(--on-accent)':'background:var(--surface-2)')+(isT?';outline:2px solid var(--accent);outline-offset:2px':'')+'">'+(on?'✓':'')+'</span></div>';}
   var streak=0,d=new Date();d.setHours(12,0,0,0);if(!days[dateKey(d.getTime())])d.setDate(d.getDate()-1);
   while(days[dateKey(d.getTime())]){streak++;d.setDate(d.getDate()-1);}
-  return '<section class="card flat" aria-label="Tu semana"><div class="row"><b class="grow">Tu semana</b><span class="small muted num">'+plural(n,'día entrenado','días entrenados')+(streak>1?' · racha de '+streak+' días':'')+'</span></div><div style="display:grid;grid-template-columns:repeat(7,1fr)">'+h+'</div></section>';
+  return '<section class="card flat" aria-label="Tu semana"><div class="row wrap" style="gap:2px 12px"><b style="flex:1 0 auto">Tu semana</b><span class="small muted num">'+plural(n,'día entrenado','días entrenados')+(streak>1?' · racha de '+streak+' días':'')+'</span></div><div style="display:grid;grid-template-columns:repeat(7,1fr)">'+h+'</div></section>';
 }
 function heroItems(items){
   var list=items.slice(0,6).map(function(it){return '<li class="row" style="gap:8px"><span class="grow">'+esc(exName(it.slug))+'</span><span class="num small" style="white-space:nowrap">'+itemTarget(it)+'</span></li>';}).join('');

@@ -32,10 +32,10 @@ import java.io.FileOutputStream;
 public class NativoPlugin extends Plugin {
 
     @Override
-    public void load() { Descanso.canales(getContext()); }
+    public void load() { Descanso.canales(getContext()); Recordatorio.canal(getContext()); }
 
     @Override
-    protected void handleOnStart() { Descanso.visible = true; Descanso.oculta(getContext()); }
+    protected void handleOnStart() { Descanso.visible = true; Descanso.oculta(getContext()); Recordatorio.quita(getContext()); }
 
     @Override
     protected void handleOnStop() { Descanso.visible = false; Descanso.muestra(getContext()); }
@@ -72,6 +72,14 @@ public class NativoPlugin extends Plugin {
         r.put("movido", d.getBoolean("movido", false));
         d.edit().putBoolean("movido", false).apply();
         call.resolve(r);
+    }
+
+    /** Próximos días de entreno: sustituye a los que hubiera. Lista vacía = sin avisos */
+    @PluginMethod
+    public void recordatorios(PluginCall call) {
+        JSArray l = call.getArray("lista", new JSArray());
+        Recordatorio.guarda(getContext(), l == null ? "[]" : l.toString());
+        call.resolve();
     }
 
     /* ---------- Permiso de notificaciones ---------- */

@@ -6,17 +6,22 @@ Web instalable (PWA) y app de Android de la misma base.
 
 Estructura
 - index.html ............ esqueleto de la página
-- css/app.css ........... estilos
-- js/app.js ............. lógica de la app (progresión, sesiones, voz guía, temporizadores, pantallas)
+- css/app.css, css/v3.css  estilos (v3: entrenador, mapa y modo entreno)
+- js/app.js ............. lógica de la app (sesiones, voz guía, temporizadores, guardado, pantallas)
+- js/motor.js ........... motor del entrenador: calcula cada sesión, decide si subes, repites o bajas y prevé el plan entero
+- js/entrenador.js ...... entrevista, Hoy, charla, resumen del entreno, revisión de la semana y final de programa
+- js/mapa.js ............ mi plan, mapa de evolución, lista y ficha de los programas, rutas
+- js/foco.js ............ modo entreno: un ejercicio a la vez y los bloques especiales
 - js/vistas.js .......... mapa muscular, índice, coach, logros, celebración y tarjeta para compartir
-- js/coach.js ........... Índice Kinetic, predicciones y entreno del día
+- js/coach.js ........... Índice Kinetic, predicciones y entrenos sueltos
 - js/cuerpo.js .......... músculos que trabaja cada ejercicio, volumen y recuperación
 - js/camara.js .......... entrenador con cámara (pantalla, voz y dibujo)
 - js/contador.js ........ qué cuenta como repetición o como aguante en cada tipo de ejercicio
 - js/figura.js .......... figuras animadas
 - js/sync.js ............ junta los datos del móvil y de la nube sin perder nada
 - data/ejercicios.js .... catálogo: ejercicios, familias, escaleras de progresión y movilidad
-- data/programas.js ..... planes, plantillas, retos, evolución y desafíos
+- data/evoluciones.js ... los 50 programas del entrenador, sus escaleras, circuitos y fuentes
+- data/programas.js ..... los programas clásicos: planes, plantillas, retos, EVO y desafíos
 - data/movimientos.js ... posturas de las figuras
 - data/patrones.js ...... figura y tipo de cámara de cada ejercicio
 - data/cuerpo.js ........ dibujo del cuerpo
@@ -29,8 +34,11 @@ Estructura
 ANTES DE SUBIR CAMBIOS: python3 herramientas/version.py
 Pone al día la versión y la lista de archivos de sw.js. Sin eso, la web instalada seguiría mostrando la versión anterior.
 
-El formato de cada ejercicio está explicado al principio de data/ejercicios.js, el de las figuras en data/movimientos.js
-y el de la cámara en js/contador.js.
+PRUEBAS: node herramientas/pruebas.js (sincronización y cámara) y node herramientas/entrenador.js (los 50 programas enteros,
+semana a semana, con personas de tres niveles). GitHub las pasa en cada cambio.
+
+El formato de cada ejercicio está explicado al principio de data/ejercicios.js, el de los programas en data/evoluciones.js,
+el de las figuras en data/movimientos.js y el de la cámara en js/contador.js.
 
 Privacidad: la imagen de la cámara se analiza en el dispositivo. No se graba, no se guarda y no sale de él.
 

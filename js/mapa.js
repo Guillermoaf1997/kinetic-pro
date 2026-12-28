@@ -7,6 +7,7 @@ var ui={sem:null,mo:null,sel:null,ruta:null,x:null,y:0,k:.62,fsem:{}};
 function S(){return K.S;}
 function col(p){return M.modo(p.mo).c;}
 var EST={curso:'Tu plan',sec:'Segundo objetivo',hecho:'Conseguido',listo:'Puedes empezar',cerca:'Te falta poco',lejos:'Más adelante'};
+function rango(d){d=d.map(Number).sort();return d.length<2?''+d[0]:d[d.length-1]-d[0]===d.length-1&&d.length>2?d[0]+' a '+d[d.length-1]:d.join('-');}
 function corta(t){return new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','');}
 
 /* ===== Mi plan ===== */
@@ -145,7 +146,7 @@ function ver(id){
   var p=M.prog(id),e=M.estado(id);if(!p)return;ui.ficha=id;
   var n=(M.perfil().dias||[1,3,5]).length,plan=M.planActivo(),mio=plan&&plan.id===id,q=mio?plan:M.nuevo(id,n),sim=M.simula(q),c=mio?curvaPlan(q,sim):M.curva(q,sim),rq=M.requisitos(id),mt=M.metas(id),sems=[],ini=1;p.bl.forEach(function(b,i){sems.push(ini);ini+=b[1];});sems.push(p.sem);
   if(mio)sems=sems.filter(function(w){return w>=plan.sem;});var act=ui.fsem[id]||sems[0];if(sems.indexOf(act)<0)act=sems[0];
-  var h='<div class="sh"><h3 class="grow">'+esc(M.modo(p.mo).n)+'</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb" style="--mo:'+col(p)+'"><div class="pr3">'+V.figura(p.foco,2)+'<div class="label">'+EST[e.e]+' · '+p.sem+' semanas · '+Object.keys(p.dias).join(' o ')+' días'+(p.min?' · '+p.min+' min':'')+'</div><h2>'+esc(p.n)+'</h2><p>'+esc(p.l)+'</p></div><p class="small muted">'+esc(p.para)+(p.rep?' Se puede repetir: cada vuelta arranca con tus marcas nuevas.':'')+'</p>';
+  var h='<div class="sh"><h3 class="grow">'+esc(M.modo(p.mo).n)+'</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb" style="--mo:'+col(p)+'"><div class="pr3">'+V.figura(p.foco,2)+'<div class="label">'+EST[e.e]+' · '+p.sem+' semanas · '+rango(Object.keys(p.dias))+' días'+(p.min?' · '+p.min+' min':'')+'</div><h2>'+esc(p.n)+'</h2><p>'+esc(p.l)+'</p></div><p class="small muted">'+esc(p.para)+(p.rep?' Se puede repetir: cada vuelta arranca con tus marcas nuevas.':'')+'</p>';
   h+='<div class="dos3"><div><div class="label">Entras con</div>'+(rq.length?rq.map(P3.reqFila).join(''):'<p class="small">Nada. Cualquiera puede empezar.</p>')+'</div><div><div class="label">Sales con</div>'+mt.map(P3.reqFila).join('')+'</div></div>';
   h+='<div class="card flat"><div class="label">Con tus números</div>'+P3.escalera(c,mio?plan.sem:null)+'</div>';
   h+='<div class="label">Qué harías</div><div class="chips">'+sems.filter(function(w,i,l){return l.indexOf(w)===i;}).map(function(w){var i=M.info(q,w);return '<button class="chip mini" data-mp="fsem" data-v="'+w+'" aria-pressed="'+(w===act)+'">Semana '+w+(i.test?' · test':'')+'</button>';}).join('')+'</div>'+sim.filter(function(x){return x.sem===act;}).map(function(x){return ses(x.titulo,x.items,null,'~'+x.min+' min');}).join('');
@@ -164,7 +165,7 @@ function botones(id,p,e,plan){
 }
 function traza(id){
   var r=M.ruta(id).filter(function(x){return x===id||M.estado(x).e!=='hecho';}),t=Date.now(),ac=0,p=M.prog(id),pr=M.prog(r[0]);
-  var h='<div class="sh"><h3 class="grow">Tu ruta</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><h2>'+esc(p.n)+'</h2><ol class="ruta3 g">'+r.map(function(x){var q=M.prog(x),s=M.semanas(x),d=t+ac*7*DIA,f=M.requisitos(x).filter(function(y){return !y.ok;})[0];ac+=s;return '<li style="--mo:'+col(q)+'"><button data-mp="ver" data-v="'+x+'">'+V.th(q.foco)+'<span class="grow"><b>'+esc(q.n)+'</b><span class="small muted num">'+s+' semanas · '+corta(d)+' – '+corta(t+ac*7*DIA)+'</span><span class="small">Sales con: '+esc(M.minus(M.metas(x)[0].s))+'</span></span></button></li>';}).join('')+'</ol><p class="small muted">Unas '+ac+' semanas: hacia '+esc(P3.fecha(t+ac*7*DIA))+'. Es una estimación con tus marcas de hoy; cada test la corrige.</p></div><div class="pie3"><button class="btn primary grow" data-mp="empieza" data-v="'+r[0]+'" data-r="'+id+'">Empezar la ruta</button><button class="btn" data-mp="enmapa" data-v="'+id+'">Ver en el mapa</button></div>';
+  var h='<div class="sh"><h3 class="grow">Tu ruta</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><h2>'+esc(p.n)+'</h2><ol class="ruta3 g">'+r.map(function(x){var q=M.prog(x),s=M.semanas(x),d=t+ac*7*DIA,f=M.requisitos(x).filter(function(y){return !y.ok;})[0];ac+=s;return '<li style="--mo:'+col(q)+'"><button data-mp="ver" data-v="'+x+'">'+V.th(q.foco)+'<span class="grow"><b>'+esc(q.n)+'</b><span class="small muted num">'+s+' semanas · '+corta(d)+' – '+corta(t+ac*7*DIA)+'</span><span class="small">Sales con: '+esc(M.minus(M.metas(x)[0].s))+'</span></span></button></li>';}).join('')+'</ol><p class="small muted">Unas '+ac+' semanas: hacia el '+esc(P3.fecha(t+ac*7*DIA))+'. Es una estimación con tus marcas de hoy; cada test la corrige.</p></div><div class="pie3"><button class="btn primary grow" data-mp="empieza" data-v="'+r[0]+'" data-r="'+id+'">Empezar la ruta</button><button class="btn" data-mp="enmapa" data-v="'+id+'">Ver en el mapa</button></div>';
   K.modal(h,{label:'Tu ruta'});
 }
 function empieza(id,meta){
