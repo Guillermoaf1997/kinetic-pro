@@ -44,7 +44,7 @@ async def main():
     async with async_playwright() as pw:
         b=await pw.chromium.launch(channel='chrome');s,W=atleta()
         c1,p1=await disp(b,'1');T('pide entrar',await p1.locator('#lg-email').count()==1);await cl(p1,'[data-act=login-skip]');await p1.wait_for_timeout(1200)
-        await p1.evaluate("([s,w])=>{localStorage.setItem('cal1.visto2','1');localStorage.setItem('cal1.state',JSON.stringify(s));w.forEach(x=>localStorage.setItem('cal1.w-'+x.id,JSON.stringify(x)))}",[s,W]);await p1.reload();await p1.wait_for_timeout(1200)
+        await p1.evaluate("([s,w])=>{localStorage.setItem('cal1.visto2','1');localStorage.setItem('cal1.visto3','1');localStorage.setItem('cal1.state',JSON.stringify(s));w.forEach(x=>localStorage.setItem('cal1.w-'+x.id,JSON.stringify(x)))}",[s,W]);await p1.reload();await p1.wait_for_timeout(1200)
         await p1.evaluate("location.hash='#perfil'");await p1.wait_for_timeout(300);await cl(p1,'[data-pftab=datos]');await p1.wait_for_timeout(200);await cl(p1,'[data-act=login-open]');await p1.wait_for_timeout(1500);await entra(p1,'login-new')
         uid=await ls(p1,'owner');log('uid',uid)
         ok=await hasta(lambda:asyncio.sleep(0,len([k for k in docs(uid) if k.startswith('w-')])==len(W) and 'state' in docs(uid)));d=docs(uid);T('sube lo que había sin cuenta',ok,(len(d),len(W)))
@@ -55,6 +55,10 @@ async def main():
         async def renombra(p,n):
             await p.evaluate("location.hash='#sesiones'");await p.wait_for_timeout(300);await cl(p,'[data-act=edit-template]');await p.wait_for_timeout(300);await p.fill('#ed-name',n);await cl(p,'[data-ed=save]')
         await renombra(p2,'Tirón nuevo');T('cambio en vivo',await hasta(lambda:p1.evaluate("JSON.parse(localStorage['cal1.state']).templates[0].name==='Tirón nuevo'")),(await ls(p1,'state'))['templates'][0]['name'])
+        # el plan del entrenador viaja entre móviles, en los dos sentidos
+        await p1.evaluate("()=>{const M=KPMotor,K=M._k();K.closeModal();M.ent().perfil={sexo:'h',kg:75,dias:[1,3,5],min:60};KPEntrenador.activa('res-8-15');K.closeModal()}")
+        T('el plan llega al otro móvil',await hasta(lambda:p2.evaluate("!!KPMotor.planActivo()&&KPMotor.planActivo().id==='res-8-15'")),(await ls(p2,'state')).get('ent'))
+        await p2.evaluate("()=>{const M=KPMotor,K=M._k();K.closeModal();M.ent().perfil=Object.assign({},M.perfil(),{min:30});K.saveState();K.render()}");T('y los ajustes vuelven',await hasta(lambda:p1.evaluate("KPMotor.perfil().min===30&&!!KPMotor.planActivo()")),(await ls(p1,'state')).get('ent'))
         # sin conexión en los dos, cambios distintos
         await c1.set_offline(True);await c2.set_offline(True);await p1.wait_for_timeout(500)
         await p1.evaluate("location.hash='#sesiones'");await p1.wait_for_timeout(300);await cl(p1,'[data-act=start]');await p1.wait_for_timeout(400);await cl(p1,'[data-ss=log]');await p1.wait_for_timeout(200);await cl(p1,'[data-ss=finish]');await p1.wait_for_timeout(300)
