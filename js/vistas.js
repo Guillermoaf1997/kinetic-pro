@@ -54,7 +54,7 @@ function cuerpoMini(){
 }
 function cuerpoCard(){
   var ws=S().workouts,r=B.recupera(ws),v=B.volumen(ws,7),vol=ui.cuerpo==='vol',mx=12,m=ui.mus,h='';
-  h+='<section class="card"><div class="row"><h3 class="grow">Mapa muscular</h3><div class="chips" role="group" aria-label="Qué ver"><button class="chip" data-kv="c-modo" data-v="rec" aria-pressed="'+!vol+'">Recuperación</button><button class="chip" data-kv="c-modo" data-v="vol" aria-pressed="'+vol+'">Series 7 días</button></div></div>';
+  h+='<section class="card"><div class="row wrap"><h3 class="grow">Mapa muscular</h3><div class="chips" role="group" aria-label="Qué ver"><button class="chip" data-kv="c-modo" data-v="rec" aria-pressed="'+!vol+'">Recuperación</button><button class="chip" data-kv="c-modo" data-v="vol" aria-pressed="'+vol+'">Series 7 días</button></div></div>';
   h+=siluetas(vol?B.colorVol(v,mx):B.colorRec(r),true,m);
   h+=vol?'<div class="leyenda small muted"><i style="background:#483c26"></i>poco<i style="background:#e3b341"></i>12 series o más</div>':'<div class="leyenda small muted"><i style="background:#eb4332"></i>cargado<i style="background:#96783c"></i>a medias<i style="background:#58604a"></i>listo</div>';
   if(m){

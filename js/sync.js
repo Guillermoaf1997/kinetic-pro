@@ -71,10 +71,20 @@ function funde(a,b,ahora){
   o.body.sort(function(x,y){return x.t-y.t;});
   o.m=m;o.updatedAt=Math.max(a.updatedAt||0,b.updatedAt||0);o.v=2;return o;
 }
+/* La versión 1 de la app guarda sin fechas y descarta lo que no conoce. Comparando con lo último que se vio en la nube
+   se sabe qué ha cambiado de verdad ella y qué solo ha copiado tal cual lo tenía */
+function comoVieja(k,v){return k.slice(0,2)==='t:'?JSON.stringify([v.name||'',v.notes||'',(v.items||[]).map(function(i){return [i.slug,i.sets,i.repsMin||0,i.repsMax||0,i.seconds||0,i.rest||90];})]):JSON.stringify(orden(v));}
+function base(st){var o=listar(st),r={};Object.keys(o).forEach(function(k){if(k.slice(0,2)!=='s:')r[k]=comoVieja(k,o[k]);});return r;}
+function deVieja(b,antes){
+  if(!b||b.m||!antes)return b;var c=copia(b),F=base(b),t=b.updatedAt||1;c.m={};
+  Object.keys(F).forEach(function(k){if(F[k]!==antes[k])c.m[k]=t;});
+  Object.keys(antes).forEach(function(k){if(F[k]===undefined)c.m[k]=t;});
+  return c;
+}
 function copia(x){return x===undefined?undefined:JSON.parse(JSON.stringify(x));}
 function orden(x){if(Array.isArray(x))return x.map(orden);if(x&&typeof x==='object'){var o={};Object.keys(x).sort().forEach(function(k){if(x[k]!==undefined)o[k]=orden(x[k]);});return o;}return x;}
 /* ¿Dicen lo mismo? (sin contar el orden de las claves ni la fecha general) */
 function igual(a,b){if(!a||!b)return !a&&!b;var x=copia(a),y=copia(b);delete x.updatedAt;delete y.updatedAt;['rev','des','evo','prog','aj','m'].forEach(function(k){x[k]=x[k]||{};y[k]=y[k]||{};});['body','challenges','templates'].forEach(function(k){x[k]=x[k]||[];y[k]=y[k]||[];});x.plan=x.plan||null;y.plan=y.plan||null;x.challenges=x.challenges.slice().sort();y.challenges=y.challenges.slice().sort();return JSON.stringify(orden(x))===JSON.stringify(orden(y));}
-var API={funde:funde,sella:sella,foto:foto,igual:igual,borrado:function(st,k){return !!(st&&st.m&&st.m[k]!==undefined);},series:function(l){DEF=l.map(firma);}};
+var API={base:base,deVieja:deVieja,funde:funde,sella:sella,foto:foto,igual:igual,borrado:function(st,k){return !!(st&&st.m&&st.m[k]!==undefined);},series:function(l){DEF=l.map(firma);}};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else raiz.KPSync=API;
 })(typeof window!=='undefined'?window:this);

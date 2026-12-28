@@ -50,3 +50,23 @@ jobs:
           adb logcat -d -b crash > salida/crash.txt || true
           mkdir /tmp/r && cp -r salida/. /tmp/r/ && cd /tmp/r && git init -q -b r && git config user.name p && git config user.email p@p && git add -A && git commit -qm resultados
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/prueba-2-res
+
+  nube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: 21}
+      - name: Probar contra los emuladores de Firebase
+        run: |
+          mkdir -p salida
+          npm i -g firebase-tools > /dev/null 2>&1
+          pip install playwright > /dev/null 2>&1
+          echo '{"firestore":{"rules":"firestore.rules"},"emulators":{"auth":{"port":9099},"firestore":{"port":8080},"ui":{"enabled":false},"singleProjectMode":false}}' > firebase.json
+          timeout 600 firebase emulators:exec --only auth,firestore --project demo-kinetic "python3 prueba/nube.py" 2>&1 | tee salida/nube_todo.txt | tail -60
+      - name: Guardar resultados
+        if: always()
+        run: |
+          mkdir /tmp/r && cp -r salida/. /tmp/r/ && cd /tmp/r && git init -q -b r && git config user.name p && git config user.email p@p && git add -A && git commit -qm resultados
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/prueba-2-nube

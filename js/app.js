@@ -83,7 +83,7 @@ var Store={
     if(this.provider==='claude')return this.col.limit(5000).get().then(function(s){var m={};s.docs.forEach(function(d){m[d.id]=d.data();});cb(m,true);}).catch(function(e){self.setCloud(false,e);cb({},false);});
     try{this.unsub=fb.F.onSnapshot(fb.F.collection(fb.db,'users',this.user.uid,'docs'),{includeMetadataChanges:true},function(s){
       var srv=!s.metadata.fromCache;if(s.metadata.hasPendingWrites&&self.vista)return;
-      var m={};s.docs.forEach(function(d){m[d.id]=d.data();});self.vista=self.vista||srv;if(srv)self.setCloud(true);cb(m,srv);
+      var m={};s.docs.forEach(function(d){m[d.id]=d.data();});if(m.state)m.state=self.deNube(m.state);self.vista=self.vista||srv;if(srv)self.setCloud(true);cb(m,srv);
     },function(e){self.setCloud(false,e);cb({},false);});}catch(e){self.setCloud(false,e);cb({},false);}
     if(!this.oye){this.oye=true;window.addEventListener('online',function(){if(self.pendiente)self.empuja();});}
   },
@@ -94,11 +94,13 @@ var Store={
     if(this.emp){this.otra=true;return;}
     this.emp=true;this.otra=false;var ref=this.ref('state');
     fb.F.runTransaction(fb.db,function(tx){return tx.get(ref).then(function(s){
-      var rem=s.exists()?s.data():null,j=KPSync.funde(S.state,rem,Date.now());if(!rem||!KPSync.igual(j,rem))tx.set(ref,clone(j));return j;});
-    }).then(function(j){self.emp=false;self.pendiente=false;self.reint=0;self.setCloud(true);adopta(j);if(self.otra)self.empuja();},
+      var rem=s.exists()?self.deNube(s.data()):null,j=KPSync.funde(S.state,rem,Date.now());if(!rem||!KPSync.igual(j,rem))tx.set(ref,clone(j));return j;});
+    }).then(function(j){self.emp=false;self.pendiente=false;self.reint=0;self.setCloud(true);self.lsSet('base',KPSync.base(j));adopta(j);if(self.otra)self.empuja();},
     function(e){self.emp=false;self.pendiente=true;var c=(e&&e.code)||'';if(!/unavailable|failed-precondition|aborted|deadline/.test(c)&&navigator.onLine!==false)self.setCloud(false,e);
       self.reint=Math.min(6,(self.reint||0)+1);clearTimeout(self.tr);self.tr=setTimeout(function(){if(self.pendiente&&navigator.onLine!==false)self.empuja();},5000*Math.pow(2,self.reint));});
   },
+  /* Si la última en guardar fue una versión antigua de la app, se averigua qué cambió */
+  deNube:function(b){if(!b)return b;if(b.m){this.lsSet('base',KPSync.base(b));return b;}return KPSync.deVieja(b,this.lsGet('base'));},
   clearLocal:function(){var all=this.lsAll();var self=this;Object.keys(all).forEach(function(k){self.lsDel(k);});this.mem={};},
   signOut:function(){
     var self=this,fb=this.fb;if(!fb)return Promise.resolve();
@@ -1321,7 +1323,7 @@ function renderSession(){
   h+='<div class="avance" role="img" aria-label="'+o.sets.length+' series hechas">'+o.items.map(function(it,ix){var d=setsDone(ix).length,x='';for(var i=0;i<Math.max(it.sets,d);i++)x+='<i class="'+(i<d?'ok':ix===S.ui.activeIx&&i===d?'ya':'')+'"></i>';return '<span>'+x+'</span>';}).join('')+'</div>';
   if(rem>0){
     var ai=o.items[S.ui.activeIx],ad=setsDone(S.ui.activeIx).length,as=exMeasure(ai.slug)==='seconds',at=(ai.target&&ai.target.length)?ai.target[Math.min(ad,ai.target.length-1)]:(ai.seconds||ai.repsMax||8);
-    h+='<section class="card accent descansa" aria-label="Descanso"><div class="row"><span class="aro-c gr"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="aro-b" stroke-width="8"/><circle cx="60" cy="60" r="52" class="aro-v" id="rest-aro" stroke-width="8" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg><b class="timer" id="rest-time">'+fmtClock(rem)+'</b></span><div class="grow"><div class="label">Descanso · después</div><b>'+esc(exName(ai.slug))+'</b><p class="small muted num">Serie '+(ad+1)+' de '+ai.sets+' · '+at+(as?' s':' rep')+'</p></div>'+KPV.th(ai.slug,'g')+'</div><div class="row"><button class="btn sm grow" data-ss="rest-" aria-label="Quitar 15 segundos">−15</button><button class="btn sm grow" data-ss="rest+" aria-label="Añadir 15 segundos">+15</button><button class="btn sm primary grow" data-ss="rest-skip">Saltar</button></div></section>';
+    h+='<section class="card accent descansa" aria-label="Descanso"><div class="row"><span class="aro-c gr"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="aro-b" stroke-width="8"/><circle cx="60" cy="60" r="52" class="aro-v" id="rest-aro" stroke-width="8" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg><b class="timer" id="rest-time">'+fmtClock(rem)+'</b></span><div class="grow"><div class="label">Descanso · después</div><b>'+esc(spoken(ai.slug))+'</b><p class="small muted num">Serie '+(ad+1)+' de '+ai.sets+' · '+at+(as?' s':' rep')+'</p></div>'+KPV.th(ai.slug,'g')+'</div><div class="row"><button class="btn sm grow" data-ss="rest-" aria-label="Quitar 15 segundos">−15</button><button class="btn sm grow" data-ss="rest+" aria-label="Añadir 15 segundos">+15</button><button class="btn sm primary grow" data-ss="rest-skip">Saltar</button></div></section>';
   }
   o.items.forEach(function(it,ix){
     var done=setsDone(ix),complete=done.length>=it.sets,active=ix===S.ui.activeIx,sec=exMeasure(it.slug)==='seconds';
