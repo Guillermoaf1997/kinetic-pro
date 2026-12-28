@@ -123,6 +123,10 @@ D('gir',{f:function(t,p){var o=op(p),Y=o.mu?1.75:2.15,k=o.mu?clave([[0,.5,0,0],[
     var c=Math.max(.16,Math.abs(Math.cos(k[2]*Math.PI/180))),S=[0,Y-k[0]],r=k[1],ar=o.mu&&k[0]<-.2,m=mp([.27,Y],[.13*c,S[1]-(ar?.2:-.2)],r),n=mp([-.27,Y],[-.13*c,S[1]-(ar?.2:-.2)],r);
     return {w:1,ah:.185*c,kh:1,hom:S,t:90,c:90,n:{m:m,s:ar?1:-1,g:ar?-90:90},f:{m:n,s:ar?-1:1,g:ar?-90:90},p:[-90+2*c,-92-12*r,-88],q:[-90-2*c,-88-12*r,-92]};},
   m:function(p){return op(p).mu?[['barraf',-.85,.85,1.78,.55]]:[['barraf',-.85,.85,2.18,1.0]];},a:['dor','abd'],b:['bic','hom','ant'],lin:1,T:2600,v:.5});
+/* Del apoyo, caer hacia atrás por debajo de la barra y salir volando al frente */
+D('sald',{f:function(t){var M=[0,1.55],q=.76,k=clave([[0,88,87,-92,-92],[.2,118,100,-52,-66],[.4,190,158,52,64],[.58,262,196,46,52],[.76,318,212,16,14],[.88,0,150,-26,-34],[1,0,86,-92,-93]],t),S,v=Math.max(0,(t-q)/(1-q)),A=P(M,318,BZ);
+    if(t<=q)S=P(M,k[0],BZ-.004);else S=[mz(A[0],1.62,v),mz(A[1],1.405,v)+.42*v*(1-v)];
+    return {hom:S,t:k[1],n:t<=q?{m:M,s:t<.3?-1:1,g:0}:[mz(150,-62,v),mz(140,-40,v)],p:[k[2],k[3],k[3]+(v>.6?88:20)]};},m:[SUE,['barra',0,1.535]],a:['abd','hom'],b:['dor','tri'],lin:1,T:3400,v:.62});
 /* Piernas por encima de la barra, desde el apoyo */
 D('vall',{f:function(t){var M=[0,1.4],k=clave([[0,.03,1.947,87,-92,-92],[.35,-.2,1.9,58,20,-70],[.62,-.24,1.86,66,30,16],[1,-.1,1.92,84,4,-4]],t),S=[k[0],k[1]];return {hom:S,t:k[2],n:{m:M,s:-1,g:0},p:[k[3],k[4],k[4]+60]};},m:[['barra',0,1.385]],a:['abd','tri'],b:['hom','cua'],T:3600,v:.6});
 

@@ -243,7 +243,7 @@ var NOM={
  'caminatas-laterales-en-pino-contra-pared':'Andar de lado en pino',
  'balanceo-controlado-en-barra-kipping-swing-basico':'Balanceo en barra',
  'pullover-en-barra-fija-subida-de-cadera-a-la-barra':'Pullover en barra',
- 'salida-de-barra-por-balanceo-underbar-dismount':'Salida por balanceo',
+ 'salida-de-barra-por-balanceo-underbar-dismount':'Salida por debajo de la barra',
  'entrada-en-vuelta-atras-en-barra-back-hip-circle':'Vuelta atrás en barra',
  'pasavallas-en-barra':'Pasavallas',
  'giro-de-180-360-en-barra-bar-spin-360-spin':'Giro en barra',
