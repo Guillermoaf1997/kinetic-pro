@@ -149,5 +149,5 @@ function diario(K,q){
 }
 function lista(a){return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];}
 
-raiz.KPCoach={EJES:EJES,RANGOS:RANGOS,OBJ:OBJ,DIAS:DIAS,indice:indice,historia:historia,nivel:nivel,serieDe:serieDe,predice:predice,avisos:avisos,diario:diario,ajustes:ajustes,lista:lista};
+raiz.KPCoach={elige:elige,EJES:EJES,RANGOS:RANGOS,OBJ:OBJ,DIAS:DIAS,indice:indice,historia:historia,nivel:nivel,serieDe:serieDe,predice:predice,avisos:avisos,diario:diario,ajustes:ajustes,lista:lista};
 })(typeof window!=='undefined'?window:globalThis);

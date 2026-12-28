@@ -4,7 +4,7 @@ App de Android de Kinetic Pro (Capacitor), solo para uso personal, no para Googl
 
 - **Descarga directa desde el móvil:** https://github.com/Guillermoaf1997/kinetic-pro/releases/latest/download/kinetic-pro.apk
 - La web de la raíz va dentro de la app, así que abre al instante y funciona sin conexión, cámara incluida.
-- GitHub compila el APK solo en cada cambio de `main` (pestaña **Actions → Android**). La app avisa cuando hay versión nueva.
+- GitHub compila el APK solo en cada cambio de `main` (pestaña **Actions → Android**). La app avisa cuando hay versión nueva. El número visible sale de la compilación: la 4 es la 3.0, la 5 la 3.1.
 - `preparar_www.py` copia la web a `www/` antes de compilar.
 
 ## Parte nativa (`android/app/src/main/java/com/guillermo/kineticpro/`)
@@ -14,6 +14,7 @@ App de Android de Kinetic Pro (Capacitor), solo para uso personal, no para Googl
 | `Hablador.java`, `VozPlugin.java` | Voz de Android en español. Baja la música mientras habla y la devuelve al acabar la última frase. |
 | `Descanso.java`, `DescansoReceiver.java` | Cuenta atrás en la notificación y alarma exacta de fin de descanso, con la app cerrada o el móvil bloqueado. |
 | `VozServicio.java` | Dice «¡Vamos!» y la serie que toca cuando la app no está en pantalla. |
+| `Recordatorio.java` | Aviso de los días de entreno con lo que toca. Se vuelve a programar al reiniciar el móvil o actualizar la app. |
 | `SemanaWidget.java` | Widget: qué toca hoy, la semana, la racha y el Índice Kinetic. |
 | `NativoPlugin.java` | Puente con la web: vibración, avisos, widget, compartir y giro de pantalla con la cámara. |
 

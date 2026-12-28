@@ -22,10 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Sintaxis, pruebas de sincronización y contador, y versión del modo sin conexión
+      - name: Sintaxis, pruebas de sincronización, contador y entrenador, y versión del modo sin conexión
         run: |
           for f in js/*.js data/*.js sw.js firebase-config.js; do node --check "$f"; done
           node herramientas/pruebas.js
+          node herramientas/entrenador.js
           python3 herramientas/version.py --mira
 
   build:
@@ -52,6 +53,10 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
+
+      # La compilación 4 es la 3.0, la 5 la 3.1…
+      - name: Número de versión
+        run: echo "VERSION_NAME=3.$((GITHUB_RUN_NUMBER - 4))" >> "$GITHUB_ENV"
 
       - name: Comprobar la clave de firma
         run: |
@@ -95,7 +100,7 @@ jobs:
         if: env.FIRMA == 'fija' && github.ref == 'refs/heads/main'
         with:
           tag_name: apk-${{ github.run_number }}
-          name: Kinetic Pro 2.${{ github.run_number }}
+          name: Kinetic Pro ${{ env.VERSION_NAME }}
           body_path: movil/NOVEDADES.md
           make_latest: true
           files: movil/kinetic-pro.apk
