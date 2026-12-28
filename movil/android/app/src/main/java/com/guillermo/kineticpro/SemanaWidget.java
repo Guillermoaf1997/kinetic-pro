@@ -17,6 +17,7 @@ import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -110,7 +111,7 @@ public class SemanaWidget extends AppWidgetProvider {
         float mejor = Float.MAX_VALUE;
         List<String> r = l;
         for (int i = 1; i < w.length; i++) {
-            String a = String.join(" ", java.util.Arrays.copyOfRange(w, 0, i)), b = String.join(" ", java.util.Arrays.copyOfRange(w, i, w.length));
+            String a = TextUtils.join(" ", java.util.Arrays.copyOfRange(w, 0, i)), b = TextUtils.join(" ", java.util.Arrays.copyOfRange(w, i, w.length));
             float m = Math.max(p.measureText(a), p.measureText(b));
             if (m <= ancho && m < mejor) { mejor = m; r = java.util.Arrays.asList(a, b); }
         }
@@ -203,7 +204,7 @@ public class SemanaWidget extends AppWidgetProvider {
             ls = parte(tit, t, an, max);
             if (ls != null) { ls = equilibra(ls, t, an); break; }
         }
-        if (ls == null) { ls = new ArrayList<>(); ls.add(android.text.TextUtils.ellipsize(tit, t, an, android.text.TextUtils.TruncateAt.END).toString()); }
+        if (ls == null) { ls = new ArrayList<>(); ls.add(TextUtils.ellipsize(tit, t, an, TextUtils.TruncateAt.END).toString()); }
         float inter = t.getTextSize() * 1.16f, ty = y0 + (alto - inter * ls.size()) / 2 + t.getTextSize() * .98f;
         for (String x : ls) { g.drawText(x, m, ty, t); ty += inter; }
         return b;
