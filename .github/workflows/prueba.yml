@@ -44,12 +44,13 @@ jobs:
           curl -sSL -o video.mp4 https://raw.githubusercontent.com/MichistaLin/mediapipe-Fitness-counter/a0c870f3836cc3edf69692f1ed2ff36d329407db/code/video-sample/pushup-sample.mp4
           (cd prueba && python3 -c "import json,datos;s,w=datos.atleta();json.dump({'s':s,'w':w},open('../datos.json','w'))")
       - name: Probar
-        run: timeout 1200 node prueba/prueba.mjs
+        run: timeout 960 node prueba/prueba.mjs
       - name: Guardar resultados
         if: always()
         run: |
-          adb logcat -d > salida/logcat.txt || true
-          adb logcat -d -b crash > salida/crash.txt || true
+          timeout 30 adb logcat -d > salida/logcat.txt || true
+          timeout 20 adb logcat -d -b crash > salida/crash.txt || true
+          timeout 20 adb devices >> salida/dispositivo.txt || true; free -m >> salida/dispositivo.txt; uptime >> salida/dispositivo.txt
           mkdir /tmp/r && cp -r salida/. /tmp/r/ && cd /tmp/r && git init -q -b r && git config user.name p && git config user.email p@p && git add -A && git commit -qm resultados
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/prueba-2-res
 

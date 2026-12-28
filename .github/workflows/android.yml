@@ -22,9 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Sintaxis y versión del modo sin conexión
+      - name: Sintaxis, pruebas de sincronización y contador, y versión del modo sin conexión
         run: |
           for f in js/*.js data/*.js sw.js firebase-config.js; do node --check "$f"; done
+          node herramientas/pruebas.js
           python3 herramientas/version.py --mira
 
   build:

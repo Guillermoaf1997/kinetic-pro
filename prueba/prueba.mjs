@@ -3,8 +3,8 @@ import {spawnSync} from 'node:child_process';import fs from 'node:fs';
 const P='com.guillermo.kineticpro',S='salida/';let ok=0,n=0;const LOG=[];
 const log=(...a)=>{const t=a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ');LOG.push(t);console.log(t);fs.writeFileSync(S+'resultado.txt',LOG.join('\n'));};
 const T=(d,c,x='')=>{n++;if(c){ok++;log('OK   ',d);}else log('FALLA',d,x);};
-const adb=(...a)=>{const r=spawnSync('adb',a,{encoding:'utf8',maxBuffer:1e8});return (r.stdout||'')+(r.stderr||'');},sh=(...a)=>adb('shell',...a);
-const foto=x=>{const r=spawnSync('adb',['exec-out','screencap','-p'],{maxBuffer:1e8});fs.writeFileSync(S+x+'.png',r.stdout);};
+const T0=Date.now();const adb=(...a)=>{const t=Date.now(),r=spawnSync('adb',a,{encoding:'utf8',maxBuffer:1e8,timeout:a[0]==='install'?180000:25000});if(Date.now()-t>8000)log('  lento',Date.now()-t,a.join(' ').slice(0,80),r.error?String(r.error.code):'');return (r.stdout||'')+(r.stderr||'');},sh=(...a)=>adb('shell',...a);
+const foto=x=>{const r=spawnSync('adb',['exec-out','screencap','-p'],{maxBuffer:1e8,timeout:25000});fs.writeFileSync(S+x+'.png',r.stdout);};
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
 let ws,id=0,cola={};
 async function conecta(){
@@ -15,13 +15,13 @@ async function conecta(){
   throw new Error('sin WebView');
 }
 const ERR=[];
-const cdp=(method,params={})=>new Promise((a,b)=>{const k=++id;cola[k]=a;ws.send(JSON.stringify({id:k,method,params}));setTimeout(()=>{if(cola[k]){delete cola[k];b(new Error('sin respuesta: '+method));}},60000);});
-const js=async e=>{const r=await cdp('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true,userGesture:true});if(r.result.exceptionDetails)throw new Error((r.result.exceptionDetails.exception||{}).description||'js');return r.result.result.value;};
+const cdp=(method,params={})=>new Promise((a,b)=>{const k=++id;cola[k]=a;ws.send(JSON.stringify({id:k,method,params}));setTimeout(()=>{if(cola[k]){delete cola[k];b(new Error('sin respuesta: '+method+' '+String(params.expression||'').slice(0,80)));}},25000);});
+const js=async e=>{if(!ws||ws.readyState!==1)await conecta();const r=await cdp('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true,userGesture:true});if(r.result.exceptionDetails)throw new Error((r.result.exceptionDetails.exception||{}).description||'js');return r.result.result.value;};
 const cl=s=>js(`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)throw new Error('no existe '+${JSON.stringify(s)});e.click();return 1})()`);
 const ui=()=>{sh('uiautomator','dump','/sdcard/u.xml');return sh('cat','/sdcard/u.xml');};
 const nodos=()=>[...ui().matchAll(/<node [^>]*?text="([^"]*)"[^>]*?content-desc="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)].map(m=>({t:m[1],d:m[2],x:(+m[3]+ +m[5])/2,y:(+m[4]+ +m[6])/2}));
 async function toca(re,veces=8){for(let i=0;i<veces;i++){const l=nodos(),k=l.find(o=>re.test(o.t)||re.test(o.d));if(k){sh('input','tap',String(Math.round(k.x)),String(Math.round(k.y)));return k.t||k.d;}await espera(700);}log('  no encuentro',String(re),nodos().map(o=>o.t||o.d).filter(Boolean).slice(0,25));return null;}
-const paso=async(d,f)=>{log('\n## '+d);try{await f();}catch(e){n++;log('FALLA',d,String(e.message||e).slice(0,400));foto('error_'+n);}};
+const paso=async(d,f)=>{if(Date.now()-T0>840000){log('sin tiempo para',d);return;}log('\n## '+d+' · '+Math.round((Date.now()-T0)/1000)+' s');try{await f();}catch(e){n++;log('FALLA',d,String(e.message||e).slice(0,400));foto('error_'+n);}};
 const lanza=(u)=>u?sh('am','start','-n',P+'/.MainActivity','-a','android.intent.action.VIEW','-d',u):sh('am','start','-n',P+'/.MainActivity');
 const avisos=()=>{const t=sh('dumpsys','notification','--noredact');return [...t.matchAll(/NotificationRecord\([^\n]*pkg=com\.guillermo\.kineticpro[^\n]*id=(\d+)[^\n]*\n([\s\S]*?)(?=\n    NotificationRecord|\n  \S)/g)].map(m=>({id:m[1],tit:(m[2].match(/android\.title=\w+ \(([^)]*)\)/)||[])[1],txt:(m[2].match(/android\.text=\w+ \(([^)]*)\)/)||[])[1],canal:(m[2].match(/channel=(\w+)/)||m[0].match(/channel=(\w+)/)||[])[1]}));};
 const D=JSON.parse(fs.readFileSync('datos.json'));
