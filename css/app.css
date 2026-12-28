@@ -233,7 +233,7 @@ select.sel{width:170px;min-height:40px}
 /* resumen y celebración */
 .resumen{display:flex;gap:14px;align-items:center}.resumen .cuerpo{height:190px}.cifras{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.cifras b{display:block;font:400 2rem/1 var(--font-display)}
 .celebra{position:fixed;inset:0;z-index:70;background:radial-gradient(90% 60% at 50% 40%,#3a1512 0,#0c0c0c 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;cursor:pointer;animation:entra .22s ease-out}
-.celebra .fx{max-width:320px;max-height:30vh}.celebra .confeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.celebra.sale{opacity:0;transition:opacity .25s}
+.celebra .fx{max-width:320px;max-height:30vh}.confeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.celebra.sale{opacity:0;transition:opacity .25s}
 .sello{border:6px solid var(--gold);color:var(--gold);padding:8px 26px 10px;font:400 3.6rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.04em;transform:rotate(-6deg);animation:golpea .5s cubic-bezier(.2,1.6,.4,1) both}
 .cel-n{font:600 1.25rem var(--font-label);text-transform:uppercase;letter-spacing:.04em}.cel-v{font:400 5rem/1 var(--font-display)}.cel-v small{font-size:.35em;color:var(--muted)}
 @keyframes golpea{0%{transform:rotate(-14deg) scale(3);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}@keyframes entra{from{opacity:0}}
