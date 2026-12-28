@@ -30,7 +30,7 @@ function cabeza(it,sub){
 }
 function porque(it){
   var k=it.k,h=it.b&&it.b!=='max'?null:K.lastSetsFor(it.slug),u=k&&k.u&&k.u.d?k.u.d:h?M.resumen(h.sets.slice(0,8).map(function(s){return s.seconds||s.reps||0;}),sec(it.slug)?' s':''):'';
-  return '<div class="fo-dos">'+(u?dato('Última vez',esc(u)):'')+dato('Hoy',esc(k&&k.o||it.sets+' × '+(it.target||[])[0]),'hoy')+'</div>'+(k&&k.pq?'<p class="fo-pq">'+esc(k.pq)+'</p>':k&&k.x?'<p class="fo-pq">'+esc(k.x)+'</p>':'');
+  return '<div class="fo-dos">'+(u?dato('Última vez',esc(u)):'')+dato('Hoy',esc(it.b==='emom'?it.sets+' × '+M.porMin(it):k&&k.o||it.sets+' × '+(it.target||[])[0]),'hoy')+'</div>'+(k&&k.pq?'<p class="fo-pq">'+esc(k.pq)+'</p>':k&&k.x?'<p class="fo-pq">'+esc(k.x)+'</p>':'');
 }
 function ejercicio(){
   var it=item(),i=ix(),o=o_(),b=it.b;

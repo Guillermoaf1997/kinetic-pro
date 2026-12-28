@@ -350,8 +350,8 @@ function objetivo(it){
 }
 function marcaTag(it){
   var k=it.k,u=k.u;if(k.test)return ['test','TEST'];if(k.rel||k.sus)return ['igual','HOY'];if(k.neu)return ['des','SUAVE'];if(it.b==='rut')return ent()['rec:'+it.rut]?['igual','CONTRA TI']:['nuevo','NUEVO'];if(!u)return k.pa?['igual','BLOQUE '+k.nb]:['nuevo','NUEVO'];
-  var a=u.v,h=volumenDe(it);if(k.cor&&h<a&&it.target[0]>=a/Math.max(1,u.n)-1)return ['igual','MÁS CORTO'];if(k.q==='kg'){if(it.pload>(u.kg||0)+.01)return ['sube','+'+f1(it.pload-(u.kg||0))+' KG'];if(it.pload<(u.kg||0)-.01)return ['baja','−'+f1((u.kg||0)-it.pload)+' KG'];}
-  if(u.sl&&u.sl!==it.slug)return ['sube','VARIANTE'];if(it.b==='rec'&&k.fa&&k.fi>(u.fi||0))return ['sube','PASO '+(k.fi+1)];if(it.b==='int')return it.k.g>(u.g||0)?['sube','+'+(it.k.g-u.g)+' S']:['igual','REPITE'];
+  var a=u.v,h=volumenDe(it);if(k.cor&&h<a&&it.target[0]>=a/Math.max(1,u.n)-1)return ['igual','MÁS CORTO'];if(u.sl&&u.sl!==it.slug)return ['sube','VARIANTE'];if((it.pload||0)>(u.kg||0)+.01)return ['sube','+'+f1(it.pload-(u.kg||0))+' KG'];if((it.pload||0)<(u.kg||0)-.01)return ['baja','−'+f1((u.kg||0)-(it.pload||0))+' KG'];
+  if(it.b==='rec'&&k.fa&&k.fi>(u.fi||0))return ['sube','PASO '+(k.fi+1)];if(it.b==='int')return it.k.g>(u.g||0)?['sube','+'+(it.k.g-u.g)+' S']:['igual','REPITE'];
   if(h>a)return ['sube',it.sets>u.n?'+'+(it.sets-u.n)+(it.b==='emom'?' MIN':it.sets-u.n===1?' SERIE':' SERIES'):'+'+(h-a)+(sec(it.slug)?' S':h-a===1?' REP':' REPS')];if(h<a)return ['baja','AJUSTE'];return ['igual','REPITE'];
 }
 function volumenDe(it){return suma(it.target);}
@@ -392,6 +392,7 @@ function porque(it,inf){
   var c=Cap(cuando(u.t)),a=u.d;
   if(u.sl&&u.sl!==it.slug)return 'Dominaste '+minus(K.spoken(u.sl))+'. Hoy estrenas variante'+(it.b==='rec'?'. Sin prisa y con la colchoneta puesta.':', con menos '+(sec(it.slug)?'segundos':'repeticiones')+' y la misma calma.');
   if(q==='kg'){if(it.pload>(u.kg||0)+.01)return c+' cumpliste con '+(u.kg?kgs(it.slug,u.kg):'tu peso')+'. Suben los discos.';if(volumenDe(it)>u.v)return c+' cerraste '+a+'. Hoy, '+una(volumenDe(it)-u.v,'una repetición más','repeticiones más')+'.';if(it.pload<(u.kg||0)-.01)return 'Dos días por debajo: quitamos peso y volvemos a subir con técnica.';return u.ok?c+' cumpliste con '+(u.kg?kgs(it.slug,u.kg):'tu peso')+'. Una más así y suben.':c+' faltó un poco. Mismo peso, mejor ejecución.';}
+  if((it.pload||0)>(u.kg||0)+.01)return c+' cerraste '+a+'. Tope del rango: ahora con '+kgs(it.slug,it.pload)+' y alguna repetición menos.';if((it.pload||0)<(u.kg||0)-.01)return 'Quitamos peso y volvemos a subir con técnica.';
   if(q==='int')return k.g>(u.g||0)?c+' acertaste '+u.a+' de '+u.n+'. Subimos a '+k.g+' s.':c+': '+u.a+' de '+u.n+' aciertos. Con seis de cada diez, subimos.';
   if(q==='rec')return k.fa&&k.fi>(u.fi||0)?'Paso superado. Hoy: '+minus(k.fa[k.fi])+'.':c+': '+u.a+' de '+u.n+' limpias. '+(u.a/u.n>=.8?(k.fa&&k.fi>=k.fa.length-1?'Último paso: que salga solo.':(k.ne||2)-(u.ok||0)>1?'Vas bien: '+((k.ne||2)-(u.ok||0))+' días más así y subimos.':'Otra así y damos el siguiente paso.'):'Buscamos ocho de cada diez.');
   var h=volumenDe(it);if(h>u.v)return c+' cerraste '+a+'. Hoy, '+(it.sets>u.n?(it.b==='emom'?una(it.sets-u.n,'un minuto más','minutos más'):una(it.sets-u.n,'una serie más','series más')):'un poco más')+'.';
@@ -593,7 +594,7 @@ function juzga(P,it,ss,fallos,o){
   if(ok){st.ko=0;
     if(tope){st.ok=(st.ok||0)+1;if(st.ok>=2||facil){var s2=k.lad?siguiente(k.lad,it.slug,eq):null;st.ok=0;
         if(s2){if(k.q==='acc'){st.sl=s2;}else P.lv[k.lad]=s2;t=llena(t.length,sec(s2)?10:R[0]);if(k.q==='acc'){var ev=est(s2);if(ev&&!sec(s2))t=llena(t.length,lim(Math.floor(ev*.62),Math.min(R[0],Math.max(1,Math.floor(ev*.8))),R[1]));}else st.sl=null;st.kg=0;r.kind='master';r.evo=1;r.txt='Dominado: '+resumen(tg,u)+'. La próxima pasas a '+minus(K.spoken(s2))+'.';}
-        else if(!se&&puedeKg(it.slug)){st.kg=(st.kg||0)+2.5;t=llena(t.length,R[0]);r.kind='up';r.txt='Tope del rango. La próxima, '+kgs(it.slug,st.kg)+' y vuelves a '+R[0]+'.';}
+        else if(!se&&puedeKg(it.slug)){st.kg=(st.kg||0)+2.5;var r7=Math.max(R[0],Math.round(R[1]*.7));t=llena(t.length,r7);r.kind='up';r.txt='Tope del rango. La próxima, '+kgs(it.slug,st.kg)+' y '+una(r7,'una repetición','repeticiones')+' por serie.';}
         else{t=t.map(function(x){return x+sp;});r.kind='up';r.txt='Tope superado. La próxima, '+resumen(t,u)+'.';}}
       else r.txt='Tope del rango. Repítelo una vez y cambias de variante.';}
     else{var ns=facil?t.length:nx?1:Math.ceil(t.length/2),j;for(j=0;j<ns;j++){var lo=Math.min.apply(null,t),ix=t.indexOf(lo);if(lo<R[1])t[ix]=Math.min(R[1],lo+sp);}r.kind='up';r.txt='Cumplido. La próxima, '+resumen(t,u)+'.';}}
