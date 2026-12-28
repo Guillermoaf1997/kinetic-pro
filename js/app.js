@@ -1454,7 +1454,7 @@ function saveFinish(eff,notes){
   var up=S.state.plan;
   if(up&&!o.test){var vals=Object.keys(up.tpl).map(function(k){return up.tpl[k];});if(vals.indexOf(o.templateId)>=0){up.done=(up.done||0)+1;up.doneInPhase=(up.doneInPhase||0)+1;w.planId=up.id;w.planPhase=up.phase;}}
   if(o.carr){w.carr=o.carr;res.push({slug:o.items.filter(function(x){return x.b==='rut';})[0].slug,kind:o.carr.mj&&o.carr.antes?'master':'test',evo:1,k3:1,txt:M3.rutina(o.carr.rut).n+' en '+fmtClock(o.carr.t)+(o.carr.antes?o.carr.mj?', '+fmtClock(o.carr.antes-o.carr.t)+' menos que tu marca.':'. Tu marca sigue en '+fmtClock(o.carr.antes)+'.':'. Ya tienes fantasma al que perseguir.')});}
-  if(o.ent)res=res.concat(M3.evalua(o,w));if(o.suelta)w.suelta=o.suelta;
+  if(o.ent)res=res.concat(M3.evalua(o,w));w.items=M3.poda(w.items);if(o.suelta)w.suelta=o.suelta;
   saveState();
   var prs={};o.sets.forEach(function(s){if((s.load||0)<0||s.parc)return;var v=s.seconds||s.reps||0;if(v>(prev[s.slug]||0)&&prev[s.slug]&&v>(prs[s.slug]||0))prs[s.slug]=v;});
   Object.keys(prs).forEach(function(k){res.unshift({slug:k,kind:'pr',v:prs[k],txt:'Nuevo récord: '+prs[k]+(exMeasure(k)==='seconds'?' s':' repeticiones')+' en una serie (antes '+prev[k]+').'});});

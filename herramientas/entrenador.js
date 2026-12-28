@@ -1,6 +1,7 @@
 /* Pruebas del entrenador de la versión 3 (data/evoluciones.js y js/motor.js). Uso: node herramientas/entrenador.js
    1. El catálogo: ejercicios que existen, escaleras, semanas, días, requisitos y fuentes.
    2. El motor: los 50 programas enteros, semana a semana, con personas de tres niveles y con lo que pasa de verdad (días malos, poco tiempo, molestias, sin material).
+   3. La sobrecarga: cumpliendo, todo tiene que acabar cada bloque por encima de como empezó.
    GitHub las pasa en cada cambio. */
 const fs=require('fs'),vm=require('vm'),path=require('path');process.chdir(path.join(__dirname,'..'));global.window=global;
 const carga=f=>vm.runInThisContext(fs.readFileSync(f,'utf8').replace(/^\s*(const|let) /gm,'var '),{filename:f});
@@ -54,4 +55,15 @@ E.PROGS.forEach(p=>['cero','medio','alto'].forEach((niv,j)=>{
     if(w.ent&&w.ent.cierra){const r=M.cierraSemana(S.state.ent.plan);if(malo.test(r.x))F(et,'revisión',r.x)}}
   if(S.state.ent.plan)F(et,'no termina: semana',S.state.ent.plan.sem,'de',p.sem);
 }));
-console.log('motor:',sesiones,'sesiones con números,',fallos-n1,'fallos');if(fallos)process.exit(1);
+console.log('motor:',sesiones,'sesiones con números,',fallos-n1,'fallos');
+
+/* ---- sobrecarga: si cumples, cada ejercicio acaba el bloque por encima de como lo empezó ---- */
+let tot=0,sube=0;
+E.PROGS.forEach(p=>Object.keys(p.dias).forEach(d=>['cero','medio','alto'].forEach((niv,z)=>{
+  persona(niv,z%2?'m':'h',z%2?60:78,60);const B={};
+  M.simula(M.nuevo(p.id,+d)).forEach(s=>{if(!s.test&&!s.des)s.items.forEach(it=>{const k=it.k;if(it.b==='rut'||it.b==='rec'||k.q==='mov'||k.q==='sig'||it.b==='int'&&k.g>=k.tp)return;const id=s.b+s.letra+s.pos+k.key;(B[id]=B[id]||[]).push({s:it.slug,kg:it.pload||0,v:it.target.reduce((a,b)=>a+b,0),r:it.target[0],g:k.g||0})})});
+  for(const id in B){const l=B[id],a=l[0],b=l[l.length-1];if(l.length<2)continue;tot++;if(b.s!==a.s||b.kg>a.kg||b.v>a.v||b.r>a.r||b.g>a.g)sube++}
+})));
+if(sube/tot<.98)F('sobrecarga: solo suben',sube,'de',tot);
+console.log('sobrecarga:',(100*sube/tot).toFixed(1),'% de',tot,'ejercicios acaban su bloque por encima de como lo empezaron');
+if(fallos)process.exit(1);

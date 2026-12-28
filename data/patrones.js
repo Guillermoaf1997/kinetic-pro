@@ -270,7 +270,7 @@ var PATRON = {
 "inverted-cross-cruz-invertida-en-anillas":"cruz:inv|=pino",
 "balanceo-controlado-en-barra-kipping-swing-basico":"bal",
 "pullover-en-barra-fija-subida-de-cadera-a-la-barra":"pul",
-"salida-de-barra-por-balanceo-underbar-dismount":"~bal",
+"salida-de-barra-por-balanceo-underbar-dismount":"sald",
 "entrada-en-vuelta-atras-en-barra-back-hip-circle":"pul",
 "muscle-up-con-kipping-en-barra":"mu|muscleup",
 "muscle-up-estricto-en-barra":"mu|muscleup",
