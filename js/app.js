@@ -1323,7 +1323,7 @@ function renderSession(){
   h+='<div class="avance" role="img" aria-label="'+o.sets.length+' series hechas">'+o.items.map(function(it,ix){var d=setsDone(ix).length,x='';for(var i=0;i<Math.max(it.sets,d);i++)x+='<i class="'+(i<d?'ok':ix===S.ui.activeIx&&i===d?'ya':'')+'"></i>';return '<span>'+x+'</span>';}).join('')+'</div>';
   if(rem>0){
     var ai=o.items[S.ui.activeIx],ad=setsDone(S.ui.activeIx).length,as=exMeasure(ai.slug)==='seconds',at=(ai.target&&ai.target.length)?ai.target[Math.min(ad,ai.target.length-1)]:(ai.seconds||ai.repsMax||8);
-    h+='<section class="card accent descansa" aria-label="Descanso"><div class="row"><span class="aro-c gr"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="aro-b" stroke-width="8"/><circle cx="60" cy="60" r="52" class="aro-v" id="rest-aro" stroke-width="8" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg><b class="timer" id="rest-time">'+fmtClock(rem)+'</b></span><div class="grow"><div class="label">Descanso · después</div><b>'+esc(spoken(ai.slug))+'</b><p class="small muted num">Serie '+(ad+1)+' de '+ai.sets+' · '+at+(as?' s':' rep')+'</p></div>'+KPV.th(ai.slug,'g')+'</div><div class="row"><button class="btn sm grow" data-ss="rest-" aria-label="Quitar 15 segundos">−15</button><button class="btn sm grow" data-ss="rest+" aria-label="Añadir 15 segundos">+15</button><button class="btn sm primary grow" data-ss="rest-skip">Saltar</button></div></section>';
+    h+='<section class="card accent descansa" aria-label="Descanso"><div class="row"><span class="aro-c gr"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="aro-b" stroke-width="8"/><circle cx="60" cy="60" r="52" class="aro-v" id="rest-aro" stroke-width="8" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg><b class="timer" id="rest-time">'+fmtClock(rem)+'</b></span><div class="grow"><div class="label">Después</div><b>'+esc(spoken(ai.slug))+'</b><p class="small muted num">Serie '+(ad+1)+' de '+ai.sets+' · '+at+(as?' s':' rep')+'</p></div>'+KPV.th(ai.slug,'g')+'</div><div class="row"><button class="btn sm grow" data-ss="rest-" aria-label="Quitar 15 segundos">−15</button><button class="btn sm grow" data-ss="rest+" aria-label="Añadir 15 segundos">+15</button><button class="btn sm primary grow" data-ss="rest-skip">Saltar</button></div></section>';
   }
   o.items.forEach(function(it,ix){
     var done=setsDone(ix),complete=done.length>=it.sets,active=ix===S.ui.activeIx,sec=exMeasure(it.slug)==='seconds';
@@ -1486,6 +1486,7 @@ function render(){
   var ta=m.querySelector('[role=tablist] [aria-selected=true]');if(ta){var tl=ta.parentNode;tl.scrollLeft=ta.offsetLeft-tl.offsetLeft-(tl.clientWidth-ta.offsetWidth)/2;}
 }
 function route(){
+  if(!S.state)return; /* todavía cargando o en la pantalla de entrar */
   var t=(location.hash||'').replace('#','');
   if(['hoy','ejercicios','planes','sesiones','perfil'].indexOf(t)===-1)t='hoy';
   S.ui.tab=t;render();$('main').scrollTop=0;
