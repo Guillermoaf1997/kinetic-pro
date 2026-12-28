@@ -103,6 +103,20 @@ public class SemanaWidget extends AppWidgetProvider {
         return l;
     }
 
+    /** Con dos líneas, busca el corte que las deja más parecidas */
+    private static List<String> equilibra(List<String> l, TextPaint p, float ancho) {
+        if (l.size() != 2) return l;
+        String[] w = (l.get(0) + " " + l.get(1)).split(" ");
+        float mejor = Float.MAX_VALUE;
+        List<String> r = l;
+        for (int i = 1; i < w.length; i++) {
+            String a = String.join(" ", java.util.Arrays.copyOfRange(w, 0, i)), b = String.join(" ", java.util.Arrays.copyOfRange(w, i, w.length));
+            float m = Math.max(p.measureText(a), p.measureText(b));
+            if (m <= ancho && m < mejor) { mejor = m; r = java.util.Arrays.asList(a, b); }
+        }
+        return r;
+    }
+
     static Bitmap dibuja(Context c, JSONObject d, int wdp, int hdp) {
         float e = Math.min(3f, c.getResources().getDisplayMetrics().density);
         int W = Math.round(wdp * e), H = Math.round(hdp * e);
@@ -187,7 +201,7 @@ public class SemanaWidget extends AppWidgetProvider {
             int max = Math.max(1, Math.min(2, (int) (alto / (tam * 1.16f))));
             if (tam * 1.16f > alto) continue;
             ls = parte(tit, t, an, max);
-            if (ls != null) break;
+            if (ls != null) { ls = equilibra(ls, t, an); break; }
         }
         if (ls == null) { ls = new ArrayList<>(); ls.add(android.text.TextUtils.ellipsize(tit, t, an, android.text.TextUtils.TruncateAt.END).toString()); }
         float inter = t.getTextSize() * 1.16f, ty = y0 + (alto - inter * ls.size()) / 2 + t.getTextSize() * .98f;

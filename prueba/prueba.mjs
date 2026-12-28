@@ -24,7 +24,7 @@ async function toca(re,veces=8){for(let i=0;i<veces;i++){const l=nodos(),k=l.fin
 const paso=async(d,f)=>{if(Date.now()-T0>840000){log('sin tiempo para',d);return;}log('\n## '+d+' · '+Math.round((Date.now()-T0)/1000)+' s');try{await f();}catch(e){n++;log('FALLA',d,String(e.message||e).slice(0,400));foto('error_'+n);}};
 const lanza=(u)=>u?sh('am','start','-n',P+'/.MainActivity','-a','android.intent.action.VIEW','-d',u):sh('am','start','-n',P+'/.MainActivity');
 const avisos=()=>{const t=sh('dumpsys','notification','--noredact');return [...t.matchAll(/NotificationRecord\([^\n]*pkg=com\.guillermo\.kineticpro[^\n]*id=(\d+)[^\n]*\n([\s\S]*?)(?=\n    NotificationRecord|\n  \S)/g)].map(m=>({id:m[1],tit:(m[2].match(/android\.title=\w+ \(([^)]*)\)/)||[])[1],txt:(m[2].match(/android\.text=\w+ \(([^)]*)\)/)||[])[1],canal:(m[2].match(/channel=(\w+)/)||m[0].match(/channel=(\w+)/)||[])[1]}));};
-const D=JSON.parse(fs.readFileSync('datos.json'));
+const D=JSON.parse(fs.readFileSync('datos.json'));delete D.s.aj.avisos;
 const siembra=async()=>{await js(`(()=>{const d=${JSON.stringify(D)};localStorage.clear();localStorage.setItem('cal1.localOnly','true');localStorage.setItem('cal1.state',JSON.stringify(d.s));d.w.forEach(w=>localStorage.setItem('cal1.w-'+w.id,JSON.stringify(w)));setTimeout(()=>location.reload(),50);return 1})()`);await espera(2500);await conecta();};
 const abierto=()=>js("JSON.parse(localStorage['cal1.open']||'null')");
 
@@ -47,8 +47,8 @@ await paso('descanso en segundo plano',async()=>{
 await paso('fin del descanso con la app en segundo plano',async()=>{
   await js("for(let i=0;i<8;i++){const e=document.querySelector('[data-ss=\"rest-\"]');const o=JSON.parse(localStorage['cal1.open']);if(o.restEndAt-Date.now()>27000)e.click()}");const o=await abierto(),q=o.restEndAt-Date.now();log('quedan',q);adb('logcat','-c');
   sh('input','keyevent','KEYCODE_HOME');await espera(Math.max(0,o.restEndAt-Date.now())+500);foto('08_fin');let a=avisos();log(a);T('aviso de fin',a.some(x=>x.id==='12'&&/Vamos/.test(x.tit)),a);
-  await espera(1200);const au=sh('dumpsys','audio');log('foco:',(au.match(/Audio Focus stack entries[\s\S]{0,700}/)||[''])[0].slice(0,700));log('servicio:',(sh('dumpsys','activity','services',P).match(/ServiceRecord[^\n]*/g)||[]).join(' ; '));
-  await espera(9000);const lc=adb('logcat','-d');log('voz:',(lc.match(/[^\n]*(TextToSpeech|TTS|AudioFocus|requestAudioFocus)[^\n]*/g)||[]).slice(0,12).join('\n   '));T('el servicio termina',!/ServiceRecord/.test(sh('dumpsys','activity','services',P)));a=avisos();T('la notificación se queda',a.some(x=>x.id==='12'),a);
+  await espera(1200);const au=sh('dumpsys','audio');log('foco:',(au.match(/Audio Focus stack entries[\s\S]{0,700}/)||[''])[0].slice(0,700));log('servicio:',(sh('dumpsys','activity','services',P).match(/ServiceRecord[^\n]*VozServicio[^\n]*/g)||[]).join(' ; '));log('motor de voz:',sh('settings','get','secure','tts_default_synth').trim(),sh('pm','list','packages').match(/package:[^\n]*tts[^\n]*/g));
+  await espera(9000);const lc=adb('logcat','-d');log('voz:',(lc.match(/[^\n]*(TextToSpeech|TTS|AudioFocus|requestAudioFocus|NotificationService|kineticpro)[^\n]*/g)||[]).slice(0,25).join('\n   '));T('el servicio termina',!/VozServicio/.test(sh('dumpsys','activity','services',P)));a=avisos();T('la notificación se queda',a.some(x=>x.id==='12'),a);
   sh('cmd','statusbar','expand-notifications');await espera(1200);foto('09_fin_panel');log('toca',await toca(/Vamos/));await espera(2000);await conecta();T('abre la sesión',await js("!document.getElementById('overlay').hidden&&S_ok()".replace('S_ok()','true')));foto('10_vuelve');
 });
 await paso('la app muere durante el descanso',async()=>{

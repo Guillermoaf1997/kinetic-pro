@@ -20,6 +20,12 @@ function baja(u,i,av){
     return (function sig(){return rd.read().then(function(x){if(x.done){var o=new Uint8Array(n),k=0;ch.forEach(function(c){o.set(c,k);k+=c.length;});return o.buffer;}ch.push(x.value);n+=x.value.length;leido[i]=n;av((leido[0]+leido[1])/(PESO[0]+PESO[1]));return sig();});})();
   });
 }
+/* ¿Hay una gráfica de verdad? Emularla con el procesador es mucho más lento que usar el procesador directamente */
+function grafica(){
+  try{var g=document.createElement('canvas').getContext('webgl2');if(!g)return false;var x=g.getExtension('WEBGL_debug_renderer_info'),n=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)),e=g.getExtension('WEBGL_lose_context');if(e)e.loseContext();return !/swiftshader|llvmpipe|software|basic render/i.test(n);}catch(er){return false;}
+}
+/* Milisegundos por imagen. De paso deja el motor caliente, sin parón al empezar */
+function mide(m){var c=document.createElement('canvas'),g,b=1e9,i,t;c.width=192;c.height=256;g=c.getContext('2d');g.fillStyle='#776f66';g.fillRect(0,0,192,256);for(i=0;i<3;i++){t=performance.now();m.detectForVideo(c,t);if(i)b=Math.min(b,performance.now()-t);}return b;}
 function carga(av){
   if(motor)return Promise.resolve(motor);
   if(prep){prep.av=av;return prep.p;}
@@ -27,7 +33,10 @@ function carga(av){
   prep.p=Promise.all([(new Function('u','return import(u)'))(url('ia/vision_bundle.mjs')),baja(url('ia/vision_wasm_internal.wasm'),0,f),baja(url('ia/pose_landmarker_lite.task'),1,f)]).then(function(r){
     var M=r[0],w=URL.createObjectURL(new Blob([r[1]],{type:'application/wasm'})),fs={wasmLoaderPath:url('ia/vision_wasm_internal.js'),wasmBinaryPath:w};
     function crea(d){return M.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetBuffer:new Uint8Array(r[2].slice(0)),delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});}
-    return crea(cfg().cpu?'CPU':'GPU').catch(function(){return crea('CPU');}).then(function(m){motor=m;motor._crea=crea;return m;});
+    return (cfg().cpu||!grafica()?crea('CPU'):crea('GPU').then(function(m){
+      m._gpu=true;var a=mide(m);if(a<130)return m;
+      return crea('CPU').then(function(k){if(mide(k)<a){cfg().cpu=1;K.saveState();m.close();return k;}k.close();return m;});
+    }).catch(function(){return crea('CPU');})).then(function(m){motor=m;motor._crea=crea;return m;});
   });
   prep.p.catch(function(){prep=null;leido=[0,0];});
   return prep.p;
@@ -82,11 +91,14 @@ function total(){return Math.max(0,(v.seg?v.k.seg:v.k.reps)+v.aj);}
 function bucle(){
   if(!v||!v.on)return;v.raf=requestAnimationFrame(bucle);var V=v.V;if(V.readyState<2||V.currentTime===v.tv||document.hidden)return;
   v.tv=V.currentTime;var t=performance.now();if(t<=v.tl)t=v.tl+1;v.tl=t;var r;
-  try{r=motor.detectForVideo(V,t);v.err=0;}catch(e){if(++v.err===12&&!cfg().cpu&&motor._crea){cfg().cpu=1;var m=motor;motor=null;v.on=false;m._crea('CPU').then(function(x){motor=x;motor._crea=m._crea;if(v){v.on=true;v.err=0;bucle();}},falla);}else if(v.err>40)falla(e);return;}
-  v.ms+=.1*(performance.now()-t-v.ms);
+  try{r=motor.detectForVideo(V,t);v.err=0;}catch(e){if(++v.err===12&&motor._gpu){cfg().cpu=1;sinGpu();}else if(v.err>40)falla(e);return;}
+  v.ms+=.1*(performance.now()-t-v.ms);v.t0=v.t0||t;
+  /* Hay gráficas de móvil que no dan error pero tampoco ven a nadie: a los 10 s se prueba con el procesador, y si así funciona se queda */
+  if(r.landmarks&&r.landmarks.length){if(!v.ve&&v.cambio&&t-v.cambio<9000){cfg().cpu=1;K.saveState();}v.ve=1;}else if(!v.ve&&motor._gpu&&t-v.t0>10000){v.cambio=t;sinGpu();return;}
   var l=r.landmarks&&r.landmarks[0],w=r.worldLandmarks&&r.worldLandmarks[0],f={t:t,ar:V.videoWidth/V.videoHeight,l:l?l.map(function(p){return {x:p.x,y:p.y,z:p.z,v:p.visibility==null?1:p.visibility};}):null,w:w||null};
   var s=v.k.pon(f);s.ev.forEach(evento);v.u=s;pantalla(s);if(v)dibuja(f,s);
 }
+function sinGpu(){var m=motor;motor=null;v.on=false;m._crea('CPU').then(function(x){motor=x;motor._crea=m._crea;if(v){v.on=true;v.err=0;bucle();}},falla);}
 function pantalla(s){
   if(!v)return;
   if(v.seg){if(v.est==='cuenta'){var x=(s.ms/1000);num(Math.floor(x+.001));$1('.cam-sub').textContent=v.o.meta?(x>=v.o.meta?'objetivo superado':'de '+v.o.meta+' s'):'segundos';}
