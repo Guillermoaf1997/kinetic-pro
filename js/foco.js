@@ -80,8 +80,8 @@ function pasa(i,rs){var o=o_();o.ult=i;o.bl=null;if(S().ui.foco1&&K.completo(i))
 
 /* ===== Minuto a minuto ===== */
 function emom(it,i){
-  var o=o_(),b=o.bl&&o.bl.ix===i?o.bl:null,h=cabeza(it,it.sets+' minutos · '+it.target[0]+' cada minuto');
-  if(!b)return h+'<div class="fo-num solo"><b class="num">'+it.target[0]+'</b><span>al empezar cada minuto</span></div>'+porque(it)+'<div class="fo-pie"><button class="btn primary big" data-fo="em-go">Empezar</button><div class="fo-he"><button data-ss="swap">'+IC.cam2+'Cambiar</button>'+(o.sets.length?'<button data-fo="deshaz">'+IC.atr+'Deshacer</button>':'')+'</div></div>';
+  var o=o_(),b=o.bl&&o.bl.ix===i?o.bl:null,h=cabeza(it,it.sets+' minutos · '+M.porMin(it)+' cada minuto');
+  if(!b)return h+'<div class="fo-num solo"><b class="num">'+M.porMin(it)+'</b><span>al empezar cada minuto</span></div>'+porque(it)+'<div class="fo-pie"><button class="btn primary big" data-fo="em-go">Empezar</button><div class="fo-he"><button data-ss="swap">'+IC.cam2+'Cambiar</button>'+(o.sets.length?'<button data-fo="deshaz">'+IC.atr+'Deshacer</button>':'')+'</div></div>';
   return '<div class="fo-em"><div class="label" id="em-l">Preparado</div><div class="fo-gr num" id="em-t">5</div><div class="pbar"><i id="em-b" style="width:0"></i></div></div><button class="fo-fig ch" data-ex="'+esc(it.slug)+'">'+V.figura(it.slug,2.2)+'</button><div class="fo-num"><button data-fo="em-r" data-v="-1" aria-label="Me ha faltado una">−</button><div><b class="num" id="em-r">'+it.target[0]+'</b><span>'+esc(K.spoken(it.slug))+'</span></div><button data-fo="em-r" data-v="1" aria-label="Una de más">+</button></div><p class="small muted" style="text-align:center">Hazlas del tirón y descansa lo que quede. Si te falta alguna, réstala.</p><div class="pts3 gr" id="em-p">'+emPuntos(it,b)+'</div><div class="fo-pie">'+btn('Parar aquí','em-fin','ghost')+'</div>';
 }
 function emPuntos(it,b){var h='',m=emMin(b);for(var j=0;j<it.sets;j++){var r=b.r[j]!=null?b.r[j]:it.target[j];h+='<i class="'+(j<m?(r>=it.target[j]?'ok':'ko'):j===m?'ya':'')+'"></i>';}return h;}
