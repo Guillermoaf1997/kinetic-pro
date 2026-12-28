@@ -15,5 +15,12 @@ async def main():
         for i in range(160):
             await p.wait_for_timeout(500);e=await p.evaluate("KPCamara._v()?{est:KPCamara._v().est,reps:KPCamara._v().k.reps,ms:Math.round(KPCamara._v().ms)}:null")
             if e and e['reps']>=6:break
-        T('la cámara cuenta en la web publicada',e and e['reps']>=6,e);log(e);await p.evaluate("KPCamara.cierra()");await c.set_offline(True);await p.reload();await p.wait_for_selector('#main h1',timeout=15000);T('abre sin conexión',True);T('sin errores',not er,er);log('%d/%d'%tuple(R));await b.close()
+        T('la cámara cuenta en la web publicada',e and e['reps']>=6,e);log(e);await p.evaluate("KPCamara.cierra()")
+        # La entrevista de la versión 3, pulsando, y la primera serie; luego, sin conexión, todo sigue ahí
+        await p.evaluate("location.hash='#hoy'");await p.wait_for_selector('[data-e3=entrevista]');T('50 programas',await p.evaluate("KPMotor.E.PROGS.length")==50)
+        for q in ('[data-e3=entrevista]','[data-e3=en-mo][data-v=resis]','[data-e3=en-sigue]','[data-e3=en-sigue]','[data-e3=en-sigue]','[data-e3=en-sexo][data-v=h]','[data-e3=en-sigue]','[data-e3=en-sigue]','[data-e3=en-sigue]'):await p.click(q);await p.wait_for_timeout(250)
+        await p.wait_for_timeout(700);await p.screenshot(path='salida/w3_propuesta.png');log((await p.inner_text('#modal'))[:260].replace('\n',' | '));await p.click('[data-e3=en-sigue]');await p.wait_for_timeout(900);pl=await p.evaluate("KPMotor.planActivo()&&KPMotor.planActivo().id");T('plan en marcha',bool(pl),pl);await p.screenshot(path='salida/w3_hoy.png')
+        await c.set_offline(True);await p.reload();await p.wait_for_selector('#main h1',timeout=15000);T('abre sin conexión',True);T('el plan sigue sin conexión',await p.evaluate("KPMotor.planActivo()&&KPMotor.planActivo().id")==pl)
+        await p.click('[data-e3=empieza]');await p.wait_for_timeout(900);T('modo entreno sin conexión',await p.evaluate("!!KPMotor._k().S.open"));await p.screenshot(path='salida/w3_entreno.png')
+        T('sin errores',not er,er);log('%d/%d'%tuple(R));await b.close()
 asyncio.run(main())
