@@ -1,0 +1,169 @@
+/* Kinetic Pro · entrenador con cámara.
+   La imagen se analiza en el propio móvil con MediaPipe (carpeta ia/) y no se graba ni se envía a ningún sitio.
+   js/contador.js decide qué es una repetición; aquí están la cámara, el dibujo, los avisos y los botones. */
+(function(raiz){
+'use strict';
+var K=null,C=raiz.KPContador,v=null,motor=null,prep=null;
+var LIN=[[11,12],[11,23],[12,24],[23,24],[11,13],[13,15],[12,14],[14,16],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32]];
+var MIRA={codo:[11,13,15,12,14,16],rodilla:[23,25,27,24,26,28],cadera:[11,23,25,12,24,26],caderaT:[11,23,27,12,24,28],sobre:[11,15,12,16],brazos:[11,15,12,16],altura:[11,12]};
+function url(p){return new URL(p,document.baseURI).href;}
+function cfg(){var a=K.S.state.aj;return a.cam=a.cam||{};}
+function $1(s){return v.h.querySelector(s);}
+
+/* ---------- Motor de postura: se carga una vez y se queda en memoria ---------- */
+var PESO=[11153617,5777746],leido=[0,0];
+function baja(u,i,av){
+  return fetch(u).then(function(r){
+    if(!r.ok)throw new Error('No se pudo cargar '+u.split('/').pop());
+    if(!r.body||!r.body.getReader)return r.arrayBuffer();
+    var rd=r.body.getReader(),ch=[],n=0;
+    return (function sig(){return rd.read().then(function(x){if(x.done){var o=new Uint8Array(n),k=0;ch.forEach(function(c){o.set(c,k);k+=c.length;});return o.buffer;}ch.push(x.value);n+=x.value.length;leido[i]=n;av((leido[0]+leido[1])/(PESO[0]+PESO[1]));return sig();});})();
+  });
+}
+/* ¿Hay una gráfica de verdad? Emularla con el procesador es mucho más lento que usar el procesador directamente */
+function grafica(){
+  try{var g=document.createElement('canvas').getContext('webgl2');if(!g)return false;var x=g.getExtension('WEBGL_debug_renderer_info'),n=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)),e=g.getExtension('WEBGL_lose_context');if(e)e.loseContext();return !/swiftshader|llvmpipe|software|basic render/i.test(n);}catch(er){return false;}
+}
+/* Milisegundos por imagen. De paso deja el motor caliente, sin parón al empezar */
+function mide(m){var c=document.createElement('canvas'),g,b=1e9,i,t;c.width=192;c.height=256;g=c.getContext('2d');g.fillStyle='#776f66';g.fillRect(0,0,192,256);for(i=0;i<3;i++){t=performance.now();m.detectForVideo(c,t);if(i)b=Math.min(b,performance.now()-t);}return b;}
+function carga(av){
+  if(motor)return Promise.resolve(motor);
+  if(prep){prep.av=av;return prep.p;}
+  prep={av:av};var f=function(x){if(prep&&prep.av)prep.av(Math.min(1,x));};
+  prep.p=Promise.all([(new Function('u','return import(u)'))(url('ia/vision_bundle.mjs')),baja(url('ia/vision_wasm_internal.wasm'),0,f),baja(url('ia/pose_landmarker_lite.task'),1,f)]).then(function(r){
+    var M=r[0],w=URL.createObjectURL(new Blob([r[1]],{type:'application/wasm'})),fs={wasmLoaderPath:url('ia/vision_wasm_internal.js'),wasmBinaryPath:w};
+    function crea(d){return M.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetBuffer:new Uint8Array(r[2].slice(0)),delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});}
+    return (cfg().cpu||!grafica()?crea('CPU'):crea('GPU').then(function(m){
+      m._gpu=true;var a=mide(m);if(a<130)return m;
+      return crea('CPU').then(function(k){if(mide(k)<a){cfg().cpu=1;K.saveState();m.close();return k;}k.close();return m;});
+    }).catch(function(){return crea('CPU');})).then(function(m){motor=m;motor._crea=crea;return m;});
+  });
+  prep.p.catch(function(){prep=null;leido=[0,0];});
+  return prep.p;
+}
+
+/* ---------- Cámara ---------- */
+function enciende(){
+  apaga();var cf=cfg();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.reject({name:'NoCam'});
+  return navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:cf.tras?'environment':'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}}).then(function(s){
+    if(!v){s.getTracks().forEach(function(t){t.stop();});return;}
+    v.s=s;var V=v.V;V.srcObject=s;V.onloadedmetadata=V.onresize=encuadra;V.classList.toggle('esp',!cf.tras);s.getVideoTracks()[0].onended=function(){if(v&&!document.hidden)enciende().catch(falla);};
+    return V.play();
+  });
+}
+/* La imagen se ve entera, sin recortes: es la única forma de saber si estás dentro del encuadre. El marcador ocupa lo que sobra */
+function encuadra(){if(!v||!v.V.videoWidth)return;v.h.style.setProperty('--ar',(v.V.videoWidth/v.V.videoHeight).toFixed(4));}
+function gira(libre){var n=K.nplug('Nativo');if(n)K.nsafe(n.gira({libre:libre}));}
+function apaga(){if(v&&v.s){v.s.getTracks().forEach(function(t){t.onended=null;t.stop();});v.s=null;}}
+function falla(e){
+  if(!v)return;var n=e&&e.name,m=n==='NotAllowedError'||n==='SecurityError'?'Falta el permiso de la cámara. '+(K.NATIVE?'Actívalo en Ajustes › Aplicaciones › Kinetic Pro › Permisos.':'Actívalo en el candado de la barra de direcciones.'):n==='NotFoundError'||n==='NoCam'?'No encuentro ninguna cámara en este dispositivo.':n==='NotReadableError'?'Otra aplicación está usando la cámara. Ciérrala y prueba otra vez.':'No se pudo iniciar el entrenador ('+((e&&e.message)||n||'error')+').';
+  estado('error');$1('.cam-aviso').innerHTML='<b>'+K.esc(m)+'</b><div class="row" style="justify-content:center"><button class="btn sm" data-cam="otra">Reintentar</button><button class="btn sm primary" data-cam="cierra">Apuntar a mano</button></div>';
+}
+
+/* ---------- Pantalla ---------- */
+function abre(o){
+  if(v)cierra();var cf=cfg(),e=K.EXMAP[o.slug],h=document.createElement('div');h.id='camara';h.className='cam';
+  v={h:h,o:o,on:true,aj:0,ms:0,est:'carga',err:0,tl:0,rep:0};
+  v.seg=o.tipo.charAt(0)==='=';v.P=v.seg?null:C.PERF[o.tipo];nuevo();
+  h.innerHTML='<div class="cam-img"><video playsinline muted autoplay></video><canvas></canvas><div class="cam-prof" aria-hidden="true"><u></u><i></i></div><div class="cam-aviso" role="status"></div><div class="cam-fig"></div></div><div class="cam-mar"><div class="cam-num num" aria-live="off">0</div><div class="cam-sub"></div></div><div class="cam-top"><button data-cam="cierra" aria-label="Cerrar la cámara">✕</button><div class="grow"><b>'+K.esc(K.spoken(o.slug))+'</b><span class="num">'+K.esc(o.serie||'')+(o.meta?' · objetivo '+o.meta+(v.seg?' s':''):'')+'</span></div><button data-cam="gira" aria-label="Cambiar de cámara"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4M4 4v4h4M4 13a8 8 0 0 0 14.3 4M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'+
+    '<div class="cam-pie">'+(v.seg?'':'<button data-cam="menos" aria-label="Quitar una repetición">−1</button>')+'<button class="ppal" data-cam="fin">Terminar serie</button>'+(v.seg?'':'<button data-cam="mas" aria-label="Añadir una repetición">+1</button>')+'</div>';
+  document.body.appendChild(h);v.V=$1('video');v.c=$1('canvas');v.g=v.c.getContext('2d');
+  h.addEventListener('click',function(ev){var b=ev.target.closest('[data-cam]');if(b)boton(b.getAttribute('data-cam'));});
+  K.takeWake();K.unlockAudio();gira(true);estado('carga');
+  var cam=enciende().catch(function(er){falla(er);throw er;}),eng=carga(function(x){if(v&&v.est==='carga')$1('.cam-aviso').innerHTML='<b>Preparando el entrenador…</b><span class="pbar"><i style="width:'+Math.round(x*100)+'%"></i></span>'+(K.NATIVE?'':'<span class="small">Solo la primera vez: unos 10 MB. Después funciona sin conexión.</span>');});
+  Promise.all([cam,eng]).then(function(){if(!v)return;estado('busca');v.raf=requestAnimationFrame(bucle);},function(er){if(v&&v.est!=='error')falla(er);});
+}
+function nuevo(){v.k=v.seg?new C.Aguante(v.o.tipo.slice(1)):new C.Contador(v.o.tipo,{estricto:cfg().est});}
+function estado(e){
+  if(!v)return;v.est=e;v.h.setAttribute('data-est',e);var a=$1('.cam-aviso'),f=$1('.cam-fig');
+  if(e==='carga')a.innerHTML='<b>Preparando el entrenador…</b>';
+  if(e==='busca'){a.innerHTML='<b>Colócate</b><span>'+K.esc(v.seg?'Que se te vea el cuerpo entero, de lado. En cuanto te quedes quieto en la postura, empiezo a contar.':v.P.ver)+'</span>';f.innerHTML=raiz.KPVistas.figura(v.o.slug,1.5);raiz.KPFigura.anima(f);}else f.innerHTML='';
+  if(e==='listo')a.innerHTML='<b class="ok">Listo. Cuando quieras.</b>';
+  if(e==='cuenta')a.innerHTML='';
+}
+function dice(t,cl,ms){if(!v)return;var a=$1('.cam-aviso');a.innerHTML='<b class="'+(cl||'')+'">'+K.esc(t)+'</b>';clearTimeout(v.ta);v.ta=setTimeout(function(){if(v&&v.est==='cuenta')a.innerHTML='';},ms||2200);}
+function habla(t){if(!cfg().muda)K.say(t);}
+function num(n,golpe){var x=$1('.cam-num');x.textContent=n;if(golpe){x.classList.remove('golpe');void x.offsetWidth;x.classList.add('golpe');}}
+function total(){return Math.max(0,(v.seg?v.k.seg:v.k.reps)+v.aj);}
+
+/* ---------- Cada fotograma ---------- */
+function bucle(){
+  if(!v||!v.on)return;v.raf=requestAnimationFrame(bucle);var V=v.V;if(V.readyState<2||V.currentTime===v.tv||document.hidden)return;
+  v.tv=V.currentTime;var t=performance.now();if(t<=v.tl)t=v.tl+1;v.tl=t;var r;
+  try{r=motor.detectForVideo(V,t);v.err=0;}catch(e){if(++v.err===12&&motor._gpu){cfg().cpu=1;sinGpu();}else if(v.err>40)falla(e);return;}
+  v.ms+=.1*(performance.now()-t-v.ms);v.t0=v.t0||t;
+  /* Hay gráficas de móvil que no dan error pero tampoco ven a nadie: a los 10 s se prueba con el procesador, y si así funciona se queda */
+  if(r.landmarks&&r.landmarks.length){if(!v.ve&&v.cambio&&t-v.cambio<9000){cfg().cpu=1;K.saveState();}v.ve=1;}else if(!v.ve&&motor._gpu&&t-v.t0>10000){v.cambio=t;sinGpu();return;}
+  var l=r.landmarks&&r.landmarks[0],w=r.worldLandmarks&&r.worldLandmarks[0],f={t:t,ar:V.videoWidth/V.videoHeight,l:l?l.map(function(p){return {x:p.x,y:p.y,z:p.z,v:p.visibility==null?1:p.visibility};}):null,w:w||null};
+  var s=v.k.pon(f);s.ev.forEach(evento);v.u=s;pantalla(s);if(v)dibuja(f,s);
+}
+function sinGpu(){var m=motor;motor=null;v.on=false;m._crea('CPU').then(function(x){motor=x;motor._crea=m._crea;if(v){v.on=true;v.err=0;bucle();}},falla);}
+function pantalla(s){
+  if(!v)return;
+  if(v.seg){if(v.est==='cuenta'){var x=(s.ms/1000);num(Math.floor(x+.001));$1('.cam-sub').textContent=v.o.meta?(x>=v.o.meta?'objetivo superado':'de '+v.o.meta+' s'):'segundos';}
+    $1('.cam-prof i').style.height=Math.min(100,(1-Math.min(1,s.dif||0))*100)+'%';}
+  else{var p=Math.min(1,s.p/1);$1('.cam-prof i').style.height=Math.round(p*100)+'%';$1('.cam-prof').classList.toggle('ok',s.p>=v.k.pleno);$1('.cam-prof u').style.bottom=Math.round(Math.min(1,v.k.pleno)*100)+'%';}
+  if(v.cierre){var q=Math.ceil((v.cierre-performance.now())/1000);if(q<=0){termina();return;}var n=total();$1('.cam-aviso').innerHTML='<b>Guardo '+(v.seg?n+' s':K.plural(n,'repetición','repeticiones'))+' en '+q+'</b><span>'+(v.seg?'Toca «Repetir» si no ha valido.':'Si sigues, sigo contando.')+'</span>'+(v.seg?'<button class="btn sm" data-cam="repite">Repetir</button>':'');}
+}
+function evento(e){
+  if(!v)return;var o=v.o;
+  if(e.e==='listo'){if(v.est==='busca'){estado('listo');K.tone(880,.12);K.vib(40);habla('Listo.');}}
+  else if(e.e==='empieza'){estado('cuenta');v.cierre=0;if(v.seg){K.tone(1046,.25,.18);K.vib(80);habla('¡Aguanta!');}}
+  else if(e.e==='rep'){
+    if(v.est!=='cuenta')estado('cuenta');v.cierre=0;var n=total(),r=e.r,ex='',fr=String(n);num(n,true);K.vib(25);
+    var mal=r.linea>.2?'Aprieta el abdomen: se te cae la cadera.':r.linea<-.34?'Baja un poco la cadera.':'';
+    if(o.marca&&n===o.marca+1){ex='¡Récord!';fr+='. ¡Récord!';K.tone(1318,.3,.18);}
+    else if(o.meta&&n===o.meta){ex='¡Objetivo!';fr+='. ¡Objetivo!';K.tone(1174,.25,.16);}
+    else if(o.meta&&n===o.meta-1&&!mal)fr+='. ¡Una más!';
+    else K.tone(700,.06,.1);
+    if(ex)dice(ex,'oro',2600);else if(mal){dice(mal,'mal');if(!v.tc||e.r.t-v.tc>7000){v.tc=e.r.t;fr+='. '+mal;}}else if(r.p>=1&&n%3===0)dice('Recorrido completo','ok',900);
+    $1('.cam-sub').textContent=v.k.medias?K.plural(v.k.medias,'media sin contar','medias sin contar'):(o.meta?'de '+o.meta:'');
+    habla(fr);
+  }
+  else if(e.e==='media'){v.cierre=0;K.tone(240,.16,.16);dice('No cuenta. '+v.P.prof,'mal',2600);$1('.cam-sub').textContent=K.plural(v.k.medias,'media sin contar','medias sin contar');if(!v.tm||performance.now()-v.tm>4500){v.tm=performance.now();habla(v.P.prof);}}
+  else if(e.e==='bajo'){dice(v.P.prof,'mal');if(!v.tc||performance.now()-v.tc>9000){v.tc=performance.now();habla(v.P.prof);}}
+  else if(e.e==='ext'){dice(v.P.ext,'mal');if(!v.te||performance.now()-v.te>7000){v.te=performance.now();habla(v.P.ext);}}
+  else if(e.e==='pausa'){if(total()>0)v.cierre=performance.now()+(e.por==='quieto'?6000:4500);}
+  else if(e.e==='sigue'){v.cierre=0;$1('.cam-aviso').innerHTML='';}
+  else if(e.e==='seg'){var m=o.meta;if(m&&e.n===m){dice('¡Objetivo! Aguanta si mantienes la forma','oro',3000);K.tone(1174,.3,.16);K.vib([80,60,80]);habla('¡Objetivo!');}else if(o.marca&&e.n===o.marca+1&&o.marca>=5){dice('¡Récord!','oro',2600);habla('¡Récord!');}else if(e.n%10===0)habla(e.n+' segundos');else if(m&&m-e.n<=3&&m-e.n>0)K.tone(660,.07,.1);}
+  else if(e.e==='fin'){num(e.seg,true);K.tone(520,.2,.14);K.vib([60,50,60]);if(e.seg>=2){v.cierre=performance.now()+4500;habla(e.seg+' segundos.');}else{nuevo();estado('busca');}}
+}
+function dibuja(f,s){
+  var c=v.c,g=v.g,r=Math.min(2,raiz.devicePixelRatio||1),W=Math.round(c.clientWidth*r),H=Math.round(c.clientHeight*r);if(c.width!==W||c.height!==H){c.width=W;c.height=H;}
+  g.clearRect(0,0,W,H);if(!f.l)return;var V=v.V,vw=V.videoWidth,vh=V.videoHeight,e=Math.max(W/vw,H/vh),ox=(W-vw*e)/2,oy=(H-vh*e)/2,esp=!cfg().tras;
+  var X=function(p){var x=ox+p.x*vw*e;return esp?W-x:x;},Y=function(p){return oy+p.y*vh*e;},act={};(v.seg?[]:MIRA[v.P.art]||[]).forEach(function(i){act[i]=1;});
+  var bien=v.seg?(v.est==='cuenta'&&s.dif<.75):s.p>=v.k.pleno,vivo=v.est==='cuenta'||v.est==='listo',al=Math.max(3,Math.min(W,H)*.011);
+  g.lineCap='round';
+  LIN.forEach(function(x){var a=f.l[x[0]],b=f.l[x[1]],q=Math.min(a.v,b.v);if(q<.25)return;var on=act[x[0]]&&act[x[1]]||v.seg;g.globalAlpha=q<.55?.3:.95;
+    g.strokeStyle='rgba(12,12,12,.55)';g.lineWidth=al*(on?2.1:1.6);g.beginPath();g.moveTo(X(a),Y(a));g.lineTo(X(b),Y(b));g.stroke();
+    g.strokeStyle=on&&vivo?(bien?'#E3B341':'#EB4332'):'#EDE6D8';g.lineWidth=al*(on?1.3:.9);g.beginPath();g.moveTo(X(a),Y(a));g.lineTo(X(b),Y(b));g.stroke();});
+  for(var i=11;i<33;i++){if((i>16&&i<23)||i===29||i===30)continue;var p=f.l[i];if(p.v<.4)continue;g.globalAlpha=1;g.fillStyle='#0C0C0C';g.beginPath();g.arc(X(p),Y(p),al*(act[i]?1.25:.95),0,7);g.fill();g.fillStyle=act[i]&&vivo?(bien?'#E3B341':'#EB4332'):'#EDE6D8';g.beginPath();g.arc(X(p),Y(p),al*(act[i]?.85:.6),0,7);g.fill();}
+  g.globalAlpha=1;
+}
+
+/* ---------- Botones y final ---------- */
+function boton(b){
+  if(b==='cierra')cierra();
+  else if(b==='gira'){var cf=cfg();cf.tras=cf.tras?0:1;K.saveState();enciende().catch(falla);}
+  else if(b==='fin')termina();
+  else if(b==='mas'||b==='menos'){v.aj+=b==='mas'?1:-1;if(total()<0)v.aj++;num(total(),true);if(v.est!=='cuenta')estado('cuenta');}
+  else if(b==='repite'){v.cierre=0;v.aj=0;nuevo();num(0);estado('busca');}
+  else if(b==='otra'){var o=v.o;cierra();abre(o);}
+}
+function termina(){
+  if(!v)return;var n=total(),o=v.o,r={valor:n,seg:v.seg};if(!v.seg){var x=v.k.resumen();r.medias=x.medias;r.prof=x.prof;r.ritmo=x.ritmo;r.baja=x.baja;r.sinExt=x.sinExt;r.linea=x.linea;}
+  cierra();if(n>0)o.fin(r);else K.toast('No se ha guardado nada');
+}
+function cierra(){if(!v)return;var x=v;x.on=false;cancelAnimationFrame(x.raf);clearTimeout(x.ta);apaga();v=null;x.h.remove();gira(false);if(!K.S.ui.session)K.dropWake();if(x.o.cierra)x.o.cierra();}
+document.addEventListener('visibilitychange',function(){if(v&&!document.hidden&&v.est!=='error'&&(!v.s||v.s.getVideoTracks()[0].readyState==='ended'))enciende().catch(falla);});
+
+/* Antes de la primera vez: cómo colocar el móvil */
+function presenta(o){
+  var cf=cfg(),hor=o.tipo.charAt(0)==='='?/plancha|palanca|libre/.test(o.tipo):!!C.PERF[o.tipo].h;if(cf.visto){abre(o);return;}
+  K.modal('<div class="sh"><h3 class="grow">Entrenador con cámara</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><div class="fig">'+raiz.KPVistas.figura(o.slug,1.6)+'</div><ul class="pasos"><li><b>Apoya el móvil</b> '+(hor?'de lado, en horizontal,':'en vertical')+' contra algo firme, a la altura de la rodilla y a unos 2 metros.</li><li><b>Que se te vea entero.</b> '+K.esc(o.tipo.charAt(0)==='='?'Mejor de lado y con buena luz.':C.PERF[o.tipo].ver)+'</li><li><b>Empieza sin tocar nada.</b> Cuento en voz alta, aviso si te quedas corto y guardo la serie sola al terminar.</li></ul><p class="small muted">La imagen se analiza dentro del móvil. No se graba ni se envía a ningún sitio.</p><label class="row small" style="gap:10px"><input type="checkbox" id="cam-est"'+(cf.est?' checked':'')+' style="width:22px;height:22px"> Modo estricto: solo cuentan las repeticiones con recorrido completo</label><button class="btn primary big" data-kcam="1">Abrir la cámara</button></div>',{label:'Entrenador con cámara'});
+  raiz.KPFigura.anima(K.$('modal'));
+  K.$('modal').querySelector('[data-kcam]').onclick=function(){cf.visto=1;cf.est=K.$('cam-est').checked?1:0;K.saveState();K.closeModal();abre(o);};
+}
+raiz.KPCamara={inicia:function(k){K=k;},abre:presenta,abierta:function(){return !!v;},cierra:cierra,precarga:carga,_v:function(){return v;}};
+})(window);

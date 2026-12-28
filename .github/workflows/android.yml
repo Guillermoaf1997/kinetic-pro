@@ -1,10 +1,11 @@
-# Kinetic Pro · compila el APK de Android cada vez que cambia algo en el repositorio.
+# Kinetic Pro · compila el APK de Android cada vez que cambia algo en la rama main.
 # Enlace fijo para descargarlo desde el móvil:
 # https://github.com/Guillermoaf1997/kinetic-pro/releases/latest/download/kinetic-pro.apk
 #
 # Necesita UN secreto en el repositorio: Settings → Secrets and variables → Actions →
-# New repository secret → nombre KINETIC_KEYSTORE_PASS (la contraseña de movil/android/kinetic.keystore).
+# New repository secret → nombre KINETIC_KEYSTORE_PASS (la contraseña de la clave de firma).
 # Sin él, el APK se compila igual para comprobar que todo va bien, pero no se publica.
+# Opcional: KINETIC_KEYSTORE_B64 con la clave en base64, para no tenerla en el repositorio (ver movil/README.md).
 name: Android
 
 on:
@@ -16,11 +17,24 @@ permissions:
   contents: write
 
 jobs:
+  web:
+    name: Comprobar la web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sintaxis, pruebas de sincronización y contador, y versión del modo sin conexión
+        run: |
+          for f in js/*.js data/*.js sw.js firebase-config.js; do node --check "$f"; done
+          node herramientas/pruebas.js
+          python3 herramientas/version.py --mira
+
   build:
+    name: APK
     runs-on: ubuntu-latest
     env:
       VERSION_CODE: ${{ github.run_number }}
       KINETIC_KEYSTORE_PASS: ${{ secrets.KINETIC_KEYSTORE_PASS }}
+      KINETIC_KEYSTORE_B64: ${{ secrets.KINETIC_KEYSTORE_B64 }}
     defaults:
       run:
         working-directory: movil
@@ -41,6 +55,11 @@ jobs:
 
       - name: Comprobar la clave de firma
         run: |
+          CLAVE="$PWD/android/kinetic.keystore"
+          if [ -n "$KINETIC_KEYSTORE_B64" ]; then
+            CLAVE="$RUNNER_TEMP/kinetic.keystore"
+            printf '%s' "$KINETIC_KEYSTORE_B64" | base64 -d > "$CLAVE"
+          fi
           if [ -z "$KINETIC_KEYSTORE_PASS" ]; then
             echo "::warning::Falta el secreto KINETIC_KEYSTORE_PASS: el APK se compila para comprobarlo, pero no se publica."
             keytool -genkeypair -noprompt -storetype PKCS12 -keystore "$RUNNER_TEMP/prueba.keystore" -alias kinetic \
@@ -48,10 +67,11 @@ jobs:
             echo "KINETIC_KEYSTORE=$RUNNER_TEMP/prueba.keystore" >> "$GITHUB_ENV"
             echo "KINETIC_KEYSTORE_PASS=prueba123" >> "$GITHUB_ENV"
             echo "FIRMA=prueba" >> "$GITHUB_ENV"
-          elif keytool -list -keystore android/kinetic.keystore -storepass "$KINETIC_KEYSTORE_PASS" > /dev/null 2>&1; then
+          elif keytool -list -keystore "$CLAVE" -storepass "$KINETIC_KEYSTORE_PASS" > /dev/null 2>&1; then
+            echo "KINETIC_KEYSTORE=$CLAVE" >> "$GITHUB_ENV"
             echo "FIRMA=fija" >> "$GITHUB_ENV"
           else
-            echo "::error::La contraseña del secreto KINETIC_KEYSTORE_PASS no abre movil/android/kinetic.keystore. Revisa que esté copiada entera, sin espacios."
+            echo "::error::La contraseña del secreto KINETIC_KEYSTORE_PASS no abre la clave de firma. Revisa que esté copiada entera, sin espacios."
             exit 1
           fi
 
@@ -68,13 +88,14 @@ jobs:
           ./gradlew --no-daemon assembleRelease
 
       - name: Copiar el APK con un nombre fijo
-        if: env.FIRMA == 'fija'
+        if: env.FIRMA == 'fija' && github.ref == 'refs/heads/main'
         run: cp android/app/build/outputs/apk/release/*.apk kinetic-pro.apk
 
       - uses: softprops/action-gh-release@v2
-        if: env.FIRMA == 'fija'
+        if: env.FIRMA == 'fija' && github.ref == 'refs/heads/main'
         with:
           tag_name: apk-${{ github.run_number }}
-          name: Kinetic Pro ${{ github.run_number }}
+          name: Kinetic Pro 2.${{ github.run_number }}
+          body_path: movil/NOVEDADES.md
           make_latest: true
           files: movil/kinetic-pro.apk

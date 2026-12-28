@@ -33,11 +33,21 @@
 
 <script src="data/ejercicios.js"></script>
 <script src="data/programas.js"></script>
+<script src="data/patrones.js"></script>
+<script src="data/cuerpo.js"></script>
+<script src="js/figura.js"></script>
+<script src="data/movimientos.js"></script>
+<script src="js/cuerpo.js"></script>
+<script src="js/contador.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/vistas.js"></script>
+<script src="js/camara.js"></script>
 <script src="firebase-bundle.js"></script>
 <script src="firebase-config.js"></script>
 <script src="js/app.js"></script>
 <script>
-if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){(function(){var c=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(c&&window.KPRecarga)window.KPRecarga();c=true;});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});})();}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 </script>
 </body>
