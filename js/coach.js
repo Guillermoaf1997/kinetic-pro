@@ -13,7 +13,7 @@ var EJES=[['Empuje',['empuje','hombros']],['Tirón',['tiron','freestyle']],['Cor
 var RANGOS=[[0,'Novato'],[120,'Aprendiz'],[250,'Constante'],[370,'Hierro'],[490,'Acero'],[610,'Forjado'],[730,'Titán'],[860,'Leyenda']];
 function nivel(K,slug,b){var e=K.EXMAP[slug];if(!e||!(b>0))return 0;var m=K.exLimits(slug).mastery,r=b/m;return Math.max(.2,e.difficulty-1+Math.pow(Math.min(1,r),.6)+Math.min(.3,Math.max(0,r-1)*.2));}
 function marcas(K,hasta,desde){ /* mejor serie sin goma por ejercicio en un periodo */
-  var o={};K.S.workouts.forEach(function(w){if(w.startedAt>hasta||(desde&&w.startedAt<desde))return;(w.sets||[]).forEach(function(s){if((s.load||0)<0)return;var v=s.seconds||s.reps||0;if(v>(o[s.slug]||0))o[s.slug]=v;});});return o;
+  var o={};K.S.workouts.forEach(function(w){if(w.startedAt>hasta||(desde&&w.startedAt<desde))return;(w.sets||[]).forEach(function(s){if((s.load||0)<0||s.parc)return;var v=s.seconds||s.reps||0;if(v>(o[s.slug]||0))o[s.slug]=v;});});return o;
 }
 function indice(K,hasta){
   hasta=hasta||Date.now();var rec=marcas(K,hasta,hasta-200*DIA),tot=marcas(K,hasta),ej=EJES.map(function(x){return {n:x[0],l:[]};});
@@ -33,7 +33,7 @@ function historia(K,sem){ /* índice al final de cada una de las últimas semana
 /* ===== Predicción: ¿cuándo llegarás a una marca? =====
    Pendiente de Theil-Sen (mediana de todas las pendientes entre pares): un día malo no la estropea */
 function serieDe(K,slug,dias){
-  var m={},t0=Date.now()-(dias||150)*DIA;K.S.workouts.forEach(function(w){if(w.startedAt<t0)return;(w.sets||[]).forEach(function(s){if(s.slug!==slug||(s.load||0)<0)return;var v=s.seconds||s.reps||0,d=Math.floor(w.startedAt/DIA);if(v>(m[d]||0))m[d]=v;});});
+  var m={},t0=Date.now()-(dias||150)*DIA;K.S.workouts.forEach(function(w){if(w.startedAt<t0)return;(w.sets||[]).forEach(function(s){if(s.slug!==slug||s.parc||(s.load||0)<0)return;var v=s.seconds||s.reps||0,d=Math.floor(w.startedAt/DIA);if(v>(m[d]||0))m[d]=v;});});
   return Object.keys(m).map(function(d){return {t:+d,v:m[d]};}).sort(function(a,b){return a.t-b.t;});
 }
 function predice(K,slug,meta){
