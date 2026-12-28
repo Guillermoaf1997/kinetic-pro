@@ -1761,6 +1761,12 @@ function estreno(){
 function esperandoNube(){
   $('main').innerHTML='<div class="card"><h3>Aún no han llegado tus datos</h3><p class="muted">Parece que no hay conexión. En cuanto vuelva, aparecerán solos. Si quieres, empieza ya: lo que hagas se juntará con lo que tienes en la nube, sin perder nada.</p><button class="btn primary" data-act="sin-esperar">Empezar ya</button></div>';
 }
+/* Dos pestañas abiertas a la vez: lo que guarda una se junta en la otra, en vez de pisarse */
+window.addEventListener('storage',function(e){
+  if(!iniciado||!e.key||e.key.indexOf('cal1.')!==0||!e.newValue)return;var k=e.key.slice(5),m={};
+  if(k!=='state'&&k!=='open'&&k.indexOf('w-')!==0)return;
+  try{m[k]=JSON.parse(e.newValue);if(funde(m,false))Store.onRemoto();}catch(x){}
+});
 function boot(){
   KPSync.series(DEFAULT_TEMPLATES);
   var L=Store.local(),solo=Store.lsGet('localOnly'),ses=Store.lsGet('sesion')||Store.lsGet('owner'),rapido=!!L.state&&!!(solo||ses||!Store.fbAvailable());
