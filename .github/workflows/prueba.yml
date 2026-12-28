@@ -44,6 +44,8 @@ jobs:
           curl -sSL -o video.mp4 https://raw.githubusercontent.com/MichistaLin/mediapipe-Fitness-counter/a0c870f3836cc3edf69692f1ed2ff36d329407db/code/video-sample/pushup-sample.mp4
           (cd prueba && python3 -c "import json,datos;s,w=datos.atleta();json.dump({'s':s,'w':w},open('../datos.json','w'))")
       - name: Probar
+        env:
+          SOLO: ${{ contains(github.event.head_commit.message,'solo-descanso') && 'instala|datos|sesión|descanso|muere|final' || '' }}
         run: timeout 960 node prueba/prueba.mjs
       - name: Guardar resultados
         if: always()

@@ -1766,6 +1766,7 @@ function boot(){
       });
       return;
     }
+    if(!iniciado&&!L.state)L=Store.local(); /* mientras se comprobaba la cuenta, otra pestaña puede haber guardado algo */
     if(Store.needLogin&&!Store.lsGet('localOnly')&&!iniciado){renderLogin();return;}
     if(iniciado)Store.onStatus();else arranca(L);
   }).catch(function(e){
