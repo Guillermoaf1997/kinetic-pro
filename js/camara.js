@@ -127,6 +127,7 @@ function evento(e){
   else if(e.e==='pausa'){if(total()>0)v.cierre=performance.now()+(e.por==='quieto'?6000:4500);}
   else if(e.e==='sigue'){v.cierre=0;$1('.cam-aviso').innerHTML='';}
   else if(e.e==='seg'){var m=o.meta;if(m&&e.n===m){dice('¡Objetivo! Aguanta si mantienes la forma','oro',3000);K.tone(1174,.3,.16);K.vib([80,60,80]);habla('¡Objetivo!');}else if(o.marca&&e.n===o.marca+1&&o.marca>=5){dice('¡Récord!','oro',2600);habla('¡Récord!');}else if(e.n%10===0)habla(e.n+' segundos');else if(m&&m-e.n<=3&&m-e.n>0)K.tone(660,.07,.1);}
+  else if(e.e==='fin'&&o.intento){num(e.seg,true);K.tone(e.seg>=(o.meta||1)?1174:300,.25,.15);K.vib(60);if(e.seg>=1){habla(e.seg+(e.seg===1?' segundo.':' segundos.'));var tx=o.intento(e.seg);if(!v)return;$1('.cam-top span').textContent=tx+' · vale con '+o.meta+' s';}nuevo();estado('busca');}
   else if(e.e==='fin'){num(e.seg,true);K.tone(520,.2,.14);K.vib([60,50,60]);if(e.seg>=2){v.cierre=performance.now()+4500;habla(e.seg+' segundos.');}else{nuevo();estado('busca');}}
 }
 function dibuja(f,s){

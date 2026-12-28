@@ -159,7 +159,7 @@ function resumenCab(w,res){
 }
 function celebra(res){
   var pr=res.filter(function(r){return r.kind==='pr';}),ma=res.filter(function(r){return r.kind==='master';});if(!pr.length&&!ma.length)return;
-  var r=pr[0]||ma[0],h=document.createElement('div');h.className='celebra';h.innerHTML='<div class="sello"><span>'+(pr.length?'Récord':'Dominado')+'</span></div>'+(hayFig(r.slug)?F.html(cod(r.slug),1.5):'')+'<p class="cel-n">'+esc(K.exName(r.slug))+'</p>'+(r.v?'<p class="cel-v num">'+r.v+'<small>'+(K.exMeasure(r.slug)==='seconds'?' s':' reps')+'</small></p>':'')+'<p class="small muted">Toca para seguir</p>';
+  var r=pr[0]||ma[0],h=document.createElement('div');h.className='celebra';h.innerHTML='<div class="sello"><span>'+(pr.length?'Récord':'Dominado')+'</span></div>'+(hayFig(r.slug)?F.html(cod(r.slug),1.5):'')+'<p class="cel-n">'+esc(K.spoken(r.slug))+'</p>'+(r.v?'<p class="cel-v num">'+r.v+'<small>'+(K.exMeasure(r.slug)==='seconds'?' s':' reps')+'</small></p>':'')+'<p class="small muted">Toca para seguir</p>';
   document.body.appendChild(h);F.anima(h);confeti(h);K.vib([60,60,60,60,240]);K.fanfarria();K.say(pr.length?'¡Récord! '+(r.v?r.v+(K.exMeasure(r.slug)==='seconds'?' segundos':' repeticiones')+' en ':'')+K.spoken(r.slug):'¡Dominado! '+K.spoken(r.slug));
   var q=function(){h.classList.add('sale');setTimeout(function(){h.remove();},260);};h.onclick=q;setTimeout(q,5200);
 }
@@ -219,5 +219,5 @@ function accion(a,el){
 }
 document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-kvs')==='sem'){var aj=S().state.aj;aj.sem=aj.sem||{};if(t.value)aj.sem[t.getAttribute('data-d')]=t.value;else delete aj.sem[t.getAttribute('data-d')];K.saveState();K.render();}});
 
-raiz.KPVistas={inicia:function(k){K=k;esc=k.esc;$=k.$;},vivo:vivo,th:th,figura:figura,hayFig:hayFig,camDe:camDe,indiceMini:indiceMini,indiceCard:indiceCard,cuerpoMini:cuerpoMini,cuerpoCard:cuerpoCard,coachCard:coachCard,avisosHTML:avisosHTML,logrosCard:logrosCard,camino:camino,centraCamino:centraCamino,fichaCab:fichaCab,fichaMus:fichaMus,fichaPred:fichaPred,fichaCam:fichaCam,resumenCab:resumenCab,celebra:celebra,accion:accion,descarga:descarga,textoPred:textoPred,tarjeta:tarjeta,ui:ui};
+raiz.KPVistas={inicia:function(k){K=k;esc=k.esc;$=k.$;},vivo:vivo,th:th,figura:figura,hayFig:hayFig,camDe:camDe,indiceMini:indiceMini,indiceCard:indiceCard,cuerpoMini:cuerpoMini,cuerpoCard:cuerpoCard,coachCard:coachCard,avisosHTML:avisosHTML,logrosCard:logrosCard,camino:camino,centraCamino:centraCamino,fichaCab:fichaCab,fichaMus:fichaMus,fichaPred:fichaPred,fichaCam:fichaCam,resumenCab:resumenCab,celebra:celebra,confeti:confeti,accion:accion,descarga:descarga,textoPred:textoPred,tarjeta:tarjeta,ui:ui};
 })(window);

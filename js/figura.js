@@ -27,9 +27,9 @@ function arma(o){
   if(o.hom&&!o.cad){h=o.hom;c=P(h,o.t+180,L.to);}else{c=o.cad||[0,0];h=o.hom||P(c,o.t,L.to);}
   var t=angd(c,h),ca=o.c==null?t:o.c;q.cad=c;q.hom=h;q.t=t;q.cue=P(h,ca,L.cu);q.cab=P(q.cue,ca,L.ca);
   if(o.w){ /* de frente: dos hombros y dos caderas */
-    var a=o.ah==null?.185:o.ah,k=.095;q.h2=[P(h,t+90,a),P(h,t-90,a)];q.c2=[P(c,t+90,k),P(c,t-90,k)];
+    var a=o.ah==null?.185:o.ah,k=.095*a/.185;if(o.ah!=null&&o.kh==null)k=.095;q.h2=[P(h,t+90,a),P(h,t-90,a)];q.c2=[P(c,t+90,k),P(c,t-90,k)];
     q.n=brazo(q.h2[1],o.n);q.f=brazo(q.h2[0],o.f||o.n);q.p=pierna(q.c2[1],o.p);q.q=pierna(q.c2[0],o.q||o.p);
-  }else{q.n=brazo(h,o.n);q.f=brazo(h,o.f||o.n);q.p=pierna(c,o.p);q.q=pierna(c,o.q||o.p);}
+  }else{var hb=q.hb=o.hb||h;q.n=brazo(hb,o.n);q.f=brazo(hb,o.f||o.n);q.p=pierna(c,o.p);q.q=pierna(c,o.q||o.p);}
   q.k=o.k;return q;
 }
 /* Cuerpo colgado o apoyado: el hombro sale de las manos */
@@ -58,11 +58,11 @@ function trazos(q){
     o.cabeza=cap(P(q.cab,q.t,-.025),P(q.cab,q.t,.03),.078,.088);
     o.cerca=br(q.n,q.h2[1])+br(q.f,q.h2[0])+pi(q.p,q.c2[1])+pi(q.q,q.c2[0]);
   }else{
-    o.lejos=br(q.f,q.hom)+pi(q.q,q.cad);
+    o.lejos=br(q.f,q.hb||q.hom)+pi(q.q,q.cad);
     var pe=lado(q.cad,q.hom,.72,q.fr*.028),ab=lado(q.cad,q.hom,.3,q.fr*.008);
     o.tronco=cap(q.cad,ab,.088,.082)+cap(ab,pe,.082,.106)+cap(pe,q.hom,.106,.072)+cap(q.hom,q.cue,.05,.044);
     var c1=P(q.cab,angd(q.hom,q.cab),-.02),c2=P(q.cab,angd(q.hom,q.cab),.035);o.cabeza=cap(c1,c2,.076,.09)+cap(P(q.cab,angd(q.hom,q.cab)-90*q.fr,.045),P(q.cab,angd(q.hom,q.cab)-90*q.fr,.062),.045,.03);
-    o.pierna=pi(q.p,q.cad);o.brazo=br(q.n,q.hom);
+    o.pierna=pi(q.p,q.cad);o.brazo=br(q.n,q.hb||q.hom);
   }
   return o;
 }
@@ -129,6 +129,7 @@ function mat(e,q){
   if(t==='pelota')s='<circle cx="'+N(e[1])+'" cy="'+N(-e[2])+'" r="11.5" class="fx-caja"/>';
   if(t==='esterilla')s='<rect x="'+N(e[1])+'" y="'+N(-e[4])+'" width="'+N(e[2]-e[1])+'" height="'+N(e[4]-e[3])+'" rx="5" class="fx-caja"/>';
   if(t==='poste')s=ln([e[1],0],[e[1],e[2]],4);
+  if(t==='palo')s=ln(q.n.d,P(q.n.d,40,.05),5)+ln(q.n.d,P(q.n.d,220,.05),5);
   return s;
 }
 
