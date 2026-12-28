@@ -19,7 +19,7 @@ function vivo(cont){
   cont=cont||document;F.anima(cont);var l=cont.querySelectorAll('[data-th]');if(!l.length)return;
   if(!('IntersectionObserver' in raiz)){l.forEach(pinta);return;}
   if(!ojo)ojo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pinta(e.target);ojo.unobserve(e.target);}});},{rootMargin:'300px'});
-  l.forEach(function(e){if(!e._ok)ojo.observe(e);});
+  l.forEach(function(e,i){if(e._ok)return;if(i<14)pinta(e);else ojo.observe(e);}); /* las primeras, ya: si no, parpadean al repintar */
 }
 function fecha(t){var d=new Date(t),a=d.getFullYear()!==new Date().getFullYear();return d.toLocaleDateString('es-ES',a?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'long'});}
 
