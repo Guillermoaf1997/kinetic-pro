@@ -61,7 +61,8 @@ console.log('motor:',sesiones,'sesiones con números,',fallos-n1,'fallos');
 let tot=0,sube=0;
 E.PROGS.forEach(p=>Object.keys(p.dias).forEach(d=>['cero','medio','alto'].forEach((niv,z)=>{
   persona(niv,z%2?'m':'h',z%2?60:78,60);const B={};
-  M.simula(M.nuevo(p.id,+d)).forEach(s=>{if(!s.test&&!s.des)s.items.forEach(it=>{const k=it.k;if(it.b==='rut'||it.b==='rec'||k.q==='mov'||k.q==='sig'||it.b==='int'&&k.g>=k.tp)return;const id=s.b+s.letra+s.pos+k.key;(B[id]=B[id]||[]).push({s:it.slug,kg:it.pload||0,v:it.target.reduce((a,b)=>a+b,0),r:it.target[0],g:k.g||0})})});
+  S.state.equip=[['Suelo','Barra'],['Suelo','Barra','Paralelas','Banco'],['Suelo','Barra','Paralelas','Anillas','Banco','Barra olímpica','Rueda abdominal']][z];
+  M.simula(M.nuevo(p.id,+d)).forEach(s=>{if(!s.test&&!s.des)s.items.forEach(it=>{const k=it.k;if(k.sus)F(p.id,'sustituto que no progresa',it.slug);if(it.b==='rut'||it.b==='rec'||k.q==='mov'||k.q==='sig'||it.b==='int'&&k.g>=k.tp)return;const id=s.b+s.letra+s.pos+k.key;(B[id]=B[id]||[]).push({s:it.slug,kg:it.pload||0,v:it.target.reduce((a,b)=>a+b,0),r:it.target[0],g:k.g||0})})});
   for(const id in B){const l=B[id],a=l[0],b=l[l.length-1];if(l.length<2)continue;tot++;if(b.s!==a.s||b.kg>a.kg||b.v>a.v||b.r>a.r||b.g>a.g)sube++}
 })));
 if(sube/tot<.98)F('sobrecarga: solo suben',sube,'de',tot);
