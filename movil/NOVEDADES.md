@@ -1,4 +1,4 @@
-**Kinetic Pro 3.0 · Tu entrenador**
+**Kinetic Pro 3 · Tu entrenador**
 
 - **Una entrevista de dos minutos** y sales con un programa: cada serie, repetición, segundo y kilo de aquí al final, calculados con tus marcas.
 - **Sobrecarga progresiva de verdad.** Después de cada entreno decide si subes, repites o bajas, y te dice por qué. Cada semana, una revisión y un solo cambio.
