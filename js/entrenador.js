@@ -342,6 +342,7 @@ function recordatorios(){
 }
 
 /* ===== Ajustes del plan ===== */
+function horas(){var l=[''],h;for(h=5;h<24;h++)l.push((h<10?'0':'')+h+':00',(h<10?'0':'')+h+':30');return l;}
 function ajustesPlan(){
   var plan=M.planActivo(),pf=M.perfil(),p=plan&&M.prog(plan.id);if(!plan)return;var kd=Object.keys(p.dias).map(Number),dol=pf.dolor||{},sc=M.secundarios(plan.id);if(plan.sec&&sc.indexOf(plan.sec.id)<0)sc.unshift(plan.sec.id);
   var h='<div class="sh"><h3 class="grow">Ajustes del plan</h3><button class="btn sm ghost" data-close="1">Listo</button></div><div class="sb">';
@@ -350,7 +351,7 @@ function ajustesPlan(){
   h+='<div class="label">Duración habitual</div><div class="seg3 ancho">'+[20,30,45,60,75,90].map(function(x){return '<button data-e3="pl-min" data-v="'+x+'" aria-pressed="'+(pf.min===x)+'">'+x+'</button>';}).join('')+'</div>';
   h+='<div class="label">Material</div><div class="chips">'+K.EQUIP.map(function(q){return '<button class="chip" data-e3="pl-eq" data-v="'+esc(q)+'" aria-pressed="'+(M.material().indexOf(q)>=0)+'">'+q+'</button>';}).join('')+'</div>';
   h+='<div class="label">Molestias habituales</div>'+Object.keys(M.ZON).map(function(z){var v=dol[z]||0;return '<div class="row"><b class="grow small">'+M.Cap(M.ZON[z].replace(/^(el|la) /,''))+'</b><div class="seg3 sem3">'+[[0,'Bien'],[1,'Molesta'],[2,'Duele']].map(function(x){return '<button class="s'+x[0]+'" data-e3="pl-dolor" data-z="'+z+'" data-v="'+x[0]+'" aria-pressed="'+(v===x[0])+'">'+x[1]+'</button>';}).join('')+'</div></div>';}).join('');
-  if(K.NATIVE)h+='<div class="label">Avísame los días de entreno</div><div class="row wrap"><label class="sel3">'+ICO.reloj+'<select data-e3s="aviso" aria-label="Hora del aviso">'+['','07:00','08:00','10:00','12:00','14:00','15:30','17:00','18:00','19:00','20:00','21:00'].map(function(x){return '<option value="'+x+'"'+((pf.aviso||'')===x?' selected':'')+'>'+(x||'Sin aviso')+'</option>';}).join('')+'</select></label></div>';
+  if(K.NATIVE)h+='<div class="label">Avísame los días de entreno</div><div class="row wrap"><label class="sel3">'+ICO.reloj+'<select data-e3s="aviso" aria-label="Hora del aviso">'+horas().map(function(x){return '<option value="'+x+'"'+((pf.aviso||'')===x?' selected':'')+'>'+(x||'Sin aviso')+'</option>';}).join('')+'</select></label></div>';
   if(sc.length)h+='<div class="label">Segundo objetivo</div><div class="chips"><button class="chip" data-e3="pl-sec" data-v="" aria-pressed="'+!plan.sec+'">Ninguno</button>'+sc.map(function(x){return '<button class="chip" data-e3="pl-sec" data-v="'+x+'" aria-pressed="'+(!!plan.sec&&plan.sec.id===x)+'">'+esc(M.prog(x).n)+'</button>';}).join('')+'</div>';
   h+='<div class="label">Al entrenar</div><div class="seg3 ancho"><button data-e3="pl-vista" data-v="foco" aria-pressed="'+(S().state.aj.vista!=='lista')+'">Un ejercicio a la vez</button><button data-e3="pl-vista" data-v="lista" aria-pressed="'+(S().state.aj.vista==='lista')+'">Lista completa</button></div>';
   h+='<div class="row wrap"><button class="btn sm" data-e3="pl-peso">Peso: '+K.fmtN(M.peso())+' kg</button><button class="btn sm danger" data-e3="pl-deja">Dejar este plan</button></div></div>';
