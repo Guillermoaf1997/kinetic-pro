@@ -4,7 +4,7 @@
    Así un móvil nuevo o sin conexión nunca puede machacar lo que ya tenías en la nube. */
 (function(raiz){
 'use strict';
-var MAPAS={prog:'p',evo:'e',des:'d',rev:'r',aj:'s'},SUELTOS=['onboarded','equip','voice'];
+var MAPAS={prog:'p',evo:'e',des:'d',rev:'r',aj:'s',ent:'x'},SUELTOS=['onboarded','equip','voice'];
 var DEF=[]; /* sesiones de ejemplo que trae la app: si nadie las ha tocado no cuentan como tuyas */
 function firma(t){return JSON.stringify([t.name,(t.items||[]).map(function(i){return [i.slug,i.sets,i.repsMin||0,i.repsMax||0,i.seconds||0,i.rest||0];})]);}
 function deSerie(t){return !t.planId&&DEF.indexOf(firma(t))>=0;}
@@ -25,6 +25,7 @@ function antigua(k,v){
   if(c==='e')return v.last||v.startedAt||1;
   if(c==='d'){var m=v.startedAt||1;Object.keys(v.doneAt||{}).forEach(function(x){if(v.doneAt[x]>m)m=v.doneAt[x];});return m;}
   if(c==='b')return v.t;
+  if(c==='x')return (v&&(v.t||v.ult||v.ini))||1;
   if(k==='plan')return Math.max(v.phaseStartedAt||1,v.startedAt||1);
   if(c==='t')return deSerie(v)?0:1;
   if(k==='o:onboarded'||k==='o:voice'||c==='c')return 0;
@@ -38,7 +39,7 @@ function sella(st,antes,ahora){
   Object.keys(antes).forEach(function(k){if(act[k]===undefined)st.m[k]=ahora;});
   return act;
 }
-function peso(k,v){if(k==='plan')return v.done||0;if(k.charAt(0)==='p')return v.sessions||0;if(k.charAt(0)==='d')return (v.done||[]).length;if(k.charAt(0)==='e')return v.n||0;return 0;}
+function peso(k,v){if(k==='plan')return v.done||0;if(k==='x:plan')return v.n||0;if(k.charAt(0)==='p')return v.sessions||0;if(k.charAt(0)==='d')return (v.done||[]).length;if(k.charAt(0)==='e')return v.n||0;return 0;}
 /* a = este dispositivo, b = la nube */
 function funde(a,b,ahora){
   if(!a)return b?copia(b):null;if(!b)return copia(a);
@@ -84,7 +85,7 @@ function deVieja(b,antes){
 function copia(x){return x===undefined?undefined:JSON.parse(JSON.stringify(x));}
 function orden(x){if(Array.isArray(x))return x.map(orden);if(x&&typeof x==='object'){var o={};Object.keys(x).sort().forEach(function(k){if(x[k]!==undefined)o[k]=orden(x[k]);});return o;}return x;}
 /* ¿Dicen lo mismo? (sin contar el orden de las claves ni la fecha general) */
-function igual(a,b){if(!a||!b)return !a&&!b;var x=copia(a),y=copia(b);delete x.updatedAt;delete y.updatedAt;['rev','des','evo','prog','aj','m'].forEach(function(k){x[k]=x[k]||{};y[k]=y[k]||{};});['body','challenges','templates'].forEach(function(k){x[k]=x[k]||[];y[k]=y[k]||[];});x.plan=x.plan||null;y.plan=y.plan||null;x.challenges=x.challenges.slice().sort();y.challenges=y.challenges.slice().sort();return JSON.stringify(orden(x))===JSON.stringify(orden(y));}
+function igual(a,b){if(!a||!b)return !a&&!b;var x=copia(a),y=copia(b);delete x.updatedAt;delete y.updatedAt;['rev','des','evo','prog','aj','ent','m'].forEach(function(k){x[k]=x[k]||{};y[k]=y[k]||{};});['body','challenges','templates'].forEach(function(k){x[k]=x[k]||[];y[k]=y[k]||[];});x.plan=x.plan||null;y.plan=y.plan||null;x.challenges=x.challenges.slice().sort();y.challenges=y.challenges.slice().sort();return JSON.stringify(orden(x))===JSON.stringify(orden(y));}
 var API={base:base,deVieja:deVieja,funde:funde,sella:sella,foto:foto,igual:igual,borrado:function(st,k){return !!(st&&st.m&&st.m[k]!==undefined);},series:function(l){DEF=l.map(firma);}};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else raiz.KPSync=API;
 })(typeof window!=='undefined'?window:this);

@@ -213,6 +213,7 @@ var PATRON = {
 "manna-completo-en-paralelas-o-suelo":"ls:par,man|=apoyo",
 "manna-en-anillas":"ls:anl,man|=apoyo",
 "elevacion-tibial-contra-pared":"ge:tib",
+"sentadilla-trasera-con-barra":"sq:olim|sentadilla",
 "sentadillas-libres-de-peso-corporal":"sq|sentadilla",
 "sentadillas-profundas":"sq:hon|sentadilla",
 "zancadas-lunges-alternas-traseras":"zn|zancada",

@@ -142,11 +142,11 @@ D('pte',{f:function(t){var C=[0,.62+t*.02],S=[-.42,.52],M=[-.6,.05];return {cad:
 D('giro',{f:function(t){var g=t*34*Math.sin(1);return {w:1,cad:[0,.92],hom:[0,1.42],t:90+18*Math.sin(t*Math.PI*2),c:90+10*Math.sin(t*Math.PI*2),n:[-60,60],f:[240,120],p:[-86,-89,-80],q:[-94,-91,-100]};},m:[SUE],a:['obl'],b:['lum'],lin:1,T:2600,v:.25});
 
 /* ===== Piernas ===== */
-function sent(t,o){var A=[0,.07],h=mp([-.01,.915],o.hon?[-.22,.3]:[-.3,.45],t),tt=mz(89,o.hon?62:60,t);return {cad:h,t:tt,c:tt+mz(0,14,t),n:o.pes?[-62,60,80]:o.cad?[tt+150,tt-60]:[mz(-88,4,t),mz(-84,8,t)],p:{p:A,s:1,g:0}};}
+function sent(t,o){var A=[0,.07],h=mp([-.01,.915],o.hon?[-.22,.3]:[-.3,.45],t),tt=mz(89,o.hon?62:60,t);return {cad:h,t:tt,c:tt+mz(0,14,t),n:o.olim?[tt-198,tt+8,tt]:o.pes?[-62,60,80]:o.cad?[tt+150,tt-60]:[mz(-88,4,t),mz(-84,8,t)],p:{p:A,s:1,g:0}};}
 D('sq',{f:function(t,p){var o=op(p);if(o.par){var z=t*.004;return {cad:[-.43,.5+z],t:90,n:[-80,-78],p:{p:[0,.07],s:1,g:0}};}
     if(o.sal){var v=Math.max(0,1-t/.3),u=Math.max(0,(t-.3)/.7),q=sent(u,o);if(v>0){var e=v*.26;return {cad:[0,.92+e],t:89,n:[mz(-86,-110,v),mz(-80,-105,v)],p:[-89,-91,-60-15*v]};}return q;}
     if(o.pul){return sent(.6+t*.4,o);}return sent(t,o);},
-  m:function(p){var o=op(p),m=[SUE];if(o.par)m.push(['pared',-.55,1.4]);if(o.caj)m.push(['caja',-.68,-.2,.36]);if(o.pes)m.push(['pesa','n',90]);return m;},a:['cua','glu'],b:['isq','lum','adu']});
+  m:function(p){var o=op(p),m=[SUE];if(o.par)m.push(['pared',-.55,1.4]);if(o.caj)m.push(['caja',-.68,-.2,.36]);if(o.pes)m.push(['pesa','n',90]);if(o.olim)m.push(['disco']);return m;},a:['cua','glu'],b:['isq','lum','adu']});
 D('sumo',{f:function(t,p){var o=op(p),w=o.cer?.09:.4,C=[0,mz(o.cer?.915:.84,.46,t)];return {w:1,cad:C,t:90,c:90,n:[-70,110],f:[250,70],p:{p:[w,.07],s:1,g:o.cer?-70:-30},q:{p:[-w,.07],s:-1,g:o.cer?-110:210}};},m:[SUE],a:['cua','adu','glu'],b:['gem']});
 D('cos',{f:function(t,p){var o=op(p),x=t*.42,C=[-x,mz(.8,.36,t)];return {w:1,cad:C,t:90+t*6,c:90,n:[-70,110],f:[250,70],p:{p:[.52,.07],s:1,g:mz(-30,60,t)},q:{p:[-.52,.07],s:-1,g:210}};},m:[SUE],a:['adu','cua','glu'],b:['isq'],v:1});
 D('zn',{f:function(t,p){var o=op(p),bul=o.bul,F1=[.36,.07+(o.def?.12:0)],B=bul?[-.62,.5]:[-.44,.15],C=mp([bul?.06:-.03,(bul?.86:.84)+(o.def?.1:0)],[bul?.02:-.04,.47],t),e=0;

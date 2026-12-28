@@ -125,6 +125,7 @@ function mat(e,q){
   if(t==='rueda'){var w=q.n.m;s='<circle cx="'+N(w[0])+'" cy="'+N(-w[1]+.02)+'" r="8" class="fx-aro"/>';}
   if(t==='cuerda')s=ln([e[1],e[2]],[e[1],0],3.6);
   if(t==='pesa'){var g=e[1]==='f'?q.f.d:q.n.d,a=e[2]!=null?e[2]:-90,b=P(g,a,.1);s='<circle cx="'+N(b[0])+'" cy="'+N(-b[1])+'" r="8" class="fx-pesa"/>'+ln(g,P(g,a,.04),4);}
+  if(t==='disco'){var di=q.n.d;s='<circle cx="'+N(di[0])+'" cy="'+N(-di[1])+'" r="20" class="fx-disco"/><circle cx="'+N(di[0])+'" cy="'+N(-di[1])+'" r="4" class="fx-hierro"/>';}
   if(t==='pelota')s='<circle cx="'+N(e[1])+'" cy="'+N(-e[2])+'" r="11.5" class="fx-caja"/>';
   if(t==='esterilla')s='<rect x="'+N(e[1])+'" y="'+N(-e[4])+'" width="'+N(e[2]-e[1])+'" height="'+N(e[4]-e[3])+'" rx="5" class="fx-caja"/>';
   if(t==='poste')s=ln([e[1],0],[e[1],e[2]],4);
