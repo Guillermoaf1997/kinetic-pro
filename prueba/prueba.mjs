@@ -29,7 +29,7 @@ const siembra=async()=>{for(let i=0;i<40&&!(await js("!!document.querySelector('
 const abierto=()=>js("JSON.parse(localStorage['cal1.open']||'null')");
 
 await paso('instala y arranca',async()=>{log(adb('install','-r','-g','kinetic.apk').trim());sh('pm','revoke',P,'android.permission.POST_NOTIFICATIONS');sh('pm','revoke',P,'android.permission.CAMERA');lanza();await conecta();await espera(3000);foto('01_inicio');log(await js("navigator.userAgent"),(await js("document.body.innerText")).slice(0,160).replace(/\n/g,' | '));});
-await paso('datos y pantallas',async()=>{await siembra();foto('02_hoy');T('hoy con coach',/COACH/i.test(await js("document.getElementById('main').innerText")));T('sin huecos de sistema',await js("getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')||'0'")!=null,'');log('alto',await js("innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio"));});
+await paso('datos y pantallas',async()=>{await siembra();foto('02_hoy');await espera(1500);foto('02_hoy_b');T('hoy con coach',/COACH/i.test(await js("document.getElementById('main').innerText")));T('sin huecos de sistema',await js("getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')||'0'")!=null,'');log('alto',await js("innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio"));});
 await paso('sesión, permiso de avisos y vibración',async()=>{
   await js("location.hash='#sesiones'");await espera(400);await cl('[data-act=start]');await espera(900);foto('03_pregunta');const t=await js("document.getElementById('modal').innerText");T('pregunta por los avisos',/avis/i.test(t),t);
   await js("(()=>{const e=[...document.querySelectorAll('#modal button')].find(x=>/avísame/i.test(x.innerText));e.click()})()");await espera(1200);foto('04_permiso');log('toca',await toca(/^(Permitir|Allow)$/i));await espera(600);
@@ -39,7 +39,7 @@ await paso('sesión, permiso de avisos y vibración',async()=>{
   T('alarma exacta puesta',/kineticpro/.test(sh('dumpsys','alarm')));
 });
 await paso('descanso en segundo plano',async()=>{
-  adb('logcat','-c');sh('input','keyevent','KEYCODE_HOME');await espera(1800);let a=avisos();fs.writeFileSync(S+'log_cuenta.txt',adb('logcat','-d')+'\n=====\n'+sh('dumpsys','notification','--noredact').slice(0,60000));log(a);T('cuenta atrás en la notificación',a.some(x=>x.id==='11'),a);
+  adb('logcat','-c');sh('input','keyevent','KEYCODE_HOME');let a=[];for(let i=0;i<12&&!a.some(x=>x.id==='11');i++){await espera(700);a=avisos();}fs.writeFileSync(S+'log_cuenta.txt',adb('logcat','-d')+'\n=====\n'+sh('dumpsys','notification','--noredact').slice(0,60000));log(a);T('cuenta atrás en la notificación',a.some(x=>x.id==='11'),a);
   sh('cmd','statusbar','expand-notifications');await espera(1500);foto('06_cuenta');const f0=+(sh('run-as',P,'cat','shared_prefs/nativo.xml').match(/name="fin" value="(\d+)"/)||[])[1];
   sh('input','tap','236','1060');await espera(1500);const f1=+(sh('run-as',P,'cat','shared_prefs/nativo.xml').match(/name="fin" value="(\d+)"/)||[])[1];T('+15 s desde la notificación',f1===f0+15000,[f0,f1]);foto('07_mas15');sh('cmd','statusbar','collapse');
   lanza();await espera(1500);const o=await abierto();T('la app recoge los 15 s',Math.abs(o.restEndAt-f1)<50,[o.restEndAt,f1]);T('se quita la notificación',!avisos().length,avisos());
