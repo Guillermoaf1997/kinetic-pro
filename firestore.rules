@@ -1,0 +1,11 @@
+// Reglas de Firestore de Kinetic Pro: cada persona solo puede leer y escribir lo suyo.
+// Para ponerlas: console.firebase.google.com → proyecto «Kinetic Pro» → Firestore Database → Reglas →
+// pega este archivo entero → Publicar.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{documento=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

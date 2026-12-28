@@ -7,13 +7,32 @@ Web instalable (PWA) y app de Android de la misma base.
 Estructura
 - index.html ............ esqueleto de la página
 - css/app.css ........... estilos
-- js/app.js ............. lógica de la app (progresión, sesiones, voz guía, temporizadores)
+- js/app.js ............. lógica de la app (progresión, sesiones, voz guía, temporizadores, pantallas)
+- js/vistas.js .......... mapa muscular, índice, coach, logros, celebración y tarjeta para compartir
+- js/coach.js ........... Índice Kinetic, predicciones y entreno del día
+- js/cuerpo.js .......... músculos que trabaja cada ejercicio, volumen y recuperación
+- js/camara.js .......... entrenador con cámara (pantalla, voz y dibujo)
+- js/contador.js ........ qué cuenta como repetición o como aguante en cada tipo de ejercicio
+- js/figura.js .......... figuras animadas
+- js/sync.js ............ junta los datos del móvil y de la nube sin perder nada
 - data/ejercicios.js .... catálogo: ejercicios, familias, escaleras de progresión y movilidad
 - data/programas.js ..... planes, plantillas, retos, evolución y desafíos
+- data/movimientos.js ... posturas de las figuras
+- data/patrones.js ...... figura y tipo de cámara de cada ejercicio
+- data/cuerpo.js ........ dibujo del cuerpo
+- ia/ ................... detector de postura (MediaPipe), se ejecuta en el propio dispositivo
 - firebase-*.js ......... cuenta y copia en la nube
-- sw.js ................. funcionamiento sin conexión (cambia su versión con cada cambio de archivos)
+- firestore.rules ....... reglas de la nube: cada persona solo ve lo suyo (se pegan en la consola de Firebase)
+- sw.js ................. funcionamiento sin conexión
 - movil/ ................ app de Android (Capacitor); ver movil/README.md
 
-El formato de cada ejercicio está explicado al principio de data/ejercicios.js.
+ANTES DE SUBIR CAMBIOS: python3 herramientas/version.py
+Pone al día la versión y la lista de archivos de sw.js. Sin eso, la web instalada seguiría mostrando la versión anterior.
 
-Fuentes: Anton, Oswald y Barlow (SIL Open Font License 1.1, licencias en la carpeta fonts).
+El formato de cada ejercicio está explicado al principio de data/ejercicios.js, el de las figuras en data/movimientos.js
+y el de la cámara en js/contador.js.
+
+Privacidad: la imagen de la cámara se analiza en el dispositivo. No se graba, no se guarda y no sale de él.
+
+Licencias: fuentes Anton, Oswald y Barlow (SIL Open Font License 1.1, en la carpeta fonts). MediaPipe (Apache 2.0) y
+dibujo del cuerpo (MIT), en ia/LICENCIAS.txt.

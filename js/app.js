@@ -210,6 +210,7 @@ function setsDone(ix){return S.open?S.open.sets.filter(function(s){return s.ix==
    Fase 3: dominado. Se propone pasar al siguiente ejercicio o añadir lastre.
    Dos sesiones seguidas sin llegar al objetivo: descarga automática. */
 var PHASES={1:'Subiendo repeticiones',2:'Bajando descanso',3:'Dominado'};
+function faseDe(slug,f){return f===1&&exMeasure(slug)==='seconds'?'Subiendo segundos':PHASES[f]||PHASES[1];}
 function exLimits(slug){
   var e=EXMAP[slug]||{difficulty:5,measure:'reps'},d=e.difficulty;
   if(e.measure==='seconds')return {start:d<=3?20:d<=6?15:10,mastery:d<=3?60:d<=6?45:d<=8?30:20,step:5};
@@ -764,7 +765,7 @@ function openTargetEdit(slug){
   var p=S.state.prog[slug]||{},sec=exMeasure(slug)==='seconds';
   var h='<div class="sh"><h3 class="grow">Ajustar objetivo</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><p class="small muted">'+esc(exName(slug))+'. La app seguirá progresando a partir de lo que pongas.</p>';
   h+='<div class="field"><label for="te-t">'+(sec?'Segundos':'Repeticiones')+' por serie, separados por comas</label><input class="input" id="te-t" value="'+esc((p.target||[]).join(', '))+'" placeholder="'+(sec?'20, 20, 20':'8, 8, 7')+'"></div>';
-  h+='<div class="field"><span class="label">Fase</span><div class="chips">'+[1,2,3].map(function(f){return '<button class="chip" data-tef="'+f+'" aria-pressed="'+((p.phase||1)===f)+'">'+PHASES[f]+'</button>';}).join('')+'</div></div>';
+  h+='<div class="field"><span class="label">Fase</span><div class="chips">'+[1,2,3].map(function(f){return '<button class="chip" data-tef="'+f+'" aria-pressed="'+((p.phase||1)===f)+'">'+faseDe(slug,f)+'</button>';}).join('')+'</div></div>';
   h+='<div class="two"><div class="field"><label for="te-r">Descanso en fase 2 (s)</label><input class="input" id="te-r" inputmode="numeric" value="'+(p.rest||'')+'" placeholder="el de la sesión"></div><div class="field"><label for="te-l">Lastre (kg)</label><input class="input" id="te-l" inputmode="decimal" value="'+fmtN(p.load||0)+'"></div></div>';
   h+='<div class="row wrap"><button class="btn primary grow" data-act="te-save" data-slug="'+esc(slug)+'">Guardar</button>'+(S.state.prog[slug]?'<button class="btn danger" data-act="te-reset" data-slug="'+esc(slug)+'">Empezar de cero</button>':'')+'</div></div>';
   S.ui.tePhase=p.phase||1;modal(h,{label:'Ajustar objetivo'});
@@ -853,7 +854,7 @@ function openExDetail(slug){
   h+='</div>';
   if(hist.length){h+='<div><div class="label">Últimas veces</div><div class="stack" style="gap:8px">'+hist.map(function(x){return '<div class="small"><b>'+esc(fmtDate(x.w.startedAt))+'</b> · <span class="num">'+x.sets.map(setText).join(', ')+'</span></div>';}).join('')+'</div></div>';}
   var pg=S.state.prog[slug];
-  if(pg){h+='<div class="card flat"><div class="row"><div class="label grow">Tu progresión</div><span class="phase p'+pg.phase+'">'+PHASES[pg.phase||1]+'</span></div><p class="small num">Próximo objetivo: '+(pg.target||[]).join(' · ')+(e.measure==='seconds'?' s':' rep')+(pg.phase>=2&&pg.rest?' · descanso '+pg.rest+' s':'')+(pg.load?' · lastre '+fmtN(pg.load)+' kg':'')+'</p><p class="small muted">'+pg.sessions+' '+(pg.sessions===1?'sesión':'sesiones')+' registradas</p></div>';}
+  if(pg){h+='<div class="card flat"><div class="row"><div class="label grow">Tu progresión</div><span class="phase p'+pg.phase+'">'+faseDe(slug,pg.phase||1)+'</span></div><p class="small num">Próximo objetivo: '+(pg.target||[]).join(' · ')+(e.measure==='seconds'?' s':' rep')+(pg.phase>=2&&pg.rest?' · descanso '+pg.rest+' s':'')+(pg.load?' · lastre '+fmtN(pg.load)+' kg':'')+'</p><p class="small muted">'+pg.sessions+' '+(pg.sessions===1?'sesión':'sesiones')+' registradas</p></div>';}
   else{var Lx=exLimits(slug);h+='<p class="small muted">Rango de partida sugerido: '+Lx.start+'–'+Lx.mastery+(e.measure==='seconds'?' s':' repeticiones')+'. La app sube el objetivo sola cuando cumples.</p>';}
   h+=chartFor(slug)+KPV.fichaPred(slug)+KPV.fichaCam(slug);
   var hx=nextHarder(slug,3),ez=nextEasier(slug,3);
@@ -1286,7 +1287,7 @@ function renderTimed(o){
     if(em)h+='<div class="hold" style="margin-top:8px"><div class="label">Este minuto</div><div id="tm-ex" style="font-family:var(--font-label);font-size:1.3rem;text-transform:uppercase"></div></div><button class="btn sm" data-ss="emom-fail" id="tm-fail">Fallé este minuto</button>';
     else h+='<div class="kpi" style="align-items:center"><b class="num" id="tm-rounds">'+o.rounds+'</b><span class="small muted">rondas</span></div><button class="btn primary big" data-ss="amrap-round">+ Ronda hecha</button><button class="btn sm ghost" data-ss="amrap-undo" style="align-self:flex-start">Deshacer ronda</button>';
   }
-  h+='</section><section class="card flat"><div class="label">'+(em?'Rotación':'Circuito')+'</div><ol class="small" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">'+o.items.map(function(it){return '<li>'+KPV.th(it.slug)+' '+esc(exName(it.slug))+' · <b class="num">'+(exMeasure(it.slug)==='seconds'?it.target[0]+' s':it.target[0]+' rep')+'</b></li>';}).join('')+'</ol></section>';
+  h+='</section><section class="card flat"><div class="label">'+(em?'Rotación':'Circuito')+'</div><ol class="small" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">'+o.items.map(function(it){return '<li>'+KPV.th(it.slug)+'<span class="circ">'+esc(exName(it.slug))+' · <b class="num">'+(exMeasure(it.slug)==='seconds'?it.target[0]+' s':it.target[0]+' rep')+'</b></span></li>';}).join('')+'</ol></section>';
   if(st.phase!=='end')h+='<button class="btn" data-ss="finish">Terminar antes de tiempo</button>';
   h+='<button class="btn ghost" data-ss="discard" style="color:var(--danger)">Descartar entreno</button></div>';
   return h;
@@ -1324,7 +1325,7 @@ function renderSession(){
   }
   o.items.forEach(function(it,ix){
     var done=setsDone(ix),complete=done.length>=it.sets,active=ix===S.ui.activeIx,sec=exMeasure(it.slug)==='seconds';
-    h+='<section class="ex'+(active?' active':'')+(complete?' done':'')+'"><button class="hd" data-ss="open" data-ix="'+ix+'" aria-expanded="'+active+'"><span class="ix">'+(complete?'✓':(ix+1))+'</span><span class="grow"><b>'+esc(exName(it.slug))+'</b>'+(it.ss?' <span class="tag">Superserie</span>':'')+'<br><span class="small muted num">'+esc(progLine(it))+' · hechas '+done.length+'/'+it.sets+'</span>'+(it.phase&&!o.test&&!o.des?' <span class="phase p'+it.phase+'">'+PHASES[it.phase]+'</span>':'')+'</span></button>';
+    h+='<section class="ex'+(active?' active':'')+(complete?' done':'')+'"><button class="hd" data-ss="open" data-ix="'+ix+'" aria-expanded="'+active+'"><span class="ix">'+(complete?'✓':(ix+1))+'</span><span class="grow"><b>'+esc(exName(it.slug))+'</b>'+(it.ss?' <span class="tag">Superserie</span>':'')+'<br><span class="small muted num">'+esc(progLine(it))+' · hechas '+done.length+'/'+it.sets+'</span>'+(it.phase&&!o.test&&!o.des?' <span class="phase p'+it.phase+'">'+faseDe(it.slug,it.phase)+'</span>':'')+'</span></button>';
     if(active){
       var d=draftFor(ix),hist=lastSetsFor(it.slug);
       h+='<div class="bd">';
