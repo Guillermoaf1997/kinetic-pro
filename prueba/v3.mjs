@@ -71,6 +71,22 @@ await paso('plan, mapa con el dedo y ficha',async()=>{
   await js("document.querySelector('.nd3[data-v=\"est-fl\"]').click()");await espera(900);foto('v3_30_ruta');await dedo('[data-mp=ver]');await espera(700);foto('v3_31_ficha');sh('input','keyevent','KEYCODE_BACK');await espera(500);T('atrás cierra la ficha',!(await js("document.getElementById('modal').innerText")).trim());await dedo('[data-ptab=progs]');await espera(700);foto('v3_32_programas');await js("location.hash='#hoy'");await espera(500);
   await dedo('[data-e3=charla]');await espera(700);foto('v3_33_charla');await js("KPEntrenador.responde('Me molesta el codo y tengo 25 minutos')");await espera(800);foto('v3_34_respuesta');await js("KPMotor._k().closeModal()");log('ms',await js("(()=>{const K=KPMotor._k(),t=(f)=>{const a=performance.now();f();return Math.round(performance.now()-a)};const r={hoy:t(()=>K.render())};location.hash='#planes';return new Promise(s=>setTimeout(()=>{r.planes=t(()=>K.render());document.querySelector('[data-ptab=plan]').click();setTimeout(()=>{r.plan=t(()=>K.render());location.hash='#hoy';s(r)},400)},400))})()"));
 });
+await paso('con cuenta: una sesión entera con el dedo',async()=>{
+  await cdp('Page.enable');const sc=(await cdp('Page.addScriptToEvaluateOnNewDocument',{source:fs.readFileSync('prueba/nube_falsa.js','utf8')})).result.identifier;
+  await js("localStorage.setItem('FAKE_user','u1');localStorage.removeItem('cal1.localOnly');1");await cdp('Page.reload');await espera(5000);
+  T('entra con cuenta',await js("JSON.parse(localStorage.getItem('cal1.owner')||'null')==='u1'"));const n0=await js("KPMotor._k().S.workouts.length");
+  await js("(()=>{const M=KPMotor,K=M._k();M.ent().hoy={f:K.dateKey(Date.now()),ya:1};M.ent().perfil=Object.assign({},M.perfil(),{min:20});K.saveState();K.closeModal();location.hash='#hoy';K.render()})()");await espera(700);
+  await dedo('[data-e3=empieza]');await espera(600);foto('v3_c1');T('el calentamiento sale',(await js(op)).f==='cal',await js(op));await dedo('[data-fo=ca-go]');await espera(500);foto('v3_c2');T('EMPEZAR arranca el calentamiento',await js("KPMotor._k().S.open.calT!=null"));
+  await js("KPMotor._k().closeSession?1:1");sh('input','keyevent','KEYCODE_BACK');await espera(900);await js("KPMotor._k().S.ui.session")||await dedo('[data-act=resume],[data-e3=empieza]');await espera(700);
+  await js("(()=>{const o=KPMotor._k().S.open;if(!o.calOk){const e=document.querySelector('[data-fo=ca-fin],[data-fo=ca-no],[data-fo=ca-salta]');if(e)e.click()}})()");await espera(500);
+  let ult=0;for(let i=0;i<60;i++){const o=await js(op);if(!o||!(await js("KPMotor._k().S.ui.session")))break;if(o.f==='fin'){await dedo('[data-fo=esf][data-v="7"]');await dedo('[data-fo=guarda]');await espera(1500);break;}
+    if(o.f==='desc'){await dedo('[data-ss=rest-skip]');continue;}
+    if(await js("!!document.querySelector('[data-ss=hold-start]')")){await dedo('[data-ss=hold-start]');await js("KPMotor._k().S.ui.hold&&(KPMotor._k().S.ui.hold.go-=20000)");await espera(400);await dedo('[data-ss=hold-stop]');}
+    else if(await js("!!document.querySelector('[data-ss=log]')")){await dedo('[data-ss=log]');const d=await js(op);if(d&&d.n<=o.n&&++ult>2){T('HECHO apunta la serie',false,[o,d]);break;}}
+    else{await dedo('[data-fo=menu]');await dedo('[data-fo=acaba]');}}
+  foto('v3_c3');T('sesión entera guardada',await js("KPMotor._k().S.workouts.length")===n0+1,await js(op));await espera(2500);T('y subida a la nube',await js("(()=>{const d=JSON.parse(localStorage.getItem('SRV')).d,w=KPMotor._k().S.workouts[0];return !!d['w-'+w.id]&&d['w-'+w.id].sets.length===w.sets.length&&!!d.state})()"));
+  await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:sc});await js("(()=>{KPMotor._k().closeModal();localStorage.removeItem('FAKE_user');localStorage.removeItem('cal1.owner');localStorage.removeItem('cal1.sesion');localStorage.setItem('cal1.localOnly','true')})()");await cdp('Page.reload');await espera(4000);
+});
 await paso('widget con el plan',async()=>{
   await js(nativo+".ponWidget()");await espera(2500);log('toca',await toca(/(Añadir|Agregar|Add).*(autom|inicio|home|pantalla)|^(Añadir|Agregar|Add)$/i));await espera(1500);sh('input','keyevent','KEYCODE_HOME');await espera(2500);foto('v3_35_widget');T('widget puesto',/SemanaWidget/.test((sh('dumpsys','appwidget').match(/Widgets:[\s\S]*/)||[''])[0]));lanza();await espera(1200);
 });
@@ -79,7 +95,7 @@ await paso('actualización encima',async()=>{
 });
 await paso('reinicio del móvil',async()=>{
   const antes=alarmas().length;ws=null;adb('reboot');await espera(15000);adb('wait-for-device');for(let i=0;i<150;i++){if(sh('getprop','sys.boot_completed').trim()==='1')break;await espera(2000);}log('arrancado');let l=[];for(let i=0;i<30;i++){await espera(4000);l=alarmas();if(l.length)break;}T('los avisos sobreviven a un reinicio',l.length===antes&&antes>=3,[antes,l.length]);
-  sh('input','keyevent','KEYCODE_WAKEUP');sh('wm','dismiss-keyguard');await espera(1500);lanza();await conecta();await espera(4000);T('el plan sigue ahí',await js("!!KPMotor.planActivo()&&KPMotor._k().S.workouts.filter(w=>w.ent).length===1"),await js("KPMotor._k().S.workouts.length"));foto('v3_36_tras_reinicio');
+  sh('input','keyevent','KEYCODE_WAKEUP');sh('wm','dismiss-keyguard');await espera(1500);lanza();await conecta();await espera(4000);T('el plan sigue ahí',await js("!!KPMotor.planActivo()&&KPMotor._k().S.workouts.filter(w=>w.ent).length>=1"),await js("KPMotor._k().S.workouts.length"));foto('v3_36_tras_reinicio');
 });
 await paso('final',async()=>{T('sin errores de JavaScript',!ERR.length,ERR.slice(0,5));const cr=adb('logcat','-d','-b','crash');T('sin cierres inesperados',!cr.includes(P),cr.slice(0,1500));});
 log('\n'+ok+'/'+n);ws&&ws.close();process.exit(0);

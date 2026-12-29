@@ -71,6 +71,20 @@ async def main():
         c3,p3=await disp(b,'3');await cl(p3,'[data-act=login-skip]');await p3.wait_for_timeout(1500);await p3.evaluate("(()=>{const e=[...document.querySelectorAll('button')].find(x=>/soy principiante/i.test(x.innerText));if(e)e.click()})()");await p3.wait_for_timeout(500)
         await p3.evaluate("location.hash='#perfil'");await p3.wait_for_timeout(300);await cl(p3,'[data-pftab=datos]');await p3.wait_for_timeout(200);await cl(p3,'[data-act=login-open]');await p3.wait_for_timeout(1500);await entra(p3,'login-email');await p3.wait_for_timeout(4000)
         st=docs(uid)['state'];nom=[t['mapValue']['fields']['name']['stringValue'] for t in st['templates']['arrayValue'].get('values',[])];T('entrar después de «sin cuenta» no borra la nube','Sin red' in nom and len([k for k in docs(uid) if k.startswith('w-')])==len(W)+1 and 'dominadas-pronas-clasicas-pull-ups' in st['prog']['mapValue']['fields'],nom);T('el tercer móvil lo ve todo',await hasta(lambda:p3.evaluate("n=>Object.keys(localStorage).filter(k=>k.startsWith('cal1.w-')).length===n",len(W)+1)),await nws(p3))
+        # versión 3 con el Firebase oficial: cada programa se empieza, se apunta una serie y sube
+        await p1.evaluate("()=>{const K=KPMotor._k();K.closeModal();K.S.state.aj.vista='';K.saveState()}");mal=[];p1.errs.clear()
+        for i in await p1.evaluate("KPMotor.E.PROGS.map(p=>p.id)"):
+            await p1.evaluate("id=>{const M=KPMotor,K=M._k();M.ent().perfil={sexo:'h',kg:75,dias:[1,3,5],min:45};M.ent().plan=M.nuevo(id,3);M.ent().hoy={f:K.dateKey(Date.now()),ya:1};K.saveState();location.hash='#hoy';K.render()}",i);await p1.wait_for_timeout(60)
+            try:
+                await p1.click('[data-e3=empieza]',timeout=3000);await p1.wait_for_timeout(60)
+                if await p1.query_selector('[data-fo=ca-no]'):await p1.click('[data-fo=ca-no]',timeout=3000)
+                await p1.wait_for_timeout(60)
+                if await p1.query_selector('[data-ss=log]'):await p1.click('[data-ss=log]',timeout=3000)
+            except Exception as e:mal.append((i,str(e)[:120]))
+            u=await p1.evaluate("()=>String(KPMotor._k().S.open.updatedAt)")
+            if not await hasta(lambda:asyncio.sleep(0,u in json.dumps(docs(uid).get('open',{}))),6000):mal.append((i,'no sube'))
+            await p1.evaluate("()=>{const K=KPMotor._k();K.S.ui.session=false;K.S.open=null;K.saveOpen();const o=document.getElementById('overlay');o.hidden=true;o.innerHTML='';K.render()}")
+        T('los 50 programas con el Firebase oficial',not mal and not p1.errs,(mal[:4],p1.errs[:3]));u=await p1.evaluate("()=>KPMotor.planActivo().id");T('el plan llega al otro móvil',await hasta(lambda:p2.evaluate("i=>(KPMotor.planActivo()||{}).id===i",u)))
         # reglas
         s0,_=pide(FS+'/users/%s/docs'%uid,None);T('sin cuenta no se puede leer',s0 in(401,403),s0);_,j=pide(AU+'signUp?key=falsa',None,{'email':'b@prueba.es','password':'clave-456','returnSecureToken':True});s1,_=pide(FS+'/users/%s/docs'%uid,j['idToken']);T('otra cuenta no puede leer lo tuyo',s1==403,s1);s2,_=pide(FS+'/users/%s/docs?documentId=x'%uid,j['idToken'],{'fields':{}});T('ni escribir',s2==403,s2);s3,_=pide(FS+'/users/%s/docs?documentId=x'%j['localId'],j['idToken'],{'fields':{}});T('lo suyo sí',s3==200,s3)
         # cerrar sesión y entrar con otra cuenta en el mismo móvil
