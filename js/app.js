@@ -25,6 +25,18 @@ var EXMAP={};EX.forEach(function(e){EXMAP[e.slug]=e;});Object.keys(ALIAS).forEac
 function exName(slug){return EXMAP[slug]?EXMAP[slug].name:slug;}
 function exMeasure(slug){return EXMAP[slug]?EXMAP[slug].measure:'reps';}
 
+/* Firestore no admite listas dentro de listas ni campos sin nombre: al subir se envuelven y al bajar se deshace */
+function paraNube(v,enLista){
+  if(Array.isArray(v)){var a=v.map(function(x){return paraNube(x,true);});return enLista?{l_:a}:a;}
+  if(v&&typeof v==='object'){var o={};Object.keys(v).forEach(function(k){if(k)o[k]=paraNube(v[k],false);});return o;}
+  return v;
+}
+function deLaNube(v){
+  if(Array.isArray(v))return v.map(deLaNube);
+  if(v&&typeof v==='object'){var c=Object.keys(v);if(c.length===1&&c[0]==='l_'&&Array.isArray(v.l_))return v.l_.map(deLaNube);var o={};c.forEach(function(k){o[k]=deLaNube(v[k]);});return o;}
+  return v;
+}
+
 /* ====== Guardado: copia en este dispositivo al instante y, con cuenta, en la nube ======
    La app siempre arranca con la copia local, sin esperar a la red. Los datos de la nube llegan después y se funden
    con js/sync.js: nunca se sustituye una copia por otra. */
@@ -83,7 +95,7 @@ var Store={
     if(this.provider==='claude')return this.col.limit(5000).get().then(function(s){var m={};s.docs.forEach(function(d){m[d.id]=d.data();});cb(m,true);}).catch(function(e){self.setCloud(false,e);cb({},false);});
     try{this.unsub=fb.F.onSnapshot(fb.F.collection(fb.db,'users',this.user.uid,'docs'),{includeMetadataChanges:true},function(s){
       var srv=!s.metadata.fromCache;if(s.metadata.hasPendingWrites&&self.vista)return;
-      var m={};s.docs.forEach(function(d){m[d.id]=d.data();});if(m.state)m.state=self.deNube(m.state);self.vista=self.vista||srv;if(srv)self.setCloud(true);cb(m,srv);
+      var m={};s.docs.forEach(function(d){m[d.id]=deLaNube(d.data());});if(m.state)m.state=self.deNube(m.state);self.vista=self.vista||srv;if(srv)self.setCloud(true);cb(m,srv);
     },function(e){self.setCloud(false,e);cb({},false);});}catch(e){self.setCloud(false,e);cb({},false);}
     if(!this.oye){this.oye=true;window.addEventListener('online',function(){if(self.pendiente)self.empuja();});}
   },
@@ -94,7 +106,7 @@ var Store={
     if(this.emp){this.otra=true;return;}
     this.emp=true;this.otra=false;var ref=this.ref('state');
     fb.F.runTransaction(fb.db,function(tx){return tx.get(ref).then(function(s){
-      var rem=s.exists()?self.deNube(s.data()):null,j=KPSync.funde(S.state,rem,Date.now());if(!rem||!KPSync.igual(j,rem))tx.set(ref,clone(j));return j;});
+      var rem=s.exists()?self.deNube(deLaNube(s.data())):null,j=KPSync.funde(S.state,rem,Date.now());if(!rem||!KPSync.igual(j,rem))tx.set(ref,paraNube(clone(j)));return j;});
     }).then(function(j){self.emp=false;self.pendiente=false;self.reint=0;self.setCloud(true);self.lsSet('base',KPSync.base(j));adopta(j);if(self.otra)self.empuja();},
     function(e){self.emp=false;self.pendiente=true;var c=(e&&e.code)||'';if(!/unavailable|failed-precondition|aborted|deadline/.test(c)&&navigator.onLine!==false)self.setCloud(false,e);
       self.reint=Math.min(6,(self.reint||0)+1);clearTimeout(self.tr);self.tr=setTimeout(function(){if(self.pendiente&&navigator.onLine!==false)self.empuja();},5000*Math.pow(2,self.reint));});
@@ -116,7 +128,7 @@ var Store={
   /* Escritura directa (entrenos y sesión en curso). Firestore la guarda en el móvil y la sube cuando hay red */
   pon:function(key,v){
     var self=this;
-    if(this.provider==='firebase'){var F=this.fb.F,r=this.ref(key);(v===null?F.deleteDoc(r):F.setDoc(r,clone(v))).catch(function(e){self.setCloud(false,e);});return;}
+    if(this.provider==='firebase'){try{var F=this.fb.F,r=this.ref(key);(v===null?F.deleteDoc(r):F.setDoc(r,paraNube(clone(v)))).catch(function(e){self.setCloud(false,e);});}catch(e){self.setCloud(false,e);}return;} /* un fallo al subir nunca para el entreno: la copia del móvil ya está hecha */
     var s=this.slots[key]||(this.slots[key]={busy:false,has:false,next:null});s.next=v===null?null:clone(v);s.has=true;if(!s.busy)this.flush(key);
   },
   flush:function(key){
