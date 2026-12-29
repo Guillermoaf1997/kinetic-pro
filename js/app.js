@@ -1764,6 +1764,7 @@ function accountCard(){
 
 /* ====== Arranque ====== */
 /* Botón atrás de Android: cierra ventanas, sale del entreno sin perderlo o sale de la app */
+if(NATIVE)document.documentElement.classList.add('nat');
 if(NATIVE){var appPl=nplug('App');if(appPl)nsafe(appPl.addListener('backButton',function(){if(!atras())nsafe(appPl.minimizeApp());}));}
 /* Accesos directos del icono, del widget y de la notificación: kinetic://hoy, kinetic://rapido, kinetic://camara, kinetic://sesion */
 function irA(u){

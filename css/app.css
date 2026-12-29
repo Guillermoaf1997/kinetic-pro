@@ -262,3 +262,5 @@ select.sel{width:170px;min-height:40px}
 .btn.sm{border-radius:3px}
 .dep{gap:9px}.dep .cuerpo{height:min(150px,19vh)}
 .circ{display:inline-block;vertical-align:middle;width:calc(100% - 52px);padding-left:8px}li .th{vertical-align:middle}
+/* En la app, mantener el dedo no selecciona texto; en los campos de escribir, sí */
+.nat body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.nat input,.nat textarea,.nat .bub{-webkit-user-select:text;user-select:text}
