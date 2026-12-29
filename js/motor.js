@@ -548,6 +548,7 @@ function evalua(o,w){
 function poda(items){return items.map(function(it){if(!it.k)return it;var n={};['q','rol','o','sec','neu','test','lad','combo','hab','fi','fu'].forEach(function(x){if(it.k[x]!==undefined&&it.k[x]!=='')n[x]=it.k[x];});if(it.k.fa)n.fa=1;return Object.assign({},it,{k:n});});}
 function juzga(P,it,ss,fallos,o){
   var k=it.k,q=k.q,st=P.it[k.key]||(P.it[k.key]={}),se=sec(it.slug),u=se?' s':'',val=ss.map(function(s){return se?(s.seconds||0):(s.reps||0);}),tg=it.target.slice(0,it.sets),feel=ss.map(function(s){return s.feel||'j';}),facil=feel.length>0&&feel.every(function(x){return x==='f';}),nx=feel.filter(function(x){return x==='x';}).length,r={kind:'same',txt:''};
+  if(it.cam){r.txt='Lo dejaste a medias para cambiar de ejercicio: no cuenta ni para subir ni para bajar.';return r;}
   if(k.test)return juzgaTest(P,it,ss,val,fallos,r);
   if(it.b==='rut')return null; /* lo cuenta la propia carrera */
   if(it.b==='int'||it.b==='rec'){

@@ -44,8 +44,8 @@ function ejercicio(){
   else h+='<div class="fo-num"><button data-ss="step" data-f="'+(se?'seconds':'reps')+'" data-d="-1" aria-label="Una menos">−</button><div><input id="in-main" class="num" inputmode="numeric" data-df="'+(se?'seconds':'reps')+'" value="'+(se?d.seconds:d.reps)+'" aria-label="'+(se?'Segundos':'Repeticiones')+'"><span>'+(se?'segundos':max?'al máximo':d.reps===1?'repetición':'repeticiones')+'</span></div><button data-ss="step" data-f="'+(se?'seconds':'reps')+'" data-d="1" aria-label="Una más">+</button></div>';
   if(kg)h+='<div class="fo-kg"><button data-ss="step" data-f="load" data-d="-1.25" aria-label="Menos peso">−</button><label><input id="in-load" class="num" inputmode="decimal" data-df="load" value="'+K.fmtN(d.load)+'" aria-label="Kilos, en negativo si es goma"><span>kg</span></label><button data-ss="step" data-f="load" data-d="1.25" aria-label="Más peso">+</button></div>'+(it.pload>0?'<div class="fo-dis" id="fo-dis">'+P3.discos(d.load,it.slug===X.SQB)+'</div>':'<p class="small muted" style="text-align:center">Con goma, en negativo.</p>');
   if(it.sets>1)h+='<div class="pts3 gr" role="img" aria-label="'+n+' de '+it.sets+' series">'+(function(){var x='';for(var j=0;j<Math.max(it.sets,n);j++){var s=done[j],q=s&&(s.seconds||s.reps||0);x+='<i class="'+(s?q>=it.target[Math.min(j,it.target.length-1)]?'ok':'ko':j===n?'ya':'')+'">'+(s?q:'')+'</i>';}return x;})()+'</div>';
-  h+=porque(it);
-  h+='<div class="fo-pie">'+(se&&!S().ui.manualHold?'<button class="btn primary big" data-ss="hold-start">Empezar</button>':'<button class="btn primary big" data-ss="log">Hecho</button>')+'<div class="fo-he">'+(cam?'<button data-ss="camara">'+IC.cam+'Cámara</button>':'')+(kg?'':'<button data-fo="kg">'+IC.cruz()+'Kilos</button>')+(se?'<button data-ss="'+(S().ui.manualHold?'timer-hold':'manual-hold')+'">'+IC.inf+(S().ui.manualHold?'Reloj':'A mano')+'</button>':'')+(it.k&&it.k.test?'':'<button data-ss="swap">'+IC.cam2+'Cambiar</button>')+(o.sets.length?'<button data-fo="deshaz">'+IC.atr+'Deshacer</button>':'')+'</div></div>';
+  h+=porque(it)+K.botonVolver();
+  h+='<div class="fo-pie">'+(se&&!S().ui.manualHold?'<button class="btn primary big" data-ss="hold-start">Empezar</button>':'<button class="btn primary big" data-ss="log">Hecho</button>')+'<div class="fo-he">'+(cam?'<button data-ss="camara">'+IC.cam+'Cámara</button>':'')+(kg?'':'<button data-fo="kg">'+IC.cruz()+'Kilos</button>')+(se?'<button data-ss="'+(S().ui.manualHold?'timer-hold':'manual-hold')+'">'+IC.inf+(S().ui.manualHold?'Reloj':'A mano')+'</button>':'')+(it.k&&it.k.test?'':'<button data-ss="swap">'+IC.cam2+'Cambiar</button>')+(o.sets.length||K.cambioPend()?'<button data-fo="deshaz">'+IC.atr+'Deshacer</button>':'')+'</div></div>';
   return h;
 }
 IC.cruz=function(){return '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';};
@@ -182,7 +182,7 @@ function final(){
 
 /* ===== Menú ===== */
 function menu(){
-  var o=o_();K.modal('<div class="sh"><h3 class="grow">'+esc(o.name)+'</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><div class="stack" style="gap:6px">'+o.items.map(function(it,i){var n=K.setsDone(i).length+((o.fallos||{})[i]||0),c=K.completo(i);return '<button class="exrow sin'+(i===ix()?' ya3':'')+'" data-fo="ir" data-v="'+i+'">'+V.th(it.slug)+'<span class="grow"><span class="t">'+esc(M.nom(it))+'</span><br><span class="small muted num">'+esc(it.k&&it.k.o||K.itemTarget(it))+'</span></span><span class="small num">'+(c?'✓':n+'/'+it.sets)+'</span></button>';}).join('')+'</div><div class="row wrap"><button class="btn sm" data-ss="add" data-close-m="1">Añadir ejercicio</button>'+btn('Ver como lista','lista','sm')+'</div><button class="btn primary" data-fo="acaba">Terminar aquí</button><button class="btn ghost" data-ss="discard" style="color:var(--danger)">Descartar entreno</button></div>',{label:'Entreno'});
+  var o=o_();K.modal('<div class="sh"><h3 class="grow">'+esc(o.name)+'</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><div class="stack" style="gap:6px">'+o.items.map(function(it,i){var n=K.setsDone(i).length+((o.fallos||{})[i]||0),c=K.completo(i);return '<button class="exrow sin'+(i===ix()?' ya3':'')+'" data-fo="ir" data-v="'+i+'">'+V.th(it.slug)+'<span class="grow"><span class="t">'+esc(M.nom(it))+'</span><br><span class="small muted num">'+esc(it.cam?(n===1?'1 serie hecha':n+' series hechas')+', cambiado':it.k&&it.k.o||K.itemTarget(it))+'</span></span><span class="small num">'+(c?'✓':n+'/'+it.sets)+'</span></button>';}).join('')+'</div><div class="row wrap"><button class="btn sm" data-ss="add" data-close-m="1">Añadir ejercicio</button>'+btn('Ver como lista','lista','sm')+'</div><button class="btn primary" data-fo="acaba">Terminar aquí</button><button class="btn ghost" data-ss="discard" style="color:var(--danger)">Descartar entreno</button></div>',{label:'Entreno'});
 }
 
 /* ===== Reloj: lo llama app.js diez veces por segundo ===== */
@@ -246,11 +246,12 @@ function elementos(){
   var g=[['din','Dinámicos'],['fue','Fuerza'],['est','Estáticos']];K.modal('<div class="sh"><h3 class="grow">Añadir a la combinación</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb">'+g.map(function(t){return '<div class="label">'+t[1]+'</div><div class="en-su">'+E.ELEM.map(function(e,j){return e[1]!==t[0]?'':'<button data-fo="cb-pon" data-v="'+j+'">'+V.th(e[2])+'<b>'+esc(e[0])+'</b></button>';}).join('')+'</div>';}).join('')+'</div>',{label:'Elementos'});
 }
 function deshaz(){
+  if(K.deshazCambio())return;
   var o=o_(),u=o.sets[o.sets.length-1],q=o.ult!=null?o.ult:u?u.ix:null;o.restEndAt=0;S().ui.draft=null;S().ui.acaba=false;if(q==null){pinta();return;}var it=o.items[q],hx=o.hx&&o.hx[q];delete it.fin;
   if((it.b==='int'||it.b==='rec'||it.b==='meet')&&hx&&hx.length){var v=hx.pop();if(!v)o.fallos[q]=Math.max(0,(o.fallos[q]||1)-1);else if(u&&u.ix===q)o.sets.pop();}
   else if(it.b==='emom'||it.b==='rut')o.sets=o.sets.filter(function(s){return s.ix!==q;});
   else if(u){o.sets.pop();q=u.ix;}
-  o.ult=o.sets.length?o.sets[o.sets.length-1].ix:null;o.bl=null;S().ui.activeIx=q;K.saveOpen();pinta();
+  o.ult=o.sets.length?o.sets[o.sets.length-1].ix:null;o.bl=null;S().ui.activeIx=q;K.saveOpen();pinta();K.toast('Quitada la última serie de '+K.spoken(it.slug));
 }
 /* La cámara apunta cada intento de pino sola: bajas, descansas y vuelves a subir sin tocar el móvil */
 function camara(i){
