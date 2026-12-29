@@ -1531,6 +1531,11 @@ function route(){
   S.ui.tab=t;render();$('main').scrollTop=0;
 }
 window.addEventListener('hashchange',route);
+/* Red de seguridad: si una acción falla en pleno entreno, la pantalla se pone al día con lo guardado en vez de quedarse parada */
+window.addEventListener('error',function(ev){
+  if(!ev.error||!S.ui.session||!S.open||Date.now()-(recompone.t||0)<1500)return;recompone.t=Date.now();setTimeout(recompone,0);
+});
+function recompone(){if(!S.ui.session||!S.open)return;try{S.ui.draft=null;renderSession();toast('Algo ha fallado, pero tus series están guardadas');}catch(e){closeSession();toast('Algo ha fallado. Reanuda el entreno: tus series están guardadas');}}
 /* Repinta sin molestar: nunca mientras escribes, con una ventana abierta o entrenando */
 function repinta(){
   if(!S.state||!iniciado)return;var a=document.activeElement;
@@ -1548,7 +1553,7 @@ document.addEventListener('input',function(e){
   else if(t.hasAttribute&&t.hasAttribute('data-df')){readMainInputs();}
   else if(t.hasAttribute&&t.hasAttribute('data-ei')){
     var ed=S.ui.editor;if(!ed)return;var it=ed.t.items[parseInt(t.getAttribute('data-ei'),10)],f=t.getAttribute('data-ef');
-    var v2=parseInt(t.value,10);if(it&&isFinite(v2))it[f]=v2;
+    var v2=parseInt(t.value,10);if(it&&isFinite(v2))it[f]=Math.max(f==='rest'?0:1,v2);
   }
 });
 document.addEventListener('click',function(e){
