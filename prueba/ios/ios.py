@@ -1,0 +1,165 @@
+# Prueba en un iPhone o iPad simulado, con dedos de verdad. python3 ios.py UDID NOMBRE CARPETA [partes]
+import base64,functools,http.server,json,os,re,signal,subprocess,sys,threading,time,traceback
+UD,NOM,WEB=sys.argv[1:4];PARTES=(sys.argv[4] if len(sys.argv)>4 else 'web,instala,app').split(',');IPAD='iPad' in NOM or 'Duo' in NOM
+SAL='salida/'+re.sub(r'\W+','_',NOM);os.makedirs(SAL,exist_ok=True);LOG=open(SAL+'/log.txt','a',encoding='utf-8');T0=time.time()
+def di(*a):
+    s='%6.1f '%(time.time()-T0)+' '.join(x if isinstance(x,str) else json.dumps(x,ensure_ascii=False) for x in a);print(s,flush=True);LOG.write(s+'\n');LOG.flush()
+def sh(*a,t=90):
+    try:return subprocess.run(a,capture_output=True,text=True,timeout=t).stdout.strip()
+    except Exception as e:return 'ERR '+str(e)[:200]
+sim=lambda *a,**k:sh('xcrun','simctl',*a,**k)
+# ---------- servidor: la web, el robot y la página ----------
+cv=threading.Condition();ORD={'r':None};RES={};PAG={};JS={};SEQ=[0];VISTO=[0]
+class H(http.server.SimpleHTTPRequestHandler):
+    protocol_version='HTTP/1.1';extensions_map={**http.server.SimpleHTTPRequestHandler.extensions_map,'.webp':'image/webp','.wasm':'application/wasm','.mjs':'text/javascript','.json':'application/json'}
+    def log_message(s,*a):pass
+    def rj(s,o):
+        b=json.dumps(o).encode();s.send_response(200);s.send_header('Content-Type','application/json');s.send_header('Content-Length',str(len(b)));s.send_header('Cache-Control','no-store');s.end_headers();s.wfile.write(b)
+    def do_GET(s):
+        if s.path.startswith('/__robot'):
+            with cv:
+                VISTO[0]=time.time();fin=time.time()+4
+                while not ORD['r'] and time.time()<fin:cv.wait(.3)
+                o=ORD['r'];ORD['r']=None
+            return s.rj(o or {})
+        return super().do_GET()
+    def do_POST(s):
+        d=json.loads(s.rfile.read(int(s.headers.get('Content-Length',0))) or b'{}')
+        with cv:
+            if s.path.startswith('/__robot'):RES[d.get('id')]=d;cv.notify_all();o={}
+            else:
+                d['t']=time.time();PAG[d['id']]=d
+                if d.get('r'):RES[d['r']['id']]=d['r']
+                j=JS.get(d['modo']);o={}
+                if j and quien(d['modo'])==d['id']:o=j;JS[d['modo']]=None
+                cv.notify_all()
+        s.rj(o)
+class SV(http.server.ThreadingHTTPServer):
+    daemon_threads=True
+    def handle_error(s,*a):pass
+SV.allow_reuse_address=True;srv=SV(('127.0.0.1',8123),functools.partial(H,directory=WEB));threading.Thread(target=srv.serve_forever,daemon=True).start()
+def quien(modo):
+    v=[p for p in PAG.values() if p['modo']==modo and p['t']>time.time()-2.5];v.sort(key=lambda p:(p['vis']=='visible',p['nac']));return v[-1]['id'] if v else None
+def espera(id,t):
+    fin=time.time()+t
+    with cv:
+        while id not in RES and time.time()<fin:cv.wait(.3)
+        return RES.pop(id,None)
+def robot(c,t=40,**k):
+    SEQ[0]+=1;i=SEQ[0]
+    with cv:ORD['r']=dict(k,c=c,id=i);cv.notify_all()
+    r=espera(i,t);
+    if r is None:di('  robot sin respuesta',c,k)
+    return r or {'ok':False}
+def pag(js,modo='safari',t=15,calla=False):
+    SEQ[0]+=1;i=SEQ[0]
+    with cv:JS[modo]={'id':i,'js':js}
+    r=espera(i,t)
+    if r is None or 'e' in (r or {}):
+        if not calla:di('  página:',(r or {}).get('e','sin respuesta'),js[:90])
+        return None
+    return r['v']
+def hay_pagina(modo,t=40):
+    fin=time.time()+t
+    while time.time()<fin:
+        if quien(modo):return True
+        time.sleep(.3)
+    return False
+N=[0]
+def foto(n,q=.5):
+    time.sleep(q);N[0]+=1;f='%s/%02d_%s'%(SAL,N[0],n);sim('io',UD,'screenshot','--type=png',f+'.png');sh('sips','-Z','1500','-s','format','jpeg','-s','formatOptions','72',f+'.png','--out',f+'.jpg')
+    if os.path.exists(f+'.jpg'):os.remove(f+'.png')
+OK=[0,0]
+def T(d,c,x=''):
+    OK[1]+=1;OK[0]+=1 if c else 0;di(('  ok    ' if c else '  FALLA ')+d,'' if c else x)
+# ---------- dedos sobre la página ----------
+CAL={}
+def calibra(modo):
+    pag("""const o=document.createElement('div');o.id='__cal';o.style.cssText='position:fixed;inset:0;z-index:2147483647';window.__cal=null;['touchstart','touchend','pointerdown','click'].forEach(k=>o.addEventListener(k,e=>{if(k==='pointerdown')window.__cal=[e.clientX,e.clientY];e.preventDefault();e.stopPropagation();if(k==='click')o.remove();},{passive:false}));document.body.appendChild(o);setTimeout(()=>o.remove(),4000);return 1""",modo)
+    m=robot('marco').get('v') or [0,0,390,844];x,y=m[2]/2,m[3]*.45;robot('xy',x=x,y=y);time.sleep(.5);c=pag('const c=window.__cal;const o=document.getElementById("__cal");if(o)o.remove();return c',modo)
+    CAL[modo]=(x-c[0],y-c[1]) if c else CAL.get(modo,(0,0));di('  calibrado',modo,m,CAL[modo],bool(c));return bool(c)
+def dedo(sel,modo='safari',q=.6,n=0):
+    r=pag("const e=[...document.querySelectorAll(%s)].filter(x=>x.offsetParent||getComputedStyle(x).position==='fixed')[%d];if(!e)return null;e.scrollIntoView({block:'nearest'});await new Promise(r=>setTimeout(r,250));const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2,e.textContent.trim().slice(0,30)]"%(json.dumps(sel),n),modo)
+    if not r:di('  no está',sel);return False
+    dx,dy=CAL.get(modo,(0,0));robot('xy',x=r[0]+dx,y=r[1]+dy);time.sleep(q);return True
+MED="""const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(d);const c=getComputedStyle(d),o={w:innerWidth,h:innerHeight,vv:Math.round(visualViewport.height),sx:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),y:scrollY,sa:[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].join(' '),scr:[screen.width,screen.height],cl:document.documentElement.className};d.remove();return o"""
+DES="""const L=innerWidth+1,r=[];document.querySelectorAll('body *').forEach(e=>{const b=e.getBoundingClientRect();if(!b.width||!b.height||b.right<=L||b.left>=L)return;let q=e.parentElement,ok=false;while(q){const s=getComputedStyle(q);if(/auto|scroll|hidden|clip/.test(s.overflowX)&&q!==document.body&&q!==document.documentElement){ok=true;break}q=q.parentElement}if(!ok&&!e.closest('svg'))r.push((e.className||e.tagName)+' '+Math.round(b.right))});return r.slice(0,5)"""
+SEM="""const d=await (await fetch('/datos.json')).json();localStorage.clear();const p=(k,v)=>localStorage.setItem('cal1.'+k,JSON.stringify(v));p('localOnly',true);p('visto2',1);p('visto3',1);p('state',d.s);d.w.forEach(w=>p('w-'+w.id,w));setTimeout(()=>location.reload(),60);return d.w.length"""
+PLAN="""const M=KPMotor,K=M._k();M.ent().perfil={sexo:'h',kg:75,dias:[0,1,2,3,4,5,6],min:60};KPEntrenador.activa('res-8-15',{dias:3});K.render();return K.S.workouts.length"""
+IRH="location.hash='#%s';return 1"
+def comprueba(n,modo):
+    m=pag(MED,modo) or {};d=pag(DES,modo);T(n+': nada se sale de lado',m.get('sx',0)<=m.get('w',0)+1 and not d,(m,d));return m
+def siembra(modo):
+    a=quien(modo);di('siembra',pag(SEM,modo));fin=time.time()+15
+    while time.time()<fin and (not quien(modo) or quien(modo)==a):time.sleep(.3)
+    time.sleep(1.2);di('plan',pag(PLAN,modo));time.sleep(.6)
+def vuelta(modo,pre=''):
+    for n,js in (('hoy',IRH%'hoy'),('ejercicios',IRH%'ejercicios'),('ficha',"location.hash='#ejercicios';await new Promise(r=>setTimeout(r,250));document.querySelectorAll('[data-ex]')[3].click();return 1"),('plan',"const e=document.querySelector('#modal [data-close]');if(e)e.click();KPMotor._k().S.ui.ptab='plan';location.hash='#planes';KPMotor._k().render();return 1"),('mapa',"document.querySelector('[data-ptab=mapa]').click();return 1"),('perfil',IRH%'perfil')):
+        pag(js,modo);time.sleep(.8);comprueba(pre+n,modo);foto(pre+n,.2)
+    pag("KPMotor._k().S.ui.ptab='plan';location.hash='#hoy';return 1",modo);time.sleep(.5)
+SAF='com.apple.mobilesafari';APP='com.apple.webapp'
+def errores(modo):
+    e=pag('return window.__errs',modo);T('sin errores en la página ('+modo+')',not e,e)
+# ---------- partes ----------
+def web():
+    sim('openurl',UD,'http://localhost:8123/index.html')
+    if not hay_pagina('safari',90):foto('sin_pagina');di(robot('arbol',app=SAF).get('v','')[:6000]);return
+    time.sleep(3);foto('safari_portada');di('medidas',pag(MED));di('navegador',pag("return [navigator.userAgent,'switch' in document.createElement('input'),!!navigator.audioSession,CSS.supports('anchor-name: --a'),CSS.supports('overflow:clip'),!!window.CloseWatcher,navigator.maxTouchPoints,navigator.platform]"));comprueba('portada','safari')
+    robot('activa',app=SAF);calibra('safari');dedo('[data-po=meta][data-v="3"]');dedo('[data-po=dom][data-v="8"]');T('un dedo elige meta y dominadas',pag("return [KPWeb.ui.m,KPWeb.ui.d]")==[3,8]);foto('safari_meta')
+    pag("document.querySelector('.po-num').scrollIntoView();return 1");foto('safari_portada2');pag("document.querySelector('.po-pant').scrollIntoView();return 1");foto('safari_portada3',1);pag("document.querySelector('#po-inst').scrollIntoView();return 1");foto('safari_portada4');pag('scrollTo(0,0);return 1');time.sleep(.8)
+    calibra('safari');dedo('.po-cta [data-po=empieza]',q=1.2);T('entra en la entrevista',pag("return !!document.querySelector('.pleno')"));foto('safari_entrevista');errores('safari')
+    siembra('safari');vuelta('safari','safari_')
+    calibra('safari');pag("KPWeb.iOS;document.querySelector('[data-wb=instala]').click();return 1");foto('safari_instalar',.8);pag("document.querySelector('#modal [data-close]').click();return 1")
+    # charla con teclado
+    pag("const e=document.querySelector('[data-e3=charla]');if(e)e.click();return !!e");time.sleep(.7);dedo('#ch-t',q=1.6);foto('safari_teclado');di('con teclado',pag(MED));robot('escribe',app=SAF,texto='Tengo 25 minutos');time.sleep(.5);robot('toca',app=SAF,l=['intro','enviar','return','ir'],t=3,exacto=True);time.sleep(1);foto('safari_charla');pag("document.activeElement.blur();const e=document.querySelector('#modal [data-close]');if(e)e.click();return 1");time.sleep(.8);m=pag(MED) or {};T('al cerrar el teclado la página vuelve a su sitio',m.get('y')==0 and abs(m.get('vv',0)-m.get('h',0))<3,m);foto('safari_tras_teclado')
+    # entreno con dedos
+    calibra('safari');dedo('[data-e3=empieza]',q=1.3);foto('safari_musica');dedo('[data-wb=son][data-v=solo]',q=2);dedo('[data-fo=ca-no]',q=.8);foto('safari_serie');comprueba('serie','safari');di('interruptores de toque',pag("return [document.querySelectorAll('.tac').length,!!document.getElementById('tac'),(document.getElementById('tac')||{}).checked]"))
+    dedo('[data-ss=log]',q=1.5);T('Hecho apunta la serie',pag("return KPMotor._k().S.open.sets.length")==1);di('interruptor tras tocar',pag("return (document.getElementById('tac')||{}).checked"));di('descanso sonando',pag("return [KPWeb.suena(),navigator.audioSession&&navigator.audioSession.type,(navigator.mediaSession.metadata||{}).title]"));foto('safari_descanso')
+    robot('bloquea');foto('safari_bloqueado',2);robot('bloquea');time.sleep(1);robot('casa');time.sleep(1);robot('activa',app=SAF);time.sleep(1.5);di('tras bloquear',pag("return [KPWeb.suena(),KPMotor._k().S.open.restEndAt-Date.now(),document.visibilityState]"))
+    pag("document.querySelector('[data-ss=rest-skip]')?.click();return 1");time.sleep(.5);robot('gira',x=3);time.sleep(1.5);foto('safari_ap_serie');comprueba('serie apaisada','safari');pag("KPMotor._k().S.ui.session&&history.back();return 1");time.sleep(.8);foto('safari_ap_hoy');comprueba('hoy apaisado','safari');di('medidas apaisado',pag(MED));robot('gira',x=1);time.sleep(1.2);errores('safari')
+def instala():
+    robot('activa',app=SAF);time.sleep(1);open(SAL+'/arbol_safari.txt','w').write(robot('arbol',app=SAF).get('v') or '')
+    def prueba(l,t=6,exacto=False,app=SAF):
+        r=robot('toca',app=app,l=l,t=t,exacto=exacto);di('  toca',l,r.get('v') if r.get('ok') else 'NO');time.sleep(1.2);return r.get('ok')
+    if not prueba(['ShareButton','Compartir'],4):
+        prueba(['MoreMenuButton','PageFormatMenuButton','Más','Menú de la página','Page Menu','menú'],5);foto('inst_menu');open(SAL+'/arbol_menu.txt','w').write(robot('arbol',app=SAF).get('v') or '');prueba(['Compartir','Share'],5)
+    foto('inst_compartir');open(SAL+'/arbol_compartir.txt','w').write(robot('arbol',app=SAF).get('v') or '')
+    if not robot('hay',app=SAF,l=['Añadir a pantalla de inicio','Add to Home Screen','Añadir a inicio'],t=3).get('ok'):
+        if not prueba(['Ver más','Más opciones','View More'],3):robot('sube',app=SAF);time.sleep(1)
+        foto('inst_compartir2')
+    if not prueba(['Añadir a pantalla de inicio','Add to Home Screen','Añadir a inicio'],5):
+        robot('sube',app=SAF);time.sleep(1);prueba(['Añadir a pantalla de inicio','Add to Home Screen','Añadir a inicio'],5)
+    foto('inst_anadir',1.2);open(SAL+'/arbol_anadir.txt','w').write(robot('arbol',app=SAF).get('v') or '')
+    prueba(['Añadir','Add'],5,True);foto('inst_hecho',1.5);robot('casa');time.sleep(1.5);foto('inst_inicio')
+def abre(vid):
+    v=subprocess.Popen(['xcrun','simctl','io',UD,'recordVideo','--codec=h264','--force',SAL+'/'+vid+'.mp4'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1.5)
+    r=robot('toca',app='com.apple.springboard',l=['Kinetic Pro'],t=8);di('icono',r.get('v') if r.get('ok') else 'NO');ok=hay_pagina('app',40);time.sleep(3);v.send_signal(signal.SIGINT)
+    try:v.wait(20)
+    except Exception:v.kill()
+    di('procesos',[l.strip()[:140] for l in sim('spawn',UD,'launchctl','list').split('\n') if re.search('webapp|Web\\.app|WebKit',l)][:8]);return ok and r.get('ok')
+def app():
+    robot('casa');time.sleep(1)
+    if not abre('arranque1'):foto('app_no');return
+    foto('app_bienvenida');m=comprueba('bienvenida','app');di('medidas app',m);di('estado',pag("return [navigator.standalone,matchMedia('(display-mode: standalone)').matches,document.querySelector('.bien3')?1:0,Object.keys(localStorage).length]",'app'));T('empieza vacía: bienvenida',pag("return !!document.querySelector('.bien3')",'app'))
+    st=[robot('estado',app=b).get('v') for b in (APP,)];di('com.apple.webapp',st);calibra('app');dedo('[data-act=login-ver]','app',1.5);foto('app_login');dedo('#lg-email','app',1.5);foto('app_login_teclado');pag("document.activeElement.blur();return 1",'app');time.sleep(.8);di('tras teclado',pag(MED,'app'))
+    siembra('app');vuelta('app','app_');calibra('app');dedo('[data-e3=empieza]','app',1.3);foto('app_musica');dedo('[data-wb=son][data-v=solo]','app',2);foto('app_calienta');dedo('[data-fo=ca-no]','app',.9);foto('app_serie');comprueba('app serie','app')
+    dedo('[data-ss=log]','app',1.6);T('app: Hecho apunta la serie',pag("return KPMotor._k().S.open.sets.length",'app')==1);di('app descanso',pag("return [KPWeb.suena(),navigator.audioSession&&navigator.audioSession.type,(navigator.mediaSession.metadata||{}).title,(navigator.wakeLock?1:0)]",'app'));foto('app_descanso')
+    robot('bloquea');foto('app_bloqueado',2.2);time.sleep(4);foto('app_bloqueado2');robot('bloquea');time.sleep(1.2);robot('casa');time.sleep(1.5);foto('app_fuera');abre('arranque2');di('al volver',pag("return [KPWeb.suena(),KPMotor._k().S.open&&KPMotor._k().S.open.restEndAt-Date.now(),KPMotor._k().S.workouts.length]",'app'));foto('app_vuelve')
+    pag("document.querySelector('[data-ss=rest-skip]')?.click();return 1",'app');time.sleep(.5);calibra('app');m=robot('marco').get('v') or [0,0,390,844]
+    # gesto de volver atrás desde el borde
+    dedo('[data-fo=menu]','app',.8);T('menú abierto',pag("return !!document.getElementById('modal').innerHTML",'app'));foto('app_menu');robot('arrastra',x=2,y=m[3]*.5,x2=m[2]*.8,y2=m[3]*.5);time.sleep(1.2);di('gesto atrás',pag("return [!!document.getElementById('modal').innerHTML,!document.getElementById('overlay').hidden,(history.state||{}).kp||0,history.length]",'app'));foto('app_gesto')
+    for o,n in ((3,'ap'),(1,'v')):
+        robot('gira',x=o);time.sleep(1.6);foto('app_%s_serie'%n);comprueba('app serie '+n,'app');di('medidas',n,pag(MED,'app'))
+        if o==3:
+            pag("const e=document.querySelector('#modal [data-close]');if(e)e.click();return 1",'app');time.sleep(.4);pag("if(!document.getElementById('overlay').hidden)KPMotor._k().S.ui.session&&document.querySelector('[data-ss=exit],[data-fo=sal],[data-act=cerrar-sesion]')?.click();const K=KPMotor._k();K.S.ui.session=false;document.getElementById('overlay').hidden=true;K.render();location.hash='#hoy';return 1",'app');vuelta('app','app_ap_')
+    robot('gira',x=1);time.sleep(1);errores('app')
+def main():
+    fin=time.time()+600
+    while time.time()-VISTO[0]>8 and time.time()<fin:time.sleep(1)
+    di('robot listo',NOM,sim('getenv',UD,'SIMULATOR_RUNTIME_VERSION'))
+    for p in PARTES:
+        di('==',p)
+        try:globals()[p]()
+        except Exception:di('EXC',traceback.format_exc()[-1500:]);foto('exc_'+p)
+    di('RESULTADO %d/%d'%tuple(OK));robot('fin',t=10)
+main()

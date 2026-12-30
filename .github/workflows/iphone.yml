@@ -1,0 +1,28 @@
+# Rama temporal de pruebas en iPhone y iPad simulados. No llega a main.
+name: iPhone
+on:
+  push:
+    branches: [prueba-2]
+permissions:
+  contents: write
+jobs:
+  iphone:
+    if: contains(github.event.head_commit.message,'iphone')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {maq: xcode-27, rama: prueba-2-res, lista: "iPhone 18 Pro:web,instala,app|iPad Pro 11-inch (M5):web,instala,app|iPhone Duo:web"}
+          - {maq: macos-26, rama: prueba-2-pub, lista: "iPhone 17:web,instala,app|iPad mini (A17 Pro):web,instala,app"}
+          - {maq: macos-15, rama: prueba-2-nube, lista: "iPhone SE (3rd generation):web,instala,app|iPad (10th generation):web"}
+    runs-on: ${{ matrix.maq }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - name: Probar
+        run: bash prueba/ios/corre.sh "${{ matrix.lista }}"
+      - name: Guardar resultados
+        if: always()
+        run: |
+          mkdir -p salida; rm -rf /tmp/r; mkdir /tmp/r && cp -r salida/. /tmp/r/ && cd /tmp/r && git init -q -b r && git config user.name p && git config user.email p@p && git add -A && git commit -qm "resultados ${{ matrix.maq }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/${{ matrix.rama }}

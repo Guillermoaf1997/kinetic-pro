@@ -1,0 +1,20 @@
+name: P
+options: {bundleIdPrefix: es.kinetic, createIntermediateGroups: true}
+targets:
+  App:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [App]
+    settings: {base: {GENERATE_INFOPLIST_FILE: YES, INFOPLIST_KEY_UILaunchScreen_Generation: YES, TARGETED_DEVICE_FAMILY: "1,2", PRODUCT_BUNDLE_IDENTIFIER: es.kinetic.app}}
+  UIT:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [UIT]
+    dependencies: [{target: App}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: YES, TARGETED_DEVICE_FAMILY: "1,2", PRODUCT_BUNDLE_IDENTIFIER: es.kinetic.uit, INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads: YES}}
+schemes:
+  P:
+    build: {targets: {App: all, UIT: [test]}}
+    test: {targets: [UIT]}

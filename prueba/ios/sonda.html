@@ -1,0 +1,5 @@
+<script>/* solo en la prueba: la página obedece al ordenador */
+(function(){window.__errs=[];addEventListener('error',function(e){__errs.push(e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno);});addEventListener('unhandledrejection',function(e){__errs.push('P '+(e.reason&&e.reason.message||e.reason));});
+var id=Math.random().toString(36).slice(2,8),nac=Date.now(),R=null;
+function tic(){fetch('/__pagina',{method:'POST',body:JSON.stringify({id:id,nac:nac,modo:navigator.standalone?'app':'safari',r:R,vis:document.visibilityState})}).then(function(r){return r.json();}).then(function(o){if(!o||!o.js)return;var f;try{f=(0,eval)('(async()=>{'+o.js+'})');}catch(e){R={id:o.id,e:String(e)};return;}return Promise.race([f(),new Promise(function(k){setTimeout(function(){k('__lento');},9000);})]).then(function(v){R={id:o.id,v:v===undefined?null:v};},function(e){R={id:o.id,e:String(e)};});}).catch(function(){}).then(function(){setTimeout(tic,120);});}
+tic();})();</script>
