@@ -33,8 +33,13 @@ function antes(){
   K.modal('<div class="sb"><h3>¿Entrenas con música?</h3><p class="muted">En '+(iPad?'el iPad':'el iPhone')+', la voz del entrenador para la música de otras apps. La campana no.</p><button class="btn primary big" data-wb="son" data-v="musica">Con música: solo campana</button><button class="btn big" data-wb="son" data-v="solo">Sin música: voz y campana</button><p class="small muted">Con música, la campana necesita el sonido puesto. Sin música suena aunque esté en silencio y el descanso sale también en la pantalla de bloqueo. Lo cambias en Perfil › Ajustes.</p></div>',{center:true,label:'¿Entrenas con música?'});
 }
 /* Tras cerrar el teclado, Safari a veces deja la página desplazada. Y en el iPad en ventana, los tres botones del sistema tapan la esquina */
+var ARR=' 750x1334 1242x2208 1125x2436 828x1792 1242x2688 1170x2532 1284x2778 1179x2556 1290x2796 1206x2622 1320x2868 1260x2736 1536x2048 1620x2160 1640x2360 1668x2224 1668x2388 1668x2420 1488x2266 2048x2732 2064x2752 ';
+function arranque(){ /* al abrir la app instalada, iOS enseña una pantalla en blanco si no le das una imagen con el tamaño exacto de la suya */
+  var r=raiz.devicePixelRatio||1,a=Math.round(Math.min(screen.width,screen.height)*r),b=Math.round(Math.max(screen.width,screen.height)*r),pon=function(n,o){var l=document.createElement('link');l.rel='apple-touch-startup-image';l.href='icons/arranque/'+n+'.png';l.media='(orientation: '+o+')';document.head.appendChild(l);};
+  if(ARR.indexOf(' '+a+'x'+b+' ')<0)return;pon(a+'x'+b,'portrait');if(iPad)pon(b+'x'+a,'landscape');
+}
 function arreglosIOS(){
-  if(!iOS)return;document.documentElement.classList.add('ios');
+  if(!iOS)return;document.documentElement.classList.add('ios');arranque();
   document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;if(document.documentElement.classList.contains('ya'))raiz.scrollTo(0,0);},120);});
   function ventana(){var w=raiz.innerWidth,a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);document.documentElement.classList.toggle('ven',iPad&&instalada()&&!!(raiz.CSS&&CSS.supports&&CSS.supports('anchor-name: --a'))&&Math.abs(w-a)>2&&Math.abs(w-b)>2);}
   ventana();raiz.addEventListener('resize',ventana);
