@@ -32,6 +32,7 @@ Estructura
 - data/patrones.js ...... figura y tipo de cámara de cada ejercicio
 - data/cuerpo.js ........ dibujo del cuerpo
 - ia/ ................... detector de postura (MediaPipe), se ejecuta en el propio dispositivo
+- icons/arranque/ ....... pantalla de arranque de la app instalada en cada iPhone y iPad (tamaños exactos)
 - img/ .................. imágenes de la portada, del enlace al compartir y de la ventana de instalar (no van en el APK)
 - firebase-*.js ......... cuenta y copia en la nube
 - firestore.rules ....... reglas de la nube: cada persona solo ve lo suyo (se pegan en la consola de Firebase)

@@ -9,6 +9,9 @@ for f in ['index.html', 'firebase-bundle.js', 'firebase-config.js']:
 for d in ['css', 'js', 'data', 'fonts', 'icons', 'ia']:
     shutil.copytree('../' + d, W + '/' + d)
 os.remove(W + '/js/web.js'); os.remove(W + '/css/portada.css')
+shutil.rmtree(W + '/icons/arranque')
+for f in os.listdir(W + '/icons'):
+    if f.startswith('atajo-'): os.remove(W + '/icons/' + f)
 shutil.copy('node_modules/@capacitor/core/dist/capacitor.js', W + '/capacitor.js')
 s = open(W + '/index.html', encoding='utf-8').read()
 s = re.sub(r"if\('serviceWorker' in navigator[^\n]*\n", '', s, count=1)
