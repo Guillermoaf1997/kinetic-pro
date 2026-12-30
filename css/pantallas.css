@@ -2,7 +2,7 @@
    Las clases las pone el script de index.html:  lat = barra a un lado (tablet, ordenador, móvil tumbado) · exp = barra ancha con nombres
    dos = dos columnas · pan = ficha acoplada · cha = charla acoplada · tum = móvil tumbado. Sin ninguna, el móvil de siempre. */
 .nb-logo,.nb-mas,#lado{display:none}
-input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--accent)}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--accent)}.banner a{color:#ff7361}
 .cab-a,.masa{display:contents}.cab-a>*,.masa>*{flex-shrink:0}
 .rejilla{gap:12px}
 
@@ -51,7 +51,7 @@ kbd{font:600 .74rem/1 var(--font-body);border:1px solid var(--line-strong);borde
 .dos .masa{display:block;columns:340px 3;column-gap:18px}.dos .masa>.card{break-inside:avoid;margin-bottom:18px}
 .dos .card{padding:18px 20px}
 .dos .chips{overflow:visible;flex-wrap:wrap!important}
-.dos .chips[role=tablist]{margin:0;padding:0}
+.dos .chips.tira{margin:0;padding:0}
 
 /* ---------- La sesión de hoy: figura grande, mandos en una línea y más datos por ejercicio ---------- */
 .ses3.ancha{padding:24px 26px 26px;gap:14px}

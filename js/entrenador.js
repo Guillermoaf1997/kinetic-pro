@@ -124,7 +124,7 @@ function pinta(mant){
   if(!I)return;var p=paso(),h='',sc=$('en-c'),y=mant&&sc?sc.scrollTop:0;
   if(p==='meta'){
     h=cabEnt('¿Qué quieres conseguir?');
-    h+='<div class="seg3 ancho" role="tablist"><button data-e3="en-vista" data-v="mo" aria-pressed="'+(I.vista==='mo')+'">Una modalidad</button><button data-e3="en-vista" data-v="su" aria-pressed="'+(I.vista==='su')+'">Algo concreto</button></div>';
+    h+='<div class="seg3 ancho" role="group" aria-label="Cómo eliges"><button data-e3="en-vista" data-v="mo" aria-pressed="'+(I.vista==='mo')+'">Una modalidad</button><button data-e3="en-vista" data-v="su" aria-pressed="'+(I.vista==='su')+'">Algo concreto</button></div>';
     if(I.vista==='mo')h+='<div class="en-mo">'+E.MODOS.map(function(m){return '<button style="--mo:'+m.c+'" data-e3="en-mo" data-v="'+m.id+'" aria-pressed="'+(I.modo===m.id)+'">'+V.th(FIGM[m.id],'g')+'<span><b>'+esc(m.n)+'</b><span class="small">'+esc(m.l)+'</span></span></button>';}).join('')+'</div>';
     else h+='<div class="en-su">'+SUE.map(function(x){var q=M.prog(x[1]);return '<button style="--mo:'+col(q)+'" data-e3="en-meta" data-v="'+x[1]+'" aria-pressed="'+(I.meta===x[1])+'">'+V.th(q.foco)+'<b>'+esc(x[0])+'</b></button>';}).join('')+'</div>';
     h+=sigue('Seguir',!I.modo&&!I.meta);

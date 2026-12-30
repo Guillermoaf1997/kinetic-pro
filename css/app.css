@@ -258,7 +258,7 @@ select.sel{width:170px;min-height:40px}
 @media (prefers-reduced-motion:reduce){.sello,.cam-num.golpe,.celebra{animation:none}}
 .sheet .sb>*{flex-shrink:0}
 .coach h2{line-height:1.14}
-.chips[role=tablist]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.chips.tira{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
 .btn.sm{border-radius:3px}
 .dep{gap:9px}.dep .cuerpo{height:min(150px,19vh)}
 .circ{display:inline-block;vertical-align:middle;width:calc(100% - 52px);padding-left:8px}li .th{vertical-align:middle}
