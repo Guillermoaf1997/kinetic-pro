@@ -497,7 +497,7 @@ pon('est-lsit','estat','L-sit y V-sit',{sem:10,bl:[['Apoyo',5],['Compresión',5]
  entra:[[HOL,20],[SUP,20]],sale:[['var','ls',1,20]],foco:LSI,f:['anil','tend'],dias:{2:'AB',3:'ABA'},ses:{
  A:['Aguante',[['sos','ls',{n:5,p:.6,d:90}],['sig','ls',{n:2,s:4,d:90}],['din','lsdin',{n:3,r:[5,10],d:75}],remo(),pier()]],
  B:['Compresión y empuje',[['din','lsdin',{n:4,r:[5,10],d:90,rol:'p'}],['agu',CMP,{n:4,s:10,d:45}],['acc',['dips','push'],{n:3,r:[8,12],d:90}],['acc',['pull'],{n:3,r:[5,10],d:90}]]]}});
-pon('est-fl','estat','Front lever',{sem:12,bl:[['Tensión',4],['Fuerza',4],['Variante',4]],rep:1,pos:[2,.1],mat:['Barra'],l:'De recogido a cuerpo en línea, variante a variante.',para:'Si haces ocho dominadas y quieres tu primer gran estático.',
+pon('est-fl','estat','Front lever',{sem:12,bl:[['Tensión',4],['Fuerza',4],['Variante',4]],rep:1,vv:1.7,pos:[2,.1],mat:['Barra'],l:'De recogido a cuerpo en línea, variante a variante.',para:'Si haces ocho dominadas y quieres tu primer gran estático.',
  entra:[[DOM,8],[HOL,30]],sale:[['var','fl',3,3]],foco:'tuck-front-lever',f:['anil','tend','fl'],dias:{2:'AB',3:'ABC'},ses:{
  A:['Aguante',[['sos','fl',{n:5,p:.6,d:120}],['sig','fl',{n:2,s:4,d:120}],['din','fldin',{n:3,r:[4,8],d:120}],['acc',['push','dips'],{n:3,r:[8,12],d:90}],pier()]],
  B:['Fuerza en palanca',[['din','fldin',{n:4,r:[3,6],d:150,rol:'p'}],['fue','domf',{n:4,r:[4,6],d:120}],['sos','fl',{n:3,p:.5,d:90,s:1}],core(['abext'])]],
@@ -506,12 +506,12 @@ pon('est-bl','estat','Back lever',{sem:10,bl:[['Hombro',5],['Variante',5]],rep:1
  entra:[[DOM,6],[FON,8]],sale:[['var','bl',3,3]],foco:'tuck-back-lever',f:['anil','tend'],dias:{2:'AB',3:'ABA'},ses:{
  A:['Aguante',[['din','bldin',{n:3,r:[2,5],d:120}],['sos','bl',{n:5,p:.6,d:120}],['sig','bl',{n:2,s:4,d:120}],['acc',['push','dips'],{n:3,r:[8,12],d:90}],pier()]],
  B:['Fuerza y control',[['sos','bl',{n:4,p:.5,d:90}],['din','bldin',{n:4,r:[2,5],d:120}],['acc',['pull'],{n:3,r:[5,10],d:90}],['acc',['vpush'],{n:3,r:[6,10],d:90}],core()]]}});
-pon('est-pl','estat','Plancha',{sem:12,bl:[['Inclinación',4],['Fuerza',4],['Variante',4]],rep:1,pos:[2,.7],mat:['Paralelas'],l:'La más larga y la más bonita. Paciencia de tendón.',para:'Si haces 15 fondos y 20 flexiones limpias.',
+pon('est-pl','estat','Plancha',{sem:12,bl:[['Inclinación',4],['Fuerza',4],['Variante',4]],rep:1,vv:3,pos:[2,.7],mat:['Paralelas'],l:'La más larga y la más bonita. Paciencia de tendón.',para:'Si haces 15 fondos y 20 flexiones limpias.',
  entra:[[FON,15],[FLE,20]],sale:[['var','pl',3,3]],foco:'tuck-planche-en-suelo-paralelas',f:['anil','tend','lesi'],dias:{2:'AB',3:'ABC'},ses:{
  A:['Aguante',[['sos','pl',{n:5,p:.6,d:120}],['sig','pl',{n:2,s:4,d:120}],['din','pldin',{n:3,r:[4,8],d:120}],remo(),pier()]],
  B:['Fuerza inclinada',[['din','pldin',{n:4,r:[3,6],d:150,rol:'p'}],['fue','fonf',{n:3,r:[5,8],d:120}],['sos','pl',{n:3,p:.5,d:90,s:1}],['acc',['pull'],{n:3,r:[5,10],d:90}]]],
  C:['Volumen y hombro',[['sos','pl',{n:4,p:.5,d:90}],['acc',['vpush'],{n:3,r:[6,10],d:90}],['dob',FES,{n:3,r:[12,20],d:45}],remo(),core(['abext'])]]}});
-pon('est-ban','estat','Bandera humana',{sem:12,bl:[['Oblicuos',4],['Recogida',4],['Abrir',4]],rep:1,pos:[3,-.75],mat:['Barra'],l:'Tirar con un brazo, empujar con el otro y no girar.',para:'Si tienes un poste, un buen core y ocho dominadas.',
+pon('est-ban','estat','Bandera humana',{sem:12,bl:[['Oblicuos',4],['Recogida',4],['Abrir',4]],rep:1,vv:1.5,pos:[3,-.75],mat:['Barra'],l:'Tirar con un brazo, empujar con el otro y no girar.',para:'Si tienes un poste, un buen core y ocho dominadas.',
  entra:[[DOM,8],[FLE,20],[LAT,45]],sale:[['var','ban',2,3]],foco:'bandera-humana-tuck-tuck-human-flag',f:['anil','tend'],dias:{2:'AB',3:'ABA'},ses:{
  A:['Aguante',[['sos','ban',{n:5,p:.6,d:120}],['din','bandin',{n:4,r:[3,6],d:120}],['acc',['vpush'],{n:3,r:[6,10],d:90}],pier()]],
  B:['Oblicuo y empuje',[['din','bandin',{n:4,r:[4,8],d:90,rol:'p'}],['fue','domf',{n:4,r:[4,6],d:120}],['agu',LAT,{n:3,s:30,d:45}],['acc',['push'],{n:3,r:[10,15],d:75}]]]}});

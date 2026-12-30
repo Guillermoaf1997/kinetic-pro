@@ -34,7 +34,12 @@ function bloques(plan){ /* las semanas del programa en una línea, por bloques *
 /* ===== Hoy ===== */
 function filaSes(it,i,larga){
   var k=it.k||{},ab=ui.abre[i],ver=larga&&(k.rol==='p'&&!k.sec||ab)||ab;
-  return '<div class="it3'+(k.rol==='p'?' ppal':'')+(k.sec?' sec':'')+'"><button data-e3="porque" data-i="'+i+'" aria-expanded="'+!!ver+'">'+V.th(it.slug)+'<span class="grow"><b class="num">'+esc(k.o||K.itemTarget(it))+'</b><span class="small muted">'+esc(M.nom(it))+'</span></span>'+tag(k.tag)+'</button>'+(ver&&k.pq?'<p class="small">'+esc(k.pq)+(ab?' <button class="lnk" data-ex="'+esc(it.slug)+'">Ver ficha</button>'+(it.b?'':' · <button class="lnk" data-e3="no" data-v="'+esc(it.slug)+'">Hoy no lo quiero</button>'):'')+'</p>':'')+'</div>';
+  return '<div class="it3'+(k.rol==='p'?' ppal':'')+(k.sec?' sec':'')+'"><button data-e3="porque" data-i="'+i+'" aria-expanded="'+!!ver+'">'+V.th(it.slug)+'<span class="grow"><b class="num">'+esc(k.o||K.itemTarget(it))+'</b><span class="small muted">'+esc(M.nom(it))+'</span></span>'+masDatos(it)+tag(k.tag)+'</button>'+(ver&&k.pq?'<p class="small">'+esc(k.pq)+(ab?' <button class="lnk" data-ex="'+esc(it.slug)+'">Ver ficha</button>'+(it.b?'':' · <button class="lnk" data-e3="no" data-v="'+esc(it.slug)+'">Hoy no lo quiero</button>'):'')+'</p>':'')+'</div>';
+}
+/* En pantallas anchas cabe lo que en el móvil está a un toque: la última vez y el descanso */
+function masDatos(it){
+  if(!raiz.KPPantalla.es('dos'))return '';var k=it.k||{},u=k.u&&k.u.d,r=it.prest!=null?it.prest:it.rest;
+  return '<span class="it3-m num">'+(u?'<span><small>Última vez</small>'+esc(u)+'</span>':'')+(r>0&&it.b!=='emom'?'<span><small>Descanso</small>'+K.clock(r)+'</span>':'')+'</span>';
 }
 function listaSes(items,larga){
   var h='',i=0;while(i<items.length){var it=items[i];if(it.ss&&items[i+1]&&items[i+1].ss===it.ss){h+='<div class="pareja"><span class="tag">Por parejas, sin descanso entre medias</span>'+filaSes(it,i,larga)+filaSes(items[i+1],i+1,larga)+'</div>';i+=2;}else{h+=filaSes(it,i,larga);i++;}}
@@ -63,7 +68,8 @@ function hoy(){
     h+='<section class="ses3" style="--mo:'+c+'" aria-label="Descanso">'+cab+'</div><p class="hero-kicker">Hoy, descanso</p><p class="small">'+(t.lleno?'Has hecho las '+plan.dias+' sesiones de esta semana. ':'')+'El músculo se construye ahora: duerme y come. Si te apetece moverte, diez minutos de movilidad suman.</p>'+bloques(plan)+proxima(plan,t)+'<div class="row wrap"><button class="btn sm primary" data-e3="movil10">Movilidad, 10 min</button><button class="btn sm" data-e3="adelanta">Adelantar la sesión a hoy</button></div></section>';
   }else{
     var s;try{s=M.deHoy();}catch(e){return invita();}ui.ses=s;
-    h+='<section class="ses3" style="--mo:'+c+'" aria-label="Entreno de hoy">'+cab+'<span class="small num">~'+s.min+' min</span></div><h2>'+esc(s.titulo)+'</h2><p class="pro3 small"><button class="lnk" data-ptab-go="plan">'+esc(p.n)+' ›</button><span class="muted"> · sesión '+(plan.ses+1)+' de '+t.de+'</span>'+(t.de-plan.ses>1?' · <button class="lnk" data-e3="otra">cambiar</button>':'')+'</p>'+bloques(plan)+mandos(a,s);
+    var gr=raiz.KPPantalla.es('dos'),pf=gr&&(s.items.filter(function(x){return x.k&&x.k.rol==='p';})[0]||s.items[0]);
+    h+='<section class="ses3'+(gr?' ancha':'')+'" style="--mo:'+c+'" aria-label="Entreno de hoy">'+(pf?'<button class="ses3-v" data-ex="'+esc(pf.slug)+'" aria-label="Ver '+esc(K.spoken(pf.slug))+'">'+V.figura(pf.slug,1.15)+'</button>':'')+cab+'<span class="small num">~'+s.min+' min</span></div><h2>'+esc(s.titulo)+'</h2><p class="pro3 small"><button class="lnk" data-ptab-go="plan">'+esc(p.n)+' ›</button><span class="muted"> · sesión '+(plan.ses+1)+' de '+t.de+'</span>'+(t.de-plan.ses>1?' · <button class="lnk" data-e3="otra">cambiar</button>':'')+'</p>'+bloques(plan)+mandos(a,s);
     if(ui.sigue)h+='<p class="small av3">'+(ui.sigue===1?'La semana pasada quedó una sesión':'La semana pasada quedaron '+ui.sigue+' sesiones')+'. Seguimos donde estabas, sin compensar.</p>';
     if(s.av.length)h+='<div class="av3">'+s.av.map(function(x){return '<p class="small">'+esc(x)+'</p>';}).join('')+(['min','ene','dolor','eq','no'].some(function(k){return a[k];})?'<button class="lnk" data-e3="limpia">Dejarla como estaba</button>':'')+'</div>';
     h+=listaSes(s.items,true)+(s.cal.length?'<p class="small muted">Antes, calentamiento guiado de unos '+Math.max(2,Math.round(s.cal.reduce(function(q,x){return q+x[1]+6;},0)/60))+' minutos.</p>':'')+'<button class="btn primary big" data-e3="empieza">Empezar</button></section>';
@@ -105,10 +111,10 @@ function suelta(id,letra){
 /* ===== Entrevista ===== */
 var SUE=[['Mi primera dominada','res-primera'],['Mi primer muscle-up','est-mu'],['30 dominadas','res-15-30'],['El pino libre','equ-pino'],['Front lever','est-fl'],['La plancha','est-pl'],['Bandera humana','est-ban'],['Dominada con +50 %','str-dom-fon'],['Pistol squat','base-pierna'],['100 flexiones','res-flex-40-100'],['L-sit y V-sit','est-lsit'],['Flexión en pino','equ-hspu'],['Dominada a una mano','est-oap'],['Giro 360 en la barra','fre-360'],['Back lever','est-bl'],['Flexión a una mano','est-flex1'],['50 fondos','res-fondos-20-50'],['Dragon flag','est-dragon'],['Subir al pino en press','equ-press'],['Competir en streetlifting','str-all4'],['Competir en resistencia','res-rutina'],['Anillas','est-anillas']];
 var PASOS=['meta','tiempo','material','tu','marcas','molestias','plan'],FIGM={base:X.SEN,resis:X.DOM,lastre:'fondos-en-paralelas-con-lastre-10kg-a-20kg',estat:'front-lever-completo-full-front-lever',equil:X.PIN,free:'360-muscle-up'};
-function entrevista(meta){
+function entrevista(meta,dom){
   var pf=M.perfil(),st=S().state;
   I={i:0,modo:null,meta:null,vista:'mo',dias:(pf.dias||[]).slice(),min:pf.min||45,eq:(st.equip&&st.equip.length?st.equip:['Suelo','Barra']).slice(),sexo:pf.sexo||(st.aj.cuerpo==='f'?'m':st.aj.cuerpo==='m'?'h':null),kg:(st.body||[]).length||pf.kg?M.peso():null,mar:{},car:{},vr:{},dolor:Object.assign({},pf.dolor||{}),sec:null,el:null};
-  if(!I.dias.length)I.dias=[1,3,5];if(meta){I.meta=meta;I.i=pf.dias?4:1;}
+  if(!I.dias.length)I.dias=[1,3,5];if(dom!=null)I.mar[X.DOM]=dom;if(meta){I.meta=meta;I.i=pf.dias?4:1;}
   pinta();
 }
 function paso(){return PASOS[I.i];}
@@ -149,7 +155,18 @@ function pinta(mant){
     h+='<div class="stack">'+Object.keys(M.ZON).map(function(z){var v=I.dolor[z]||0;return '<div class="row"><b class="grow">'+M.Cap(M.ZON[z].replace(/^(el|la) /,''))+'</b><div class="seg3 sem3" role="group">'+[[0,'Bien'],[1,'Molesta'],[2,'Duele']].map(function(x){return '<button class="s'+x[0]+'" data-e3="en-dolor" data-z="'+z+'" data-v="'+x[0]+'" aria-pressed="'+(v===x[0])+'">'+x[1]+'</button>';}).join('')+'</div></div>';}).join('')+'</div><p class="small muted">No sustituyo a un médico ni a un fisio. Si algo duele de verdad, primero ellos.</p>'+sigue('Ver mi plan');
   }
   else h=propuesta();
-  pleno(h,'Entrevista');if(y&&$('en-c'))$('en-c').scrollTop=y;
+  var gr=raiz.KPPantalla.es('dos')&&raiz.KPPantalla.es('ap');pleno(gr?libreta()+'<div class="en-de">'+h+'</div>':h,'Entrevista');if(gr)document.querySelector('.pleno').classList.add('par');if(y&&$('en-c'))$('en-c').scrollTop=y;
+}
+/* En pantallas anchas, a la izquierda se va llenando tu ficha con lo que contestas */
+function libreta(){
+  var p=I.meta||paso()==='plan'?M.prog(paso()==='plan'?I.prop||I.meta:I.meta):null,c=p?col(p):I.modo?M.modo(I.modo).c:'#EB4332',f=p?p.foco:I.modo?FIGM[I.modo]:X.DOM,l=[],i=I.i,dl;
+  if(I.modo||I.meta)l.push(['Quieres',I.meta?M.prog(I.meta).n:M.modo(I.modo).n]);
+  if(i>=1)l.push(['Entrenas',I.dias.length?M.lista(I.dias.slice().sort(function(a,b){return (a||7)-(b||7);}).map(function(d){return M.DS[d];}))+', '+I.min+' minutos':'Elige tus días']);
+  if(i>=2)l.push(['Tienes',M.Cap(M.lista(I.eq.map(function(x){return x.toLowerCase();})))]);
+  if(i>=3)l.push(['Pesas',K.fmtN(I.kg||75)+' kg']);
+  if(i>=4)l.push(['Haces',Object.keys(I.mar).filter(function(s){return I.mar[s]>0;}).slice(0,4).map(function(s){return I.mar[s]+(K.exMeasure(s)==='seconds'?' s de ':' ')+M.minus(K.spoken(s));}).join(', ')||'Lo medimos el primer día']);
+  if(i>=5){dl=Object.keys(I.dolor).filter(function(z){return I.dolor[z];});l.push(['Cuidamos',dl.length?M.Cap(M.lista(dl.map(function(z){return M.ZON[z];}))):'Nada, estás entero']);}
+  return '<aside class="en-iz" style="--mo:'+c+'" aria-label="Tu ficha">'+V.figura(f,1.05)+'<dl>'+l.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>';}).join('')+'</dl></aside>';
 }
 /* −  número  + , con pulsación mantenida */
 function paso2(k,v,d,u){return '<div class="st3"><button data-st="'+esc(k)+'" data-d="'+(-d)+'" aria-label="Menos">−</button><label><input inputmode="decimal" data-stv="'+esc(k)+'" value="'+K.fmtN(v||0)+'" aria-label="'+esc(u)+'"><span class="small muted">'+u+'</span></label><button data-st="'+esc(k)+'" data-d="'+d+'" aria-label="Más">+</button></div>';}
@@ -207,13 +224,29 @@ function atras(){ /* botón atrás del móvil dentro de la entrevista */
 }
 
 /* ===== Charla ===== */
-function charla(txt){
-  if(!ch.length)ch.push({y:0,t:M.planActivo()?'Cuéntame. Puedo cambiar la sesión de hoy por tiempo, cansancio, molestias o material, mover tus días y decirte cuándo llegarás a tu marca.':'Cuéntame qué quieres conseguir y te preparo el camino.'});
-  if(txt)responde(txt);var h='<div class="sh"><h3 class="grow">Tu entrenador</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="ch3" id="ch3" aria-live="polite"></div><div class="ch-pie"><div class="chips" id="ch-s"></div><form class="row" id="ch-f"><input class="input grow" id="ch-t" maxlength="160" autocomplete="off" enterkeyhint="send" placeholder="Me molesta el codo y tengo 25 minutos" aria-label="Escribe a tu entrenador"><button class="btn primary" aria-label="Enviar">'+ICO.env+'</button></form></div>';
-  K.modal(h,{label:'Habla con tu entrenador'});chPinta();$('ch-f').onsubmit=function(e){e.preventDefault();var t=$('ch-t').value.trim();if(!t)return;$('ch-t').value='';responde(t);chPinta();};
+/* Lo primero que dice: qué toca hoy y por qué. Mientras no contestes, se pone al día solo */
+function saluda(){
+  if(ch.length>1||ch.length&&ch[0].y)return;var p=M.planActivo(),t='Cuéntame qué quieres conseguir y te preparo el camino.';
+  if(p){t='Cuéntame. Puedo cambiar la sesión de hoy por tiempo, cansancio, molestias o material, mover tus días y decirte cuándo llegarás a tu marca.';
+    try{var c=M.toca(p),s=c.hoy&&!c.hecha?M.deHoy():null,q=s&&(s.items.filter(function(x){return x.k&&x.k.rol==='p';})[0]||s.items[0]);
+      if(q)t='Hoy toca «'+s.titulo+'», unos '+s.min+' minutos. Lo principal: '+M.minus(M.nom(q))+', '+q.k.o+'.'+(q.k.pq?' '+q.k.pq:'')+'\nSi algo ha cambiado, dímelo: tiempo, cansancio, molestias o material.';
+      else if(c.hecha)t='Lo de hoy ya está hecho. Come, duerme y mañana hablamos.\nSi quieres mover un día o saber cuándo llegarás a tu marca, pregúntame.';}catch(e){}}
+  ch=[{y:0,t:t}];
 }
+function chHTML(){return '<div class="sh"><h3 class="grow">Tu entrenador</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="ch3" id="ch3" aria-live="polite"></div><div class="ch-pie"><div class="chips" id="ch-s"></div><form class="row" id="ch-f"><input class="input grow" id="ch-t" maxlength="160" autocomplete="off" enterkeyhint="send" placeholder="Me molesta el codo y tengo 25 minutos" aria-label="Escribe a tu entrenador"><button class="btn primary" aria-label="Enviar">'+ICO.env+'</button></form></div>';}
+function chListo(){chPinta();$('ch-f').onsubmit=function(e){e.preventDefault();var t=$('ch-t').value.trim();if(!t)return;$('ch-t').value='';responde(t);chPinta();};}
+/* En el ordenador la charla vive en el panel de la derecha; en el resto, en una ventana */
+function charlaEn(el){saluda();el.innerHTML=chHTML();chListo();}
+function charlaPone(){saluda();if($('ch3')&&chN!==chK())chPinta();}
+function charla(txt){
+  saluda();if(txt)responde(txt);
+  if(document.querySelector('#lado #ch3')&&!S().ui.session){chPinta();if(!txt)$('ch-t').focus();return;}
+  K.modal(chHTML(),{label:'Habla con tu entrenador',cl:'v-charla'});chListo();
+}
+var chN='';
+function chK(){return ch.length+'|'+(ch.length?ch[ch.length-1].t:'');}
 function chPinta(){
-  var c=$('ch3');if(!c)return;c.innerHTML=ch.slice(-24).map(function(m){return '<div class="bo3 '+(m.y?'yo':'')+'">'+(m.y?esc(m.t):m.t.split('\n').map(function(x){return '<p>'+esc(x)+'</p>';}).join(''))+(m.h||'')+'</div>';}).join('');c.scrollTop=c.scrollHeight;V.vivo(c);
+  var c=$('ch3');if(!c)return;chN=chK();c.innerHTML=ch.slice(-24).map(function(m){return '<div class="bo3 '+(m.y?'yo':'')+'">'+(m.y?esc(m.t):m.t.split('\n').map(function(x){return '<p>'+esc(x)+'</p>';}).join(''))+(m.h||'')+'</div>';}).join('');c.scrollTop=c.scrollHeight;V.vivo(c);
   var u=ch[ch.length-1],l=u.s||(M.planActivo()?['Tengo 20 minutos','Me molesta el hombro','Vengo a tope','¿Cómo voy?','¿Por qué hoy esto?']:['Quiero mi primer muscle-up','Quiero ganar músculo','Quiero hacer el pino']);$('ch-s').innerHTML=l.map(function(x){return '<button class="chip mini" data-e3="ch-di" data-v="'+esc(x)+'">'+esc(x)+'</button>';}).join('');
 }
 function di(t,o){ch.push(Object.assign({y:0,t:t},o||{}));}
@@ -352,6 +385,7 @@ function ajustesPlan(){
   h+='<div class="label">Material</div><div class="chips">'+K.EQUIP.map(function(q){return '<button class="chip" data-e3="pl-eq" data-v="'+esc(q)+'" aria-pressed="'+(M.material().indexOf(q)>=0)+'">'+q+'</button>';}).join('')+'</div>';
   h+='<div class="label">Molestias habituales</div>'+Object.keys(M.ZON).map(function(z){var v=dol[z]||0;return '<div class="row"><b class="grow small">'+M.Cap(M.ZON[z].replace(/^(el|la) /,''))+'</b><div class="seg3 sem3">'+[[0,'Bien'],[1,'Molesta'],[2,'Duele']].map(function(x){return '<button class="s'+x[0]+'" data-e3="pl-dolor" data-z="'+z+'" data-v="'+x[0]+'" aria-pressed="'+(v===x[0])+'">'+x[1]+'</button>';}).join('')+'</div></div>';}).join('');
   if(K.NATIVE)h+='<div class="label">Avísame los días de entreno</div><div class="row wrap"><label class="sel3">'+ICO.reloj+'<select data-e3s="aviso" aria-label="Hora del aviso">'+horas().map(function(x){return '<option value="'+x+'"'+((pf.aviso||'')===x?' selected':'')+'>'+(x||'Sin aviso')+'</option>';}).join('')+'</select></label></div>';
+  else if(raiz.KPWeb)h+='<div class="label">Avísame los días de entreno</div><button class="btn sm" data-wb="cal" style="align-self:flex-start">Añadir a mi calendario</button>';
   if(sc.length)h+='<div class="label">Segundo objetivo</div><div class="chips"><button class="chip" data-e3="pl-sec" data-v="" aria-pressed="'+!plan.sec+'">Ninguno</button>'+sc.map(function(x){return '<button class="chip" data-e3="pl-sec" data-v="'+x+'" aria-pressed="'+(!!plan.sec&&plan.sec.id===x)+'">'+esc(M.prog(x).n)+'</button>';}).join('')+'</div>';
   h+='<div class="label">Al entrenar</div><div class="seg3 ancho"><button data-e3="pl-vista" data-v="foco" aria-pressed="'+(S().state.aj.vista!=='lista')+'">Un ejercicio a la vez</button><button data-e3="pl-vista" data-v="lista" aria-pressed="'+(S().state.aj.vista==='lista')+'">Lista completa</button></div>';
   h+='<div class="row wrap"><button class="btn sm" data-e3="pl-peso">Peso: '+K.fmtN(M.peso())+' kg</button><button class="btn sm danger" data-e3="pl-deja">Dejar este plan</button></div></div>';
@@ -415,5 +449,5 @@ document.addEventListener('change',function(ev){var t=ev.target;if(!t.getAttribu
   if(t.getAttribute('data-e3s')==='aviso'){var pf=Object.assign({},M.perfil());if(t.value)pf.aviso=t.value;else delete pf.aviso;M.ent().perfil=pf;K.saveState();recordatorios();if(t.value){var n=K.nplug('Nativo');if(n)n.estadoAvisos().then(function(r){if(!r||!r.ok)K.nsafe(n.pideAvisos());}).catch(function(){});K.toast('Te aviso a las '+t.value);}}});
 document.addEventListener('focusin',function(ev){var t=ev.target;if(t.getAttribute&&t.getAttribute('data-stv')&&t.select)setTimeout(function(){try{t.select();}catch(e){}},0);});
 
-raiz.KPEntrenador={inicia:function(k){K=k;esc=k.esc;$=k.$;},hoy:hoy,invita:invita,invitaMini:invitaMini,entrevista:entrevista,atras:atras,charla:charla,responde:responde,resumen:resumen,graduacion:graduacion,alAbrir:alAbrir,ajustesPlan:ajustesPlan,recordatorios:recordatorios,accion:accion,activa:activa,suelta:suelta,escalera:escalera,discos:discos,bloques:bloques,reqFila:reqFila,revHTML:revHTML,decFila:decFila,listaSes:listaSes,tag:tag,fecha:fecha,col:col,pleno:pleno,prevision:prevision,sigTest:sigTest,_ch:function(){return ch;}};
+raiz.KPEntrenador={inicia:function(k){K=k;esc=k.esc;$=k.$;},hoy:hoy,invita:invita,invitaMini:invitaMini,entrevista:entrevista,atras:atras,charla:charla,responde:responde,resumen:resumen,graduacion:graduacion,alAbrir:alAbrir,ajustesPlan:ajustesPlan,charlaEn:charlaEn,charlaPone:charlaPone,recordatorios:recordatorios,accion:accion,activa:activa,suelta:suelta,escalera:escalera,discos:discos,bloques:bloques,reqFila:reqFila,revHTML:revHTML,decFila:decFila,listaSes:listaSes,tag:tag,fecha:fecha,col:col,pleno:pleno,prevision:prevision,sigTest:sigTest,_ch:function(){return ch;},_i:function(){return I;}};
 })(window);

@@ -3,7 +3,7 @@
    competición de lastre y combinaciones. Las series se guardan en S.open como siempre, así que todo lo demás sigue igual. */
 (function(raiz){
 'use strict';
-var K=null,M=raiz.KPMotor,E=M.E,X=M.X,V=raiz.KPVistas,P3=raiz.KPEntrenador,esc,$,ui={kg:false,luz:null,c:null};
+var K=null,M=raiz.KPMotor,E=M.E,X=M.X,V=raiz.KPVistas,P3=raiz.KPEntrenador,PT=raiz.KPPantalla,esc,$,ui={kg:false,luz:null,c:null};
 function S(){return K.S;}
 function o_(){return S().open;}
 function ix(){return S().ui.activeIx;}
@@ -19,14 +19,24 @@ var IC={cam:'<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 
 
 /* ===== Pantalla ===== */
 function pinta(){
-  var o=o_(),ov=$('overlay');if(!o||!S().ui.session)return;if(ix()>=o.items.length)S().ui.activeIx=0;
+  var o=o_(),ov=$('overlay'),esp=S().ui.espejo;if(!o||!(S().ui.session||esp))return;if(ix()>=o.items.length)S().ui.activeIx=0;
   var f=fase(),h='<div class="fo-bar"><button data-ss="back" aria-label="Salir sin terminar">✕</button><div class="fo-av" role="img" aria-label="'+o.sets.length+' series hechas">'+o.items.map(function(it,i){var n=K.setsDone(i).length+((o.fallos||{})[i]||0),p=it.fin?1:Math.min(1,n/Math.max(1,it.sets));return '<i class="'+(i===ix()&&f!=='cal'&&f!=='fin'?'ya':'')+'" style="--p:'+p.toFixed(2)+'"></i>';}).join('')+'</div><span class="num muted" id="elapsed">0:00</span><button data-fo="menu" aria-label="Lista y opciones">'+IC.men+'</button></div>';
   h+='<div class="fo-c" id="ss-body">'+(f==='cal'?calor():f==='desc'?descanso():f==='fin'?final():ejercicio())+'</div>';
-  ov.hidden=false;ov.className='overlay foco f-'+f;ov.innerHTML=h;V.vivo(ov);K.avisoNativo();K.tick();
+  var par=PT.es('ap')&&PT.es('lat');ov.hidden=false;ov.className='overlay foco f-'+f+(par?' par':'');ov.innerHTML=h;if(par)paneles(f);if(esp)return;V.vivo(ov);K.avisoNativo();K.tick();
 }
+/* Encuadre de la figura: en apaisado tiene media pantalla para ella */
+function asp(a){return PT.es('ap')&&PT.es('lat')?(PT.es('tum')?1.35:1.02):a;}
+/* Con la pantalla apaisada: a la izquierda lo que se mira (figura o reloj), a la derecha lo que se toca. En el ordenador, además, la lista entera */
+function paneles(f){
+  var c=$('ss-body'),d=document.createElement('div'),z=document.createElement('div'),tum=PT.es('tum'),mira=[].slice.call(c.querySelectorAll('.fo-fig,.fo-aro:not(.m)')).concat([].slice.call(c.children).filter(function(x){return /^svg$/i.test(x.tagName);}));
+  d.className='fo-de';z.className='fo-iz';while(c.firstChild)d.appendChild(c.firstChild);
+  if(mira.length){mira.slice(0,1).forEach(function(x){z.appendChild(x);});if(f==='ej'||f==='cal')[tum?'.fo-n':'.fo-dos',tum?'':'.fo-pq'].forEach(function(q){var x=q&&d.querySelector(q);if(x)z.appendChild(x);});c.appendChild(z);}else if(tum){[].slice.call(d.children).forEach(function(x){if(!x.classList.contains('fo-pie'))z.appendChild(x);});z.classList.add('tx');c.appendChild(z);}else c.classList.add('uno');
+  c.appendChild(d);if(PT.es('exp')&&o_().items.length>1){var l=document.createElement('aside');l.className='fo-li';l.setAttribute('aria-label','La sesión');l.innerHTML='<h3>'+esc(o_().name)+'</h3>'+lista_();c.insertBefore(l,c.firstChild);}
+}
+function lista_(){var o=o_();return '<div class="stack" style="gap:6px">'+o.items.map(function(it,i){var n=K.setsDone(i).length+((o.fallos||{})[i]||0),c=K.completo(i);return '<button class="exrow sin'+(i===ix()?' ya3':'')+'" data-fo="ir" data-v="'+i+'">'+V.th(it.slug)+'<span class="grow"><span class="t">'+esc(M.nom(it))+'</span><br><span class="small muted num">'+esc(it.cam?(n===1?'1 serie hecha':n+' series hechas')+', cambiado':it.k&&it.k.o||K.itemTarget(it))+'</span></span><span class="small num">'+(c?'✓':n+'/'+it.sets)+'</span></button>';}).join('')+'</div>';}
 function dato(l,v,cl){return '<span class="'+(cl||'')+'"><small>'+l+'</small><b class="num">'+v+'</b></span>';}
 function cabeza(it,sub){
-  var k=it.k||{};return '<button class="fo-fig" data-ex="'+esc(it.slug)+'" aria-label="Ver la ficha">'+(V.figura(it.slug,1.75)||V.th(it.slug,'g'))+'</button><div class="fo-n"><h2>'+esc(K.spoken(it.slug))+'</h2><p class="num">'+sub+(k.tag?' '+P3.tag(k.tag):'')+'</p></div>';
+  var k=it.k||{};return '<button class="fo-fig" data-ex="'+esc(it.slug)+'" aria-label="Ver la ficha">'+(V.figura(it.slug,asp(1.75))||V.th(it.slug,'g'))+'</button><div class="fo-n"><h2>'+esc(K.spoken(it.slug))+'</h2><p class="num">'+sub+(k.tag?' '+P3.tag(k.tag):'')+'</p></div>';
 }
 function porque(it){
   var k=it.k,h=it.b&&it.b!=='max'?null:K.lastSetsFor(it.slug),u=k&&k.u&&k.u.d?k.u.d:h?M.resumen(h.sets.slice(0,8).map(function(s){return s.seconds||s.reps||0;}),sec(it.slug)?' s':''):'';
@@ -38,14 +48,14 @@ function ejercicio(){
   if(b==='emom')return emom(it,i);if(b==='int')return intento(it,i);if(b==='rec')return habilidad(it,i);if(b==='rut')return carrera(it,i);if(b==='meet')return competi(it,i);
   var done=K.setsDone(i),n=done.length,se=sec(it.slug),d=K.draftFor(i),tg=it.target[Math.min(n,it.target.length-1)],hd=S().ui.hold,max=b==='max',cam=V.camDe(it.slug),kg=it.pload>0||(it.k&&it.k.q==='kg'&&!it.k.sin)||ui.kg||d.load,h='';
   if(max&&!d.feel)d.feel='x';
-  if(se&&hd&&hd.ix===i)return '<div class="fo-hold hold"><div class="label" id="hold-lbl">Preparado</div><div class="hold-t num" id="hold-t">3</div><div class="hold-goal num">Objetivo '+tg+' s</div><div class="pbar"><i id="hold-bar" style="width:0"></i></div></div>'+V.figura(it.slug,1.9)+'<div class="fo-pie"><button class="btn primary big" data-ss="hold-stop">Parar</button><button class="btn sm ghost" data-ss="hold-cancel">No vale, repetir</button></div>';
+  if(se&&hd&&hd.ix===i)return '<div class="fo-hold hold"><div class="label" id="hold-lbl">Preparado</div><div class="hold-t num" id="hold-t">3</div><div class="hold-goal num">Objetivo '+tg+' s</div><div class="pbar"><i id="hold-bar" style="width:0"></i></div></div>'+V.figura(it.slug,asp(1.9))+'<div class="fo-pie"><button class="btn primary big" data-ss="hold-stop">Parar</button><button class="btn sm ghost" data-ss="hold-cancel">No vale, repetir</button></div>';
   h+=cabeza(it,n>=it.sets?'Serie extra':'Serie '+(n+1)+' de '+it.sets+(it.ss?' · en pareja':''));
   if(se&&!S().ui.manualHold)h+='<div class="fo-num solo"><b class="num">'+tg+'</b><span>'+(max?'segundos a batir':'segundos')+'</span></div>';
   else h+='<div class="fo-num"><button data-ss="step" data-f="'+(se?'seconds':'reps')+'" data-d="-1" aria-label="Una menos">−</button><div><input id="in-main" class="num" inputmode="numeric" data-df="'+(se?'seconds':'reps')+'" value="'+(se?d.seconds:d.reps)+'" aria-label="'+(se?'Segundos':'Repeticiones')+'"><span>'+(se?'segundos':max?'al máximo':d.reps===1?'repetición':'repeticiones')+'</span></div><button data-ss="step" data-f="'+(se?'seconds':'reps')+'" data-d="1" aria-label="Una más">+</button></div>';
   if(kg)h+='<div class="fo-kg"><button data-ss="step" data-f="load" data-d="-1.25" aria-label="Menos peso">−</button><label><input id="in-load" class="num" inputmode="decimal" data-df="load" value="'+K.fmtN(d.load)+'" aria-label="Kilos, en negativo si es goma"><span>kg</span></label><button data-ss="step" data-f="load" data-d="1.25" aria-label="Más peso">+</button></div>'+(it.pload>0?'<div class="fo-dis" id="fo-dis">'+P3.discos(d.load,it.slug===X.SQB)+'</div>':'<p class="small muted" style="text-align:center">Con goma, en negativo.</p>');
   if(it.sets>1)h+='<div class="pts3 gr" role="img" aria-label="'+n+' de '+it.sets+' series">'+(function(){var x='';for(var j=0;j<Math.max(it.sets,n);j++){var s=done[j],q=s&&(s.seconds||s.reps||0);x+='<i class="'+(s?q>=it.target[Math.min(j,it.target.length-1)]?'ok':'ko':j===n?'ya':'')+'">'+(s?q:'')+'</i>';}return x;})()+'</div>';
-  h+=porque(it);
-  h+='<div class="fo-pie">'+(se&&!S().ui.manualHold?'<button class="btn primary big" data-ss="hold-start">Empezar</button>':'<button class="btn primary big" data-ss="log">Hecho</button>')+'<div class="fo-he">'+(cam?'<button data-ss="camara">'+IC.cam+'Cámara</button>':'')+(kg?'':'<button data-fo="kg">'+IC.cruz()+'Kilos</button>')+(se?'<button data-ss="'+(S().ui.manualHold?'timer-hold':'manual-hold')+'">'+IC.inf+(S().ui.manualHold?'Reloj':'A mano')+'</button>':'')+(it.k&&it.k.test?'':'<button data-ss="swap">'+IC.cam2+'Cambiar</button>')+(o.sets.length?'<button data-fo="deshaz">'+IC.atr+'Deshacer</button>':'')+'</div></div>';
+  h+=porque(it)+K.botonVolver();
+  h+='<div class="fo-pie">'+(se&&!S().ui.manualHold?'<button class="btn primary big" data-ss="hold-start">Empezar</button>':'<button class="btn primary big" data-ss="log">Hecho</button>')+'<div class="fo-he">'+(cam?'<button data-ss="camara">'+IC.cam+'Cámara</button>':'')+(kg?'':'<button data-fo="kg">'+IC.cruz()+'Kilos</button>')+(se?'<button data-ss="'+(S().ui.manualHold?'timer-hold':'manual-hold')+'">'+IC.inf+(S().ui.manualHold?'Reloj':'A mano')+'</button>':'')+(it.k&&it.k.test?'':'<button data-ss="swap">'+IC.cam2+'Cambiar</button>')+(o.sets.length||K.cambioPend()?'<button data-fo="deshaz">'+IC.atr+'Deshacer</button>':'')+'</div></div>';
   return h;
 }
 IC.cruz=function(){return '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';};
@@ -82,7 +92,7 @@ function pasa(i,rs){var o=o_();o.ult=i;o.bl=null;if(S().ui.foco1&&K.completo(i))
 function emom(it,i){
   var o=o_(),b=o.bl&&o.bl.ix===i?o.bl:null,h=cabeza(it,it.sets+' minutos · '+M.porMin(it)+' cada minuto');
   if(!b)return h+'<div class="fo-num solo"><b class="num">'+M.porMin(it)+'</b><span>al empezar cada minuto</span></div>'+porque(it)+'<div class="fo-pie"><button class="btn primary big" data-fo="em-go">Empezar</button><div class="fo-he"><button data-ss="swap">'+IC.cam2+'Cambiar</button>'+(o.sets.length?'<button data-fo="deshaz">'+IC.atr+'Deshacer</button>':'')+'</div></div>';
-  return '<div class="fo-em"><div class="label" id="em-l">Preparado</div><div class="fo-gr num" id="em-t">5</div><div class="pbar"><i id="em-b" style="width:0"></i></div></div><button class="fo-fig ch" data-ex="'+esc(it.slug)+'">'+V.figura(it.slug,2.2)+'</button><div class="fo-num"><button data-fo="em-r" data-v="-1" aria-label="Me ha faltado una">−</button><div><b class="num" id="em-r">'+it.target[0]+'</b><span>'+esc(K.spoken(it.slug))+'</span></div><button data-fo="em-r" data-v="1" aria-label="Una de más">+</button></div><p class="small muted" style="text-align:center">Hazlas del tirón y descansa lo que quede. Si te falta alguna, réstala.</p><div class="pts3 gr" id="em-p">'+emPuntos(it,b)+'</div><div class="fo-pie">'+btn('Parar aquí','em-fin','ghost')+'</div>';
+  return '<div class="fo-em"><div class="label" id="em-l">Preparado</div><div class="fo-gr num" id="em-t">5</div><div class="pbar"><i id="em-b" style="width:0"></i></div></div><button class="fo-fig ch" data-ex="'+esc(it.slug)+'">'+V.figura(it.slug,asp(2.2))+'</button><div class="fo-num"><button data-fo="em-r" data-v="-1" aria-label="Me ha faltado una">−</button><div><b class="num" id="em-r">'+it.target[0]+'</b><span>'+esc(K.spoken(it.slug))+'</span></div><button data-fo="em-r" data-v="1" aria-label="Una de más">+</button></div><p class="small muted" style="text-align:center">Hazlas del tirón y descansa lo que quede. Si te falta alguna, réstala.</p><div class="pts3 gr" id="em-p">'+emPuntos(it,b)+'</div><div class="fo-pie">'+btn('Parar aquí','em-fin','ghost')+'</div>';
 }
 function emPuntos(it,b){var h='',m=emMin(b);for(var j=0;j<it.sets;j++){var r=b.r[j]!=null?b.r[j]:it.target[j];h+='<i class="'+(j<m?(r>=it.target[j]?'ok':'ko'):j===m?'ya':'')+'"></i>';}return h;}
 function emMin(b){return Math.floor((Date.now()-b.t0)/6e4);}
@@ -100,7 +110,7 @@ function emTic(it,i,b){
 /* ===== Intentos de equilibrio ===== */
 function intento(it,i){
   var o=o_(),b=o.bl&&o.bl.ix===i?o.bl:null,g=it.k.g||it.target[0],l=(o.hx||{})[i]||[],cam=V.camDe(it.slug);
-  if(b)return '<div class="fo-hold hold '+(b.ok?'ok':'')+'"><div class="label" id="in-l">Sube</div><div class="hold-t num" id="in-t">3</div><div class="hold-goal num">Vale con '+g+' s</div><div class="pbar"><i id="in-b" style="width:0"></i></div></div>'+V.figura(it.slug,1.6)+'<div class="fo-pie"><button class="btn primary big alto" data-fo="in-fin">Abajo</button></div>';
+  if(b)return '<div class="fo-hold hold '+(b.ok?'ok':'')+'"><div class="label" id="in-l">Sube</div><div class="hold-t num" id="in-t">3</div><div class="hold-goal num">Vale con '+g+' s</div><div class="pbar"><i id="in-b" style="width:0"></i></div></div>'+V.figura(it.slug,asp(1.6))+'<div class="fo-pie"><button class="btn primary big alto" data-fo="in-fin">Abajo</button></div>';
   return cabeza(it,'Intento '+(l.length+1)+' de '+it.sets)+'<div class="fo-num solo"><b class="num">'+g+'</b><span>segundos para que cuente</span></div>'+puntos(it,i)+porque(it)+'<div class="fo-pie"><button class="btn primary big" data-fo="in-go">Subo</button><div class="fo-he">'+(cam?'<button data-fo="in-cam">'+IC.cam+'Que cuente la cámara</button>':'')+(l.length?'<button data-fo="deshaz">'+IC.atr+'Deshacer</button><button data-fo="blq-fin">'+IC.x+'Dejarlo aquí</button>':'<button data-ss="swap">'+IC.cam2+'Cambiar</button>')+'</div></div>';
 }
 function inTic(it,b){
@@ -133,7 +143,7 @@ function carrera(it,i){
   var o=o_(),r=M.rutina(it.rut),b=o.bl&&o.bl.ix===i?o.bl:null,rec=M.ent()['rec:'+it.rut],tot=M.suma(r.e.map(function(x){return x[1];}));
   if(!b)return '<div class="fo-rut"><div class="label">Contrarreloj</div><h2>'+esc(r.n)+'</h2><p class="small">'+esc(r.x)+'</p><div class="fo-dos">'+dato('Repeticiones',tot)+dato(rec?'Tu marca':'Marca',rec?K.clock(rec.t):'—','hoy')+'</div><ol class="est3">'+r.e.map(function(x){return '<li>'+V.th(x[0])+'<b class="num">'+x[1]+'</b><span>'+esc(K.spoken(x[0]))+(x[2]?' con '+x[2]+' kg':'')+'</span></li>';}).join('')+'</ol></div><div class="fo-pie"><button class="btn primary big" data-fo="ra-go">'+(rec?'Correr contra mi marca':'Empezar')+'</button><div class="fo-he"><button data-fo="ra-otra">'+IC.cam2+'Otra rutina</button><button data-fo="blq-fin">'+IC.x+'Hoy no</button></div></div>';
   var x=r.e[b.i],z=r.e[b.i+1];
-  return '<div class="fo-ra"><div class="fo-gr num" id="ra-t">0:00</div>'+(rec?'<div class="pis3"><div><small>Tú</small><i id="ra-y" style="width:0"></i></div><div class="f"><small>'+K.clock(rec.t)+'</small><i id="ra-f" style="width:0"></i></div></div>':'<div class="pis3"><div><small>Tú</small><i id="ra-y" style="width:0"></i></div></div>')+'<div class="label num">Estación '+(b.i+1)+' de '+r.e.length+'<span id="ra-d"></span></div><button class="fo-fig ch" data-ex="'+esc(x[0])+'">'+V.figura(x[0],2.2)+'</button><div class="fo-num solo"><b class="num">'+x[1]+'</b><span>'+esc(K.spoken(x[0]))+(x[2]?' con '+x[2]+' kg':'')+'</span></div><p class="small muted num" style="text-align:center">'+(z?'Después, '+z[1]+' × '+esc(K.spoken(z[0])):'Última estación')+'</p></div><div class="fo-pie"><button class="btn primary big alto" data-fo="ra-sig">Hecho</button><div class="fo-he">'+(b.i?'<button data-fo="ra-atr">'+IC.atr+'Estación anterior</button>':'')+'<button data-fo="ra-par">'+IC.x+'Abandonar</button></div></div>';
+  return '<div class="fo-ra"><div class="fo-gr num" id="ra-t">0:00</div>'+(rec?'<div class="pis3"><div><small>Tú</small><i id="ra-y" style="width:0"></i></div><div class="f"><small>'+K.clock(rec.t)+'</small><i id="ra-f" style="width:0"></i></div></div>':'<div class="pis3"><div><small>Tú</small><i id="ra-y" style="width:0"></i></div></div>')+'<div class="label num">Estación '+(b.i+1)+' de '+r.e.length+'<span id="ra-d"></span></div><button class="fo-fig ch" data-ex="'+esc(x[0])+'">'+V.figura(x[0],asp(2.2))+'</button><div class="fo-num solo"><b class="num">'+x[1]+'</b><span>'+esc(K.spoken(x[0]))+(x[2]?' con '+x[2]+' kg':'')+'</span></div><p class="small muted num" style="text-align:center">'+(z?'Después, '+z[1]+' × '+esc(K.spoken(z[0])):'Última estación')+'</p></div><div class="fo-pie"><button class="btn primary big alto" data-fo="ra-sig">Hecho</button><div class="fo-he">'+(b.i?'<button data-fo="ra-atr">'+IC.atr+'Estación anterior</button>':'')+'<button data-fo="ra-par">'+IC.x+'Abandonar</button></div></div>';
 }
 function raTic(it,b){
   var t=$('ra-t');if(!t)return;var ah=Date.now();if(ah<b.t0){var c=Math.ceil((b.t0-ah)/1000);if(c!==ui.c){ui.c=c;K.tone(660,.09);}t.textContent=c;return;}
@@ -160,7 +170,7 @@ function competi(it,i){
 function calor(){
   var o=o_(),l=o.cal,j=o.calI||0,x=l[j],n=l[j+1];
   if(o.calT==null)return '<div class="fo-pu"><div class="label">Antes de empezar</div><h2>Calentamiento</h2><p class="muted num">'+Math.round(l.reduce(function(a,y){return a+y[1]+4;},0)/60)+' minutos. Lo llevo yo: sigue la figura.</p><ol class="est3">'+l.map(function(y){return '<li>'+V.th(y[0])+'<b class="num">'+y[1]+' s</b><span>'+esc(K.spoken(y[0]))+'</span></li>';}).join('')+'</ol></div><div class="fo-pie"><button class="btn primary big" data-fo="ca-go">Empezar</button><button class="btn ghost" data-fo="ca-no">Ya vengo caliente</button></div>';
-  return '<div class="fo-aro m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="aro-b" stroke-width="5"/><circle cx="60" cy="60" r="52" class="aro-v" id="ca-a" stroke-width="5" stroke-dasharray="326.7" transform="rotate(-90 60 60)"/></svg><div><span class="label">'+(j+1)+' de '+l.length+'</span><b class="num" id="ca-t">'+x[1]+'</b></div></div><button class="fo-fig" data-ex="'+esc(x[0])+'">'+V.figura(x[0],1.7)+'</button><div class="fo-n"><h2>'+esc(K.spoken(x[0]))+'</h2><p class="small muted">'+(n?'Después, '+esc(M.minus(K.spoken(n[0]))):'Y a entrenar')+'</p></div><div class="fo-pie"><button class="btn primary big" data-fo="ca-sig">Siguiente</button><button class="btn ghost" data-fo="ca-no">Saltar el calentamiento</button></div>';
+  return '<div class="fo-aro m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="aro-b" stroke-width="5"/><circle cx="60" cy="60" r="52" class="aro-v" id="ca-a" stroke-width="5" stroke-dasharray="326.7" transform="rotate(-90 60 60)"/></svg><div><span class="label">'+(j+1)+' de '+l.length+'</span><b class="num" id="ca-t">'+x[1]+'</b></div></div><button class="fo-fig" data-ex="'+esc(x[0])+'">'+V.figura(x[0],asp(1.7))+'</button><div class="fo-n"><h2>'+esc(K.spoken(x[0]))+'</h2><p class="small muted">'+(n?'Después, '+esc(M.minus(K.spoken(n[0]))):'Y a entrenar')+'</p></div><div class="fo-pie"><button class="btn primary big" data-fo="ca-sig">Siguiente</button><button class="btn ghost" data-fo="ca-no">Saltar el calentamiento</button></div>';
 }
 function caPon(j){var o=o_();if(j>=o.cal.length){caFin();return;}o.calI=j;o.calT=Date.now()+(j?3000:1500);K.saveOpen();K.say(K.spoken(o.cal[j][0])+', '+o.cal[j][1]+' segundos.');pinta();}
 function caFin(){var o=o_();o.calOk=1;delete o.calT;K.saveOpen();pinta();K.say('A entrenar. '+dice(ix()));}
@@ -182,7 +192,7 @@ function final(){
 
 /* ===== Menú ===== */
 function menu(){
-  var o=o_();K.modal('<div class="sh"><h3 class="grow">'+esc(o.name)+'</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><div class="stack" style="gap:6px">'+o.items.map(function(it,i){var n=K.setsDone(i).length+((o.fallos||{})[i]||0),c=K.completo(i);return '<button class="exrow sin'+(i===ix()?' ya3':'')+'" data-fo="ir" data-v="'+i+'">'+V.th(it.slug)+'<span class="grow"><span class="t">'+esc(M.nom(it))+'</span><br><span class="small muted num">'+esc(it.k&&it.k.o||K.itemTarget(it))+'</span></span><span class="small num">'+(c?'✓':n+'/'+it.sets)+'</span></button>';}).join('')+'</div><div class="row wrap"><button class="btn sm" data-ss="add" data-close-m="1">Añadir ejercicio</button>'+btn('Ver como lista','lista','sm')+'</div><button class="btn primary" data-fo="acaba">Terminar aquí</button><button class="btn ghost" data-ss="discard" style="color:var(--danger)">Descartar entreno</button></div>',{label:'Entreno'});
+  var o=o_();K.modal('<div class="sh"><h3 class="grow">'+esc(o.name)+'</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb">'+lista_()+'<div class="row wrap"><button class="btn sm" data-ss="add" data-close-m="1">Añadir ejercicio</button>'+btn('Ver como lista','lista','sm')+'</div><button class="btn primary" data-fo="acaba">Terminar aquí</button><button class="btn ghost" data-ss="discard" style="color:var(--danger)">Descartar entreno</button></div>',{label:'Entreno'});
 }
 
 /* ===== Reloj: lo llama app.js diez veces por segundo ===== */
@@ -246,11 +256,12 @@ function elementos(){
   var g=[['din','Dinámicos'],['fue','Fuerza'],['est','Estáticos']];K.modal('<div class="sh"><h3 class="grow">Añadir a la combinación</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb">'+g.map(function(t){return '<div class="label">'+t[1]+'</div><div class="en-su">'+E.ELEM.map(function(e,j){return e[1]!==t[0]?'':'<button data-fo="cb-pon" data-v="'+j+'">'+V.th(e[2])+'<b>'+esc(e[0])+'</b></button>';}).join('')+'</div>';}).join('')+'</div>',{label:'Elementos'});
 }
 function deshaz(){
+  if(K.deshazCambio())return;
   var o=o_(),u=o.sets[o.sets.length-1],q=o.ult!=null?o.ult:u?u.ix:null;o.restEndAt=0;S().ui.draft=null;S().ui.acaba=false;if(q==null){pinta();return;}var it=o.items[q],hx=o.hx&&o.hx[q];delete it.fin;
   if((it.b==='int'||it.b==='rec'||it.b==='meet')&&hx&&hx.length){var v=hx.pop();if(!v)o.fallos[q]=Math.max(0,(o.fallos[q]||1)-1);else if(u&&u.ix===q)o.sets.pop();}
   else if(it.b==='emom'||it.b==='rut')o.sets=o.sets.filter(function(s){return s.ix!==q;});
   else if(u){o.sets.pop();q=u.ix;}
-  o.ult=o.sets.length?o.sets[o.sets.length-1].ix:null;o.bl=null;S().ui.activeIx=q;K.saveOpen();pinta();
+  o.ult=o.sets.length?o.sets[o.sets.length-1].ix:null;o.bl=null;S().ui.activeIx=q;K.saveOpen();pinta();K.toast('Quitada la última serie de '+K.spoken(it.slug));
 }
 /* La cámara apunta cada intento de pino sola: bajas, descansas y vuelves a subir sin tocar el móvil */
 function camara(i){

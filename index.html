@@ -2,30 +2,114 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0C0C">
-<title>Kinetic Pro</title>
+<title>Kinetic Pro · Tu entrenador de calistenia</title>
+<!--web-->
+<meta name="description" content="Di qué quieres sacar y cuántas dominadas haces hoy. Kinetic Pro calcula cada serie, repetición y kilo hasta conseguirlo. Gratis, en el móvil, la tablet y el ordenador.">
+<link rel="canonical" href="https://guillermoaf1997.github.io/kinetic-pro/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Kinetic Pro">
+<meta property="og:title" content="¿Qué quieres sacar?">
+<meta property="og:description" content="Dominadas, muscle-up, front lever, pino. Tu entrenador de calistenia calcula el camino con tus números. Gratis.">
+<meta property="og:url" content="https://guillermoaf1997.github.io/kinetic-pro/">
+<meta property="og:image" content="https://guillermoaf1997.github.io/kinetic-pro/img/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--/web-->
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Kinetic Pro">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/v3.css">
-
+<link rel="stylesheet" href="css/pantallas.css">
+<!--web-->
+<link rel="stylesheet" href="css/portada.css">
+<script>
+/* La portada solo la ve quien llega por primera vez. Si ya hay datos aquí, o la app está instalada, ni parpadea */
+(function(){var y=0;try{y=['state','localOnly','sesion','owner'].some(function(k){return localStorage.getItem('cal1.'+k);});}catch(e){}
+if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)y=1;if(y)document.documentElement.classList.add('ya');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.KPInst=e;if(window.KPWeb)KPWeb.sePuede();});})();
+</script>
+<!--/web-->
+<script>
+/* Antes de pintar nada: qué pantalla es. Las clases las usan css/pantallas.css y js/pantalla.js; mientras escribes no cambian (en Android el teclado encoge la ventana) */
+(function(){
+  var h=document.documentElement,T=window.KPTam={al:null,on:{}},q={lat:'(min-width:720px),(orientation:landscape) and (min-width:560px) and (max-height:520px)',dos:'(min-width:900px)',pan:'(min-width:1100px)',exp:'(min-width:1240px)',cha:'(min-width:1400px)',gran:'(min-width:1700px)',tum:'(orientation:landscape) and (max-height:520px)',ap:'(orientation:landscape)'},m={},ks=Object.keys(q);
+  function mira(){var a=document.activeElement,c=false;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(checkbox|radio|range|file)$/.test(a.type)){T.pend=1;return;}T.pend=0;
+    ks.forEach(function(k){var v=m[k].matches;if(v!==T.on[k]){T.on[k]=v;h.classList.toggle(k,v);c=true;}});if(c&&T.al)T.al();}
+  ks.forEach(function(k){m[k]=window.matchMedia(q[k]);m[k].addListener(mira);});mira();
+  document.addEventListener('focusout',function(){if(T.pend)setTimeout(mira,60);});
+})();
+</script>
 </head>
 <body>
+<!--web-->
+<div id="portada">
+  <header class="po-top"><span class="po-logo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#EB4332" stroke-width="2.4" stroke-linecap="square"><path d="M2 5h20M6 5v5M18 5v5"/><circle cx="6" cy="14" r="3.2"/><circle cx="18" cy="14" r="3.2"/></svg><b>Kinetic<span>·</span>Pro</b></span><button class="btn ghost" data-po="entra">Ya tengo cuenta</button><button class="btn primary po-em" data-po="empieza">Empezar</button></header>
+  <main>
+  <section class="po-hero" id="po-hero">
+    <div class="po-fig" id="po-fig" aria-hidden="true"></div>
+    <div class="po-txt">
+      <h1>¿Qué quieres sacar?</h1>
+      <div class="po-sue" id="po-sue" role="group" aria-label="Elige una meta"></div>
+      <div class="po-hoy"><span id="po-hoy-t">Hoy hago</span><div class="po-dom" id="po-dom" role="group" aria-labelledby="po-hoy-t"></div><span>dominadas</span></div>
+      <div class="po-ruta" id="po-ruta" aria-live="polite"><p>Tu entrenador de calistenia calcula el camino con tus números: cada serie, repetición y kilo.</p></div>
+      <div class="po-cta"><strong class="po-fec num" id="po-fec" aria-live="polite"></strong><button class="btn primary big" data-po="empieza">Empezar gratis</button><p>Dos minutos y tienes tu plan. Sin cuenta.</p></div>
+    </div>
+  </section>
+  <section class="po-sec po-num">
+    <div class="po-cab"><h2>Los números los pone él</h2><p>Después de cada entreno decide si subes, repites o bajas, y te dice por qué. Esto es un programa de verdad: de 8 a 15 dominadas en doce semanas.</p></div>
+    <div class="po-esc" id="po-esc"></div>
+    <ul class="po-dice">
+      <li><span class="num">Semana 6, lunes</span>Hace una semana cerraste 7 × 5. Hoy, una serie más.</li>
+      <li><span class="num">Semana 6, miércoles</span>Vienes de fútbol (ayer): una serie menos de pistol squat.</li>
+      <li><span class="num">Semana 7, lunes</span>Hoy no salió (41 de 45). Se repite tal cual: un mal día no decide nada.</li>
+      <li><span class="num">Semana 8, lunes</span>Semana de descarga: menos series, misma calidad. Aquí es donde asimilas lo anterior.</li>
+    </ul>
+  </section>
+  <section class="po-sec po-mapa">
+    <div class="po-cab"><h2>50 programas y el camino hasta cada uno</h2><p>Salud y músculo, resistencia, streetlifting, estáticos, equilibrios y freestyle. Con lastre o sin él. Tocas lo que sueñas y te traza la ruta con fechas.</p></div>
+    <picture><source media="(max-width:719px)" srcset="img/mapa-m.webp" width="780" height="940"><img src="img/mapa.webp" width="1600" height="900" alt="Mapa con los 50 programas repartidos por modalidades y las rutas que los unen" loading="lazy" decoding="async"></picture>
+  </section>
+  <section class="po-sec po-pant">
+    <div class="po-cab"><h2>El móvil manda. La pantalla grande enseña</h2><p>Entrenas con el móvil en la mano y la tele, el ordenador o la tablet muestran la figura, la serie y el descanso en grande, a la vez. Con la misma cuenta y sin cables.</p></div>
+    <div class="po-par"><img class="po-pc" src="img/ordenador.webp" width="1600" height="1000" alt="El entreno en el ordenador: la lista de ejercicios, la figura haciendo dominadas y las repeticiones en grande" loading="lazy" decoding="async"><img class="po-mv" src="img/movil.webp" width="640" height="1385" alt="El mismo entreno en el móvil, con el botón de marcar la serie" loading="lazy" decoding="async"></div>
+  </section>
+  <section class="po-sec po-inst" id="po-inst"></section>
+  <section class="po-sec po-dudas">
+    <div class="po-cab"><h2>Antes de empezar</h2></div>
+    <div class="po-lista">
+      <details><summary>¿Cuánto cuesta?</summary><p>Es gratis entera, sin anuncios y sin pedirte una tarjeta.</p></details>
+      <details><summary>¿Y si no tengo barra?</summary><p>Hay programas solo con el suelo. En la entrevista dices con qué cuentas, y el día que estés de viaje se lo cuentas y cambia la sesión.</p></details>
+      <details><summary>¿Hace falta cuenta?</summary><p>No. Sin cuenta, todo se queda en tu dispositivo. Con cuenta lo tienes a la vez en el móvil, la tablet y el ordenador, y no lo pierdes si cambias de aparato.</p></details>
+      <details><summary>¿Funciona sin internet?</summary><p>Sí. La primera vez se descarga; después abre y entrena sin cobertura, también en el parque.</p></details>
+      <details><summary>¿Qué hace la cámara?</summary><p>Cuenta tus repeticiones, mide el recorrido y te corrige. El vídeo se analiza dentro de tu dispositivo: ni se graba ni se envía.</p></details>
+      <details><summary>¿En qué se basan los programas?</summary><p>Cada uno enseña los estudios de los que sale, con su enlace. No sustituye a un médico ni a un fisio: si algo duele de verdad, primero ellos.</p></details>
+    </div>
+  </section>
+  <section class="po-sec po-fin"><h2>La barra no se mueve sola</h2><button class="btn primary big" data-po="empieza">Empezar gratis</button></section>
+  </main>
+</div>
+<!--/web-->
 <div id="app">
   <header class="brand" aria-label="Kinetic Pro"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#EB4332" stroke-width="2.4" stroke-linecap="square"><path d="M2 5h20M6 5v5M18 5v5"/><circle cx="6" cy="14" r="3.2"/><circle cx="18" cy="14" r="3.2"/></svg><b>Kinetic<span>·</span>Pro</b><small>Calistenia</small></header>
   <main id="main" aria-live="polite"></main>
+  <aside id="lado" aria-label="Panel lateral" hidden></aside>
   <nav class="tabbar" aria-label="Secciones">
+    <a class="nb-logo" href="#hoy" aria-label="Kinetic Pro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#EB4332" stroke-width="2.4" stroke-linecap="square"><path d="M2 5h20M6 5v5M18 5v5"/><circle cx="6" cy="14" r="3.2"/><circle cx="18" cy="14" r="3.2"/></svg><b>Kinetic<span>·</span>Pro</b></a>
     <a class="tab" href="#hoy" data-tab="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoy</a>
     <a class="tab" href="#ejercicios" data-tab="ejercicios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Ejercicios</a>
     <a class="tab" href="#planes" data-tab="planes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-9 4 5 3-4 4 8z"/><circle cx="16" cy="6" r="2"/></svg>Planes</a>
     <a class="tab" href="#sesiones" data-tab="sesiones"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Sesiones</a>
     <a class="tab" href="#perfil" data-tab="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Perfil</a>
+    <div class="nb-mas" id="nb-mas"></div>
   </nav>
 </div>
 <div id="overlay" hidden></div>
@@ -44,6 +128,7 @@
 <script src="js/sync.js"></script>
 <script src="js/coach.js"></script>
 <script src="js/motor.js"></script>
+<script src="js/pantalla.js"></script>
 <script src="js/vistas.js"></script>
 <script src="js/entrenador.js"></script>
 <script src="js/mapa.js"></script>
@@ -51,6 +136,9 @@
 <script src="js/camara.js"></script>
 <script src="firebase-bundle.js"></script>
 <script src="firebase-config.js"></script>
+<!--web-->
+<script src="js/web.js"></script>
+<!--/web-->
 <script src="js/app.js"></script>
 <script>
 if('serviceWorker' in navigator&&location.protocol!=='file:'){(function(){var c=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(c&&window.KPRecarga)window.KPRecarga();c=true;});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});})();}
