@@ -155,7 +155,7 @@ function pinta(mant){
     h+='<div class="stack">'+Object.keys(M.ZON).map(function(z){var v=I.dolor[z]||0;return '<div class="row"><b class="grow">'+M.Cap(M.ZON[z].replace(/^(el|la) /,''))+'</b><div class="seg3 sem3" role="group">'+[[0,'Bien'],[1,'Molesta'],[2,'Duele']].map(function(x){return '<button class="s'+x[0]+'" data-e3="en-dolor" data-z="'+z+'" data-v="'+x[0]+'" aria-pressed="'+(v===x[0])+'">'+x[1]+'</button>';}).join('')+'</div></div>';}).join('')+'</div><p class="small muted">No sustituyo a un médico ni a un fisio. Si algo duele de verdad, primero ellos.</p>'+sigue('Ver mi plan');
   }
   else h=propuesta();
-  var gr=raiz.KPPantalla.es('dos')&&raiz.KPPantalla.es('ap');pleno(gr?libreta()+'<div class="en-de">'+h+'</div>':h,'Entrevista');if(gr)document.querySelector('.pleno').classList.add('par');if(y&&$('en-c'))$('en-c').scrollTop=y;
+  var gr=raiz.KPPantalla.es('dos')&&raiz.KPPantalla.es('ap'),fa=document.querySelector('.en-iz svg.fx'),fn;pleno(gr?libreta()+'<div class="en-de">'+h+'</div>':h,'Entrevista');if(gr){document.querySelector('.pleno').classList.add('par');fn=document.querySelector('.en-iz svg.fx');if(fa&&fn&&fa.getAttribute('data-fx')===fn.getAttribute('data-fx'))fn.replaceWith(fa);} /* la figura sigue su movimiento, sin saltos */if(y&&$('en-c'))$('en-c').scrollTop=y;
 }
 /* En pantallas anchas, a la izquierda se va llenando tu ficha con lo que contestas */
 function libreta(){
