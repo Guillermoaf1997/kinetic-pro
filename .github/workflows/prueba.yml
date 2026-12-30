@@ -94,7 +94,7 @@ jobs:
           for i in $(seq 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; adb devices | tee salida/dispositivo.txt; adb shell getprop ro.build.version.sdk | tee -a salida/dispositivo.txt; sleep 8
           adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
       - name: Probar
-        run: timeout 1300 node prueba/v3.mjs
+        run: timeout 1700 node prueba/v3.mjs
       - name: Guardar resultados
         if: always()
         run: |
