@@ -140,13 +140,21 @@ function ruta(id,vis){
   o.push(id);return o;
 }
 /* Cuánto suele crecer una marca en unas semanas: al principio se gana rápido; cerca del techo, despacio */
-function crece(s,v,sem){var d=(K.EXMAP[s]||{}).difficulty||0,se=sec(s),tp=se?120:s===X.FLE?90:s===X.FON?50:s===X.DOM?30:40,mi=se?8:s===X.FLE?4:s===X.FON?3:d>=7?1:2;return Math.max(mi,v*(se?.4-.25*Math.min(1,v/tp):.28-.18*Math.min(1,v/tp)))*sem/4;}
+function techo(s){return sec(s)?120:s===X.FLE?90:s===X.FON?50:s===X.DOM?30:40;}
+function crece(s,v,sem){var d=(K.EXMAP[s]||{}).difficulty||0,se=sec(s),tp=techo(s),mi=se?8:s===X.FLE?4:s===X.FON?3:d>=7?1:2;return Math.max(mi,v*(se?.4-.25*Math.min(1,v/tp):.28-.18*Math.min(1,v/tp)))*sem/4;}
+/* % de tu peso que sube el máximo cada semana: al empezar con el lastre se nota mucho; cerca del techo, casi nada */
+function ritmoKg(s,v){return s===X.SQB?(v<100?2.2:v<130?1.3:.8):s===X.FON?(v<30?1.8:v<60?1.3:v<90?.9:.5):(s===X.MUE?.4:1)*(v<15?1.2:v<30?1:v<50?.75:v<80?.5:.3);}
+function max1(s,v,n){var f=n>1?1+n/30:1;return conCuerpo(s)?((1+v/100)*f-1)*100:v*f;} /* n repeticiones con un v %: a cuánto equivale el máximo */
 /* Semanas que te quedan de un programa: si ya tienes parte de la marca, se acorta */
 function semanas(id){
   var p=prog(id),m=metas(id),q=1;
   if(!p.sale.length)return p.sem;var fal=m.map(function(x){if(x.ok)return 0;var e=p.entra.filter(function(y){return y[0]===x.q[0]&&y[0]!=='kg'&&y[0]!=='var';})[0],a=e?e[1]:0;if(x.q[0]==='var')return Math.max(.5,(x.q[2]-Math.max(0,x.nivel||0))+(x.nivel===x.q[2]?.5:0));return lim((x.m-Math.max(a,x.v))/Math.max(1,x.m-a),0,1);});
-  q=Math.max.apply(null,fal.concat([.25]));var s=p.sem*q*(p.vu||1);
-  if(/^res-(\d|flex|fondos)/.test(p.id))m.forEach(function(x){if(x.ok||!K.EXMAP[x.q[0]])return;var v=Math.max(x.v||0,(p.entra.filter(function(y){return y[0]===x.q[0];})[0]||[0,0])[1]),n=0;while(v<x.m-.5&&n<60){v+=crece(x.q[0],v,2);n+=2;}s=Math.max(s,Math.min(n,p.sem*3));}); /* las marcas largas piden más de una vuelta */
+  q=Math.max.apply(null,fal.concat([.25]));var s=p.sem*q*(p.vu||p.vv||1);
+  m.forEach(function(x){ /* los kilos no se compran con semanas: lo que falta, al ritmo al que suele subir cada levantamiento */
+    if(x.ok||x.q[0]!=='kg')return;var k=x.q[1],fin=max1(k,x.m,x.q[3]),v=x.v?max1(k,x.v,x.q[3]):k===X.SQB?60:0,t=0;if(conCuerpo(k))v=Math.max(v,Math.min(15,vale(k))/.3);
+    p.entra.forEach(function(y){if(y[0]==='kg'&&y[1]===k)v=Math.max(v,max1(k,y[2],y[3]));else if(y[0]===k)v=Math.max(v,Math.min(15,y[1])/.3);});
+    while(v<fin&&t<90){v+=ritmoKg(k,v);t++;}s=Math.max(s,t);});
+  if(/^res-(\d|flex|fondos)/.test(p.id))m.forEach(function(x){if(x.ok||!K.EXMAP[x.q[0]])return;var v=Math.max(x.v||0,(p.entra.filter(function(y){return y[0]===x.q[0];})[0]||[0,0])[1]),n=0;while(v<x.m-.5&&n<60){v+=crece(x.q[0],v,2)*Math.max(.25,1-1.3*Math.max(0,v/techo(x.q[0])-.42));n+=2;}s=Math.max(s,Math.min(n,p.sem*3));}); /* las marcas largas piden más de una vuelta, y cada vuelta da un poco menos */
   return Math.max(4,Math.round(s));
 }
 

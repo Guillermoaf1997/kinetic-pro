@@ -22,15 +22,15 @@ function curvaPlan(plan,sim,he){
 }
 function planV(){
   var plan=M.planActivo();if(!plan){var f=M.ent().fin;return (f?P3.hoy():P3.invita())+historial();}
-  var p=M.prog(plan.id),c=col(p),sim=M.simula(plan),he=deSemana(plan),cu=curvaPlan(plan,sim,he),h='';
-  h+='<section class="ses3" style="--mo:'+c+'"><div class="row"><span class="label grow">'+esc(M.modo(p.mo).n)+'</span><button class="btn sm ghost" data-e3="aj-plan">Ajustes</button></div><h2>'+esc(p.n)+'</h2><p class="small">'+esc(p.l)+'</p>'+P3.bloques(plan)+'<div class="cif3"><span><b class="num">'+plan.sem+'<small>/'+p.sem+'</small></b>semana</span><span><b class="num">'+(plan.n||0)+'</b>sesiones</span><span><b class="num">'+Math.round(M.avance(plan)*100)+' %</b>recorrido</span></div></section>';
-  h+='<section class="card" style="--mo:'+c+'"><h3>La sobrecarga</h3>'+P3.escalera(cu,plan.sem,{h:140})+'<p class="small muted">Lo hecho y lo que viene si cumples. Se recalcula después de cada entreno.</p></section>';
-  h+=marcaCard(plan,p,c);
-  h+='<section class="stack"><h2>Semana a semana</h2>'+semanas(plan,p,sim,he)+'</section>';
-  var sb=M.subido(plan);if(sb.length)h+='<section class="card"><h3>Lo que has subido</h3><div class="sub3">'+sb.map(function(z){var a=z.l[0],b=z.l[z.l.length-1];return '<button data-ex="'+esc(b.s)+'">'+V.th(b.s)+'<span class="grow"><b>'+esc(K.spoken(b.s))+(QT[z.q]?' · <span class="muted">'+QT[z.q]+'</span>':'')+'</b><span class="small muted num">'+esc(a.o)+' → '+esc(b.o)+'</span></span>'+V_mini(z)+'</button>';}).join('')+'</div></section>';
-  var rv=revisiones(plan);if(rv.length)h+='<section class="card"><h3>Lo que he ido decidiendo</h3><div class="stack" style="gap:10px">'+rv.map(function(r){return '<div class="rv3"><b class="num">S'+r.sem+'</b><p class="small">'+esc(r.x)+'<span class="muted num"> '+r.n+' de '+r.de+' sesiones · '+r.cum+' % cumplido</span></p></div>';}).join('')+'</div></section>';
-  if(plan.sec&&M.prog(plan.sec.id)){var q=M.prog(plan.sec.id);h+='<button class="exrow pgr" style="--mo:'+col(q)+'" data-mp="ver" data-v="'+q.id+'">'+V.th(q.foco)+'<span class="grow"><span class="label">Segundo objetivo</span><br><span class="t">'+esc(q.n)+'</span></span><span aria-hidden="true">›</span></button>';}
-  return h+'<div class="row wrap"><button class="btn sm" data-mp="ver" data-v="'+p.id+'">Ficha del programa</button><button class="btn sm" data-ptab="mapa">Ver el mapa</button></div>'+historial();
+  var p=M.prog(plan.id),c=col(p),sim=M.simula(plan),he=deSemana(plan),cu=curvaPlan(plan,sim,he),z=[];
+  z.push([0,'<section class="ses3" style="--mo:'+c+'"><div class="row"><span class="label grow">'+esc(M.modo(p.mo).n)+'</span><button class="btn sm ghost" data-e3="aj-plan">Ajustes</button></div><h2>'+esc(p.n)+'</h2><p class="small">'+esc(p.l)+'</p>'+P3.bloques(plan)+'<div class="cif3"><span><b class="num">'+plan.sem+'<small>/'+p.sem+'</small></b>semana</span><span><b class="num">'+(plan.n||0)+'</b>sesiones</span><span><b class="num">'+Math.round(M.avance(plan)*100)+' %</b>recorrido</span></div></section>']);
+  z.push([0,'<section class="card" style="--mo:'+c+'"><h3>La sobrecarga</h3>'+P3.escalera(cu,plan.sem,{h:140})+'<p class="small muted">Lo hecho y lo que viene si cumples. Se recalcula después de cada entreno.</p></section>']);
+  z.push([0,marcaCard(plan,p,c)],[1,'<section class="stack"><h2>Semana a semana</h2>'+semanas(plan,p,sim,he)+'</section>']);
+  var sb=M.subido(plan);if(sb.length)z.push([0,'<section class="card"><h3>Lo que has subido</h3><div class="sub3">'+sb.map(function(z){var a=z.l[0],b=z.l[z.l.length-1];return '<button data-ex="'+esc(b.s)+'">'+V.th(b.s)+'<span class="grow"><b>'+esc(K.spoken(b.s))+(QT[z.q]?' · <span class="muted">'+QT[z.q]+'</span>':'')+'</b><span class="small muted num">'+esc(a.o)+' → '+esc(b.o)+'</span></span>'+V_mini(z)+'</button>';}).join('')+'</div></section>']);
+  var rv=revisiones(plan);if(rv.length)z.push([0,'<section class="card"><h3>Lo que he ido decidiendo</h3><div class="stack" style="gap:10px">'+rv.map(function(r){return '<div class="rv3"><b class="num">S'+r.sem+'</b><p class="small">'+esc(r.x)+'<span class="muted num"> '+r.n+' de '+r.de+' sesiones · '+r.cum+' % cumplido</span></p></div>';}).join('')+'</div></section>']);
+  if(plan.sec&&M.prog(plan.sec.id)){var q=M.prog(plan.sec.id);z.push([1,'<button class="exrow pgr" style="--mo:'+col(q)+'" data-mp="ver" data-v="'+q.id+'">'+V.th(q.foco)+'<span class="grow"><span class="label">Segundo objetivo</span><br><span class="t">'+esc(q.n)+'</span></span><span aria-hidden="true">›</span></button>']);}
+  z.push([1,'<div class="row wrap"><button class="btn sm" data-mp="ver" data-v="'+p.id+'">Ficha del programa</button><button class="btn sm" data-ptab="mapa">Ver el mapa</button>'+(raiz.KPPantalla.es('dos')&&!K.NATIVE&&raiz.print?'<button class="btn sm" data-pt="hoja">Imprimir la semana</button>':'')+'</div>'],[1,historial()]);
+  return raiz.KPPantalla.cols(z,'c-plan');
 }
 var QT={vol:'series cortas',lar:'series largas',den:'minuto a minuto',kg:'lastre',sos:'aguante','int':'intentos',rec:'intentos'};
 function V_mini(z){var a=z.l.map(function(x){return z.q==='kg'?x.kg:x.v;}).slice(-10),mx=Math.max.apply(null,a)||1,mn=Math.min.apply(null,a);if(a.length<2)return '';if(mx===mn)mn=mx-1;return '<svg class="mich" viewBox="0 0 64 30" aria-hidden="true"><path d="M'+a.map(function(v,i){return (3+i*58/(a.length-1)).toFixed(1)+' '+(26-(v-mn)/(mx-mn)*22).toFixed(1);}).join('L')+'"/></svg>';}
@@ -98,7 +98,7 @@ function ve(x,y,k,suave){var v=$('mp-v');if(!v)return;ui.k=k;ui.x=v.clientWidth/
 function limita(){var v=$('mp-v');ui.x=Math.min(v.clientWidth*.7,Math.max(v.clientWidth*.3-2*C*ui.k,ui.x));ui.y=Math.min(v.clientHeight*.7,Math.max(v.clientHeight*.3-2*C*ui.k,ui.y));}
 function zoom(f,cx,cy,suave){var v=$('mp-v'),k=Math.max(.16,Math.min(1.5,ui.k*f));f=k/ui.k;if(cx==null){cx=v.clientWidth/2;cy=v.clientHeight/2;}ui.x=cx-(cx-ui.x)*f;ui.y=cy-(cy-ui.y)*f;ui.k=k;limita();aplica(suave);}
 function monta(){ /* después de pintar la vista: gestos y sitio inicial */
-  var v=$('mp-v');if(!v)return;var main=$('main'),r=v.getBoundingClientRect(),m=main.getBoundingClientRect();v.style.height=Math.max(360,m.bottom-r.top-58)+'px';
+  var v=$('mp-v');if(!v)return;var main=$('main'),r=v.getBoundingClientRect(),m=main.getBoundingClientRect();v.style.height=Math.max(raiz.KPPantalla.es('dos')?220:360,m.bottom-r.top-(raiz.KPPantalla.es('dos')?0:58))+'px';
   if(ui.x==null)yo();else aplica();if(ui.sel)elige(ui.sel);else if(ui.ruta)marca(ui.ruta);
   var pt={},mov=0,d0=0,vx=0,vy=0,tm=0,raf=0;
   v.addEventListener('pointerdown',function(e){if(e.target.closest('.mp-z,.mp-c'))return;cancelAnimationFrame(raf);pt[e.pointerId]={x:e.clientX,y:e.clientY};mov=0;d0=0;vx=vy=0;});
@@ -116,8 +116,8 @@ function yo(suave){var plan=M.planActivo(),l=E.PROGS.filter(function(p){return M
 /* Encaja en pantalla el camino entero, por encima de la ficha */
 function encuadra(l,id){
   var v=$('mp-v');if(!v||!l.length)return;var q=l.map(function(x){return pos(M.prog(x));}),f=function(k,m){return Math[m].apply(null,q.map(function(o){return o[k];}));},x0=f('x','min'),x1=f('x','max'),y0=f('y','min'),y1=f('y','max');
-  var fi=v.querySelector('.fi3'),W=v.clientWidth-54-68,H=v.clientHeight-(fi?fi.offsetHeight+8:0)-32-50,k=l.length<2?.66:Math.max(.13,Math.min(.8,W/Math.max(1,x1-x0),H/Math.max(1,y1-y0))); /* hueco para la ficha, los nombres y los botones de ampliar */
-  ui.k=k;ui.x=54+W/2-(x0+x1)/2*k;ui.y=32+H/2-(y0+y1)/2*k;aplica(true);
+  var fi=v.querySelector('.fi3'),gr=raiz.KPPantalla.es('dos'),la=document.querySelector('.scrim.lateral .sheet'),ix=gr&&fi?fi.offsetWidth+48:0,W=v.clientWidth-54-68-ix-(la?la.offsetWidth:0),H=v.clientHeight-(fi&&!gr?fi.offsetHeight+8:0)-32-50,k=l.length<2?.66:Math.max(.13,Math.min(.8,W/Math.max(1,x1-x0),H/Math.max(1,y1-y0))); /* hueco para la ficha, los nombres y los botones de ampliar */
+  ui.k=k;ui.x=54+ix+W/2-(x0+x1)/2*k;ui.y=32+H/2-(y0+y1)/2*k;aplica(true);
 }
 /* El camino elegido se lee igual de cerca que de lejos: círculos, nombres y líneas crecen al alejarse */
 function escala(w){if(!w.classList.contains('con')||w._k===ui.k)return;w._k=ui.k;w.style.setProperty('--iz',(1/ui.k).toFixed(3));w.style.setProperty('--es',Math.max(1,.42/ui.k).toFixed(3));nombres(w);}
@@ -157,14 +157,14 @@ function ver(id){
   var p=M.prog(id),e=M.estado(id);if(!p)return;ui.ficha=id;
   var n=(M.perfil().dias||[1,3,5]).length,plan=M.planActivo(),mio=plan&&plan.id===id,q=mio?plan:M.nuevo(id,n),sim=M.simula(q),c=mio?curvaPlan(q,sim):M.curva(q,sim),rq=M.requisitos(id),mt=M.metas(id),sems=[],ini=1;p.bl.forEach(function(b,i){sems.push(ini);ini+=b[1];});sems.push(p.sem);
   if(mio)sems=sems.filter(function(w){return w>=plan.sem;});var act=ui.fsem[id]||sems[0];if(sems.indexOf(act)<0)act=sems[0];
-  var h='<div class="sh"><h3 class="grow">'+esc(M.modo(p.mo).n)+'</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb" style="--mo:'+col(p)+'"><div class="pr3">'+V.figura(p.foco,2)+'<div class="label">'+EST[e.e]+' · '+p.sem+' semanas · '+rango(Object.keys(p.dias))+' días'+(p.min?' · '+p.min+' min':'')+'</div><h2>'+esc(p.n)+'</h2><p>'+esc(p.l)+'</p></div><p class="small muted">'+esc(p.para)+(p.vu>=2?' Lo normal es darle '+(p.vu>2?'dos o tres':'dos')+' vueltas, y cada una arranca con tus marcas nuevas.':p.sale[0]&&p.sale[0][0]==='var'&&p.sale[0][2]>1?' Cuenta con una vuelta por variante: cada una arranca donde acaba la anterior.':p.rep?' Se puede repetir: cada vuelta arranca con tus marcas nuevas.':'')+'</p>';
+  var h='<div class="sh"><h3 class="grow">'+esc(M.modo(p.mo).n)+'</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb" style="--mo:'+col(p)+'"><div class="pr3">'+V.figura(p.foco,2)+'<div class="label">'+EST[e.e]+' · '+p.sem+' semanas · '+rango(Object.keys(p.dias))+' días'+(p.min?' · '+p.min+' min':'')+'</div><h2>'+esc(p.n)+'</h2><p>'+esc(p.l)+'</p></div><p class="small muted">'+esc(p.para)+(p.vu>=2?' Lo normal es darle '+(p.vu>2?'dos o tres':'dos')+' vueltas, y cada una arranca con tus marcas nuevas.':p.vv>2?' La completa pide años, no meses: cuenta con dos o tres vueltas por variante.':p.sale[0]&&p.sale[0][0]==='var'&&p.sale[0][2]>1?' Cuenta con una vuelta por variante'+(p.vv?', a veces dos':'')+': cada una arranca donde acaba la anterior.':p.rep?' Se puede repetir: cada vuelta arranca con tus marcas nuevas.':'')+'</p>';
   h+='<div class="dos3"><div><div class="label">Entras con</div>'+(rq.length?rq.map(P3.reqFila).join(''):'<p class="small">Nada. Cualquiera puede empezar.</p>')+'</div><div><div class="label">Sales con</div>'+mt.map(P3.reqFila).join('')+'</div></div>';
   h+='<div class="card flat"><div class="label">Con tus números</div>'+P3.escalera(c,mio?plan.sem:null)+'</div>';
   h+='<div class="label">Qué harías</div><div class="chips">'+sems.filter(function(w,i,l){return l.indexOf(w)===i;}).map(function(w){var i=M.info(q,w);return '<button class="chip mini" data-mp="fsem" data-v="'+w+'" aria-pressed="'+(w===act)+'">Semana '+w+(i.test?' · test':'')+'</button>';}).join('')+'</div>'+sim.filter(function(x){return x.sem===act;}).map(function(x){return ses(x.titulo,x.items,null,'~'+x.min+' min');}).join('');
   h+='<div class="label">En qué me baso</div>'+p.f.map(function(k){var f=E.FU[k];return '<p class="small">'+esc(f.x)+' <a href="'+esc(f.u)+'" target="_blank" rel="noopener">'+esc(f.t)+'</a></p>';}).join('');
   if(p.mat)h+='<p class="small muted">Material: '+esc(p.mat.join(', ').toLowerCase())+'.</p>';if(p.seg)h+='<p class="small av3">Tiene sueltas y giros: barra que conozcas, colchoneta o arena debajo y nunca a solas.</p>';
   h+='</div><div class="pie3">'+botones(id,p,e,plan)+'</div>';
-  K.modal(h,{label:p.n});
+  K.modal(h,{label:p.n,lado:'prog',id:id});
 }
 function botones(id,p,e,plan){
   if(e.e==='curso')return '<button class="btn primary grow" data-ptab-go="plan" data-close-m="1">Ir a mi plan</button>';
@@ -177,7 +177,7 @@ function botones(id,p,e,plan){
 function traza(id){
   var r=M.ruta(id).filter(function(x){return x===id||M.estado(x).e!=='hecho';}),t=Date.now(),ac=0,p=M.prog(id),pr=M.prog(r[0]);
   var h='<div class="sh"><h3 class="grow">Tu ruta</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><h2>'+esc(p.n)+'</h2><ol class="ruta3 g">'+r.map(function(x){var q=M.prog(x),s=M.semanas(x),d=t+ac*7*DIA,f=M.requisitos(x).filter(function(y){return !y.ok;})[0];ac+=s;return '<li style="--mo:'+col(q)+'"><button data-mp="ver" data-v="'+x+'">'+V.th(q.foco)+'<span class="grow"><b>'+esc(q.n)+'</b><span class="small muted num">'+s+' semanas · '+corta(d)+' – '+corta(t+ac*7*DIA)+'</span><span class="small">Sales con: '+esc(M.minus(M.metas(x)[0].s))+'</span></span></button></li>';}).join('')+'</ol><p class="small muted">Unas '+ac+' semanas: hacia el '+esc(P3.fecha(t+ac*7*DIA))+'. Es una estimación con tus marcas de hoy; cada test la corrige.</p></div><div class="pie3"><button class="btn primary grow" data-mp="empieza" data-v="'+r[0]+'" data-r="'+id+'">Empezar la ruta</button><button class="btn" data-mp="enmapa" data-v="'+id+'">Ver en el mapa</button></div>';
-  K.modal(h,{label:'Tu ruta'});
+  K.modal(h,{label:'Tu ruta',lado:'prog',id:'ruta:'+id});
 }
 function empieza(id,meta){
   var plan=M.planActivo(),p=M.prog(id),pf=M.perfil(),ruta=meta?M.ruta(meta).filter(function(x){return x===meta||M.estado(x).e!=='hecho';}):null;
@@ -190,7 +190,7 @@ function empieza(id,meta){
 function accion(a,el){
   var v=el.getAttribute('data-v');
   if(a==='ver')ver(v);
-  else if(a==='fsem'){ui.fsem[ui.ficha]=+v;var sb=document.querySelector('#modal .sb'),y=sb?sb.scrollTop:0;ver(ui.ficha);sb=document.querySelector('#modal .sb');if(sb)sb.scrollTop=y;}
+  else if(a==='fsem'){ui.fsem[ui.ficha]=+v;var caja=el.closest('#lado')?'#lado .sb':'#modal .sb',sb=document.querySelector(caja),y=sb?sb.scrollTop:0;ver(ui.ficha);sb=document.querySelector(caja);if(sb)sb.scrollTop=y;}
   else if(a==='traza')traza(v);
   else if(a==='empieza')empieza(v,el.getAttribute('data-r'));
   else if(a==='sec'){var pl=M.planActivo();if(pl){pl.sec={id:v,it:{},lv:{},rm:{},n:0,dias:M.ajustaDias(M.prog(v),3)};K.saveState();K.closeModal();K.render();K.toast('Segundo objetivo añadido');}}
@@ -203,5 +203,7 @@ function accion(a,el){
   else if(a==='va'){var m=M.modo(v),z=m.a*Math.PI/180;elige(null);ve(C+560*Math.cos(z),C+560*Math.sin(z),.5,true);}
   else if(a==='enmapa'){K.closeModal();ui.sel=v;var o=pos(M.prog(v));S().ui.ptab='mapa';if(location.hash!=='#planes')location.hash='#planes';else K.render();setTimeout(function(){ve(C+(o.x-C)*.55,C+(o.y-C)*.55,.5,true);},60);}
 }
-raiz.KPMapa={inicia:function(k){K=k;esc=k.esc;$=k.$;},plan:planV,mapa:mapaV,monta:monta,progs:progsV,ver:ver,traza:traza,accion:accion,ui:ui};
+/* Mover el mapa con las flechas del teclado */
+function anda(dx,dy){if(!$('mp-v'))return;ui.x+=dx;ui.y+=dy;limita();aplica(true);}
+raiz.KPMapa={inicia:function(k){K=k;esc=k.esc;$=k.$;},plan:planV,mapa:mapaV,monta:monta,progs:progsV,ver:ver,traza:traza,accion:accion,anda:anda,ui:ui};
 })(window);

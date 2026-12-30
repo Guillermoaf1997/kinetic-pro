@@ -126,6 +126,7 @@ function mat(e,q){
   if(t==='cuerda')s=ln([e[1],e[2]],[e[1],0],3.6);
   if(t==='pesa'){var g=e[1]==='f'?q.f.d:q.n.d,a=e[2]!=null?e[2]:-90,b=P(g,a,.1);s='<circle cx="'+N(b[0])+'" cy="'+N(-b[1])+'" r="8" class="fx-pesa"/>'+ln(g,P(g,a,.04),4);}
   if(t==='disco'){var di=q.n.d;s='<circle cx="'+N(di[0])+'" cy="'+N(-di[1])+'" r="20" class="fx-disco"/><circle cx="'+N(di[0])+'" cy="'+N(-di[1])+'" r="4" class="fx-hierro"/>';}
+  if(t==='lastre'){var ci=[q.cad[0]+(q.vista?0:.075),q.cad[1]+.02],pl=P(ci,-90,.36);s=ln(ci,pl,1.8)+'<circle cx="'+N(pl[0])+'" cy="'+N(-pl[1])+'" r="12" class="fx-disco"/><circle cx="'+N(pl[0])+'" cy="'+N(-pl[1])+'" r="2.6" class="fx-hierro"/>';} /* disco colgado del cinturón */
   if(t==='pelota')s='<circle cx="'+N(e[1])+'" cy="'+N(-e[2])+'" r="11.5" class="fx-caja"/>';
   if(t==='esterilla')s='<rect x="'+N(e[1])+'" y="'+N(-e[4])+'" width="'+N(e[2]-e[1])+'" height="'+N(e[4]-e[3])+'" rx="5" class="fx-caja"/>';
   if(t==='poste')s=ln([e[1],0],[e[1],e[2]],4);
@@ -147,10 +148,11 @@ function caja(id,par){ /* encuadre fijo que contiene todo el movimiento */
   (typeof d.m==='function'?d.m(par):d.m||[]).forEach(function(e){if(e[0]==='suelo')y0=Math.min(y0,-.05);if(e[0]==='barra')m([e[1],e[2]],.08);if(e[0]==='barraf'||e[0]==='paral')m([x0,e[3]],.06);if(e[0]==='caja')m([Math.max(x0,e[1]),e[3]],.02);if(e[0]==='esterilla'){m([e[1],e[3]],.03);m([e[2],e[4]],.03);}});
   return CACHE[k]={x0:x0-.04,x1:x1+.04,y0:y0-.03,y1:y1+.04};
 }
+var DEL={pesa:1,barra:1,lastre:1}; /* lo que va por delante del cuerpo */
 function capas(id,par,t){
   var d=MOV[id],q=arma(d.f(t,par)),o=trazos(q),s='';
   var M=(typeof d.m==='function'?d.m(par):d.m||[]);
-  s+='<g class="fx-mat">'+M.map(function(e){return e[0]==='pesa'||e[0]==='barra'?'':mat(e,q);}).join('')+'</g>';
+  s+='<g class="fx-mat">'+M.map(function(e){return DEL[e[0]]?'':mat(e,q);}).join('')+'</g>';
   if(o.lejos)s+='<path class="fx-lejos" d="'+o.lejos+'"/>';
   s+='<path class="fx-cuerpo" d="'+o.tronco+o.cabeza+'"/>';
   var A=(typeof d.a==='function'?d.a(par):d.a)||[],B=(typeof d.b==='function'?d.b(par):d.b)||[],tr={pec:1,dor:1,tra:1,lum:1,abd:1,obl:1},pt='',st='';
@@ -161,7 +163,7 @@ function capas(id,par,t){
     s+='<path class="fx-borde" d="'+o.pierna+'"/><path class="fx-cuerpo" d="'+o.pierna+'"/>'+pinta(B.filter(function(k){return /glu|cua|isq|adu|gem|tib/.test(k);}),'fx-m2')+pinta(A.filter(function(k){return /glu|cua|isq|adu|gem|tib/.test(k);}),'fx-m1');
     s+='<path class="fx-borde" d="'+o.brazo+'"/><path class="fx-cuerpo" d="'+o.brazo+'"/>'+pinta(B.filter(function(k){return /hom|tri|bic|ant/.test(k);}),'fx-m2')+pinta(A.filter(function(k){return /hom|tri|bic|ant/.test(k);}),'fx-m1');
   }
-  s+=M.map(function(e){return e[0]==='pesa'||e[0]==='barra'?'<g class="fx-mat">'+mat(e,q)+'</g>':'';}).join('');
+  s+=M.map(function(e){return DEL[e[0]]?'<g class="fx-mat">'+mat(e,q)+'</g>':'';}).join('');
   return s;
 }
 function parte(c){var i=c.indexOf(':');return i<0?[c,'']:[c.slice(0,i),c.slice(i+1)];}

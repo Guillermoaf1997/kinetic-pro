@@ -1,30 +1,32 @@
 {
  "name": "Kinetic Pro",
  "short_name": "Kinetic Pro",
- "description": "Calistenia: programas, progresión automática, EVO y desafíos.",
+ "description": "Tu entrenador de calistenia: calcula cada serie, repetición y kilo hasta lo que quieras sacar. Gratis y sin conexión.",
  "lang": "es",
+ "dir": "ltr",
+ "categories": ["fitness", "health", "sports"],
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "orientation": "portrait",
  "background_color": "#0C0C0C",
  "theme_color": "#0C0C0C",
+ "launch_handler": { "client_mode": ["focus-existing", "auto"] },
  "icons": [
-  {
-   "src": "icons/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png"
-  },
-  {
-   "src": "icons/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png"
-  },
-  {
-   "src": "icons/icon-maskable-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
+  { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+  { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+  { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ],
+ "shortcuts": [
+  { "name": "Lo de hoy", "url": "./?ir=hoy", "icons": [{ "src": "icons/atajo-hoy.png", "sizes": "192x192", "type": "image/png" }] },
+  { "name": "Entreno rápido", "url": "./?ir=rapido", "icons": [{ "src": "icons/atajo-rapido.png", "sizes": "192x192", "type": "image/png" }] },
+  { "name": "Contar con la cámara", "short_name": "Cámara", "url": "./?ir=camara", "icons": [{ "src": "icons/atajo-camara.png", "sizes": "192x192", "type": "image/png" }] },
+  { "name": "Mapa de programas", "short_name": "Mapa", "url": "./?ir=mapa", "icons": [{ "src": "icons/atajo-mapa.png", "sizes": "192x192", "type": "image/png" }] }
+ ],
+ "screenshots": [
+  { "src": "img/hoy-m.webp", "sizes": "640x1385", "type": "image/webp", "form_factor": "narrow", "label": "Lo de hoy, con sus números y su porqué" },
+  { "src": "img/movil.webp", "sizes": "640x1385", "type": "image/webp", "form_factor": "narrow", "label": "Entrenando: un ejercicio a la vez, un toque por serie" },
+  { "src": "img/plan-m.webp", "sizes": "640x1385", "type": "image/webp", "form_factor": "narrow", "label": "Tu plan, semana a semana" },
+  { "src": "img/hoy-pc.webp", "sizes": "1600x1000", "type": "image/webp", "form_factor": "wide", "label": "Hoy, en el ordenador" },
+  { "src": "img/ordenador.webp", "sizes": "1600x1000", "type": "image/webp", "form_factor": "wide", "label": "El entreno en la pantalla grande" }
  ]
 }
