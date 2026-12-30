@@ -1,3 +1,13 @@
+**3.5 · Para cualquier pantalla**
+
+- **Tablet y móvil tumbado:** la figura a un lado y la serie al otro. Antes, en apaisado, el botón tapaba el número.
+- **Pantalla grande:** abre la web en la tele, la tablet o el ordenador con tu cuenta y verás tu entreno del móvil en directo: figura, serie y descanso (Perfil › Ajustes).
+- **Plazos más honrados** en las metas largas: front lever, plancha, bandera, lastre y marcas altas.
+- El disco se ve colgado en los ejercicios con lastre, y tu entrenador te cuenta el día nada más abrir la charla.
+- Hay **versión web** para iPhone, iPad y ordenador: https://guillermoaf1997.github.io/kinetic-pro/. Con la misma cuenta, los mismos datos.
+
+---
+
 **Kinetic Pro 3 · Tu entrenador**
 
 - **Una entrevista de dos minutos** y sales con un programa: cada serie, repetición, segundo y kilo de aquí al final, calculados con tus marcas.

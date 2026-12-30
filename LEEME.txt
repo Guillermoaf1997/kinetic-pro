@@ -1,17 +1,23 @@
 KINETIC PRO · calistenia
 
 Web instalable (PWA) y app de Android de la misma base.
-- Web: https://guillermoaf1997.github.io/kinetic-pro/  (en el móvil: menú → Añadir a pantalla de inicio)
+- Web: https://guillermoaf1997.github.io/kinetic-pro/  (iPhone, iPad, Android y ordenador; se instala desde el navegador, sin tienda)
 - APK de Android: https://github.com/Guillermoaf1997/kinetic-pro/releases/latest/download/kinetic-pro.apk
 
 Estructura
 - index.html ............ esqueleto de la página
 - css/app.css, css/v3.css  estilos (v3: entrenador, mapa y modo entreno)
+- css/pantallas.css ..... lo que cambia en apaisado, tablet, ordenador y tele. En vertical, el móvil no se toca
+- css/portada.css ....... portada para quien llega por primera vez (solo web)
 - js/app.js ............. lógica de la app (sesiones, voz guía, temporizadores, guardado, pantallas)
 - js/motor.js ........... motor del entrenador: calcula cada sesión, decide si subes, repites o bajas y prevé el plan entero
 - js/entrenador.js ...... entrevista, Hoy, charla, resumen del entreno, revisión de la semana y final de programa
 - js/mapa.js ............ mi plan, mapa de evolución, lista y ficha de los programas, rutas
 - js/foco.js ............ modo entreno: un ejercicio a la vez y los bloques especiales
+- js/pantalla.js ........ columnas y paneles en pantallas grandes, atajos de teclado, hoja de la semana para imprimir y la
+                          pantalla grande (el entreno del móvil, en directo, en otro dispositivo con la misma cuenta)
+- js/web.js ............. lo que solo existe en la web: portada, instalación, ajustes de iPhone, descanso en la pantalla de
+                          bloqueo y días de entreno en el calendario. En el APK no va
 - js/vistas.js .......... mapa muscular, índice, coach, logros, celebración y tarjeta para compartir
 - js/coach.js ........... Índice Kinetic, predicciones y entrenos sueltos
 - js/cuerpo.js .......... músculos que trabaja cada ejercicio, volumen y recuperación
@@ -26,10 +32,13 @@ Estructura
 - data/patrones.js ...... figura y tipo de cámara de cada ejercicio
 - data/cuerpo.js ........ dibujo del cuerpo
 - ia/ ................... detector de postura (MediaPipe), se ejecuta en el propio dispositivo
+- img/ .................. imágenes de la portada, del enlace al compartir y de la ventana de instalar (no van en el APK)
 - firebase-*.js ......... cuenta y copia en la nube
 - firestore.rules ....... reglas de la nube: cada persona solo ve lo suyo (se pegan en la consola de Firebase)
 - sw.js ................. funcionamiento sin conexión
 - movil/ ................ app de Android (Capacitor); ver movil/README.md
+
+Lo que en index.html va entre <!--web--> y <!--/web--> solo sale en la web: movil/preparar_www.py lo quita del APK.
 
 ANTES DE SUBIR CAMBIOS: python3 herramientas/version.py
 Pone al día la versión y la lista de archivos de sw.js. Sin eso, la web instalada seguiría mostrando la versión anterior.

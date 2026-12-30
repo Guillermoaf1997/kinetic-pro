@@ -43,7 +43,7 @@ function arreglosIOS(){
 /* ===== El descanso en la pantalla de bloqueo =====
    Una pista de audio con el silencio que dura el descanso y la campana al final. El sistema la trata como música: sigue sonando con la
    pantalla apagada, enseña la cuenta atrás y deja saltarla o alargarla sin desbloquear */
-var pista=null,dir='';
+var pista=null,dir='',largo_=0;
 function conBloqueo(){return iOS?modo()==='solo':android&&!!K.guardado('bloqueo');}
 function wav(s){
   var R=8000,n=Math.round(s*R),t=n+Math.round(1.9*R),b=new Uint8Array(44+t),v=new DataView(b.buffer),w=function(o,x){for(var i=0;i<x.length;i++)b[o+i]=x.charCodeAt(i);},i,k,z;
@@ -53,9 +53,10 @@ function wav(s){
   return new Blob([b],{type:'audio/wav'});
 }
 function descanso(d){
+  if(!d&&suena()&&pista.currentTime>largo_-.7)return; /* acaba de terminar: que suene la campana entera */
   if(pista){try{pista.pause();}catch(e){}}if(dir){URL.revokeObjectURL(dir);dir='';}
   if(!d||!conBloqueo()){media(null);return;}
-  var s=Math.max(1,(d.fin-Date.now())/1000);pista=pista||new Audio();dir=URL.createObjectURL(wav(s));pista.src=dir;sesionAudio();
+  var s=largo_=Math.max(1,(d.fin-Date.now())/1000);if(!pista){pista=new Audio();pista.addEventListener('ended',function(){media(null);});}dir=URL.createObjectURL(wav(s));pista.src=dir;sesionAudio();
   try{var p=pista.play();if(p&&p.then)p.then(function(){media(d,s);},function(){});}catch(e){}
 }
 function suena(){return !!pista&&!pista.paused&&!pista.ended&&!!dir;}
@@ -186,7 +187,8 @@ function escaleraPortada(){
 function portada(){
   if(!puesto())return false;document.body.classList.add('en-portada');
   S().state=K.estadoNuevo();escaleraPortada();pintaPortada();apartados();var w=innerWidth,tm=0;
-  raiz.addEventListener('resize',function(){if(!puesto()||innerWidth===w)return;w=innerWidth;clearTimeout(tm);tm=setTimeout(function(){$('po-fig')._c='';pintaPortada();},120);});return true;
+  raiz.addEventListener('resize',function(){if(!puesto()||innerWidth===w)return;w=innerWidth;clearTimeout(tm);tm=setTimeout(function(){$('po-fig')._c='';pintaPortada();},120);});
+  raiz.KPWeb.lista=true;var t=raiz.KPToca,b=t&&document.querySelector('[data-po="'+t[0]+'"]'+(t[1]!=null?'[data-v="'+t[1]+'"]':''));document.querySelectorAll('#portada [data-po]').forEach(function(x){x.style.opacity='';});if(b)setTimeout(function(){b.click();},0);return true;
 }
 function fuera(){document.documentElement.classList.add('ya');document.body.classList.remove('en-portada');S().workouts=[];S().state=null;raiz.scrollTo(0,0);}
 function vuelve(){document.documentElement.classList.remove('ya');document.body.classList.add('en-portada');S().state=K.estadoNuevo();$('po-fig')._c='';pintaPortada();raiz.scrollTo(0,0);}
