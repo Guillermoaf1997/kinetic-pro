@@ -171,12 +171,12 @@ kbd{font:600 .74rem/1 var(--font-body);border:1px solid var(--line-strong);borde
 }
 
 /* ---------- Pantalla grande: el entreno del móvil, en directo ---------- */
-.esp .fo-pie,.esp .fo-he,.esp [data-fo=menu],.esp [data-ss=back],.esp .fo-num>button,.esp .fo-kg>button,.esp .fs3 button:not([aria-pressed=true]),.esp .fs3 .row button,.esp .fo-res .row,.esp [data-ss=swap-undo]{display:none!important}
+.esp .fo-pie,.esp .fo-he,.esp [data-fo=menu],.esp [data-ss=back],.esp .fo-num>button,.esp .fo-kg>button,.esp .fo-sens,.esp .fo-res .row,.esp [data-ss=swap-undo]{display:none!important}
 .esp .fo-c button{pointer-events:none}.esp .fo-c input{pointer-events:none;caret-color:transparent}
 .esp .fo-de{justify-content:center}.esp .fo-de .fo-n{margin-top:0}.esp .fo-de .fo-num{display:flex;flex-direction:column;align-items:center}.esp .fo-de .fo-num input,.esp .fo-de .fo-num b{font-size:clamp(7rem,36vh,24rem)}.esp .fo-de .fo-n h2{font-size:clamp(2.4rem,4.6vw,5rem)}.esp .fo-de .fo-n p{font-size:clamp(1.1rem,1.7vw,1.7rem)}.esp .fo-num span{font-size:1.2rem}
 .esp .fo-de{flex-basis:min(44vw,820px)}.f-desc.esp .fo-de>:first-child{margin-top:0}
 .esp .fo-sig b{font-size:clamp(1.2rem,2vw,2rem)}.esp .fo-sig .th.g{width:clamp(78px,11vw,150px);height:clamp(78px,11vw,150px)}
-.esp .fo-iz .fo-aro b{font-size:min(11vw,23vh)}
+.esp .fo-iz .fo-aro b{font-size:min(11vw,23vh)}.esp .fo-de .fo-aro.m{width:min(24vw,40vh);height:min(24vw,40vh)}.esp .fo-de .fo-aro.m b{font-size:min(9vw,15vh)}
 .esp-pie{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px max(22px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px));border-top:1px solid #1d1b1a;color:var(--muted)}
 .vivo3{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:6px;animation:vivo 1.6s ease-in-out infinite}@keyframes vivo{50%{opacity:.25}}
 .esp-fin{align-items:center;justify-content:center;text-align:center;gap:18px!important;flex-direction:column!important;padding:24px!important}.esp-fin h1{font-size:clamp(2.6rem,6vw,5.4rem)}.esp-fin .dec3{text-align:left;max-width:720px}.esp-fin .dec3 li{font-size:1.15rem}
