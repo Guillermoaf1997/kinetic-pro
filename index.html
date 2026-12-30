@@ -18,6 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kinetic Pro","url":"https://guillermoaf1997.github.io/kinetic-pro/","description":"Entrenador de calistenia que calcula cada serie, repetición y kilo hasta la meta que elijas.","applicationCategory":"HealthApplication","operatingSystem":"iOS, iPadOS, Android, Windows, macOS, Linux","inLanguage":"es","image":"https://guillermoaf1997.github.io/kinetic-pro/img/portada.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <!--/web-->
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -31,11 +32,14 @@
 <link rel="stylesheet" href="css/pantallas.css">
 <!--web-->
 <link rel="stylesheet" href="css/portada.css">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* La portada solo la ve quien llega por primera vez. Si ya hay datos aquí, o la app está instalada, ni parpadea */
 (function(){var y=0;try{y=['state','localOnly','sesion','owner'].some(function(k){return localStorage.getItem('cal1.'+k);});}catch(e){}
 if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)y=1;if(y)document.documentElement.classList.add('ya');
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.KPInst=e;if(window.KPWeb)KPWeb.sePuede();});})();
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.KPInst=e;if(window.KPWeb)KPWeb.sePuede();});
+/* Con mala cobertura se puede tocar antes de que cargue todo: se guarda y se cumple al terminar */
+document.addEventListener('click',function(e){var b=!(window.KPWeb&&KPWeb.lista)&&e.target.closest&&e.target.closest('[data-po]');if(b){window.KPToca=[b.getAttribute('data-po'),b.getAttribute('data-v')];b.style.opacity='.6';}},true);})();
 </script>
 <!--/web-->
 <script>
@@ -58,8 +62,8 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
     <div class="po-fig" id="po-fig" aria-hidden="true"></div>
     <div class="po-txt">
       <h1>¿Qué quieres sacar?</h1>
-      <div class="po-sue" id="po-sue" role="group" aria-label="Elige una meta"></div>
-      <div class="po-hoy"><span id="po-hoy-t">Hoy hago</span><div class="po-dom" id="po-dom" role="group" aria-labelledby="po-hoy-t"></div><span>dominadas</span></div>
+      <div class="po-sue" id="po-sue" role="group" aria-label="Elige una meta"><button data-po="meta" data-v="0" aria-pressed="false">Primera dominada</button><button data-po="meta" data-v="1" aria-pressed="true">Muscle-up</button><button data-po="meta" data-v="2" aria-pressed="false">Front lever</button><button data-po="meta" data-v="3" aria-pressed="false">Pino libre</button><button data-po="meta" data-v="4" aria-pressed="false">30 dominadas</button><button data-po="meta" data-v="5" aria-pressed="false">Full planche</button><button data-po="meta" data-v="6" aria-pressed="false">Dominada con +50 %</button><button data-po="meta" data-v="7" aria-pressed="false">Ganar músculo</button></div>
+      <div class="po-hoy"><span id="po-hoy-t">Hoy hago</span><div class="po-dom" id="po-dom" role="group" aria-labelledby="po-hoy-t"><button data-po="dom" data-v="0" aria-pressed="false">0</button><button data-po="dom" data-v="3" aria-pressed="true">3</button><button data-po="dom" data-v="8" aria-pressed="false">8</button><button data-po="dom" data-v="15" aria-pressed="false">15</button></div><span>dominadas</span></div>
       <div class="po-ruta" id="po-ruta" aria-live="polite"><p>Tu entrenador de calistenia calcula el camino con tus números: cada serie, repetición y kilo.</p></div>
       <div class="po-cta"><strong class="po-fec num" id="po-fec" aria-live="polite"></strong><button class="btn primary big" data-po="empieza">Empezar gratis</button><p>Dos minutos y tienes tu plan. Sin cuenta.</p></div>
     </div>

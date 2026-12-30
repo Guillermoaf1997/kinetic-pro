@@ -2,6 +2,7 @@
    Las clases las pone el script de index.html:  lat = barra a un lado (tablet, ordenador, móvil tumbado) · exp = barra ancha con nombres
    dos = dos columnas · pan = ficha acoplada · cha = charla acoplada · tum = móvil tumbado. Sin ninguna, el móvil de siempre. */
 .nb-logo,.nb-mas,#lado{display:none}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--accent)}
 .cab-a,.masa{display:contents}.cab-a>*,.masa>*{flex-shrink:0}
 .rejilla{gap:12px}
 

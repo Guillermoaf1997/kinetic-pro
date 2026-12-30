@@ -1461,7 +1461,7 @@ function tickSession(){
     var rem=Math.ceil((o.restEndAt-Date.now())/1000);
     if(rem>0){var rt=$('rest-time');if(rt)rt.textContent=fmtClock(rem);var ra=$('rest-aro');if(ra)ra.setAttribute('stroke-dashoffset',(326.7*(1-Math.min(1,(o.restEndAt-Date.now())/1000/Math.max(1,o.restTotal||rem)))).toFixed(1));if(rem===10&&!o._r10&&(o.restTotal||0)>=25){o._r10=true;say('Diez segundos');}}
     else{ /* con la app en segundo plano avisa Android; y si el descanso acabó hace rato, ya no hace falta sonar */
-      var calla=(NATIVE&&document.hidden)||Date.now()-o.restEndAt>4000,sonaba=WEB&&WEB.suena();o.restEndAt=0;ultAviso='';saveOpen();if(!calla){if(!(WEB&&sonaba))beep();say('¡Vamos! '+(FO.activo()?FO.dice(S.ui.activeIx):sayTarget(S.ui.activeIx)));}renderSession();}
+      var calla=(NATIVE&&document.hidden)||Date.now()-o.restEndAt>4000,sonaba=WEB&&WEB.suena();o.restEndAt=0;ultAviso='';saveOpen();if(!calla){if(WEB&&sonaba)vib([200,100,200]);else beep();say('¡Vamos! '+(FO.activo()?FO.dice(S.ui.activeIx):sayTarget(S.ui.activeIx)));}renderSession();}
   }
 }
 setInterval(tickSession,100);
