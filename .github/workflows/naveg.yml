@@ -1,0 +1,31 @@
+# Rama temporal: la web en Safari (WebKit), Firefox y Chrome, y en un Safari antiguo. No llega a main.
+name: Navegadores
+on:
+  push:
+    branches: [prueba-2]
+permissions:
+  contents: write
+jobs:
+  naveg:
+    if: contains(github.event.head_commit.message,'naveg')
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.10'}
+      - name: Motores de hoy
+        continue-on-error: true
+        run: |
+          pip install -q playwright pillow && playwright install --with-deps webkit firefox chromium > /tmp/i.txt 2>&1 || tail -5 /tmp/i.txt
+          timeout 900 python3 prueba/naveg.py webkit,firefox,chromium salida 2>&1 | tee salida_hoy.txt
+      - name: Safari de hace años
+        if: always()
+        continue-on-error: true
+        run: |
+          for v in 1.23.1 1.30.0; do python3 -m venv /tmp/v$v; /tmp/v$v/bin/pip install -q playwright==$v pillow; /tmp/v$v/bin/playwright install --with-deps webkit > /tmp/i.txt 2>&1 || tail -5 /tmp/i.txt; timeout 500 /tmp/v$v/bin/python prueba/naveg.py webkit salida/v$v 2>&1 | tee -a salida_viejo.txt; done
+      - name: Guardar resultados
+        if: always()
+        run: |
+          mkdir -p salida; cp salida_*.txt salida/ 2>/dev/null; rm -rf /tmp/r; mkdir /tmp/r && cp -r salida/. /tmp/r/ && cd /tmp/r && git init -q -b r && git config user.name p && git config user.email p@p && git add -A && git commit -qm "resultados navegadores"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/prueba-2-nube

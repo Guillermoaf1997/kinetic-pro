@@ -1,0 +1,48 @@
+# La web en los tres motores y en varios tamaños. python3 naveg.py MOTOR[,MOTOR] SALIDA
+import asyncio,json,os,sys,threading,functools,http.server,io,time
+from playwright.async_api import async_playwright
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from datos import atleta
+MO=sys.argv[1].split(',');SAL=sys.argv[2];os.makedirs(SAL,exist_ok=True)
+class H(http.server.SimpleHTTPRequestHandler):
+    extensions_map={**http.server.SimpleHTTPRequestHandler.extensions_map,'.webp':'image/webp','.wasm':'application/wasm','.mjs':'text/javascript'}
+    def log_message(self,*a):pass
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory='.'));threading.Thread(target=srv.serve_forever,daemon=True).start();U='http://127.0.0.1:%d/index.html'%srv.server_address[1]
+TAM=[(390,844,1),(375,667,1),(844,390,1),(768,1024,1),(1180,820,1),(1366,768,0),(1920,1080,0)]
+DES="""()=>{const L=innerWidth+1,r=[];document.querySelectorAll('body *').forEach(e=>{const b=e.getBoundingClientRect();if(!b.width||!b.height||b.right<=L||b.left>=L)return;let q=e.parentElement,ok=false;while(q){const s=getComputedStyle(q);if(/auto|scroll|hidden|clip/.test(s.overflowX)&&q!==document.body&&q!==document.documentElement){ok=true;break}q=q.parentElement}if(!ok&&!e.closest('svg'))r.push((e.className||e.tagName)+' '+Math.round(b.right))});return r.slice(0,5)}"""
+S,W=atleta();RES=[]
+async def uno(pw,mo):
+    b=await getattr(pw,mo).launch();print(mo,b.version,flush=True);RES.append(mo+' '+b.version)
+    for w,h,mov in TAM:
+        k=dict(viewport={'width':w,'height':h},locale='es-ES',timezone_id='Europe/Madrid',device_scale_factor=1)
+        if mov and mo!='firefox':k.update(has_touch=True,is_mobile=True)
+        c=await b.new_context(**k);p=await c.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)[:200]));ims=[];mal=[]
+        async def foto(n,q=350):
+            await p.wait_for_timeout(q);f='/tmp/%s_%d_%s.png'%(mo,w*10000+h,n);await p.screenshot(path=f);ims.append(f);d=await p.evaluate(DES)
+            if d or await p.evaluate("document.documentElement.scrollWidth>innerWidth+1"):mal.append((n,d))
+        try:
+            await p.goto(U);await foto('portada',1200);await p.click('[data-po=meta][data-v="2"]');await p.click('[data-po=dom][data-v="8"]');await foto('meta',900)
+            await p.click('.po-cta [data-po=empieza]');await foto('entrevista',700)
+            await p.evaluate("""([s,w])=>{localStorage.clear();const q=(k,v)=>localStorage.setItem('cal1.'+k,JSON.stringify(v));q('localOnly',true);q('visto2',1);q('visto3',1);q('state',s);w.forEach(x=>q('w-'+x.id,x))}""",[S,W])
+            await p.goto(U);await p.wait_for_selector('#main h1');await p.evaluate("()=>{const M=KPMotor,K=M._k();M.ent().perfil={sexo:'h',kg:75,dias:[0,1,2,3,4,5,6],min:60};KPEntrenador.activa('res-8-15',{dias:3});K.render()}");await foto('hoy',500)
+            for t in ('ejercicios','planes','perfil'):await p.evaluate("t=>{location.hash='#'+t}",t);await foto(t,450)
+            await p.evaluate("()=>{location.hash='#planes'}");await p.wait_for_timeout(200);await p.evaluate("()=>document.querySelector('[data-ptab=mapa]').click()");await foto('mapa',800)
+            await p.evaluate("()=>{location.hash='#hoy'}");await p.wait_for_timeout(250);await p.click('[data-e3=empieza]');await p.wait_for_timeout(500)
+            if await p.query_selector('[data-wb=son]'):await p.click('[data-wb=son][data-v=solo]')
+            await p.click('[data-fo=ca-no]');await foto('serie',500);await p.click('[data-ss=log]');await foto('descanso',700);n=await p.evaluate("KPMotor._k().S.open.sets.length")
+            if n!=1:mal.append(('no apunta',n))
+        except Exception as e:mal.append(('EXC',str(e)[:300]));await p.screenshot(path='/tmp/exc.png');ims.append('/tmp/exc.png')
+        l='%s %dx%d errores=%s mal=%s'%(mo,w,h,er[:3],mal);print(l,flush=True);RES.append(l);await c.close()
+        from PIL import Image
+        al=420;I=[Image.open(f).convert('RGB') for f in ims];I=[i.resize((round(i.width*al/i.height),al)) for i in I];co=5 if w>h else 10;fi=[I[i:i+co] for i in range(0,len(I),co)];M=Image.new('RGB',(max(sum(i.width+6 for i in f) for f in fi),len(fi)*(al+6)),(90,90,90))
+        for y,f in enumerate(fi):
+            x=0
+            for i in f:M.paste(i,(x,y*(al+6)));x+=i.width+6
+        M.save('%s/%s_%dx%d.jpg'%(SAL,mo,w,h),quality=80)
+    await b.close()
+async def main():
+    async with async_playwright() as pw:
+        for m in MO:
+            try:await uno(pw,m)
+            except Exception as e:print('EXC',m,e);RES.append('EXC %s %s'%(m,str(e)[:300]))
+    open(SAL+'/res_%s.txt'%('_'.join(MO)),'w').write('\n'.join(RES))
+asyncio.run(main())
