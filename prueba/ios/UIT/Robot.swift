@@ -1,7 +1,7 @@
 import XCTest
+import UIKit
 /* Mando a distancia: pide órdenes a un servidor del ordenador (http://127.0.0.1:8123/__robot), las ejecuta con dedos de verdad y responde */
-final class Robot: XCTestCase {
-  let casa = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+@MainActor final class Robot: XCTestCase {
   func pide(_ cuerpo: Data?) -> [String: Any]? {
     var q = URLRequest(url: URL(string: "http://127.0.0.1:8123/__robot")!); q.timeoutInterval = 20
     if let c = cuerpo { q.httpMethod = "POST"; q.httpBody = c }

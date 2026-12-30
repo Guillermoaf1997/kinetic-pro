@@ -1,5 +1,6 @@
 name: P
 options: {bundleIdPrefix: es.kinetic, createIntermediateGroups: true}
+settings: {base: {SWIFT_VERSION: "5.0", SWIFT_STRICT_CONCURRENCY: minimal, SWIFT_TREAT_WARNINGS_AS_ERRORS: "NO"}}
 targets:
   App:
     type: application
@@ -13,7 +14,7 @@ targets:
     deploymentTarget: "17.0"
     sources: [UIT]
     dependencies: [{target: App}]
-    settings: {base: {GENERATE_INFOPLIST_FILE: YES, TARGETED_DEVICE_FAMILY: "1,2", PRODUCT_BUNDLE_IDENTIFIER: es.kinetic.uit, INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads: YES}}
+    settings: {base: {GENERATE_INFOPLIST_FILE: YES, TARGETED_DEVICE_FAMILY: "1,2", PRODUCT_BUNDLE_IDENTIFIER: es.kinetic.uit}}
 schemes:
   P:
     build: {targets: {App: all, UIT: [test]}}
