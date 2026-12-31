@@ -1,7 +1,7 @@
 # La web publicada de verdad: portada, entrevista, cámara, sin conexión, y la misma versión que se ha probado
 import asyncio,os,sys,time,urllib.request
 from playwright.async_api import async_playwright
-B='https://guillermoaf1997.github.io/kinetic-pro/';V='bb9f3775';L=[];R=[0,0]
+B='https://guillermoaf1997.github.io/kinetic-pro/';V='7ce2014d';L=[];R=[0,0]
 def log(*a):t=' '.join(map(str,a));L.append(t);print(t,flush=True);open('salida/web.txt','w').write('\n'.join(L))
 def T(d,c,x=''):R[1]+=1;R[0]+=bool(c);log(('OK    ' if c else 'FALLA ')+d,'' if c else str(x)[:400])
 for f in ('sw.js','css/portada.css','js/web.js','img/portada.jpg','icons/arranque/1206x2622.png','manifest.json','ia/vision_bundle.mjs','ia/vision_wasm_internal.wasm','ia/pose_landmarker_lite.task'):
@@ -17,11 +17,11 @@ async def entra(p):
     return n
 async def main():
     async with async_playwright() as pw:
-        for nom in ('webkit','chrome'):
+        for nom in ('webkit','webkit','webkit','chrome'):
             if nom=='webkit':b=await pw.webkit.launch();c=await b.new_context(**{k:v for k,v in pw.devices['iPhone 15 Pro'].items() if k!='default_browser_type'},locale='es-ES')
             else:b=await pw.chromium.launch(channel='chrome',args=['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-file-for-fake-video-capture='+os.path.abspath('push.mjpeg')]);c=await b.new_context(viewport={'width':412,'height':860},locale='es-ES',permissions=['camera'])
-            p=await c.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)));await p.goto(B);n=await entra(p);await p.screenshot(path='salida/w_%s_hoy.png'%nom)
-            pl=await p.evaluate("KPMotor.planActivo()&&KPMotor.planActivo().id");T(nom+': de la portada al plan',bool(pl),(n,pl));log(nom,'plan',pl,'pasos',n);T(nom+': 50 programas',await p.evaluate("KPMotor.E.PROGS.length")==50)
+            p=await c.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)));p.on('requestfailed',lambda r:log('   petición fallida',r.url[:110],r.failure));await p.goto(B);n=await entra(p);await p.screenshot(path='salida/w_%s_hoy.png'%nom)
+            pl=await p.evaluate("KPMotor.planActivo()&&KPMotor.planActivo().id");T(nom+': de la portada al plan',bool(pl),(n,pl));log(nom,'plan',pl,'pasos',n);h=await p.evaluate("()=>[...document.styleSheets].filter(s=>s.href).map(s=>{let n=-1;try{n=s.cssRules.length}catch(e){}return [s.href.split('/').pop(),n]})");T(nom+': las cuatro hojas de estilo',len(h)==4 and all(x[1]>20 for x in h),h);log(h);T(nom+': 50 programas',await p.evaluate("KPMotor.E.PROGS.length")==50)
             await p.evaluate("navigator.serviceWorker?navigator.serviceWorker.ready.then(()=>1):0")
             if nom=='chrome':
                 await p.evaluate("KPCamara.abre({slug:'flexiones-estandar-neutras-en-suelo',tipo:'flexion',meta:8,serie:'x',fin:r=>{}})");await p.wait_for_timeout(500);await p.evaluate("(()=>{const e=document.querySelector('[data-kcam]');if(e)e.click()})()");e=None
