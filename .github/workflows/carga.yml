@@ -1,0 +1,25 @@
+# Rama temporal: visitas repetidas a la web publicada. No llega a main.
+name: Carga
+on:
+  push:
+    branches: [prueba-2]
+permissions:
+  contents: write
+jobs:
+  carga:
+    if: contains(github.event.head_commit.message,'visitas')
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.10'}
+      - name: Visitas
+        run: |
+          mkdir -p salida; pip install -q playwright && playwright install --with-deps webkit firefox chromium > /tmp/i.txt 2>&1 || tail -5 /tmp/i.txt
+          timeout 900 python3 prueba/carga.py 2>&1 | tee salida/carga.txt
+      - name: Guardar resultados
+        if: always()
+        run: |
+          rm -rf /tmp/r; mkdir /tmp/r && cp -r salida/. /tmp/r/ && cd /tmp/r && git init -q -b r && git config user.name p && git config user.email p@p && git add -A && git commit -qm "resultados carga"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/prueba-2-nube
