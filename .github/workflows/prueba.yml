@@ -194,7 +194,7 @@ jobs:
       - name: Web publicada
         continue-on-error: true
         run: |
-          mkdir -p salida; pip install playwright > /dev/null 2>&1
+          mkdir -p salida; pip install playwright > /dev/null 2>&1; playwright install --with-deps webkit > /tmp/i.txt 2>&1 || tail -5 /tmp/i.txt
           curl -sSL -o video.mp4 https://raw.githubusercontent.com/MichistaLin/mediapipe-Fitness-counter/a0c870f3836cc3edf69692f1ed2ff36d329407db/code/video-sample/pushup-sample.mp4
           sudo apt-get install -y ffmpeg > /dev/null 2>&1; ffmpeg -v error -y -i video.mp4 -vf "scale=640:360,fps=15" -q:v 5 push.mjpeg
           timeout 300 python3 prueba/web.py 2>&1 | tail -20
