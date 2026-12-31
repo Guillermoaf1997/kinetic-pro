@@ -123,11 +123,12 @@ def web():
     dedo('[data-ss=log]',q=1.5);T('Hecho apunta la serie',pag("return KPMotor._k().S.open.sets.length")==1);di('interruptor tras tocar',pag("return (document.getElementById('tac')||{}).checked"));di('descanso sonando',pag("return [KPWeb.suena(),navigator.audioSession&&navigator.audioSession.type,(navigator.mediaSession.metadata||{}).title]"));foto('safari_descanso')
     robot('bloquea');time.sleep(4);robot('bloquea');foto('safari_bloqueado',1.5);robot('casa');time.sleep(1);robot('activa',app=SAF);time.sleep(1.5);di('tras bloquear',pag("return [KPWeb.suena(),KPMotor._k().S.open.restEndAt-Date.now(),document.visibilityState]"))
     pag("document.querySelector('[data-ss=rest-skip]')?.click();return 1");time.sleep(.5);robot('gira',x=3);time.sleep(1.5);foto('safari_ap_serie');comprueba('serie apaisada','safari');pag("KPMotor._k().S.ui.session&&history.back();return 1");time.sleep(.8);foto('safari_ap_hoy');comprueba('hoy apaisado','safari');di('medidas apaisado',pag(MED));robot('gira',x=1);time.sleep(1.2);errores('safari')
-def audio():
-    sim('openurl',UD,'http://localhost:8123/audio.html')
+def audio2():audio('?cancel')
+def audio(q=''):
+    PASOS.clear();sim('openurl',UD,'http://localhost:8123/audio.html'+q)
     if not hay_pagina('safari',90):foto('audio_sin_pagina');return
     time.sleep(2);robot('activa',app=SAF);m=robot('marco').get('v') or [0,0,390,844];robot('xy',x=m[2]/2,y=m[3]*.5)
-    fin=time.time()+90
+    fin=time.time()+150
     while time.time()<fin and not any(p[1]=='fin' for p in list(PASOS)):time.sleep(1)
     pasos('sonido');foto('audio');di('página viva',pag('return 1'))
 def instala():
