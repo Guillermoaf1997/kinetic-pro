@@ -15,12 +15,12 @@ IFS='|' read -ra L <<< "$1"
 for e in "${L[@]}"; do
   N="${e%%:*}"; P="${e##*:}"
   UD=$(xcrun simctl list devices available -j | python3 -c "
-import json,sys
+import json,re,sys
 d=json.load(sys.stdin)['devices'];v=[]
 for k in d:
     if 'iOS' in k:
         for x in d[k]:
-            if x['name']==sys.argv[1]:v.append((tuple(int(n) for n in k.split('iOS-')[-1].split('-')),x['udid']))
+            if x['name']==sys.argv[1]:v.append((tuple(int(n) for n in re.findall(r'\d+',k.split('iOS-')[-1])[:2]),x['udid']))
 v.sort();print(v[-1][1] if v else '')" "$N")
   echo "== $N $UD $P"; [ -z "$UD" ] && { echo "no hay $N" >> salida/faltan.txt; continue; }
   xcrun simctl boot $UD; xcrun simctl bootstatus $UD -b > /dev/null 2>&1
