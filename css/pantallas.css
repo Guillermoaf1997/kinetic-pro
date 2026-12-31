@@ -211,7 +211,7 @@ kbd{font:600 .74rem/1 var(--font-body);border:1px solid var(--line-strong);borde
 
 /* ---------- iPhone y iPad ----------
    En iOS 27 el sistema difumina lo primero de la app instalada, salvo que arriba haya algo fijo con fondo liso: eso son estas dos reglas */
-.inst .brand{position:sticky;top:0;z-index:1}.inst.lat #app{position:fixed;inset:0;background:var(--bg)}
+.enapp .brand{position:sticky;top:0;z-index:1}.enapp.lat #app{position:fixed;inset:0;background:var(--bg)}
 .con-tac{position:relative}.tac{position:absolute;inset:0;cursor:pointer}
 .ios :where(input),.ios select,.ios textarea{font-size:max(16px,1em)}
 /* iPad en ventana: sitio para los tres botones del sistema, que tapan la esquina de arriba a la izquierda */
