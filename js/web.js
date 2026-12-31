@@ -211,7 +211,7 @@ document.addEventListener('click',function(e){
   b=e.target.closest&&e.target.closest('[data-wb]');if(!b)return;a=b.getAttribute('data-wb');v=b.getAttribute('data-v');
   if(a==='instala'){if(puesto()&&!raiz.KPInst){$('po-inst').scrollIntoView();return;}instala();}
   else if(a==='instno'){K.guarda('instno',Date.now());K.render();}
-  else if(a==='son'){K.guarda('sonido',v);sesionAudio();var vent=b.closest('#modal');if(vent)K.closeModal();K.unlockAudio();if(v==='solo')K.say('Voz y campana. Vamos.',true);setTimeout(function(){K.campana();},v==='solo'?1700:60);if(!S().ui.session)K.render();}
+  else if(a==='son'){K.guarda('sonido',v);sesionAudio();var vent=b.closest('#modal');if(vent)K.closeModal();if(v==='solo')K.say('Voz y campana. Vamos.',true);K.unlockAudio();setTimeout(function(){K.campana();},v==='solo'?1700:60);if(!S().ui.session)K.render();}
   else if(a==='copia')copiaTexto(K.copiaTodo(),'Copiado. Pégalo al abrir la app instalada');
   else if(a==='enlace')copiaTexto(URLW,'Enlace copiado');
   else if(a==='pega')K.pegaDatos();
