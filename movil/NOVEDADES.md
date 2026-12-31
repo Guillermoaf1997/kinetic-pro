@@ -4,6 +4,7 @@
 - **Pantalla grande:** abre la web en la tele, la tablet o el ordenador con tu cuenta y verás tu entreno del móvil en directo: figura, serie y descanso (Perfil › Ajustes).
 - **Plazos más honrados** en las metas largas: front lever, plancha, bandera, lastre y marcas altas.
 - El disco se ve colgado en los ejercicios con lastre, y tu entrenador te cuenta el día nada más abrir la charla.
+- Si dejas un entreno a medias, los avisos de los días siguientes ya no se pierden.
 - Hay **versión web** para iPhone, iPad y ordenador: https://guillermoaf1997.github.io/kinetic-pro/. Con la misma cuenta, los mismos datos.
 
 ---

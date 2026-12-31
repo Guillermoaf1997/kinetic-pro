@@ -74,12 +74,15 @@ function media(d,s){
 }
 
 /* ===== Instalarla sin tienda ===== */
-var I={comp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',tres:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="3"/></svg>',mas:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',pts:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v.1M12 12v.1M12 19v.1" stroke-width="3"/></svg>'};
+var I={comp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h9"/></svg>',tres:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="3"/></svg>',mas:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',pts:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v.1M12 12v.1M12 19v.1" stroke-width="3"/></svg>'};
 function pasos(l){return '<ol class="inst">'+l.map(function(x){return '<li><span>'+x+'</span></li>';}).join('')+'</ol>';}
 function guia(q){
   if(iOS&&!safari&&!dentro&&/^ip/.test(q))return pasos(['Toca <b>Compartir</b> '+I.comp+', junto a la dirección o en el menú del navegador.','Baja en la lista y toca <b>Añadir a pantalla de inicio</b> '+I.mas+'.','Deja puesto <b>Abrir como app web</b>, si aparece, y toca <b>Añadir</b>.']);
-  if(q==='iphone')return pasos([(vSafari>=26||!iOS?'En Safari, toca '+I.tres+', a la derecha de la dirección, y luego <b>Compartir</b> '+I.comp+'. Si ya ves Compartir en la barra, tócalo.':'En Safari, toca <b>Compartir</b> '+I.comp+' en la barra.'),'Baja en la lista y toca <b>Añadir a pantalla de inicio</b> '+I.mas+'.','Deja puesto <b>Abrir como app web</b> y toca <b>Añadir</b>.']);
-  if(q==='ipad')return pasos(['En Safari, toca <b>Compartir</b> '+I.comp+', arriba a la derecha.','Toca <b>Ver más</b> y después <b>Añadir a pantalla de inicio</b> '+I.mas+'.','Deja puesto <b>Abrir como app web</b> y toca <b>Añadir</b>.']);
+  /* Los nombres salen de verlo en iOS 18, 26 y 27: en el 26 el menú es ⋯ a la derecha; en el 27, ≡ a la izquierda */
+  if(q==='iphone'||q==='ipad'){
+    var v=iOS?vSafari:26,hoja=v>=26?'Desliza la hoja hacia arriba, o toca <b>Ver más</b>, y elige <b>Añadir a pantalla de inicio</b> '+I.mas+'.':'Baja en la lista y toca <b>Añadir a pantalla de inicio</b> '+I.mas+'.';
+    return pasos([q==='ipad'?'En Safari, toca <b>Compartir</b> '+I.comp+', arriba a la derecha.':v<26?'En Safari, toca <b>Compartir</b> '+I.comp+' en la barra.':'En Safari, toca '+(v>=27?I.menu+', a la izquierda':I.tres+', a la derecha')+' de la dirección, y luego <b>Compartir</b> '+I.comp+'. Si ya ves Compartir en la barra, tócalo.',hoja,v>=26?'Deja puesto <b>Abrir como app web</b> y toca <b>Añadir</b>.':'Toca <b>Añadir</b>, arriba a la derecha.']);
+  }
   if(q==='android')return pasos(['Abre el menú '+I.pts+' del navegador.','Toca <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.','Confirma y búscala entre tus apps.']);
   if(mac&&safari)return pasos(['En Safari, abre el menú <b>Archivo</b>.','Elige <b>Añadir al Dock</b> y confirma.']);
   if(firefox)return pasos(['Ábrela en Chrome, Edge o Brave: Firefox no instala webs en todos los ordenadores.','Pulsa el icono de instalar que sale en la barra de direcciones.']);
