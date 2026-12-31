@@ -50,4 +50,12 @@ function serie(reps,min,fps,ruido){const c=new C.Contador('dominada',{});let t=0
  for(let i=0;i<fps*1.2;i++)f(165);for(let r=0;r<reps;r++){const N=Math.round(fps*2.4);for(let i=0;i<N;i++)f(165-(165-min)*(1-Math.cos(2*Math.PI*i/N))/2);}for(let i=0;i<fps*2;i++)f(165);return {r:c.reps,m:c.medias,ev};}
 for(const [fps,ru] of [[30,0],[30,.004],[15,.004]]){const a=serie(8,55,fps,ru);T('8 dominadas a '+fps+' fps',a.r===8,a.r+'+'+a.m);const b=serie(5,125,fps,ru);T('5 medias no cuentan',b.r===0,b.r+'+'+b.m);}
 const q=serie(0,60,30,.004);T('colgado y quieto no cuenta',q.r===0&&!q.m,q.r);console.log('contador',ok+'/'+n);}
+/* ---- las clases que se ponen en <html> (tamaño, iPhone, app instalada…) no pueden llamarse como las de una pieza de la pantalla:
+   su estilo caería sobre la app entera ---- */
+{const fs=require('fs'),R=require('path').join(__dirname,'..');let ok=0,n=0;const T=(d,c,x)=>{n++;if(c)ok++;else console.log('FALLA',d,x)};
+const lee=d=>fs.readdirSync(R+'/'+d).map(f=>fs.readFileSync(R+'/'+d+'/'+f,'utf8')).join('\n'),js=lee('js')+lee('data')+fs.readFileSync(R+'/index.html','utf8'),css=lee('css').replace(/\/\*[^]*?\*\//g,'');
+const raiz=new Set();for(const m of js.matchAll(/(?:documentElement|\bh)\.classList\.(?:add|toggle)\('([\w-]+)'/g))raiz.add(m[1]);for(const m of (js.match(/q=\{lat:[^]*?\}/)||[''])[0].matchAll(/(\w+):'/g))raiz.add(m[1]);
+T('encuentra las clases de la raíz',raiz.has('ios')&&raiz.has('lat')&&raiz.has('tum')&&raiz.size>10,[...raiz]);
+for(const c of raiz){const pieza=new RegExp('class=\\\\?["\'][^"\'>]*(?<![\\w-])'+c+'(?![\\w-])').test(js),regla=new RegExp('(?:^|[},])\\s*\\.'+c+'(?:\\s*\\{|\\s*,|::?[\\w-]+\\s*\\{|\\s+(?!#)[^{},]+\\{)').exec(css);T('la clase «'+c+'» de la raíz es también de una pieza',!(pieza&&regla),regla&&regla[0]);}
+console.log('clases de la raíz',ok+'/'+n);}
 if(FALLOS){console.error(FALLOS+' pruebas han fallado');process.exit(1);}
