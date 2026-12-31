@@ -134,10 +134,10 @@ def audio(q=''):
 def instala():
     if not hay_pagina('safari',3) or 'index' not in (pag('return location.pathname') or ''):
         sim('openurl',UD,'http://localhost:8123/index.html');time.sleep(4);di('  página',hay_pagina('safari',150),pag('return location.pathname'));time.sleep(3)
-    robot('activa',app=SAF);time.sleep(1);open(SAL+'/arbol_safari.txt','w').write(robot('arbol',app=SAF).get('v') or '')
+    robot('activa',app=SAF);time.sleep(1);robot('toca',app=SAF,l=['Cerrar','Close','Descartar'],t=3,exacto=True);time.sleep(.6);open(SAL+'/arbol_safari.txt','w').write(robot('arbol',app=SAF).get('v') or '')
     def prueba(l,t=6,exacto=False,app=SAF):
         r=robot('toca',app=app,l=l,t=t,exacto=exacto);di('  toca',l,r.get('v') if r.get('ok') else 'NO');time.sleep(1.2);return r.get('ok')
-    if not prueba(['ShareButton','Compartir'],4):
+    if not prueba(['ShareButton','Compartir'],4,True):
         prueba(['MoreMenuButton','PageFormatMenuButton','Más','Menú de la página','Page Menu','menú'],5);foto('inst_menu');open(SAL+'/arbol_menu.txt','w').write(robot('arbol',app=SAF).get('v') or '');prueba(['Compartir','Share'],5)
     foto('inst_compartir');open(SAL+'/arbol_compartir.txt','w').write(robot('arbol',app=SAF).get('v') or '')
     if not robot('hay',app=SAF,l=['Añadir a pantalla de inicio','Add to Home Screen','Añadir a inicio'],t=3).get('ok'):
@@ -154,7 +154,7 @@ def abre(vid):
         r=robot('toca',app='com.apple.springboard',l=['Kinetic Pro'],t=2.5)
         if r.get('ok'):break
         robot('arrastra',x=m[2]*.9,y=m[3]*.42,x2=m[2]*.08,y2=m[3]*.42);time.sleep(1)
-    di('icono',r.get('v') if r.get('ok') else 'NO');ok=hay_pagina('app',40);time.sleep(3);v.send_signal(signal.SIGINT)
+    di('icono',r.get('v') if r.get('ok') else 'NO');ok=hay_pagina('app',150);time.sleep(3);v.send_signal(signal.SIGINT)
     try:v.wait(20)
     except Exception:v.kill()
     di('procesos',[l.strip()[:140] for l in sim('spawn',UD,'launchctl','list').split('\n') if re.search('webapp|Web\\.app|WebKit',l)][:8]);return ok and r.get('ok')
