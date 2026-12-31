@@ -1234,9 +1234,27 @@ function firstPending(){
 function openSession(){
   if(!S.open)return;
   S.ui.session=true;S.ui.activeIx=firstPending();S.ui.draft=null;
-  if(S.open.ax!==S.ui.activeIx||S.open.dev!==miDev())saveOpen();takeWake();renderSession();pideAvisos();if(WEB)WEB.antes();
+  if(S.open.ax!==S.ui.activeIx||S.open.dev!==miDev())saveOpen();takeWake();renderSession();pideAvisos();if(WEB)WEB.antes();dentro(true);
 }
-function closeSession(){hush();S.ui.hold=null;S.ui.session=false;S.ui.draft=null;dropWake();$('overlay').hidden=true;$('overlay').innerHTML='';render();}
+function closeSession(){hush();dentro(false);S.ui.hold=null;S.ui.session=false;S.ui.draft=null;dropWake();$('overlay').hidden=true;$('overlay').innerHTML='';render();}
+/* El sistema cierra las apps que dejas un rato (el iPhone, las web en cuanto cambias de canción). Si estabas entrenando hace un momento,
+   al volver sigues dentro del entreno, no en Hoy. En una pestaña nueva del navegador, no: puede que la abras para otra cosa */
+function dentro(si){
+  try{if(si)sessionStorage.setItem('cal1.dentro','1');else sessionStorage.removeItem('cal1.dentro');}catch(e){}
+  if(si)Store.lsSet('dentro',Date.now());else Store.lsDel('dentro');
+}
+function retoma(){
+  var t=+Store.lsGet('dentro')||0,o=S.open,yo=NATIVE||WEB&&WEB.instalada();try{yo=yo||sessionStorage.getItem('cal1.dentro');}catch(e){}
+  if(!yo||!t)return;dentro(false);
+  if(!o||o.dev!==miDev()||Date.now()-Math.max(t,o.updatedAt||0)>18e5||/[?&]ir=/.test(location.search))return;
+  try{openSession();}catch(e){closeSession();return;}
+  dentro(false);setTimeout(function(){if(S.ui.session)dentro(true);},5000); /* si fallara al abrir, la próxima vez se entra por Hoy */
+  if(!WEB)return;if(o.restEndAt>Date.now())toast('Toca la pantalla y vuelve la campana');
+  var f=function(){['touchend','click'].forEach(function(k){document.removeEventListener(k,f,true);});if(S.ui.session)suenaOtraVez();};
+  ['touchend','click'].forEach(function(k){document.addEventListener(k,f,true);});
+}
+/* Los navegadores no dejan sonar nada hasta que tocas: con el primer toque vuelven la campana y el descanso de la pantalla de bloqueo */
+function suenaOtraVez(){unlockAudio();if(WEB){ultAviso='';avisoNativo();}}
 function draftFor(ix){
   var d=S.ui.draft;if(d&&d.ix===ix)return d;
   var it=S.open.items[ix],sec=exMeasure(it.slug)==='seconds';
@@ -1667,7 +1685,7 @@ function mainAction(el){
   else if(a==='avisos-on'){var nv=nplug('Nativo');if(nv)nv.pideAvisos().then(estadoMovil).catch(function(){});}
   else if(a==='pon-widget'){var nw=nplug('Nativo');if(nw)nw.ponWidget().then(function(r){if(!r.ok)toast('Tu pantalla de inicio no deja ponerlo desde aquí');setTimeout(estadoMovil,1500);}).catch(function(){});}
   else if(a==='voice-test'){unlockAudio();beep();say('Hola. Soy la voz de tus entrenos. ¡Vamos a por ello!',true);}
-  else if(a==='resume'){openSession();}
+  else if(a==='resume'){openSession();suenaOtraVez();}
   else if(a==='discard-open'){ask('¿Descartar el entreno en curso?','Se borrarán las series que has registrado en él.','Descartar',true).then(function(ok){if(ok){S.open=null;saveOpen();render();toast('Entreno descartado');}});}
   else if(a==='new-template'){openEditor(null);}
   else if(a==='edit-template'){openEditor(S.state.templates.filter(function(x){return x.id===id;})[0]);}
@@ -1804,7 +1822,7 @@ function sessionAction(el){
   else if(a==='discard'){ask('¿Descartar este entreno?','Se borrarán las series registradas.','Descartar',true).then(function(ok){if(ok){S.open=null;saveOpen();closeSession();toast('Entreno descartado');}});}
 }
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var a=document.activeElement;if(a&&a.id==='q'&&!$('modal').innerHTML){a.blur();return;}atras(true);});
-document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(S.ui.session||S.ui.espejo)takeWake();recogeDescanso();estadoMovil();});
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(S.ui.session)dentro(true);return;}if(S.ui.session||S.ui.espejo)takeWake();recogeDescanso();estadoMovil();});
 
 /* ====== Cuenta (Firebase, solo en la versión instalable) ====== */
 var AUTH_ERR={'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No hay ninguna cuenta con ese correo.','auth/email-already-in-use':'Ya existe una cuenta con ese correo: usa «Entrar».','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/invalid-email':'El correo no es válido.','auth/popup-closed-by-user':'Has cerrado la ventana de Google antes de terminar.','auth/popup-blocked':'El navegador bloqueó la ventana de Google. Prueba con correo y contraseña.','auth/operation-not-supported-in-this-environment':'Este móvil no permite la ventana de Google dentro de la app. Usa correo y contraseña, o entra con Google desde el navegador.','auth/network-request-failed':'Sin conexión. Necesitas internet para entrar la primera vez.','auth/unauthorized-domain':'Este dominio no está autorizado en Firebase (Authentication › Configuración › Dominios autorizados).','auth/too-many-requests':'Demasiados intentos. Espera unos minutos.','auth/missing-email':'Escribe tu correo.'};
@@ -1883,7 +1901,7 @@ function arranca(d){
   Store.sombra=KPSync.foto(S.state);
   S.workouts=(d.workouts||[]).filter(function(w){return w&&w.id&&Array.isArray(w.sets);});sortWorkouts();applyRev();
   S.open=d.open&&d.open.items&&d.open.sets?d.open:null;
-  route();widget();recogeDescanso();enlaces();setTimeout(estreno,900);if(!NATIVE){var ir=/[?&]ir=(\w+)/.exec(location.search);if(ir){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}setTimeout(function(){irA(ir[1]);},300);}}
+  route();widget();recogeDescanso();enlaces();retoma();setTimeout(estreno,900);if(!NATIVE){var ir=/[?&]ir=(\w+)/.exec(location.search);if(ir){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}setTimeout(function(){irA(ir[1]);},300);}}
   if(!S.open&&M3.planActivo())setTimeout(function(){if(!S.open&&!S.ui.session&&!$('modal').innerHTML){P3.alAbrir();if(!$('modal').innerHTML)render();}},400);
 }
 /* La primera vez que se abre la versión 3 con datos de antes: qué hay de nuevo. Una sola vez */
