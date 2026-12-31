@@ -1617,6 +1617,16 @@ document.addEventListener('input',function(e){
     var v2=parseInt(t.value,10);if(it&&isFinite(v2))it[f]=Math.max(f==='rest'?0:1,v2);
   }
 });
+/* En Android, si dejas el dedo medio segundo en un botón, el navegador lo toma por pulsación larga y no hace nada al soltar.
+   Entrenando se aprieta así: al levantar el dedo sobre el mismo botón, vale como un toque */
+(function(){
+  var b=null,t=0,dedo=false,q=function(e){return e.target.closest&&e.target.closest('button');};
+  document.addEventListener('pointerdown',function(e){dedo=e.pointerType==='touch';b=null;},true);
+  document.addEventListener('contextmenu',function(e){var x=q(e);b=null;if(!dedo||!x||x.disabled||x.hasAttribute('data-st'))return;e.preventDefault();b=x;},true);
+  document.addEventListener('click',function(){t=performance.now();},true);
+  document.addEventListener('pointerup',function(e){var x=b,h=performance.now();b=null;if(!x||q(e)!==x)return;setTimeout(function(){if(t<h&&x.isConnected&&!x.disabled)x.click();},40);},true);
+  document.addEventListener('pointercancel',function(){b=null;},true);
+})();
 document.addEventListener('click',function(e){
   var t=e.target,el;
   if(t.getAttribute&&t.getAttribute('data-scrim')&&!$('modal').onclick){closeModal();return;}
