@@ -213,12 +213,12 @@ def gira():
         if not abre('arranque3'):foto('gi_no');return
     if not pag("return !!localStorage.getItem('cal1.state')",'app'):siembra('app')
     pag("location.hash='#hoy';return 1",'app');time.sleep(1.5);di('antes',pag(MG,'app'));foto('gi_antes')
-    css="const e=document.getElementById('__g')||document.head.appendChild(document.createElement('style'));e.id='__g';e.textContent=%s;return 1"
-    for n,estilo,js in (('nada','','return 1'),('cero','','scrollTo(0,0);return 1'),('uno','',"const y=scrollY;scrollTo(0,y+1);await new Promise(r=>setTimeout(r,80));scrollTo(0,y);return 1"),('arriba','',"scrollTo(0,1);await new Promise(r=>setTimeout(r,80));scrollTo(0,0);return 1"),
-        ('sinfijo','.enapp.lat #app{position:static!important}','return 1'),('sinsticky','.enapp .brand{position:static!important}','return 1'),('sinnada','.enapp.lat #app,.enapp .brand{position:static!important}','return 1')):
-        pag(css%json.dumps(estilo),'app');time.sleep(.3)
-        robot('gira',x=3);time.sleep(2.2);di(n,'apaisado',pag(MG,'app'));robot('gira',x=1);time.sleep(2.2);di(n,'vuelve',pag(MG,'app'));foto('gi_%s_a'%n)
-        pag(js,'app');time.sleep(1.2);di(n,'después',pag(MG,'app'));foto('gi_%s_b'%n)
+    pag("window.__y=[];let u=0;setInterval(()=>{const v=visualViewport.offsetTop||scrollY;if(v!==u){__y.push([Math.round(performance.now()),Math.round(v),innerWidth]);u=v}},30);return 1",'app')
+    mal=0
+    for k in range(14):
+        robot('gira',x=3);time.sleep(1.6);robot('gira',x=1);time.sleep(2.6);m=pag(MG,'app') or {};c=m.get('y') or m.get('vt');mal+=1 if c else 0
+        if c or k==13:foto('gi_%02d'%k,.1);di('vuelta',k,m)
+    di('movimientos',pag('return __y','app'));T('tras 14 giros nunca se queda corrida',mal==0,mal)
 def main():
     fin=time.time()+600
     while time.time()-VISTO[0]>8 and time.time()<fin:time.sleep(1)
