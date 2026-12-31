@@ -22,7 +22,7 @@ async def uno(pw,mo):
         try:
             await p.goto(U);await foto('portada',1200);await p.click('[data-po=meta][data-v="2"]');await p.click('[data-po=dom][data-v="8"]');await foto('meta',900)
             await p.click('.po-cta [data-po=empieza]');await foto('entrevista',700)
-            await p.evaluate("""([s,w])=>{localStorage.clear();const q=(k,v)=>localStorage.setItem('cal1.'+k,JSON.stringify(v));q('localOnly',true);q('visto2',1);q('visto3',1);q('state',s);w.forEach(x=>q('w-'+x.id,x))}""",[S,W])
+            await p.evaluate("""t=>{const [s,w]=JSON.parse(t);localStorage.clear();const q=(k,v)=>localStorage.setItem('cal1.'+k,JSON.stringify(v));q('localOnly',true);q('visto2',1);q('visto3',1);q('state',s);w.forEach(x=>q('w-'+x.id,x))}""",json.dumps([S,W]))
             await p.goto(U);await p.wait_for_selector('#main h1');await p.evaluate("()=>{const M=KPMotor,K=M._k();M.ent().perfil={sexo:'h',kg:75,dias:[0,1,2,3,4,5,6],min:60};KPEntrenador.activa('res-8-15',{dias:3});K.render()}");await foto('hoy',500)
             for t in ('ejercicios','planes','perfil'):await p.evaluate("t=>{location.hash='#'+t}",t);await foto(t,450)
             await p.evaluate("()=>{location.hash='#planes'}");await p.wait_for_timeout(200);await p.evaluate("()=>document.querySelector('[data-ptab=mapa]').click()");await foto('mapa',800)

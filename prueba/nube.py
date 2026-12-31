@@ -29,7 +29,10 @@ async def disp(b,n):
     p=await c.new_page();p.errs=[];p.on('pageerror',lambda e:p.errs.append(str(e)));p.on('console',lambda m:p.errs.append(m.text[:200]) if m.type=='error' and 'ERR_INTERNET' not in m.text else None);p.n=n;await p.goto(U);await p.wait_for_timeout(1500);return c,p
 async def cl(p,s): await p.evaluate("s=>{const e=document.querySelector(s);if(!e)throw new Error('no existe '+s);e.click()}",s)
 async def ls(p,k): return await p.evaluate("k=>JSON.parse(localStorage.getItem('cal1.'+k))",k)
+async def puerta(p): # la portada, o la bienvenida de la app instalada, antes de pedir la cuenta
+    await p.evaluate("(()=>{const v=e=>e&&e.offsetParent;const a=[...document.querySelectorAll('[data-po=entra],[data-act=login-ver]')].find(v);if(a)a.click()})()");await p.wait_for_timeout(1200)
 async def entra(p,modo,m='a@prueba.es',w='clave-123'):
+    await puerta(p)
     await p.wait_for_selector('#lg-email',timeout=15000);await p.fill('#lg-email',m);await p.fill('#lg-pass',w);await cl(p,'[data-act=%s]'%modo);await p.wait_for_timeout(3500)
 async def hasta(f,ms=15000):
     t=time.time()
@@ -43,8 +46,8 @@ nws=lambda p:p.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('cal1.
 async def main():
     async with async_playwright() as pw:
         b=await pw.chromium.launch(channel='chrome');s,W=atleta();s['aj']['vista']='lista'
-        c1,p1=await disp(b,'1');T('pide entrar',await p1.locator('#lg-email').count()==1);await cl(p1,'[data-act=login-skip]');await p1.wait_for_timeout(1200)
-        await p1.evaluate("([s,w])=>{localStorage.setItem('cal1.visto2','1');localStorage.setItem('cal1.visto3','1');localStorage.setItem('cal1.state',JSON.stringify(s));w.forEach(x=>localStorage.setItem('cal1.w-'+x.id,JSON.stringify(x)))}",[s,W]);await p1.reload();await p1.wait_for_timeout(1200)
+        c1,p1=await disp(b,'1');T('quien llega ve la portada',await p1.locator('#portada').is_visible());await puerta(p1);T('«Ya tengo cuenta» pide entrar',await p1.locator('#lg-email').count()==1)
+        await p1.evaluate("([s,w])=>{localStorage.setItem('cal1.visto2','1');localStorage.setItem('cal1.visto3','1');localStorage.setItem('cal1.localOnly','true');localStorage.setItem('cal1.state',JSON.stringify(s));w.forEach(x=>localStorage.setItem('cal1.w-'+x.id,JSON.stringify(x)))}",[s,W]);await p1.reload();await p1.wait_for_timeout(1200)
         await p1.evaluate("location.hash='#perfil'");await p1.wait_for_timeout(300);await cl(p1,'[data-pftab=datos]');await p1.wait_for_timeout(200);await cl(p1,'[data-act=login-open]');await p1.wait_for_timeout(1500);await entra(p1,'login-new')
         uid=await ls(p1,'owner');log('uid',uid)
         ok=await hasta(lambda:asyncio.sleep(0,len([k for k in docs(uid) if k.startswith('w-')])==len(W) and 'state' in docs(uid)));d=docs(uid);T('sube lo que había sin cuenta',ok,(len(d),len(W)))
@@ -68,7 +71,7 @@ async def main():
         T('converge: entreno y nombre en los dos',await hasta(lambda:p2.evaluate("n=>Object.keys(localStorage).filter(k=>k.startsWith('cal1.w-')).length===n&&JSON.parse(localStorage['cal1.state']).templates[0].name==='Sin red'",len(W)+1),40000) and await hasta(lambda:p1.evaluate("JSON.parse(localStorage['cal1.state']).templates[0].name==='Sin red'"),20000),((await nws(p1)),(await nws(p2)),(await ls(p1,'state'))['templates'][0]['name'],(await ls(p2,'state'))['templates'][0]['name']))
         pr=[(await ls(p,'state'))['prog'].get('dominadas-pronas-clasicas-pull-ups',{}).get('sessions') for p in (p1,p2)];T('la progresión llega al otro móvil',await hasta(lambda:p2.evaluate("n=>JSON.parse(localStorage['cal1.state']).prog['dominadas-pronas-clasicas-pull-ups'].sessions===n",pr[0])),pr)
         # el fallo grave de la 1.2: usar la app sin cuenta y entrar después
-        c3,p3=await disp(b,'3');await cl(p3,'[data-act=login-skip]');await p3.wait_for_timeout(1500);await p3.evaluate("(()=>{const e=[...document.querySelectorAll('button')].find(x=>/soy principiante/i.test(x.innerText));if(e)e.click()})()");await p3.wait_for_timeout(500)
+        c3,p3=await disp(b,'3');await cl(p3,'.po-cta [data-po=empieza]');await p3.wait_for_timeout(1500);T('Empezar lleva a la entrevista',await p3.locator('.pleno .en-top').count()==1);await p3.evaluate("document.querySelector('[data-e3=en-sal]')?.click()");await p3.wait_for_timeout(400);await p3.evaluate("document.querySelector('[data-act=lt-skip]')?.click()");await p3.wait_for_timeout(500)
         await p3.evaluate("location.hash='#perfil'");await p3.wait_for_timeout(300);await cl(p3,'[data-pftab=datos]');await p3.wait_for_timeout(200);await cl(p3,'[data-act=login-open]');await p3.wait_for_timeout(1500);await entra(p3,'login-email');await p3.wait_for_timeout(4000)
         st=docs(uid)['state'];nom=[t['mapValue']['fields']['name']['stringValue'] for t in st['templates']['arrayValue'].get('values',[])];T('entrar después de «sin cuenta» no borra la nube','Sin red' in nom and len([k for k in docs(uid) if k.startswith('w-')])==len(W)+1 and 'dominadas-pronas-clasicas-pull-ups' in st['prog']['mapValue']['fields'],nom);T('el tercer móvil lo ve todo',await hasta(lambda:p3.evaluate("n=>Object.keys(localStorage).filter(k=>k.startsWith('cal1.w-')).length===n",len(W)+1)),await nws(p3))
         # versión 3 con el Firebase oficial: cada programa se empieza, se apunta una serie y sube
