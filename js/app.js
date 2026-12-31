@@ -579,7 +579,8 @@ function nplug(n){if(!NATIVE)return null;try{return NPL[n]||(NPL[n]=window.Capac
 function nsafe(pr){try{if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
 var voiceES=null,speechReady=false,hablando=null;
 function pickVoice(){try{var vs=speechSynthesis.getVoices()||[];voiceES=vs.find(function(v){return /^es[-_]ES/i.test(v.lang);})||vs.find(function(v){return /^es/i.test(v.lang);})||null;}catch(e){}}
-if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}}
+/* Pedir la lista de voces para la página hasta que contesta el sistema: nunca al arrancar, y en iPhone solo cuando va a hablar */
+if('speechSynthesis' in window){try{speechSynthesis.onvoiceschanged=function(){voiceES=null;};}catch(e){}if(!(window.KPWeb&&KPWeb.iOS))setTimeout(pickVoice,2500);}
 function voiceOn(){return !!(S.state&&S.state.voice!==false);}
 /* En iPhone la voz y el audio solo se desbloquean dentro de un toque. Cómo convive con la música lo decide js/web.js */
 var WEB=!NATIVE&&window.KPWeb||null,AQUI=WEB?WEB.aqui:'este móvil';
