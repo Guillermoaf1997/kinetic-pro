@@ -44,6 +44,7 @@ let bien=0;const N=14;
 for(let k=0;k<N;k++){
   await js("location.hash='#hoy'");await espera(250);await js("location.hash='#planes'");await espera(500);await js("document.querySelector('[data-ptab=mapa]').click()");await espera(1000);
   if(k%2===0){sh('input','swipe','800','1300','300','1000','250');await espera(900);}
+  await js("(()=>{const e=document.querySelector('[data-mp=nada]');if(e)e.click()})()");await espera(300);
   await js("EV.length=0;document.querySelector('.nd3[data-v=\"est-fl\"]').click()");await espera(k%4<2?900:3000);
   const a=await js("(()=>{const b=document.querySelector('[data-mp=ver]');return b?1:0})()");await js("EV.push('--- toque '+Math.round(performance.now()))");
   await dedo('[data-mp=ver]');let ab=0,t=Date.now();for(let i=0;i<14&&!ab;i++){ab=(await js("document.getElementById('modal').innerText")).trim().length;if(!ab)await espera(200);}
