@@ -9,7 +9,7 @@ def sh(*a,t=90):
     except Exception as e:return 'ERR '+str(e)[:200]
 sim=lambda *a,**k:sh('xcrun','simctl',*a,**k)
 # ---------- servidor: la web, el robot y la página ----------
-cv=threading.Condition();ORD={'r':None};RES={};PAG={};JS={};SEQ=[0];VISTO=[0]
+PASOS=[];cv=threading.Condition();ORD={'r':None};RES={};PAG={};JS={};SEQ=[0];VISTO=[0]
 class H(http.server.SimpleHTTPRequestHandler):
     protocol_version='HTTP/1.1';extensions_map={**http.server.SimpleHTTPRequestHandler.extensions_map,'.webp':'image/webp','.wasm':'application/wasm','.mjs':'text/javascript','.json':'application/json'}
     def log_message(s,*a):pass
@@ -26,7 +26,8 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_POST(s):
         d=json.loads(s.rfile.read(int(s.headers.get('Content-Length',0))) or b'{}')
         with cv:
-            if s.path.startswith('/__robot'):RES[d.get('id')]=d;cv.notify_all();o={}
+            if s.path.startswith('/__paso'):PASOS.append((time.time(),d['p']));o={}
+            elif s.path.startswith('/__robot'):RES[d.get('id')]=d;cv.notify_all();o={}
             else:
                 d['t']=time.time();PAG[d['id']]=d
                 if d.get('r'):RES[d['r']['id']]=d['r']
@@ -45,8 +46,8 @@ def espera(id,t):
     with cv:
         while id not in RES and time.time()<fin:cv.wait(.3)
         return RES.pop(id,None)
-def robot(c,t=40,**k):
-    SEQ[0]+=1;i=SEQ[0]
+def robot(c,**k): # t es lo que busca el robot; aquí se espera bastante más, que las máquinas van lentas
+    SEQ[0]+=1;i=SEQ[0];t=float(k.get('t',6))+45
     with cv:ORD['r']=dict(k,c=c,id=i);cv.notify_all()
     r=espera(i,t);
     if r is None:di('  robot sin respuesta',c,k)
@@ -103,7 +104,9 @@ def errores(modo):
 # ---------- partes ----------
 def web():
     sim('openurl',UD,'http://localhost:8123/index.html')
-    if not hay_pagina('safari',90):foto('sin_pagina');di(robot('arbol',app=SAF).get('v','')[:6000]);return
+    if not hay_pagina('safari',120):
+        foto('sin_pagina_aun');sim('openurl',UD,'http://localhost:8123/index.html')
+    if not hay_pagina('safari',150):foto('sin_pagina');di(robot('arbol',app=SAF).get('v','')[:6000]);return
     time.sleep(3);robot('activa',app=SAF);q=robot('toca',app=SAF,l=['Cerrar','Close','Descartar'],t=3,exacto=True);di('globo de Safari',q.get('v') if q.get('ok') else 'no sale');time.sleep(1);foto('safari_portada');di('medidas',pag(MED));di('navegador',pag("return [navigator.userAgent,'switch' in document.createElement('input'),!!navigator.audioSession,CSS.supports('anchor-name: --a'),CSS.supports('overflow:clip'),!!window.CloseWatcher,navigator.maxTouchPoints,navigator.platform]"));comprueba('portada','safari')
     robot('activa',app=SAF);calibra('safari');dedo('[data-po=meta][data-v="3"]');dedo('[data-po=dom][data-v="8"]');T('un dedo elige meta y dominadas',pag("return [KPWeb.ui.m,KPWeb.ui.d]")==[3,8]);foto('safari_meta')
     pag("document.querySelector('.po-num').scrollIntoView();return 1");foto('safari_portada2');pag("document.querySelector('.po-pant').scrollIntoView();return 1");foto('safari_portada3',1);pag("document.querySelector('#po-inst').scrollIntoView();return 1");foto('safari_portada4');pag('scrollTo(0,0);return 1');time.sleep(.8)
@@ -117,6 +120,13 @@ def web():
     dedo('[data-ss=log]',q=1.5);T('Hecho apunta la serie',pag("return KPMotor._k().S.open.sets.length")==1);di('interruptor tras tocar',pag("return (document.getElementById('tac')||{}).checked"));di('descanso sonando',pag("return [KPWeb.suena(),navigator.audioSession&&navigator.audioSession.type,(navigator.mediaSession.metadata||{}).title]"));foto('safari_descanso')
     robot('bloquea');time.sleep(4);robot('bloquea');foto('safari_bloqueado',1.5);robot('casa');time.sleep(1);robot('activa',app=SAF);time.sleep(1.5);di('tras bloquear',pag("return [KPWeb.suena(),KPMotor._k().S.open.restEndAt-Date.now(),document.visibilityState]"))
     pag("document.querySelector('[data-ss=rest-skip]')?.click();return 1");time.sleep(.5);robot('gira',x=3);time.sleep(1.5);foto('safari_ap_serie');comprueba('serie apaisada','safari');pag("KPMotor._k().S.ui.session&&history.back();return 1");time.sleep(.8);foto('safari_ap_hoy');comprueba('hoy apaisado','safari');di('medidas apaisado',pag(MED));robot('gira',x=1);time.sleep(1.2);errores('safari')
+def audio():
+    sim('openurl',UD,'http://localhost:8123/audio.html')
+    if not hay_pagina('safari',90):foto('audio_sin_pagina');return
+    time.sleep(2);robot('activa',app=SAF);m=robot('marco').get('v') or [0,0,390,844];robot('xy',x=m[2]/2,y=m[3]*.5)
+    fin=time.time()+150
+    while time.time()<fin and not any(p[1]=='fin' for p in PASOS):time.sleep(1)
+    di('pasos del sonido',[[round(p[0]-PASOS[0][0],1),p[1]] for p in PASOS]);foto('audio');di('página viva',pag('return 1'))
 def instala():
     robot('activa',app=SAF);time.sleep(1);open(SAL+'/arbol_safari.txt','w').write(robot('arbol',app=SAF).get('v') or '')
     def prueba(l,t=6,exacto=False,app=SAF):
@@ -166,5 +176,5 @@ def main():
         di('==',p)
         try:globals()[p]()
         except Exception:di('EXC',traceback.format_exc()[-1500:]);foto('exc_'+p)
-    di('RESULTADO %d/%d'%tuple(OK));robot('fin',t=10)
+    di('RESULTADO %d/%d'%tuple(OK));robot('fin')
 main()

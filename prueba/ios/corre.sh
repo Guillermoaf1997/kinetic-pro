@@ -2,13 +2,13 @@
 # corre.sh "iPhone 17:web,instala,app|iPad mini (A17 Pro):web" — compila el robot una vez y pasa cada aparato
 set -u; RAIZ=$(pwd); D=$RAIZ/prueba/ios; mkdir -p salida; export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
 (curl -sSL -o /tmp/xg.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q -o /tmp/xg.zip -d /tmp/xg) ; XG=$(find /tmp/xg -name xcodegen -type f | head -1); chmod +x "$XG"
-cd "$D" && "$XG" generate 2>&1 | tail -2; xcodebuild -version | tr '\n' ' '; xcrun simctl list runtimes | tee "$RAIZ/salida/runtimes.txt"
+cd "$D" && "$XG" generate 2>&1 | tail -2; xcodebuild -version | tr '\n' ' '; xcrun simctl list runtimes | tee "$RAIZ/salida/runtimes.txt"; xcrun simctl list devices available > "$RAIZ/salida/aparatos.txt"
 xcodebuild build-for-testing -project P.xcodeproj -scheme P -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > "$RAIZ/salida/compila.txt" 2>&1; tail -3 "$RAIZ/salida/compila.txt"
 cd "$RAIZ"; rm -rf /tmp/web; mkdir /tmp/web; cp -R index.html sw.js manifest.json firebase-bundle.js firebase-config.js css js data fonts icons img ia /tmp/web/ 2>/dev/null
 python3 - <<'P'
 import json,sys;sys.path.insert(0,'prueba');import datos
 p='/tmp/web/index.html';s=open(p,encoding='utf-8').read();a='<meta charset="utf-8">\n';assert s.count(a)==1
-open(p,'w',encoding='utf-8').write(s.replace(a,a+open('prueba/ios/sonda.html',encoding='utf-8').read()));st,w=datos.atleta();json.dump({'s':st,'w':w},open('/tmp/web/datos.json','w'))
+open(p,'w',encoding='utf-8').write(s.replace(a,a+open('prueba/ios/sonda.html',encoding='utf-8').read()));q=open('prueba/ios/audio.html',encoding='utf-8').read();b='<meta charset="utf-8">';assert q.count(b)==1;open('/tmp/web/audio.html','w',encoding='utf-8').write(q.replace(b,b+open('prueba/ios/sonda.html',encoding='utf-8').read()));st,w=datos.atleta();json.dump({'s':st,'w':w},open('/tmp/web/datos.json','w'))
 P
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false; defaults write com.apple.iphonesimulator StartLastDeviceOnLaunch -bool false
 IFS='|' read -ra L <<< "$1"
