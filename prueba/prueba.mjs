@@ -61,6 +61,11 @@ await paso('la app muere durante el descanso',async()=>{
   await espera(Math.max(0,o.restEndAt-Date.now())+1500);const a=avisos();log(a);T('avisa aunque haya muerto',a.some(x=>x.id==='12'),a);sh('input','keyevent','KEYCODE_WAKEUP');await espera(1200);foto('11_bloqueado');await espera(8000);sh('wm','dismiss-keyguard');await espera(500);
   lanza('kinetic://sesion');await conecta();for(let i=0;i<20&&!(await js("!!document.querySelector('#main h1')"));i++)await espera(500);await espera(1500);T('recupera el entreno',await js("!document.getElementById('overlay').hidden"));const o2=await abierto();T('no pierde series',o2.sets.length===o.sets.length,[o2.sets.length,o.sets.length]);foto('12_recupera');
 });
+await paso('vuelve solo al entreno',async()=>{
+  const o=await abierto();sh('input','keyevent','KEYCODE_HOME');await espera(3000);sh('am','kill',P);await espera(800);T('proceso muerto otra vez',!sh('pidof',P).trim(),sh('pidof',P));
+  sh('monkey','-p',P,'-c','android.intent.category.LAUNCHER','1');await conecta();for(let i=0;i<20&&!(await js("!!document.querySelector('#main h1')"));i++)await espera(500);await espera(1500);
+  T('abierta desde el icono, sigue dentro del entreno',await js("!document.getElementById('overlay').hidden"));const o2=await abierto();T('con sus series',o2.sets.length===o.sets.length,[o2.sets.length,o.sets.length]);foto('12b_vuelve_solo');
+});
 await paso('terminar y compartir',async()=>{
   await cl('[data-ss=finish]');await espera(500);if(await js("!!document.querySelector('[data-ss=save-finish]')"))await cl('[data-ss=save-finish]');await espera(1500);foto('13_celebra');await js("(()=>{const e=document.querySelector('.celebra');if(e)e.click()})()");await espera(900);foto('14_resumen');
   await js("(()=>{const e=[...document.querySelectorAll('#modal button')].find(x=>/compartir/i.test(x.innerText));e.click()})()");await espera(4000);foto('15_compartir');T('abre compartir',/ChooserActivity|ResolverActivity|IntentResolver|chooser/i.test(sh('dumpsys','activity','activities').match(/topResumedActivity[^\n]*/)?.[0]||''),sh('dumpsys','activity','activities').match(/topResumedActivity[^\n]*/)?.[0]);sh('input','keyevent','KEYCODE_BACK');await espera(800);await js("(()=>{const e=document.querySelector('#modal [data-close]');if(e)e.click()})()");
