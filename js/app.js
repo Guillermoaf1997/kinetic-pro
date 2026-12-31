@@ -595,7 +595,7 @@ function say(t,force){
   if(!('speechSynthesis' in window))return;
   try{var ss=window.speechSynthesis,u=new SpeechSynthesisUtterance(t);u.lang='es-ES';if(!voiceES)pickVoice();if(voiceES)u.voice=voiceES;u.rate=1.05;
     if(ss.paused)ss.resume();
-    /* Solo se corta una frase de verdad: cancelar la que despierta la voz deja la página de iOS 27 parada más de un minuto */
+    /* Solo se corta una frase de verdad. La primera no: en iPhone, Safari se queda esperando a que el sistema cargue la voz, y cancelarla la perdería */
     var corta=hablando&&(ss.speaking||ss.pending);hablando=u;u.onend=u.onerror=function(){if(hablando===u)hablando=null;};if(force)speechReady=true;
     if(corta){ss.cancel();setTimeout(function(){ss.speak(u);},60);}else ss.speak(u);}catch(e){}
 }
