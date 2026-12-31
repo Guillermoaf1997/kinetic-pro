@@ -40,7 +40,7 @@ html:not(.ya),html:not(.ya) body{height:auto;min-height:100%}
 /* Instalar */
 .po-apa{display:grid;gap:14px}.po-apa article{border:1px solid var(--line);border-radius:4px;padding:20px 18px;background:#121211;display:flex;flex-direction:column;gap:14px}.po-apa article.tuyo{border-color:var(--accent);background:#1a1111}.po-apa h3{font-size:1.25rem}
 .inst{margin:0;padding:0;list-style:none;counter-reset:i;display:flex;flex-direction:column;gap:12px}.inst li{counter-increment:i;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;line-height:1.4}.inst li::before{content:counter(i);width:26px;height:26px;border-radius:50%;background:var(--ink);color:#0c0c0c;display:grid;place-items:center;font:400 .92rem var(--font-display)}
-.inst svg{width:21px;height:21px;vertical-align:-5px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin:0 1px}.inst b{font-weight:600;color:var(--ink)}.inst li>span{color:#cfc7b8}
+.inst svg{width:21px;height:21px;vertical-align:-5px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin:0 1px}.nb-i{white-space:nowrap}.nb-i svg{margin-right:-2px}.inst b{font-weight:600;color:var(--ink)}.inst li>span{color:#cfc7b8}
 
 /* Dudas y final */
 .po-lista{max-width:56.25rem;border-top:1px solid var(--line)}.po-lista details{border-bottom:1px solid var(--line)}.po-lista summary{cursor:pointer;padding:18px 34px 18px 0;font:600 1.12rem/1.3 var(--font-body);position:relative}.po-lista summary::after{content:"+";position:absolute;right:6px;top:14px;font:400 1.6rem/1 var(--font-body);color:var(--accent)}.po-lista details[open] summary::after{content:"−"}.po-lista p{padding:0 34px 20px 0;color:#cfc7b8;max-width:68ch}
