@@ -93,6 +93,9 @@ jobs:
           (nohup $ANDROID_HOME/emulator/emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-front emulated -camera-back emulated > salida/emulador.txt 2>&1 &)
           for i in $(seq 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; adb devices | tee salida/dispositivo.txt; adb shell getprop ro.build.version.sdk | tee -a salida/dispositivo.txt; sleep 8
           adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
+          # Las apps de Google se ponen al día solas al arrancar y se comen la CPU: fuera, y se espera a que se calme
+          for p in com.google.android.googlequicksearchbox com.google.android.gms com.google.android.apps.messaging com.google.android.youtube com.google.android.apps.photos com.google.android.apps.youtube.music com.google.android.gm com.google.android.apps.maps com.google.android.calendar com.google.android.apps.wellbeing com.android.vending com.google.android.as com.google.android.apps.docs com.google.android.settings.intelligence com.google.android.projection.gearhead com.google.android.contacts; do adb shell pm disable-user --user 0 $p > /dev/null 2>&1 || true; done
+          for i in $(seq 45); do c=$(adb shell cat /proc/loadavg | cut -d' ' -f1); echo "carga $c"; awk "BEGIN{exit !($c<1.2)}" && break; sleep 4; done | tee -a salida/dispositivo.txt | tail -3
       - name: Probar
         run: timeout 1700 node prueba/v3.mjs
       - name: Guardar resultados
@@ -140,6 +143,9 @@ jobs:
           (nohup $ANDROID_HOME/emulator/emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 -camera-front emulated -camera-back emulated > salida/emulador.txt 2>&1 &)
           for i in $(seq 200); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; adb devices | tee salida/dispositivo.txt; adb shell getprop ro.build.version.sdk | tee -a salida/dispositivo.txt; sleep 8
           adb shell settings put global window_animation_scale 0; adb shell settings put global transition_animation_scale 0; adb shell settings put global animator_duration_scale 0
+          # Las apps de Google se ponen al día solas al arrancar y se comen la CPU: fuera, y se espera a que se calme
+          for p in com.google.android.googlequicksearchbox com.google.android.gms com.google.android.apps.messaging com.google.android.youtube com.google.android.apps.photos com.google.android.apps.youtube.music com.google.android.gm com.google.android.apps.maps com.google.android.calendar com.google.android.apps.wellbeing com.android.vending com.google.android.as com.google.android.apps.docs com.google.android.settings.intelligence com.google.android.projection.gearhead com.google.android.contacts; do adb shell pm disable-user --user 0 $p > /dev/null 2>&1 || true; done
+          for i in $(seq 45); do c=$(adb shell cat /proc/loadavg | cut -d' ' -f1); echo "carga $c"; awk "BEGIN{exit !($c<1.2)}" && break; sleep 4; done | tee -a salida/dispositivo.txt | tail -3
       - name: Probar
         run: timeout 1200 node prueba/mapa.mjs
       - name: Guardar resultados
