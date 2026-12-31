@@ -39,7 +39,7 @@ function arranque(){ /* al abrir la app instalada, iOS enseña una pantalla en b
   if(ARR.indexOf(' '+a+'x'+b+' ')<0)return;pon(a+'x'+b,'portrait');if(iPad)pon(b+'x'+a,'landscape');
 }
 function arreglosIOS(){
-  if(!iOS)return;document.documentElement.classList.add('ios');arranque();
+  if(!iOS)return;document.documentElement.classList.add('ios');if(instalada())document.documentElement.classList.add('inst');arranque();
   document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;if(document.documentElement.classList.contains('ya'))raiz.scrollTo(0,0);},120);});
   function ventana(){var w=raiz.innerWidth,a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);document.documentElement.classList.toggle('ven',iPad&&instalada()&&!!(raiz.CSS&&CSS.supports&&CSS.supports('anchor-name: --a'))&&Math.abs(w-a)>2&&Math.abs(w-b)>2);}
   ventana();raiz.addEventListener('resize',ventana);
