@@ -577,7 +577,7 @@ function beep(){
 var NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),NPL={};
 function nplug(n){if(!NATIVE)return null;try{return NPL[n]||(NPL[n]=window.Capacitor.registerPlugin(n));}catch(e){return null;}}
 function nsafe(pr){try{if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
-var voiceES=null,speechReady=false;
+var voiceES=null,speechReady=false,hablando=null;
 function pickVoice(){try{var vs=speechSynthesis.getVoices()||[];voiceES=vs.find(function(v){return /^es[-_]ES/i.test(v.lang);})||vs.find(function(v){return /^es/i.test(v.lang);})||null;}catch(e){}}
 if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}}
 function voiceOn(){return !!(S.state&&S.state.voice!==false);}
@@ -594,9 +594,11 @@ function say(t,force){
   if(!('speechSynthesis' in window))return;
   try{var ss=window.speechSynthesis,u=new SpeechSynthesisUtterance(t);u.lang='es-ES';if(!voiceES)pickVoice();if(voiceES)u.voice=voiceES;u.rate=1.05;
     if(ss.paused)ss.resume();
-    if(ss.speaking||ss.pending){ss.cancel();setTimeout(function(){ss.speak(u);},60);}else ss.speak(u);}catch(e){}
+    /* Solo se corta una frase de verdad: cancelar la que despierta la voz deja la página de iOS 27 parada más de un minuto */
+    var corta=hablando&&(ss.speaking||ss.pending);hablando=u;u.onend=u.onerror=function(){if(hablando===u)hablando=null;};if(force)speechReady=true;
+    if(corta){ss.cancel();setTimeout(function(){ss.speak(u);},60);}else ss.speak(u);}catch(e){}
 }
-function hush(){var vp=nplug('Voz');if(vp)nsafe(vp.stop());try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}}
+function hush(){var vp=nplug('Voz');if(vp)nsafe(vp.stop());try{if('speechSynthesis' in window&&hablando&&(speechSynthesis.speaking||speechSynthesis.pending)){hablando=null;speechSynthesis.cancel();}}catch(e){}}
 /* En Android el descanso también vive fuera de la app: cuenta atrás en la notificación y aviso exacto al terminar */
 var ultAviso='';
 function avisoNativo(){
