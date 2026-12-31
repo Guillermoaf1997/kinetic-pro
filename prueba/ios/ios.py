@@ -99,7 +99,10 @@ def vuelta(modo,pre=''):
         pag(js,modo);time.sleep(.8);comprueba(pre+n,modo);foto(pre+n,.2)
     pag("KPMotor._k().S.ui.ptab='plan';location.hash='#hoy';return 1",modo);time.sleep(.5)
 SAF='com.apple.mobilesafari';APP='com.apple.webapp'
+def pasos(n):
+    if PASOS:di('pasos '+n,' · '.join('%.1f %s'%(p[0]-T0,p[1]) for p in PASOS)[:9000]);PASOS.clear()
 def errores(modo):
+    pasos(modo)
     e=pag('return window.__errs',modo);T('sin errores en la página ('+modo+')',not e,e)
 # ---------- partes ----------
 def web():
@@ -124,9 +127,9 @@ def audio():
     sim('openurl',UD,'http://localhost:8123/audio.html')
     if not hay_pagina('safari',90):foto('audio_sin_pagina');return
     time.sleep(2);robot('activa',app=SAF);m=robot('marco').get('v') or [0,0,390,844];robot('xy',x=m[2]/2,y=m[3]*.5)
-    fin=time.time()+150
-    while time.time()<fin and not any(p[1]=='fin' for p in PASOS):time.sleep(1)
-    di('pasos del sonido',[[round(p[0]-PASOS[0][0],1),p[1]] for p in PASOS]);foto('audio');di('página viva',pag('return 1'))
+    fin=time.time()+90
+    while time.time()<fin and not any(p[1]=='fin' for p in list(PASOS)):time.sleep(1)
+    pasos('sonido');foto('audio');di('página viva',pag('return 1'))
 def instala():
     if not hay_pagina('safari',3) or 'index' not in (pag('return location.pathname') or ''):
         sim('openurl',UD,'http://localhost:8123/index.html');time.sleep(4);di('  página',hay_pagina('safari',150),pag('return location.pathname'));time.sleep(3)

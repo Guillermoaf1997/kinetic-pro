@@ -12,8 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {maq: xcode-27, rama: prueba-2-res, lista: "iPhone 18 Pro:instala,app|iPad Pro 11-inch (M5):instala,app"}
-          - {maq: xcode-27, rama: prueba-2-nube, lista: "iPhone Duo:web,instala,app"}
+          - {maq: xcode-27, rama: prueba-2-pub, lista: "iPhone 18 Pro:web|iPad Pro 11-inch (M5):web"}
     runs-on: ${{ matrix.maq }}
     timeout-minutes: 110
     steps:
