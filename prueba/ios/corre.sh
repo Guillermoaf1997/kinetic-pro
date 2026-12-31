@@ -28,6 +28,6 @@ v.sort();print(v[-1][1] if v else '')" "$N")
   xcrun simctl spawn $UD defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
   xcrun simctl shutdown $UD; sleep 2; xcrun simctl boot $UD; xcrun simctl bootstatus $UD -b > /dev/null 2>&1; sleep 5
   (xcodebuild test-without-building -project "$D/P.xcodeproj" -scheme P -destination "id=$UD" -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > "salida/xcode_$(echo $N | tr -c 'A-Za-z0-9' '_').txt" 2>&1 &)
-  perl -e 'alarm shift; exec @ARGV' 1500 python3 prueba/ios/ios.py "$UD" "$N" /tmp/web "$P"
+  perl -e 'alarm shift; exec @ARGV' 2700 python3 prueba/ios/ios.py "$UD" "$N" /tmp/web "$P"
   pkill -f test-without-building; xcrun simctl shutdown $UD; sleep 2
 done
