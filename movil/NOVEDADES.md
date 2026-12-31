@@ -5,6 +5,7 @@
 - **Plazos más honrados** en las metas largas: front lever, plancha, bandera, lastre y marcas altas.
 - El disco se ve colgado en los ejercicios con lastre, y tu entrenador te cuenta el día nada más abrir la charla.
 - **Aprieta sin miedo:** si dejas el dedo en un botón medio segundo o más, ahora también cuenta. Antes no hacía nada.
+- Si el móvil cierra la app mientras entrenas, al volver **sigues dentro del entreno**, donde estabas.
 - Si dejas un entreno a medias, los avisos de los días siguientes ya no se pierden.
 - Hay **versión web** para iPhone, iPad y ordenador: https://guillermoaf1997.github.io/kinetic-pro/. Con la misma cuenta, los mismos datos.
 
