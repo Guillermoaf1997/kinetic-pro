@@ -97,6 +97,8 @@ jobs:
           for p in com.google.android.googlequicksearchbox com.google.android.gms com.google.android.apps.messaging com.google.android.youtube com.google.android.apps.photos com.google.android.apps.youtube.music com.google.android.gm com.google.android.apps.maps com.google.android.calendar com.google.android.apps.wellbeing com.android.vending com.google.android.as com.google.android.apps.docs com.google.android.settings.intelligence com.google.android.projection.gearhead com.google.android.contacts; do adb shell pm disable-user --user 0 $p > /dev/null 2>&1 || true; done
           for i in $(seq 45); do c=$(adb shell cat /proc/loadavg | cut -d' ' -f1); echo "carga $c"; awk "BEGIN{exit !($c<1.2)}" && break; sleep 4; done | tee -a salida/dispositivo.txt | tail -3
       - name: Probar
+        env:
+          SOLO_MAPA: ${{ contains(github.event.head_commit.message,'solo-m') && '1' || '' }}
         run: timeout 1700 node prueba/v3.mjs
       - name: Guardar resultados
         if: always()
