@@ -364,11 +364,11 @@ function otra(){
 }
 
 /* ===== Aviso de los días de entreno (solo Android): se dejan programados los próximos, con lo que toca de verdad ===== */
-var ultRec='';
+var ultRec='',recDe=0;
 function recordatorios(){
-  var n=K.nplug('Nativo');if(!n||!n.recordatorios)return;var l=[],plan=M.planActivo(),pf=M.perfil(),hh=pf.aviso;
-  if(plan&&hh&&(pf.dias||[]).length&&!S().open){try{
-    var s=M.simula(plan,8),t=M.toca(plan),k,i=0,h=+hh.split(':')[0],m=+hh.split(':')[1]||0,tope=t.lleno?8-(new Date().getDay()||7):t.hecha?1:0;
+  var n=K.nplug('Nativo'),ab=S().open&&(S().open.id||1);if(!n||!n.recordatorios||ab&&ab===recDe)return;recDe=ab||0;var l=[],plan=M.planActivo(),pf=M.perfil(),hh=pf.aviso;
+  if(plan&&hh&&(pf.dias||[]).length){try{
+    var s=M.simula(plan,8),t=M.toca(plan),k,i=0,h=+hh.split(':')[0],m=+hh.split(':')[1]||0,tope=t.lleno?8-(new Date().getDay()||7):t.hecha||ab?1:0; /* con un entreno a medias, hoy no; los demás días sí */
     for(k=0;k<21&&i<Math.min(8,s.length);k++){var d=new Date();d.setHours(h,m,0,0);d.setDate(d.getDate()+k);if(k<tope||pf.dias.indexOf(d.getDay())<0||d.getTime()<=Date.now()+6e4)continue;var x=s[i++],p=x.items.filter(function(y){return y.k.rol==='p';})[0]||x.items[0];l.push({t:d.getTime(),titulo:'Hoy toca: '+x.titulo,texto:(p?M.nom(p)+', '+p.k.o+'. ':'')+'Unos '+x.min+' minutos.'});}
   }catch(e){l=[];}}
   var q=JSON.stringify(l);if(q===ultRec)return;ultRec=q;K.nsafe(n.recordatorios({lista:l}));
@@ -446,7 +446,7 @@ function para(){clearTimeout(rep);clearInterval(rep);rep=null;}
 document.addEventListener('pointerdown',function(ev){var b=ev.target.closest&&ev.target.closest('[data-st]');if(!b||!I)return;var k=b.getAttribute('data-st'),d=+b.getAttribute('data-d'),f=function(){if(!I||!b.isConnected){para();return;}var x=escribe(k,Math.round((lee(k)+d)*100)/100),i=document.querySelector('[data-stv="'+k+'"]');if(i)i.value=K.fmtN(x);};para();f();K.vib(8);rep=setTimeout(function(){rep=setInterval(f,70);},420);});
 ['pointerup','pointercancel','pointerleave','blur'].forEach(function(n){window.addEventListener(n,para,true);});
 document.addEventListener('change',function(ev){var t=ev.target;if(!t.getAttribute)return;var k=t.getAttribute('data-stv');if(k&&I){var n=parseFloat(String(t.value).replace(',','.'));t.value=K.fmtN(escribe(k,isFinite(n)?n:0));return;}if(t.getAttribute('data-e3s')==='min'){pon('min',+t.value);K.render();}
-  if(t.getAttribute('data-e3s')==='aviso'){var pf=Object.assign({},M.perfil());if(t.value)pf.aviso=t.value;else delete pf.aviso;M.ent().perfil=pf;K.saveState();recordatorios();if(t.value){var n=K.nplug('Nativo');if(n)n.estadoAvisos().then(function(r){if(!r||!r.ok)K.nsafe(n.pideAvisos());}).catch(function(){});K.toast('Te aviso a las '+t.value);}}});
+  if(t.getAttribute('data-e3s')==='aviso'){var pf=Object.assign({},M.perfil());if(t.value)pf.aviso=t.value;else delete pf.aviso;M.ent().perfil=pf;K.saveState();recDe=0;recordatorios();if(t.value){var n=K.nplug('Nativo');if(n)n.estadoAvisos().then(function(r){if(!r||!r.ok)K.nsafe(n.pideAvisos());}).catch(function(){});K.toast('Te aviso a las '+t.value);}}});
 document.addEventListener('focusin',function(ev){var t=ev.target;if(t.getAttribute&&t.getAttribute('data-stv')&&t.select)setTimeout(function(){try{t.select();}catch(e){}},0);});
 
 raiz.KPEntrenador={inicia:function(k){K=k;esc=k.esc;$=k.$;},hoy:hoy,invita:invita,invitaMini:invitaMini,entrevista:entrevista,atras:atras,charla:charla,responde:responde,resumen:resumen,graduacion:graduacion,alAbrir:alAbrir,ajustesPlan:ajustesPlan,charlaEn:charlaEn,charlaPone:charlaPone,recordatorios:recordatorios,accion:accion,activa:activa,suelta:suelta,escalera:escalera,discos:discos,bloques:bloques,reqFila:reqFila,revHTML:revHTML,decFila:decFila,listaSes:listaSes,tag:tag,fecha:fecha,col:col,pleno:pleno,prevision:prevision,sigTest:sigTest,_ch:function(){return ch;},_i:function(){return I;}};

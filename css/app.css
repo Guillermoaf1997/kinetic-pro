@@ -8,6 +8,9 @@
 @font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/barlow-latin-700-normal.woff2') format('woff2')}
 
 
+/* En Safari 1vh cuenta también lo que tapan sus barras. Se mide con lo que se ve de verdad: --vh ahora mismo, --svh sin saltos al bajar la página */
+:root{--vh:1vh;--svh:1vh}
+@supports(height:1dvh){:root{--vh:1dvh;--svh:1svh}}
 :root{
   /* KINETIC PRO · vieja escuela: hierro negro, tiza, rojo de acción y dorado de récord. Sin tema claro. */
   --bg:#0C0C0C; --surface:#151515; --surface-2:#212121; --line:#2C2C2C; --line-strong:#6E6A63;
@@ -233,18 +236,18 @@ select.sel{width:170px;min-height:40px}
 /* resumen y celebración */
 .resumen{display:flex;gap:14px;align-items:center}.resumen .cuerpo{height:190px}.cifras{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.cifras b{display:block;font:400 2rem/1 var(--font-display)}
 .celebra{position:fixed;inset:0;z-index:70;background:radial-gradient(90% 60% at 50% 40%,#3a1512 0,#0c0c0c 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;cursor:pointer;animation:entra .22s ease-out}
-.celebra .fx{max-width:320px;max-height:30vh}.confeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.celebra.sale{opacity:0;transition:opacity .25s}
+.celebra .fx{max-width:320px;max-height:calc(30*var(--vh))}.confeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.celebra.sale{opacity:0;transition:opacity .25s}
 .sello{border:6px solid var(--gold);color:var(--gold);padding:8px 26px 10px;font:400 3.6rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.04em;transform:rotate(-6deg);animation:golpea .5s cubic-bezier(.2,1.6,.4,1) both}
 .cel-n{font:600 1.25rem var(--font-label);text-transform:uppercase;letter-spacing:.04em}.cel-v{font:400 5rem/1 var(--font-display)}.cel-v small{font-size:.35em;color:var(--muted)}
 @keyframes golpea{0%{transform:rotate(-14deg) scale(3);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}@keyframes entra{from{opacity:0}}
 /* cámara */
 .cam{--ar:.75;position:fixed;inset:0;z-index:50;background:#0c0c0c;color:#EDE6D8;overflow:hidden;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}
-.cam-img{position:relative;flex:none;align-self:center;height:min(calc(100vw/var(--ar)),62vh);width:min(100vw,calc(62vh*var(--ar)));background:#000;overflow:hidden}
+.cam-img{position:relative;flex:none;align-self:center;height:min(calc(100vw/var(--ar)),62*var(--vh));width:min(100vw,calc(62*var(--vh)*var(--ar)));background:#000;overflow:hidden}
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%}.cam video{object-fit:cover}.cam video.esp{transform:scaleX(-1)}
 .cam-top{order:-1;flex:none;display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 12px 8px}.cam-top .grow{min-width:0}.cam-top b{display:block;font:600 1.05rem var(--font-label);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cam-top span{font-size:.85rem;opacity:.85}
 .cam button{appearance:none;border:1.5px solid #EDE6D866;background:#0c0c0cb0;color:inherit;border-radius:4px;min-width:48px;min-height:48px;font:600 1rem var(--font-label);letter-spacing:.04em;display:grid;place-items:center;cursor:pointer}
 .cam-mar{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px calc(72px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 90% at 50% 100%,#2b1210,transparent 70%)}
-.cam-num{font:400 min(40vw,20vh)/.9 var(--font-display)}.cam-num.golpe{animation:pum .28s ease-out}@keyframes pum{0%{transform:scale(1.22);color:var(--gold)}100%{transform:none}}
+.cam-num{font:400 min(40vw,20*var(--vh))/.9 var(--font-display)}.cam-num.golpe{animation:pum .28s ease-out}@keyframes pum{0%{transform:scale(1.22);color:var(--gold)}100%{transform:none}}
 .cam-sub{font:600 1.15rem/1.2 var(--font-label);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);max-width:7.5em}
 .cam-prof{position:absolute;right:12px;top:22%;bottom:8%;width:16px;border-radius:9px;background:#0c0c0c99;border:1.5px solid #EDE6D855;overflow:hidden}.cam-prof i{position:absolute;left:0;right:0;bottom:0;background:var(--accent)}.cam-prof.ok i{background:var(--gold)}.cam-prof u{position:absolute;left:0;right:0;height:3px;background:#EDE6D8}
 .cam-aviso{position:absolute;left:36px;right:36px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.cam-aviso b{font:600 1.4rem/1.2 var(--font-label);background:#0c0c0cd0;border-radius:4px;padding:8px 14px}.cam-aviso span{background:#0c0c0cc0;border-radius:4px;padding:4px 10px}.cam-aviso .pbar{width:220px;padding:0}
@@ -252,15 +255,15 @@ select.sel{width:170px;min-height:40px}
 .cam-fig{position:absolute;left:0;right:0;top:16px;bottom:130px;display:grid;place-items:center;opacity:.92;pointer-events:none}.cam-fig .fx{filter:drop-shadow(0 2px 8px #000);max-height:100%;width:min(60vw,260px)}
 .cam-pie{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 14px max(14px,env(safe-area-inset-bottom))}.cam-pie .ppal{flex:1;background:var(--accent);border-color:var(--accent);color:#0c0c0c;font-size:1.1rem;text-transform:uppercase}
 .cam[data-est=carga] .cam-num,.cam[data-est=busca] .cam-num,.cam[data-est=error] .cam-num,.cam[data-est=carga] .cam-pie,.cam[data-est=error] .cam-pie,.cam[data-est=carga] .cam-prof,.cam[data-est=error] .cam-prof,.cam[data-est=busca] .cam-sub,.cam[data-est=carga] .cam-fig,.cam[data-est=error] .cam-fig{display:none}
-@media (orientation:landscape){.cam{display:block;--col:max(250px,calc(100vw - 100vh*var(--ar)))}.cam-img{height:min(100vh,calc((100vw - 250px)/var(--ar)));width:calc(100vw - var(--col));position:absolute;left:0;top:50%;transform:translateY(-50%)}
-.cam-top,.cam-mar,.cam-pie{position:absolute;left:auto;right:0;width:var(--col)}.cam-top{top:0}.cam-mar{top:60px;bottom:0;flex-direction:column;gap:6px;text-align:center}.cam-num{font-size:min(26vw,44vh)}.cam-pie .ppal{font-size:1rem;white-space:nowrap;padding:0 4px}.cam-fig{bottom:100px}.cam-fig .fx{width:min(34vw,240px)}}
+@media (orientation:landscape){.cam{display:block;--col:max(250px,calc(100vw - 100*var(--vh)*var(--ar)))}.cam-img{height:min(100*var(--vh),calc((100vw - 250px)/var(--ar)));width:calc(100vw - var(--col));position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.cam-top,.cam-mar,.cam-pie{position:absolute;left:auto;right:0;width:var(--col)}.cam-top{top:0}.cam-mar{top:60px;bottom:0;flex-direction:column;gap:6px;text-align:center}.cam-num{font-size:min(26vw,44*var(--vh))}.cam-pie .ppal{font-size:1rem;white-space:nowrap;padding:0 4px}.cam-fig{bottom:100px}.cam-fig .fx{width:min(34vw,240px)}}
 .pasos{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:10px}.pasos li{counter-increment:p;padding-left:38px;position:relative}.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#0c0c0c;display:grid;place-items:center;font:400 .95rem var(--font-display)}
 @media (prefers-reduced-motion:reduce){.sello,.cam-num.golpe,.celebra{animation:none}}
 .sheet .sb>*{flex-shrink:0}
 .coach h2{line-height:1.14}
 .chips.tira{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
 .btn.sm{border-radius:3px}
-.dep{gap:9px}.dep .cuerpo{height:min(150px,19vh)}
+.dep{gap:9px}.dep .cuerpo{height:min(150px,19*var(--vh))}
 .circ{display:inline-block;vertical-align:middle;width:calc(100% - 52px);padding-left:8px}li .th{vertical-align:middle}
 /* En la app, mantener el dedo no selecciona texto; en los campos de escribir, sí */
 .nat body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.nat input,.nat textarea,.nat .bub{-webkit-user-select:text;user-select:text}
