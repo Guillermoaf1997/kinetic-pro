@@ -204,7 +204,8 @@ kbd{font:600 .74rem/1 var(--font-body);border:1px solid var(--line-strong);borde
 .bien3{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 22px max(28px,env(safe-area-inset-bottom,0px));max-width:35rem;margin:0 auto;width:100%}
 .bien3-t{display:flex;flex-direction:column;gap:14px}.bien3 h1{font-size:clamp(3rem,13vw,4.6rem);line-height:.95}.bien3-f .fx{height:min(38*var(--vh),20.625rem);max-height:none}.bien3 p:not(.small){color:#cfc7b8}
 .login{justify-content:flex-start}
-.lat .bien3:not(.login){flex-direction:row;align-items:center;max-width:70rem;gap:48px;padding:40px}.lat .bien3-f{flex:1.1 1 0}.lat .bien3-t{flex:1 1 0}.lat .bien3-f .fx{height:min(72*var(--vh),40rem)}
+.lat .bien3:not(.login){max-width:40rem;gap:28px;padding:40px}.lat .bien3-f .fx{height:min(44*var(--vh),34rem)}.lat.ap .bien3:not(.login){flex-direction:row;align-items:center;max-width:70rem;gap:48px}.lat.ap .bien3-f{flex:1.1 1 0}.lat.ap .bien3-t{flex:1 1 0}.lat.ap .bien3-f .fx{height:min(72*var(--vh),40rem)}
+.lat.ap.tum .bien3:not(.login){padding:12px 26px;gap:26px}.lat.ap.tum .bien3 h1{font-size:2.6rem}.lat.ap.tum .bien3-t{gap:8px;flex:1.25 1 0}.lat.ap.tum .bien3-t .btn{min-height:46px}.lat.ap.tum .bien3-f .fx{height:calc(76*var(--vh))}
 .lat .login{justify-content:center;padding:40px 24px}
 .qr{align-self:center;width:min(100%,15.625rem);border-radius:6px;overflow:hidden}.qr svg{display:block;width:100%;height:auto}
 

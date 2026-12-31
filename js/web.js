@@ -48,7 +48,9 @@ function arreglosIOS(){
 /* ===== El descanso en la pantalla de bloqueo =====
    Una pista de audio con el silencio que dura el descanso y la campana al final. El sistema la trata como música: sigue sonando con la
    pantalla apagada, enseña la cuenta atrás y deja saltarla o alargarla sin desbloquear */
-var pista=null,dir='',largo_=0;
+var pista=null,dir='',largo_=0,ult=null;
+/* Con la pantalla bloqueada, al sonar la campana se lee qué toca; al volver a la app se quita */
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&K&&!suena())media(null);});
 function conBloqueo(){return iOS?modo()==='solo':android&&!!K.guardado('bloqueo');}
 function wav(s){
   var R=8000,n=Math.round(s*R),t=n+Math.round(1.9*R),b=new Uint8Array(44+t),v=new DataView(b.buffer),w=function(o,x){for(var i=0;i<x.length;i++)b[o+i]=x.charCodeAt(i);},i,k,z;
@@ -61,14 +63,14 @@ function descanso(d){
   if(!d&&suena()&&pista.currentTime>largo_-.7)return; /* acaba de terminar: que suene la campana entera */
   if(pista){try{pista.pause();}catch(e){}}if(dir){URL.revokeObjectURL(dir);dir='';}
   if(!d||!conBloqueo()){media(null);return;}
-  var s=largo_=Math.max(1,(d.fin-Date.now())/1000);if(!pista){pista=new Audio();pista.addEventListener('ended',function(){media(null);});}dir=URL.createObjectURL(wav(s));pista.src=dir;sesionAudio();
+  ult=d;var s=largo_=Math.max(1,(d.fin-Date.now())/1000);if(!pista){pista=new Audio();pista.addEventListener('ended',function(){if(document.visibilityState==='hidden'&&ult)media(ult);else media(null);});}dir=URL.createObjectURL(wav(s));pista.src=dir;sesionAudio();
   try{var p=pista.play();if(p&&p.then)p.then(function(){media(d,s);},function(){});}catch(e){}
 }
 function suena(){return !!pista&&!pista.paused&&!pista.ended&&!!dir;}
 function media(d,s){
   var m=N.mediaSession,h=function(k,f){try{m.setActionHandler(k,f);}catch(e){}};if(!m)return;
   try{if(!d){if(m.metadata){m.metadata=null;m.playbackState='none';}['nexttrack','seekforward','seekbackward'].forEach(function(k){h(k,null);});return;}
-    m.metadata=new raiz.MediaMetadata({title:'Descanso',artist:d.texto,album:'Kinetic Pro',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]});m.playbackState='playing';
+    m.metadata=new raiz.MediaMetadata({title:s?'Descanso':'¡Vamos!',artist:s?d.texto:d.texto.replace(/^Después: /,''),album:'Kinetic Pro',artwork:[{src:new URL('icons/icon-512.png',location.href).href,sizes:'512x512',type:'image/png'}]});m.playbackState=s?'playing':'none';if(!s)return;
     h('nexttrack',function(){K.salta();});h('seekforward',function(){K.alarga(15);});h('seekbackward',function(){K.alarga(-15);});
     if(m.setPositionState)m.setPositionState({duration:s+1.9,position:Math.min(s,pista.currentTime||0),playbackRate:1});}catch(e){}
 }
