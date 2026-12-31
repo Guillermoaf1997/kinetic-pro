@@ -128,6 +128,8 @@ def audio():
     while time.time()<fin and not any(p[1]=='fin' for p in PASOS):time.sleep(1)
     di('pasos del sonido',[[round(p[0]-PASOS[0][0],1),p[1]] for p in PASOS]);foto('audio');di('página viva',pag('return 1'))
 def instala():
+    if not hay_pagina('safari',3) or 'index' not in (pag('return location.pathname') or ''):
+        sim('openurl',UD,'http://localhost:8123/index.html');time.sleep(4);di('  página',hay_pagina('safari',150),pag('return location.pathname'));time.sleep(3)
     robot('activa',app=SAF);time.sleep(1);open(SAL+'/arbol_safari.txt','w').write(robot('arbol',app=SAF).get('v') or '')
     def prueba(l,t=6,exacto=False,app=SAF):
         r=robot('toca',app=app,l=l,t=t,exacto=exacto);di('  toca',l,r.get('v') if r.get('ok') else 'NO');time.sleep(1.2);return r.get('ok')
