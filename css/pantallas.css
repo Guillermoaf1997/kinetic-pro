@@ -71,7 +71,7 @@ kbd{font:600 .74rem/1 var(--font-body);border:1px solid var(--line-strong);borde
 .dos #app[data-v=planes-mapa] #main{padding:0;gap:0;overflow:hidden}
 .dos #app[data-v=planes-mapa] .cab-a{padding:26px 36px 14px}
 .dos .mapa3{gap:0;flex:1;min-height:0;position:relative}.dos .mp-chs{margin:0;padding:0 36px 16px;flex-wrap:wrap}
-.dos .mp-v{border-width:1px 0 0;border-radius:0}.dos .mapa3>p{position:absolute;left:36px;bottom:16px;pointer-events:none;text-shadow:0 1px 6px #000}
+.dos .mp-v{border-width:1px 0 0;border-radius:0}.dos .mapa3>p{position:absolute;left:24px;bottom:14px;padding:5px 12px;border-radius:4px;background:#0c0c0ceb;color:#cfc7b8;pointer-events:none}
 .dos .mp-c{left:36px;right:auto;bottom:52px;width:min(26.875rem,calc(100% - 72px))}.dos .fi3{padding:16px 18px;gap:10px}.dos .fi3-n{font-size:1.9rem}
 .dos .mp-z{right:26px;top:22px}.dos .mp-z button{width:46px;height:46px}
 
