@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {maq: xcode-27, rama: prueba-2-movil, lista: "iPhone 18 Pro:instala,gira"}
+          - {maq: macos-26, rama: prueba-2-nube, lista: "iPhone SE (3rd generation):web,instala,app"}
     runs-on: ${{ matrix.maq }}
     timeout-minutes: 110
     steps:
