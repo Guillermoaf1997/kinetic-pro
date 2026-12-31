@@ -210,7 +210,7 @@ kbd{font:600 .74rem/1 var(--font-body);border:1px solid var(--line-strong);borde
 
 /* ---------- iPhone y iPad ---------- */
 .con-tac{position:relative}.tac{position:absolute;inset:0;cursor:pointer}
-.ios input,.ios select,.ios textarea{font-size:max(16px,1em)}
+.ios :where(input),.ios select,.ios textarea{font-size:max(16px,1em)}
 /* iPad en ventana: sitio para los tres botones del sistema, que tapan la esquina de arriba a la izquierda */
 .ven.lat .tabbar{padding-top:46px!important}.ven .foco .fo-bar{padding-left:84px!important}.ven .brand{padding-left:84px}.ven .en-top{padding-top:46px}
 
