@@ -40,12 +40,13 @@ function arranque(){ /* al abrir la app instalada, iOS enseña una pantalla en b
 }
 function arreglosIOS(){
   if(!iOS)return;document.documentElement.classList.add('ios');if(instalada())document.documentElement.classList.add('enapp');arranque();
-  document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;if(document.documentElement.classList.contains('ya'))raiz.scrollTo(0,0);},120);});
+  /* La página entera no se desplaza nunca: cada pantalla lo hace por dentro. Si iOS la deja corrida (al cerrar el teclado o, en iOS 27,
+     al volver de apaisado a vertical, con el menú de abajo flotando), vuelve a su sitio */
+  var ts=0;function sitio(){clearTimeout(ts);ts=setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;if(raiz.scrollY&&document.documentElement.classList.contains('ya'))raiz.scrollTo(0,0);},120);}
+  document.addEventListener('focusout',sitio);raiz.addEventListener('scroll',sitio,{passive:true});
+  raiz.addEventListener('resize',function(){[60,500,1500].forEach(function(ms){setTimeout(sitio,ms);});});
   function ventana(){var w=raiz.innerWidth,a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);document.documentElement.classList.toggle('ven',iPad&&instalada()&&!!(raiz.CSS&&CSS.supports&&CSS.supports('anchor-name: --a'))&&Math.abs(w-a)>2&&Math.abs(w-b)>2);}
   ventana();raiz.addEventListener('resize',ventana);
-  /* iOS 27: al volver de apaisado a vertical, la app instalada se queda corrida lo que mide la barra de estado y el menú de abajo flota */
-  var tumbado=raiz.innerWidth>raiz.innerHeight;
-  if(instalada())raiz.addEventListener('resize',function(){var t=raiz.innerWidth>raiz.innerHeight;if(tumbado&&!t)[60,400].forEach(function(ms){setTimeout(function(){if(raiz.innerWidth<raiz.innerHeight&&raiz.scrollY>0&&raiz.scrollY<=90)raiz.scrollTo(0,0);},ms);});tumbado=t;});
 }
 
 /* ===== El descanso en la pantalla de bloqueo =====
