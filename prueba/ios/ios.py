@@ -104,7 +104,7 @@ def errores(modo):
 def web():
     sim('openurl',UD,'http://localhost:8123/index.html')
     if not hay_pagina('safari',90):foto('sin_pagina');di(robot('arbol',app=SAF).get('v','')[:6000]);return
-    time.sleep(3);foto('safari_portada');di('medidas',pag(MED));di('navegador',pag("return [navigator.userAgent,'switch' in document.createElement('input'),!!navigator.audioSession,CSS.supports('anchor-name: --a'),CSS.supports('overflow:clip'),!!window.CloseWatcher,navigator.maxTouchPoints,navigator.platform]"));comprueba('portada','safari')
+    time.sleep(3);robot('activa',app=SAF);q=robot('toca',app=SAF,l=['Cerrar','Close','Descartar'],t=3,exacto=True);di('globo de Safari',q.get('v') if q.get('ok') else 'no sale');time.sleep(1);foto('safari_portada');di('medidas',pag(MED));di('navegador',pag("return [navigator.userAgent,'switch' in document.createElement('input'),!!navigator.audioSession,CSS.supports('anchor-name: --a'),CSS.supports('overflow:clip'),!!window.CloseWatcher,navigator.maxTouchPoints,navigator.platform]"));comprueba('portada','safari')
     robot('activa',app=SAF);calibra('safari');dedo('[data-po=meta][data-v="3"]');dedo('[data-po=dom][data-v="8"]');T('un dedo elige meta y dominadas',pag("return [KPWeb.ui.m,KPWeb.ui.d]")==[3,8]);foto('safari_meta')
     pag("document.querySelector('.po-num').scrollIntoView();return 1");foto('safari_portada2');pag("document.querySelector('.po-pant').scrollIntoView();return 1");foto('safari_portada3',1);pag("document.querySelector('#po-inst').scrollIntoView();return 1");foto('safari_portada4');pag('scrollTo(0,0);return 1');time.sleep(.8)
     calibra('safari');dedo('.po-cta [data-po=empieza]',q=1.2);T('entra en la entrevista',pag("return !!document.querySelector('.pleno')"));foto('safari_entrevista');errores('safari')
@@ -115,7 +115,7 @@ def web():
     # entreno con dedos
     calibra('safari');dedo('[data-e3=empieza]',q=1.3);foto('safari_musica');dedo('[data-wb=son][data-v=solo]',q=2);dedo('[data-fo=ca-no]',q=.8);foto('safari_serie');comprueba('serie','safari');di('interruptores de toque',pag("return [document.querySelectorAll('.tac').length,!!document.getElementById('tac'),(document.getElementById('tac')||{}).checked]"))
     dedo('[data-ss=log]',q=1.5);T('Hecho apunta la serie',pag("return KPMotor._k().S.open.sets.length")==1);di('interruptor tras tocar',pag("return (document.getElementById('tac')||{}).checked"));di('descanso sonando',pag("return [KPWeb.suena(),navigator.audioSession&&navigator.audioSession.type,(navigator.mediaSession.metadata||{}).title]"));foto('safari_descanso')
-    robot('bloquea');foto('safari_bloqueado',2);robot('bloquea');time.sleep(1);robot('casa');time.sleep(1);robot('activa',app=SAF);time.sleep(1.5);di('tras bloquear',pag("return [KPWeb.suena(),KPMotor._k().S.open.restEndAt-Date.now(),document.visibilityState]"))
+    robot('bloquea');time.sleep(4);robot('bloquea');foto('safari_bloqueado',1.5);robot('casa');time.sleep(1);robot('activa',app=SAF);time.sleep(1.5);di('tras bloquear',pag("return [KPWeb.suena(),KPMotor._k().S.open.restEndAt-Date.now(),document.visibilityState]"))
     pag("document.querySelector('[data-ss=rest-skip]')?.click();return 1");time.sleep(.5);robot('gira',x=3);time.sleep(1.5);foto('safari_ap_serie');comprueba('serie apaisada','safari');pag("KPMotor._k().S.ui.session&&history.back();return 1");time.sleep(.8);foto('safari_ap_hoy');comprueba('hoy apaisado','safari');di('medidas apaisado',pag(MED));robot('gira',x=1);time.sleep(1.2);errores('safari')
 def instala():
     robot('activa',app=SAF);time.sleep(1);open(SAL+'/arbol_safari.txt','w').write(robot('arbol',app=SAF).get('v') or '')
@@ -133,7 +133,12 @@ def instala():
     prueba(['Añadir','Add'],5,True);foto('inst_hecho',1.5);robot('casa');time.sleep(1.5);foto('inst_inicio')
 def abre(vid):
     v=subprocess.Popen(['xcrun','simctl','io',UD,'recordVideo','--codec=h264','--force',SAL+'/'+vid+'.mp4'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1.5)
-    r=robot('toca',app='com.apple.springboard',l=['Kinetic Pro'],t=8);di('icono',r.get('v') if r.get('ok') else 'NO');ok=hay_pagina('app',40);time.sleep(3);v.send_signal(signal.SIGINT)
+    m=robot('marco').get('v') or [0,0,390,844]
+    for i in range(5):
+        r=robot('toca',app='com.apple.springboard',l=['Kinetic Pro'],t=2.5)
+        if r.get('ok'):break
+        robot('arrastra',x=m[2]*.9,y=m[3]*.42,x2=m[2]*.08,y2=m[3]*.42);time.sleep(1)
+    di('icono',r.get('v') if r.get('ok') else 'NO');ok=hay_pagina('app',40);time.sleep(3);v.send_signal(signal.SIGINT)
     try:v.wait(20)
     except Exception:v.kill()
     di('procesos',[l.strip()[:140] for l in sim('spawn',UD,'launchctl','list').split('\n') if re.search('webapp|Web\\.app|WebKit',l)][:8]);return ok and r.get('ok')
@@ -144,7 +149,7 @@ def app():
     st=[robot('estado',app=b).get('v') for b in (APP,)];di('com.apple.webapp',st);calibra('app');dedo('[data-act=login-ver]','app',1.5);foto('app_login');dedo('#lg-email','app',1.5);foto('app_login_teclado');pag("document.activeElement.blur();return 1",'app');time.sleep(.8);di('tras teclado',pag(MED,'app'))
     siembra('app');vuelta('app','app_');calibra('app');dedo('[data-e3=empieza]','app',1.3);foto('app_musica');dedo('[data-wb=son][data-v=solo]','app',2);foto('app_calienta');dedo('[data-fo=ca-no]','app',.9);foto('app_serie');comprueba('app serie','app')
     dedo('[data-ss=log]','app',1.6);T('app: Hecho apunta la serie',pag("return KPMotor._k().S.open.sets.length",'app')==1);di('app descanso',pag("return [KPWeb.suena(),navigator.audioSession&&navigator.audioSession.type,(navigator.mediaSession.metadata||{}).title,(navigator.wakeLock?1:0)]",'app'));foto('app_descanso')
-    robot('bloquea');foto('app_bloqueado',2.2);time.sleep(4);foto('app_bloqueado2');robot('bloquea');time.sleep(1.2);robot('casa');time.sleep(1.5);foto('app_fuera');abre('arranque2');di('al volver',pag("return [KPWeb.suena(),KPMotor._k().S.open&&KPMotor._k().S.open.restEndAt-Date.now(),KPMotor._k().S.workouts.length]",'app'));foto('app_vuelve')
+    robot('bloquea');time.sleep(5);robot('bloquea');foto('app_bloqueado',1.5);time.sleep(3);foto('app_bloqueado2');robot('casa');time.sleep(1.5);foto('app_fuera');abre('arranque2');di('al volver',pag("return [KPWeb.suena(),KPMotor._k().S.open&&KPMotor._k().S.open.restEndAt-Date.now(),KPMotor._k().S.workouts.length]",'app'));foto('app_vuelve')
     pag("document.querySelector('[data-ss=rest-skip]')?.click();return 1",'app');time.sleep(.5);calibra('app');m=robot('marco').get('v') or [0,0,390,844]
     # gesto de volver atrás desde el borde
     dedo('[data-fo=menu]','app',.8);T('menú abierto',pag("return !!document.getElementById('modal').innerHTML",'app'));foto('app_menu');robot('arrastra',x=2,y=m[3]*.5,x2=m[2]*.8,y2=m[3]*.5);time.sleep(1.2);di('gesto atrás',pag("return [!!document.getElementById('modal').innerHTML,!document.getElementById('overlay').hidden,(history.state||{}).kp||0,history.length]",'app'));foto('app_gesto')
