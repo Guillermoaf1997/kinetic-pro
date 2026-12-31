@@ -29,6 +29,17 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Kinetic Pro">
+<!--web-->
+<script>
+/* Con mala cobertura puede fallar una petición suelta en la primera visita: la hoja de estilos se vuelve a pedir y, si es un guion, se recarga
+   la página (dos veces como mucho). Desde la segunda visita todo sale del propio dispositivo */
+addEventListener('error',function(e){var t=e.target,n;if(!t||!t.tagName)return;
+  if(t.tagName==='LINK'&&t.rel==='stylesheet'){n=(+t.getAttribute('data-r')||0)+1;if(n<4)setTimeout(function(){var l=t.cloneNode();l.setAttribute('data-r',n);l.href=t.href.split('?')[0]+'?r='+n;t.parentNode.replaceChild(l,t);},300*n);}
+  else if(t.tagName==='SCRIPT'&&t.src.indexOf(location.origin+'/')===0){try{n=+sessionStorage.getItem('cal1.r')||0;if(n<2){sessionStorage.setItem('cal1.r',n+1);setTimeout(function(){location.reload();},700);}}catch(x){}}
+},true);
+addEventListener('load',function(){if(window.KPWeb&&KPWeb.lista)try{sessionStorage.removeItem('cal1.r');}catch(x){}});
+</script>
+<!--/web-->
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/v3.css">
 <link rel="stylesheet" href="css/pantallas.css">
