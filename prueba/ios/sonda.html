@@ -5,6 +5,12 @@ function tic(){fetch('/__pagina',{method:'POST',body:JSON.stringify({id:id,nac:n
 tic();})();</script>
 <script>/* espía del sonido: avisa antes y después de cada llamada, con peticiones que esperan respuesta, para saber en cuál se queda */
 (function(){
+  var V=new URLSearchParams(location.search).get('v')||'',nada=function(){};
+  if(V==='sinses'&&window.AudioSession)Object.defineProperty(AudioSession.prototype,'type',{configurable:true,get:function(){return 'auto';},set:nada});
+  if(V==='mudo'&&window.SpeechSynthesis)SpeechSynthesis.prototype.speak=nada;
+  if(V==='sinctx'){window.AudioContext=undefined;window.webkitAudioContext=undefined;}
+  if(V==='sinluz'&&window.WakeLock)WakeLock.prototype.request=function(){return Promise.reject(new Error('no'));};
+  if(V==='sinespia')return;
   function p(t){try{var x=new XMLHttpRequest();x.open('POST','/__paso',false);x.send(JSON.stringify({p:t}));}catch(e){}}
   function en(o,k,n){var f=o&&o[k];if(typeof f!=='function')return;o[k]=function(){p('> '+n);var t=performance.now();try{return f.apply(this,arguments);}finally{p('< '+n+' '+Math.round(performance.now()-t));}};}
   function prop(o,k,n){var d=o&&Object.getOwnPropertyDescriptor(o,k);if(!d||!d.set)return;Object.defineProperty(o,k,{configurable:true,enumerable:true,get:d.get,set:function(v){p('> '+n+'='+(v&&v.title||v));var t=performance.now();try{d.set.call(this,v);}finally{p('< '+n+' '+Math.round(performance.now()-t));}}});}

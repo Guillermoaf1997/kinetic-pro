@@ -131,6 +131,33 @@ def audio(q=''):
     fin=time.time()+150
     while time.time()<fin and not any(p[1]=='fin' for p in list(PASOS)):time.sleep(1)
     pasos('sonido');foto('audio');di('página viva',pag('return 1'))
+def muestrea(n):
+    v=[]
+    for x in sh('ps','-axo','pid=,command=').split('\n'):
+        m=re.match(r'\s*(\d+)\s+(.*)',x)
+        if m and 'RuntimeRoot' in m[2] and re.search(r'WebKit\.(WebContent|GPU|Networking)|MobileSafari|mediaserverd|audiomxd|speechsynthesisd|SpeechSynth|voiced|TTS',m[2]):v.append((m[1],re.sub(r'\W+','_',m[2].split('/')[-1].split(' ')[0])[:40]))
+    di('  procesos',v);P=[]
+    for pid,q in v:P.append(subprocess.Popen(['sudo','sample',pid,'2','-mayDie','-file','%s/muestra_%s_%s_%s.txt'%(SAL,n,q,pid)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
+    for x in P:
+        try:x.wait(120)
+        except Exception:x.kill()
+    di('  muestras',len(P),'carga',os.getloadavg())
+def vigila(n,tope=260):
+    t=time.time();q=0
+    while time.time()-t<tope:
+        if pag('return 1',t=8,calla=True)==1:
+            d=time.time()-t;di('  %s: la página contesta a los %.0f s'%(n,d));return d
+        q+=1
+        if q in (1,6):muestrea('%s_%d'%(n,q))
+    di('  %s: sigue parada a los %d s'%(n,tope));return tope
+def cuelga():
+    for v in ('','sinses','mudo','sinctx','sinespia','sinluz'):
+        sim('terminate',UD,SAF);time.sleep(2);PASOS.clear();sim('openurl',UD,'http://localhost:8123/index.html?v='+v)
+        if not hay_pagina('safari',150):di(v,'sin página');foto('cu_sin_'+v);continue
+        time.sleep(3);robot('activa',app=SAF);robot('toca',app=SAF,l=['Cerrar','Close','Descartar'],t=2,exacto=True);siembra('safari');di('== variante',v or 'normal',pag('return location.search'));calibra('safari')
+        dedo('[data-e3=empieza]',q=1.3);ok=dedo('[data-wb=son][data-v=solo]',q=.1);d=vigila('v_'+(v or 'normal'));pasos(v or 'normal');foto('cu_'+(v or 'normal'),.2)
+        if d<20:
+            dedo('[data-fo=ca-no]',q=.8);dedo('[data-ss=log]',q=.1);vigila('w_'+(v or 'normal'));T(v+': apunta la serie',pag("return KPMotor._k().S.open.sets.length")==1);pasos(v or 'normal')
 def instala():
     if not hay_pagina('safari',3) or 'index' not in (pag('return location.pathname') or ''):
         sim('openurl',UD,'http://localhost:8123/index.html');time.sleep(4);di('  página',hay_pagina('safari',150),pag('return location.pathname'));time.sleep(3)
