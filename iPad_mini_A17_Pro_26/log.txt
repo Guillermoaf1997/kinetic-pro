@@ -1,0 +1,61 @@
+ 124.6 robot listo iPad mini (A17 Pro)@26 26.2
+ 124.6 == web
+ 225.1 globo de Safari no sale
+ 329.2 globo de Safari, otra vez no sale
+ 331.0 medidas {"w": 744, "h": 1047, "vv": 1047, "sx": 744, "y": 0, "sa": "0px 0px 20px 0px", "scr": [744, 1133], "cl": "lat ios d3"}
+ 331.5 navegador ["Mozilla/5.0 (iPad; CPU OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1", true, true, true, true, false, 5, "iPad"]
+ 332.5   ok    portada: nada se sale de lado 
+ 364.4   calibrado safari [0, 0, 744, 1133] [0, 0] false
+ 376.7   FALLA un dedo elige meta y dominadas 
+ 504.9   calibrado safari [0, 0, 744, 1133] [0.0, 85.85000000000002] true
+ 518.9   ok    entra en la entrevista 
+ 543.1 pasos safari 195.2 página nueva /index.html · 195.3 PARADA de 3632 ms · 222.0 PARADA de 10666 ms · 362.9 click DIV · 367.3 click DIV · 376.1 PARADA de 3148 ms · 376.3 click Full planche  · 512.8 click Empezar gratis  · 518.2 PARADA de 5654 ms
+ 543.4   ok    sin errores en la página (safari) 
+ 558.5   página: sin respuesta const d=await (await fetch('/datos.json')).json();localStorage.clear();const p=(k,v)=>loca
+ 558.5 siembra null
+ 565.3 plan 38
+ 568.8   ok    safari_hoy: nada se sale de lado 
+ 600.8   ok    safari_ejercicios: nada se sale de lado 
+ 607.8   ok    safari_ficha: nada se sale de lado 
+ 704.3   ok    safari_plan: nada se sale de lado 
+ 713.7   ok    safari_mapa: nada se sale de lado 
+ 738.9   ok    safari_perfil: nada se sale de lado 
+ 746.3 3D [true, true, null]
+ 846.9   ok    safari: el atleta en 3D se ve 
+ 852.1 3D ficha {"cuadros_s": 0, "ms": 0, "max": 0}
+ 853.6 3D sigue [false, null]
+ 953.2   FALLA safari: la serie en 3D se ve null
+ 957.0 3D serie {"cuadros_s": 0, "ms": 0, "max": 0}
+ 957.6 vídeo en video/mp4;codecs=avc1.42E01F
+ 982.8 vídeo hecho [["video/mp4", 1043078, 720, 1280, 13.6], "Vídeo listo: enviar"]
+ 982.8   ok    safari: el vídeo sale y se puede ver 
+ 983.7   FALLA safari: las barras de velocidad tienen ancho []
+1083.9   FALLA safari: el combo en 3D se ve null
+1086.9 3D combo {"cuadros_s": 0, "ms": 0, "max": 0}
+1087.3   página: TypeError: null is not an object (evaluating 'w.tx') const w=KPCombos._w(),f=document.querySelector('.cb3-f'),q=[...document.querySelectorAll('
+1087.3 combo null
+1087.3   FALLA safari: el combo corre, mide la fuerza y cabe null
+1087.7   página: TypeError: null is not an object (evaluating 'document.querySelector('.cb3 .es3-p').scrollTop=330') document.querySelector('.cb3 .es3-p').scrollTop=330;document.querySelector('[data-cb=anade
+1161.7   página: TypeError: null is not an object (evaluating 'document.querySelector('.cb3 [data-cb=x]').click') document.querySelector('.cb3 [data-cb=x]').click();return 1
+1179.0 lector ok
+1276.5 motor listo ["listo", 184, "Listo. Cuando quieras.\n"]
+1281.4     ["cuenta", "mu1", 175, 3.9, false]
+1319.7 LEÍDO null
+1372.9   FALLA safari: la cámara lee el combo null
+1376.0   calibrado safari [0, 0, 744, 1133] [0.0, 85.85000000000002] true
+1486.5 con teclado {"w": 744, "h": 707, "vv": 707, "sx": 744, "y": 340, "sa": "0px 0px 20px 0px", "scr": [744, 1133], "cl": "ya lat ios"}
+1542.1   ok    al cerrar el teclado la página vuelve a su sitio 
+1582.8   calibrado safari [0, 0, 744, 1133] [0.0, 85.85000000000002] true
+1642.1   ok    serie: la figura sale grande 
+1642.8   ok    serie: nada se sale de lado 
+1643.1 interruptores de toque [7, true, true]
+1647.1   ok    Hecho apunta la serie 
+1647.4 interruptor tras tocar true
+1647.7 descanso sonando [true, "playback", "Descanso"]
+1865.1 tras bloquear [false, -1798828534672, "visible"]
+1936.2   ok    serie apaisada: nada se sale de lado 
+1942.3   ok    hoy apaisado: nada se sale de lado 
+1942.6 medidas apaisado {"w": 1133, "h": 658, "vv": 658, "sx": 1133, "y": 0, "sa": "0px 0px 20px 0px", "scr": [744, 1133], "cl": "ya lat ios dos pan ap"}
+1945.8 pasos safari 544.3 página nueva /index.html · 559.5 > persist · 559.6 < persist 9 · 559.9 PARADA de 15119 ms · 605.4 click Encogimientos cruzados r  (js) · 701.1 click Cerrar  (js) · 711.9 click Mapa  (js) · 746.7 click   (js) · 974.4 > blob · 974.6 < blob 5 · 1174.6 > blob · 1174.6 < blob 0 · 1174.7 > audio.play · 1174.7 < audio.play 0 · 1175.0 > audio.pause · 1175.1 < audio.pause 1 · 1215.3 click Barra  (js) · 1215.3 > luz · 1215.3 < luz 2 · 1215.3 > sesion=ambient · 1215.3 < sesion 1 · 1215.3 > AudioContext · 1215.4 < AudioContext 10 · 1215.4 > ctx.resume · 1215.4 < ctx.resume 1 · 1215.4 > audio.play · 1215.4 < audio.play 0 · 1217.1 > blob · 1217.1 < blob 0 · 1273.3 PARADA de 54233 ms · 1274.4 > ctx.resume · 1274.4 < ctx.resume 0 · 1277.0 > audio.play · 1277.1 < audio.play 3 · 1277.5 > ctx.resume · 1277.5 < ctx.resume 1 · 1282.4 > ctx.resume · 1282.4 < ctx.resume 0 · 1287.1 > ctx.resume · 1287.1 < ctx.resume 0 · 1289.8 > ctx.resume · 1289.9 < ctx.resume 0 · 1291.9 > ctx.resume · 1291.9 < ctx.resume 0 · 1294.4 > ctx.resume · 1294.4 < ctx.resume 0 · 1376.2 click Cómo instala (js) · 1427.5 click Cerrar  (js) · 1428.0 click Habla con tu entrenador charla (js) · 1431.3 click INPUT · 1493.6 click   · 1540.5 click Cerrar  (js) · 1584.3 click   · 1584.4 > ctx.resume · 1584.7 < ctx.resume 4 · 1584.8 > luz · 1585.2 < luz 0 · 1585.6 click INPUT · 1586.8 PARADA de 2620 ms · 1594.2 click No: voz y campana son · 1594.2 > sesion=playback · 1594.3 < sesion 0 · 1594.3 > voz.getVoices · 1594.8 < voz.getVoices 479 · 1594.9 > voz.speak · 1594.9 < voz.speak 1 · 1598.4 click Ya vengo caliente ca-no · 1598.6 > voz.cancel · 1598.8 < voz.cancel 19 · 1598.9 > voz.speak · 1598.9 < voz.speak 0 · 1644.9 click   · 1644.9 > voz.speak · 1645.0 < voz.speak 0 · 1645.2 > blob · 1645.2 < blob 0 · 1645.2 > audio.play · 1645.2 < audio.play 12 · 1645.9 > media=Descanso · 1646.0 < media 1 · 1646.0 > media.estado=playing · 1646.0 < media.estado 1 · 1727.5 > voz.speak · 1727.8 < voz.speak 0 · 1728.0 PARADA de 3064 ms · 1735.2 > voz.speak · 1735.3 < voz.speak 0 · 1738.0 > media=null · 1738.1 < media 1 · 1738.1 > media.estado=none · 1738.1 < media.estado 0 · 1859.1 PARADA de 105046 ms · 1859.1 > luz · 1859.5 < luz 0
+1946.0   ok    sin errores en la página (safari) 
+1946.0 RESULTADO 18/24

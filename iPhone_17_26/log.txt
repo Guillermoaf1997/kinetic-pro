@@ -1,0 +1,80 @@
+ 235.9 robot listo iPhone 17@26 26.2
+ 236.0 == web
+ 297.6 globo de Safari {"id": "StopButton", "label": "Cerrar", "tipo": 9, "caja": [279.33333333333337, 806, 17.666666666666686, 20.33333333333337]}
+ 328.1 medidas {"w": 402, "h": 714, "vv": 714, "sx": 402, "y": 0, "sa": "0px 0px 0px 0px", "scr": [402, 874], "cl": ""}
+ 328.3 navegador ["Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1", true, true, true, true, false, 5, "iPhone"]
+ 328.9   ok    portada: nada se sale de lado 
+ 334.0   calibrado safari [0, 0, 402, 874] [0.0, 61.9666666666667] true
+ 338.7   página: ReferenceError: Can't find variable: KPWeb return [KPWeb.ui.m,KPWeb.ui.d]
+ 338.7   FALLA un dedo elige meta y dominadas 
+ 374.1   calibrado safari [0, 0, 402, 874] [0.0, 61.9666666666667] true
+ 377.3   FALLA entra en la entrevista 
+ 382.7 pasos safari 286.1 página nueva /index.html · 335.4 click Pino libre  · 337.7 click 8  · 375.5 click Empezar gratis 
+ 383.0   ok    sin errores en la página (safari) 
+ 398.2   página: sin respuesta const d=await (await fetch('/datos.json')).json();localStorage.clear();const p=(k,v)=>loca
+ 398.2 siembra null
+ 405.9 plan 38
+ 410.1   ok    safari_hoy: nada se sale de lado 
+ 456.1   ok    safari_ejercicios: nada se sale de lado 
+ 466.0   ok    safari_ficha: nada se sale de lado 
+ 572.1   ok    safari_plan: nada se sale de lado 
+ 584.0   ok    safari_mapa: nada se sale de lado 
+ 600.8   ok    safari_perfil: nada se sale de lado 
+ 610.4 3D [true, true, null]
+ 756.9   ok    safari: el atleta en 3D se ve 
+ 760.0 3D ficha {"cuadros_s": 0, "ms": 0, "max": 0}
+ 760.3 3D sigue [false, null]
+ 857.6   FALLA safari: la serie en 3D se ve null
+ 860.6 3D serie {"cuadros_s": 0, "ms": 0, "max": 0}
+ 861.3 vídeo en video/mp4;codecs=avc1.42E01F
+ 884.6 vídeo hecho [null, "Vídeo listo: enviar"]
+ 884.6   FALLA safari: el vídeo sale y se puede ver [null, "Vídeo listo: enviar"]
+ 885.1   FALLA safari: las barras de velocidad tienen ancho []
+ 989.2   FALLA safari: el combo en 3D se ve null
+ 992.1 3D combo {"cuadros_s": 0, "ms": 0, "max": 0}
+ 992.4   página: TypeError: null is not an object (evaluating 'w.tx') const w=KPCombos._w(),f=document.querySelector('.cb3-f'),q=[...document.querySelectorAll('
+ 992.4 combo null
+ 992.4   FALLA safari: el combo corre, mide la fuerza y cabe null
+ 993.0   página: TypeError: null is not an object (evaluating 'document.querySelector('.cb3 .es3-p').scrollTop=330') document.querySelector('.cb3 .es3-p').scrollTop=330;document.querySelector('[data-cb=anade
+1068.2   página: TypeError: null is not an object (evaluating 'document.querySelector('.cb3 [data-cb=x]').click') document.querySelector('.cb3 [data-cb=x]').click();return 1
+1078.4 lector 
+1164.7   página: TypeError: null is not an object (evaluating 'document.querySelector('#modal [data-va=b]').click') document.querySelector('#modal [data-va=b]').click();return 1
+1266.7 motor listo null
+1267.2   página: ReferenceError: Can't find variable: __vid __vid.play();return 1
+1271.0     null
+1276.0 LEÍDO null
+1319.2   FALLA safari: la cámara lee el combo null
+1325.2   calibrado safari [0, 0, 402, 874] [0.0, 61.9666666666667] true
+1380.0 con teclado {"w": 402, "h": 714, "vv": 714, "sx": 402, "y": 0, "sa": "0px 0px 0px 0px", "scr": [402, 874], "cl": "ya ios"}
+1432.5   robot sin respuesta escribe {"app": "com.apple.mobilesafari", "texto": "Tengo 25 minutos"}
+1483.2   robot sin respuesta toca {"app": "com.apple.mobilesafari", "l": ["intro", "enviar", "return", "ir"], "t": 3, "exacto": true}
+1558.3   ok    al cerrar el teclado la página vuelve a su sitio 
+1630.4   robot sin respuesta marco {}
+1681.4   robot sin respuesta xy {"x": 195.0, "y": 379.8}
+1682.3   calibrado safari [0, 0, 390, 844] [0.0, 61.9666666666667] false
+1734.1   robot sin respuesta xy {"x": 203.0, "y": 414.3572916666667}
+1742.5   no está [data-wb=son][data-v=solo]
+1742.8   no está [data-fo=ca-no]
+1763.0   ok    serie: la figura sale grande 
+1763.8   ok    serie: nada se sale de lado 
+1764.1 interruptores de toque [4, true, false]
+1764.4   no está [data-ss=log]
+1764.7   página: TypeError: null is not an object (evaluating 'KPMotor._k().S.open.sets') return KPMotor._k().S.open.sets.length
+1764.7   FALLA Hecho apunta la serie 
+1764.9 interruptor tras tocar false
+1765.2 descanso sonando [false, "auto", null]
+1829.7   robot sin respuesta bloquea {}
+1884.9   robot sin respuesta bloquea {}
+1941.8   robot sin respuesta casa {}
+1994.1   robot sin respuesta activa {"app": "com.apple.mobilesafari"}
+1995.9   página: TypeError: null is not an object (evaluating 'KPMotor._k().S.open.restEndAt') return [KPWeb.suena(),KPMotor._k().S.open.restEndAt-Date.now(),document.visibilityState]
+1995.9 tras bloquear null
+2047.8   robot sin respuesta gira {"x": 3}
+2054.4   ok    serie apaisada: nada se sale de lado 
+2059.7   ok    hoy apaisado: nada se sale de lado 
+2059.9 medidas apaisado {"w": 402, "h": 714, "vv": 714, "sx": 402, "y": 0, "sa": "0px 0px 0px 0px", "scr": [402, 874], "cl": "ya ios"}
+2111.0   robot sin respuesta gira {"x": 1}
+2112.4 pasos safari 383.6 página nueva /index.html · 391.8 PARADA de 7815 ms · 391.8 > persist · 391.8 < persist 1 · 454.5 PARADA de 7118 ms · 459.5 click Encogimientos cruzados r  (js) · 570.1 click Cerrar  (js) · 582.3 click Mapa  (js) · 610.5 click   (js) · 877.9 > blob · 878.0 < blob 1 · 1075.0 > blob · 1075.0 < blob 0 · 1075.0 > audio.play · 1075.0 < audio.play 2 · 1325.3 click Cómo instala (js) · 1369.3 click Cerrar  (js) · 1370.8 click Habla con tu entrenador charla (js) · 1379.7 click INPUT · 1379.7 PARADA de 5836 ms · 1380.9 > audio.pause · 1380.9 < audio.pause 0 · 1556.5 click Cerrar  (js) · 1693.2 PARADA de 2913 ms
+2112.6   ok    sin errores en la página (safari) 
+2112.6 RESULTADO 15/24
+2163.7   robot sin respuesta fin {}
