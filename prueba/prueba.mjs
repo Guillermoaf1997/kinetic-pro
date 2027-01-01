@@ -86,6 +86,13 @@ await paso('cámara de verdad y giro',async()=>{
   T('cámara encendida',(await c())?.est==='busca',await c());foto('24_camara');log('giro',(sh('dumpsys','window','displays').match(/mCurrentRotation=\S+|rotation=\S+/)||[''])[0]);adb('emu','rotate');await espera(3500);foto('25_giro');log('giro',await js("innerWidth+'x'+innerHeight"),await c());T('gira con la cámara abierta',await js('innerWidth>innerHeight'));
   sh('input','keyevent','KEYCODE_BACK');await espera(1500);T('atrás cierra la cámara',!(await js('KPCamara.abierta()')));adb('emu','rotate');adb('emu','rotate');adb('emu','rotate');await espera(2000);log('giro',await js("innerWidth+'x'+innerHeight"));
 });
+await paso('el atleta a tamaño real',async()=>{
+  log('se ofrece',await js("KPRA.puede()"));await js("window.KP3D_SIEMPRE=1,KPVisor.enciende()");await espera(1500);
+  await js("(KPRA.abre({cod:'fl:',n:'Front lever'}),1)");await espera(700);foto('v4_ra0');await js("document.querySelector('.ra3 [data-ra=va]').click()");await espera(6000);
+  const e=await js("(()=>{const w=KPRA._w();return w&&{on:w.h.classList.contains('on'),sens:w.sens||0,v:w.V.videoWidth+'x'+w.V.videoHeight,cola:w.cola.length,av:document.querySelector('.ra3-i').textContent.slice(-160)}})()");log('tamaño real',e);T('se abre la cámara de atrás con el atleta encima',e&&e.on&&/^\d{3,}x/.test(e.v),e);T('llega el giroscopio',e&&e.sens===1,e);
+  foto('v4_ra1');await js("(()=>{const c=document.querySelector('.ra3>canvas'),b=c.getBoundingClientRect();for(const t of ['pointerdown','pointerup'])c.dispatchEvent(new PointerEvent(t,{pointerId:7,clientX:b.width/2,clientY:b.height*.7,bubbles:true}))})()");await espera(2500);foto('v4_ra2');
+  const q=await js("(()=>{const w=KPRA._w();return w&&w.pos})()");T('se coloca en el suelo',!!q,q);sh('input','keyevent','KEYCODE_BACK');await espera(900);T('atrás lo cierra',!(await js("document.querySelector('.ra3')")));await js("window.KP3D_SIEMPRE=0,1");
+});
 await paso('contar con un vídeo real dentro del WebView',async()=>{
   const b=fs.readFileSync('video.mp4').toString('base64');await js("window.__b=''");for(let i=0;i<b.length;i+=400000)await js(`(window.__b+=${JSON.stringify(b.slice(i,i+400000))},1)`);
   await js(`(async()=>{const u=Uint8Array.from(atob(window.__b),c=>c.charCodeAt(0));const v=document.createElement('video');v.muted=true;v.playsInline=true;v.playbackRate=.5;v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));await v.play();v.pause();v.currentTime=0;window.__vid=v;const st=v.captureStream?v.captureStream():null;if(!st)throw new Error('sin captureStream');navigator.mediaDevices.getUserMedia=async()=>st.clone();window.__fin=null;return st.getVideoTracks().length})()`);
