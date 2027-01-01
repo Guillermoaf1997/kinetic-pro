@@ -14,7 +14,9 @@ function figura(slug,asp){return hayFig(slug)?F.html(cod(slug),asp||1.7):'';}
 function th(slug,cls){return '<span class="th '+(cls||'')+'" data-th="'+esc(slug)+'" aria-hidden="true"></span>';}
 /* Miniaturas: se dibujan solo cuando van a verse (el catálogo tiene más de 700) */
 var ojo=null;
-function pinta(e){if(e._ok)return;e._ok=1;var s=e.getAttribute('data-th');e.innerHTML=mini(s)||'<i>'+esc((K.exName(s)||'?').charAt(0))+'</i>';}
+function pinta(e){if(e._ok)return;e._ok=1;var s=e.getAttribute('data-th'),V3=raiz.KPVisor;
+  if(V3&&V3.hay()&&hayFig(s)){var c=null;try{c=V3.mini3(cod(s),e.classList.contains('g')?192:144);}catch(x){}if(c){e.textContent='';e.appendChild(c);return;}}
+  e.innerHTML=mini(s)||'<i>'+esc((K.exName(s)||'?').charAt(0))+'</i>';}
 function vivo(cont){
   cont=cont||document;F.anima(cont);if(raiz.KPWeb)raiz.KPWeb.tac(cont);var l=cont.querySelectorAll('[data-th]');if(!l.length)return;
   if(!('IntersectionObserver' in raiz)){l.forEach(pinta);return;}
@@ -46,7 +48,9 @@ function indiceCard(){
 }
 
 /* ===== Cuerpo ===== */
-function siluetas(color,toca,sel){return '<div class="cuerpos">'+['f','b'].map(function(v){return B.svg({sexo:sexo(),vista:v,color:color,toca:toca,sel:sel});}).join('')+'</div>';}
+function siluetas(color,toca,sel){var V3=raiz.KPVisor;if(V3&&V3.hay())return V3.siluetas(color,toca,sel);return '<div class="cuerpos">'+['f','b'].map(function(v){return B.svg({sexo:sexo(),vista:v,color:color,toca:toca,sel:sel});}).join('')+'</div>';}
+/* Músculo tocado en el cuerpo 3D: igual que tocarlo en la lista */
+function musculo(m){if(!B.NOM[m])return;K.vib&&K.vib(12);ui.mus=ui.mus===m?null:m;K.render();}
 function cuerpoMini(){
   var ws=S().workouts;if(!ws.some(function(w){return Date.now()-w.startedAt<7*DIA&&!w.level;}))return '';
   var r=B.recupera(ws),l=B.ORDEN.filter(function(m){return r[m].pct<.98;}).sort(function(a,b){return r[a].pct-r[b].pct;}),lis=l.slice(0,3);
@@ -133,9 +137,11 @@ function centraCamino(c){(c||document).querySelectorAll('.via').forEach(function
 
 /* ===== Ficha del ejercicio ===== */
 function fichaCab(slug){
-  var f=figura(slug,1.6),c=camDe(slug);if(!f&&!c)return '';
-  return '<div class="fig">'+f+(c?'<span class="tag con-cam">Con cámara</span>':'')+'</div>';
+  var c=camDe(slug),t=c?'<span class="tag con-cam">Con cámara</span>':'',V3=raiz.KPVisor;if(!hayFig(slug)&&!c)return '';
+  if(V3&&V3.quiere()&&hayFig(slug))return V3.escenario(cod(slug),{tag:t,asp:1.6});
+  return '<div class="fig">'+figura(slug,1.6)+t+'</div>';
 }
+function fichaPal(slug){var V3=raiz.KPVisor;return V3&&hayFig(slug)&&V3.hay()?V3.palancasHTML(cod(slug)):'';}
 function fichaMus(slug){var m=B.de(slug),k=Object.keys(m);if(!k.length)return '';var p=k.filter(function(x){return m[x]>=1;}),s=k.filter(function(x){return m[x]<1;});
   return '<div class="fmus">'+siluetas(B.colorEj(slug))+'<div class="grow small"><div class="label">Principales</div><p>'+esc(Q.lista(p.map(function(x){return B.NOM[x];}))||'—')+'</p>'+(s.length?'<div class="label" style="margin-top:8px">Ayudan</div><p class="muted">'+esc(Q.lista(s.map(function(x){return B.NOM[x];})))+'</p>':'')+'</div></div>';}
 function fichaPred(slug){
@@ -235,5 +241,5 @@ function accion(a,el){
 }
 document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-kvs')==='sem'){var aj=S().state.aj;aj.sem=aj.sem||{};if(t.value)aj.sem[t.getAttribute('data-d')]=t.value;else delete aj.sem[t.getAttribute('data-d')];K.saveState();K.render();}});
 
-raiz.KPVistas={inicia:function(k){K=k;esc=k.esc;$=k.$;},vivo:vivo,th:th,figura:figura,hayFig:hayFig,camDe:camDe,indiceMini:indiceMini,indiceCard:indiceCard,cuerpoMini:cuerpoMini,cuerpoCard:cuerpoCard,coachCard:coachCard,avisosHTML:avisosHTML,logrosCard:logrosCard,camino:camino,centraCamino:centraCamino,fichaCab:fichaCab,fichaMus:fichaMus,fichaPred:fichaPred,fichaCam:fichaCam,resumenCab:resumenCab,celebra:celebra,confeti:confeti,tarjetaFin:tarjetaFin,comparteFin:comparteFin,accion:accion,descarga:descarga,textoPred:textoPred,tarjeta:tarjeta,ui:ui};
+raiz.KPVistas={musculo:musculo,inicia:function(k){K=k;esc=k.esc;$=k.$;},vivo:vivo,th:th,figura:figura,hayFig:hayFig,camDe:camDe,indiceMini:indiceMini,indiceCard:indiceCard,cuerpoMini:cuerpoMini,cuerpoCard:cuerpoCard,coachCard:coachCard,avisosHTML:avisosHTML,logrosCard:logrosCard,camino:camino,centraCamino:centraCamino,fichaCab:fichaCab,fichaMus:fichaMus,fichaPal:fichaPal,cod:cod,fichaPred:fichaPred,fichaCam:fichaCam,resumenCab:resumenCab,celebra:celebra,confeti:confeti,tarjetaFin:tarjetaFin,comparteFin:comparteFin,accion:accion,descarga:descarga,textoPred:textoPred,tarjeta:tarjeta,ui:ui};
 })(window);

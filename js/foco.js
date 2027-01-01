@@ -69,8 +69,13 @@ function descanso(){
     var l=[u];if(ul.ss&&o.sets.length>1){var v=o.sets[o.sets.length-2];if(o.items[v.ix].ss===ul.ss&&v.ix!==u.ix)l.unshift(v);}if(ul.b==='emom')l=[u];
     h+='<div class="fo-sens">'+l.map(function(s){var j=o.sets.indexOf(s),se=s.seconds!=null&&!s.reps,em=o.items[s.ix].b==='emom';return '<div class="fs3"><div class="row"><span class="grow small">'+esc(K.spoken(s.slug))+'</span>'+(em?'<b class="num">'+K.setsDone(s.ix).length+' minutos</b>':'<button data-fo="corr" data-i="'+j+'" data-v="-1" aria-label="Quitar una">−</button><b class="num">'+(se?s.seconds+' s':s.reps)+(s.load?' · '+M.kgs(s.slug,s.load):'')+'</b><button data-fo="corr" data-i="'+j+'" data-v="1" aria-label="Sumar una">+</button>')+'</div><div class="seg3 ancho" role="group" aria-label="Cómo ha ido">'+[['f','Fácil'],['j','Justa'],['x','Al fallo']].map(function(z){return '<button data-fo="sens" data-i="'+j+'" data-v="'+z[0]+'" aria-pressed="'+((s.feel||'j')===z[0])+'">'+z[1]+'</button>';}).join('')+'</div></div>';}).join('')+'</div>';
   }
-  h+='<div class="fo-sig">'+V.th(ai.slug,'g')+'<span class="grow"><span class="label">Después</span><b>'+esc(M.nom(ai))+'</b><span class="small muted num">'+(ai.b?esc(ai.k&&ai.k.o||''):'Serie '+(n+1)+' de '+ai.sets+' · '+ai.target[Math.min(n,ai.target.length-1)]+(sec(ai.slug)?' s':' rep')+(ai.pload>0?' con '+M.kgs(ai.slug,ai.pload):''))+'</span></span></div>';
+  h+='<div class="fo-sig">'+V.th(ai.slug,'g')+'<span class="grow"><span class="label">Después</span><b>'+esc(M.nom(ai))+'</b><span class="small muted num">'+(ai.b?esc(ai.k&&ai.k.o||''):'Serie '+(n+1)+' de '+ai.sets+' · '+ai.target[Math.min(n,ai.target.length-1)]+(sec(ai.slug)?' s':' rep')+(ai.pload>0?' con '+M.kgs(ai.slug,ai.pload):''))+'</span></span></div>'+bombeo(o);
   return h+'<div class="fo-pie"><div class="row"><button class="btn grow" data-ss="rest-" aria-label="Quitar 15 segundos">−15</button><button class="btn primary grow" style="flex:2" data-ss="rest-skip">Seguir ya</button><button class="btn grow" data-ss="rest+" aria-label="Añadir 15 segundos">+15</button></div><div class="fo-he"><button data-fo="deshaz">'+IC.atr+'Deshacer</button></div></div>';
+}
+/* Mientras descansas, tu cuerpo en 3D con lo que llevas trabajado en esta sesión */
+function bombeo(o){
+  var V3=raiz.KPVisor,B=raiz.KPCuerpo;if(!V3||!V3.hay()||!o.sets.length||PT.es('lat')&&PT.es('ap'))return '';var c=B.carga(o);
+  return V3.giratorio(function(m){var x=Math.min(1,(c[m]||0)/6);if(x<.04)return null;x=.28+.72*x;return 'rgb('+[[96,235],[52,67],[34,50]].map(function(a){return Math.round(a[0]+(a[1]-a[0])*x);}).join(',')+')';},'fo-c3');
 }
 function trasIntento(o,it,u){
   var r=o.res||{},t=it.b==='meet'?(r.ok?'Válido: '+M.kgs(it.slug,r.kg):'Nulo'):it.b==='rec'?(r.ok?'Limpia':'Esta no cuenta'):r.v>=1?r.v+' segundos':'Se fue pronto';
