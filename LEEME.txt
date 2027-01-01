@@ -33,6 +33,7 @@ Estructura
 - js/captura.js ......... convierte los puntos de la cámara en tu serie en 3D y la mide (velocidad, recorrido, perfil de fuerza)
 - js/combo3d.js ......... combos: enlaza elementos en la barra, las anillas, las paralelas o el suelo y calcula la fuerza de cada instante
 - js/combos.js .......... pantalla de los combos: montar, ver, guardar, compartir en vídeo o con un enlace
+- js/ra.js .............. el atleta a tamaño real encima de la cámara, con su sombra y el giroscopio
 - js/serie3d.js ......... la ventana de la serie, el vídeo para compartir y los rayos X en directo
 - js/retos.js ........... retos por enlace: «te reto: 12 dominadas». Todo va en el enlace, no hay servidor
 - js/sync.js ............ junta los datos del móvil y de la nube sin perder nada

@@ -1567,7 +1567,7 @@ var K={listo:function(){return iniciado;},estrena:estrena,apuntaPrueba:apuntaPru
   saveState:saveState,saveWorkout:saveWorkout,sortWorkouts:sortWorkouts,render:function(){render();},say:say,tone:tone,vib:vib,fanfarria:fanfarria,unlockAudio:unlockAudio,takeWake:takeWake,dropWake:dropWake,nplug:nplug,nsafe:nsafe,empiezaCoach:empiezaCoach,ficha:openExDetail,pideMedidas:pideMedidas,clock:fmtClock,fmtDate:fmtDate,
   dev:miDev,guarda:function(k,v){Store.lsSet(k,v);},guardado:function(k){return Store.lsGet(k);},timedState:timedState,campana:function(){campana(0,.26);},abre:abreSesion,deshazCambio:deshazCambio,cambioPend:cambioPend,botonVolver:botonVolver,openSession:openSession,closeSession:closeSession,renderSession:renderSession,saveOpen:saveOpen,setsDone:setsDone,completo:completo,avanza:avanza,draftFor:draftFor,firstPending:firstPending,lastSetsFor:lastSetsFor,leeInputs:readMainInputs,saveFinish:saveFinish,sayTarget:sayTarget,avisoNativo:avisoNativo,tick:tickSession,
   guardaNivel:function(w){S.workouts.push(w);sortWorkouts();saveWorkout(w);},borraNivel:function(id){if(S.workouts.some(function(w){return w.id===id;}))dropWorkout(id);}};
-var RT=window.KPRetos;RT.inicia(K);var CB=window.KPCombos;CB.inicia(K);
+var RT=window.KPRetos;RT.inicia(K);var CB=window.KPCombos;CB.inicia(K);window.KPRA.inicia(K);
 var PT=window.KPPantalla,KPV=window.KPVistas,M3=window.KPMotor,P3=window.KPEntrenador,MP=window.KPMapa,FO=window.KPFoco;PT.inicia(K);KPV.inicia(K);window.KPVisor.inicia(K);window.KPSerie.inicia(K);window.KPCamara.inicia(K);M3.inicia(K);P3.inicia(K);MP.inicia(K);FO.inicia(K);if(WEB)WEB.inicia(K);if(!NATIVE)historial();
 
 /* Sesión del entrenador: los números ya vienen puestos */

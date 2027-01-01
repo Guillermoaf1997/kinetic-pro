@@ -2,6 +2,7 @@
 
 - **Un atleta en 3D para cada ejercicio.** Los 722, cada uno con su agarre, su material y su ritmo. Gíralo con el dedo, páralo donde quieras y mira qué músculos trabajan.
 - **Combos.** Junta elementos en la barra, las anillas, las paralelas o el suelo y el atleta los hace seguidos, con sus enlaces. Ves cuánta fuerza pide cada momento y hasta qué segundo llegarías hoy, entrenas las piezas que te faltan y lo mandas en vídeo o con un enlace que se abre en cualquier móvil.
+- **Delante de ti, a tamaño real.** Apunta al suelo con la cámara, toca y el atleta aparece ahí, con su sombra, haciendo el ejercicio o tu combo entero. Mueve el móvil y se queda en su sitio; gíralo con el dedo, hazle una foto o grábalo.
 - **Cuánta fuerza haces de verdad.** Con tu peso y tu altura: los kilos que lleva cada mano, lo que hace cada articulación y en qué punto cuesta más.
 - **Cuánta te falta.** Con tus segundos en cualquier paso de la plancha, el front lever, el back lever o la bandera, te dice cuánto aguantarías los demás y qué marca necesitas para pasar al siguiente.
 - **Un juez para los estáticos.** La cámara mide los grados que te apartas de la línea, con los cortes de la gimnasia olímpica, te corrige en voz alta y cuenta los segundos limpios. Si la línea se rompe, el plan no sube.
