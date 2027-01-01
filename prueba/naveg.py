@@ -22,16 +22,18 @@ async def uno(pw,mo):
         try:
             await p.goto(U);await foto('portada',1200);await p.click('[data-po=meta][data-v="2"]');await p.click('[data-po=dom][data-v="8"]');await foto('meta',900)
             await p.click('.po-cta [data-po=empieza]');await foto('entrevista',700)
-            await p.evaluate("""t=>{const [s,w]=JSON.parse(t);localStorage.clear();const q=(k,v)=>localStorage.setItem('cal1.'+k,JSON.stringify(v));q('localOnly',true);q('visto2',1);q('visto3',1);q('state',s);w.forEach(x=>q('w-'+x.id,x))}""",json.dumps([S,W]))
+            await p.evaluate("""t=>{const [s,w]=JSON.parse(t);localStorage.clear();const q=(k,v)=>localStorage.setItem('cal1.'+k,JSON.stringify(v));q('localOnly',true);q('visto2',1);q('visto3',1);q('visto4',1);q('state',s);w.forEach(x=>q('w-'+x.id,x))}""",json.dumps([S,W]))
             await p.goto(U);await p.wait_for_selector('#main h1');await p.evaluate("()=>{const M=KPMotor,K=M._k();M.ent().perfil={sexo:'h',kg:75,dias:[0,1,2,3,4,5,6],min:60};KPEntrenador.activa('res-8-15',{dias:3});K.render()}");await foto('hoy',500)
             for t in ('ejercicios','planes','perfil'):await p.evaluate("t=>{location.hash='#'+t}",t);await foto(t,450)
+            await p.evaluate("()=>{const b=document.createElement('button');b.setAttribute('data-ex','dominadas-pronas-clasicas-pull-ups');document.getElementById('main').appendChild(b);b.click();b.remove()}");await foto('ficha',2600);tres=await p.evaluate("[window.KP3D&&KP3D.soporta(),KPVisor.hay(),localStorage.getItem('cal1.d3'),!!document.querySelector('#modal canvas')]");await p.evaluate("()=>KPMotor._k().closeModal()")
+            await p.evaluate("()=>{location.hash='#perfil'}");await foto('cuerpo',1500)
             await p.evaluate("()=>{location.hash='#planes'}");await p.wait_for_timeout(200);await p.evaluate("()=>document.querySelector('[data-ptab=mapa]').click()");await foto('mapa',800)
             await p.evaluate("()=>{location.hash='#hoy'}");await p.wait_for_timeout(250);await p.click('[data-e3=empieza]');await p.wait_for_timeout(500)
             if await p.query_selector('[data-wb=son]'):await p.click('[data-wb=son][data-v=solo]')
             await p.click('[data-fo=ca-no]');await foto('serie',500);await p.click('[data-ss=log]');await foto('descanso',700);n=await p.evaluate("KPMotor._k().S.open.sets.length")
             if n!=1:mal.append(('no apunta',n))
         except Exception as e:mal.append(('EXC',str(e)[:300]));await p.screenshot(path='/tmp/exc.png');ims.append('/tmp/exc.png')
-        l='%s %dx%d errores=%s mal=%s'%(mo,w,h,er[:3],mal);print(l,flush=True);RES.append(l);await c.close()
+        l='%s %dx%d 3D=%s errores=%s mal=%s'%(mo,w,h,locals().get('tres'),er[:3],mal);print(l,flush=True);RES.append(l);await c.close()
         from PIL import Image
         al=420;I=[Image.open(f).convert('RGB') for f in ims];I=[i.resize((round(i.width*al/i.height),al)) for i in I];co=5 if w>h else 10;fi=[I[i:i+co] for i in range(0,len(I),co)];M=Image.new('RGB',(max(sum(i.width+6 for i in f) for f in fi),len(fi)*(al+6)),(90,90,90))
         for y,f in enumerate(fi):

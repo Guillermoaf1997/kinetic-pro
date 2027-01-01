@@ -85,12 +85,12 @@ def dedo(sel,modo='safari',q=.6,n=0):
     dx,dy=CAL.get(modo,(0,0));robot('xy',x=r[0]+dx,y=r[1]+dy);time.sleep(q);return True
 MED="""const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(d);const c=getComputedStyle(d),o={w:innerWidth,h:innerHeight,vv:Math.round(visualViewport.height),sx:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),y:scrollY,sa:[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].join(' '),scr:[screen.width,screen.height],cl:document.documentElement.className};d.remove();return o"""
 DES="""const L=innerWidth+1,r=[];document.querySelectorAll('body *').forEach(e=>{const b=e.getBoundingClientRect();if(!b.width||!b.height||b.right<=L||b.left>=L)return;let q=e.parentElement,ok=false;while(q){const s=getComputedStyle(q);if(/auto|scroll|hidden|clip/.test(s.overflowX)&&q!==document.body&&q!==document.documentElement){ok=true;break}q=q.parentElement}if(!ok&&!e.closest('svg'))r.push((e.className||e.tagName)+' '+Math.round(b.right))});return r.slice(0,5)"""
-SEM="""const d=await (await fetch('/datos.json')).json();localStorage.clear();const p=(k,v)=>localStorage.setItem('cal1.'+k,JSON.stringify(v));p('localOnly',true);p('visto2',1);p('visto3',1);p('state',d.s);d.w.forEach(w=>p('w-'+w.id,w));setTimeout(()=>location.reload(),60);return d.w.length"""
+SEM="""const d=await (await fetch('/datos.json')).json();localStorage.clear();const p=(k,v)=>localStorage.setItem('cal1.'+k,JSON.stringify(v));p('localOnly',true);p('visto2',1);p('visto3',1);p('visto4',1);p('state',d.s);d.w.forEach(w=>p('w-'+w.id,w));setTimeout(()=>location.reload(),60);return d.w.length"""
 PLAN="""const M=KPMotor,K=M._k();M.ent().perfil={sexo:'h',kg:75,dias:[0,1,2,3,4,5,6],min:60};KPEntrenador.activa('res-8-15',{dias:3});K.render();return K.S.workouts.length"""
 IRH="location.hash='#%s';return 1"
 def comprueba(n,modo):
     m=pag(MED,modo) or {};d=pag(DES,modo);T(n+': nada se sale de lado',m.get('sx',0)<=m.get('w',0)+1 and not d,(m,d));return m
-FIG="return Math.max(0,...[...document.querySelectorAll('svg')].filter(e=>e.getClientRects().length).map(e=>Math.round(e.getBoundingClientRect().height)))"
+FIG="return Math.max(0,...[...document.querySelectorAll('svg,canvas')].filter(e=>e.getClientRects().length).map(e=>Math.round(e.getBoundingClientRect().height)))"
 def figura(n,modo):
     h=pag(FIG,modo) or 0;T(n+': la figura sale grande',h>=100,h)
 def siembra(modo):
@@ -107,6 +107,19 @@ def pasos(n):
 def errores(modo):
     pasos(modo)
     e=pag('return window.__errs',modo);T('sin errores en la página ('+modo+')',not e,e)
+# ---------- el atleta en 3D ----------
+MIDE="const K=window.KP3D,f=K.dibuja;let n=0,ms=0,mx=0;K.dibuja=function(e){const a=performance.now(),r=f(e),d=performance.now()-a;ms+=d;mx=Math.max(mx,d);n++;return r};const t0=performance.now();await new Promise(r=>setTimeout(r,2500));K.dibuja=f;const s=(performance.now()-t0)/1000;return {cuadros_s:+(n/s).toFixed(1),ms:+(ms/Math.max(1,n)).toFixed(1),max:+mx.toFixed(1)}"
+LLENO="const c=[...document.querySelectorAll('canvas')].filter(c=>c.getClientRects().length&&c.width>200).sort((a,b)=>b.width*b.height-a.width*a.height)[0];if(!c)return null;const o=document.createElement('canvas');o.width=o.height=40;const x=o.getContext('2d');x.drawImage(c,0,0,40,40);const d=x.getImageData(0,0,40,40).data;let n=0;const q={};for(let i=0;i<d.length;i+=4){if(d[i+3]>20)n++;q[(d[i]>>4)+'-'+(d[i+1]>>4)+'-'+(d[i+2]>>4)]=1}return [c.width,c.height,n,Object.keys(q).length]"
+def tres(modo,pre=''):
+    di('3D',pag("return [window.KP3D&&KP3D.soporta(),KPVisor.hay(),localStorage.getItem('cal1.d3')]",modo))
+    pag("const b=document.createElement('button');b.setAttribute('data-ex','dominadas-pronas-clasicas-pull-ups');document.getElementById('main').appendChild(b);b.click();b.remove();return 1",modo)
+    fin=time.time()+20
+    while time.time()<fin and not pag("return !!document.querySelector('#modal canvas')",modo,calla=True):time.sleep(.5)
+    time.sleep(1.5);foto(pre+'3d_ficha');l=pag(LLENO,modo);T(modo+': el atleta en 3D se ve',bool(l) and l[3]>12,l);di('3D ficha',pag(MIDE,modo,t=30));di('3D sigue',pag("return [KPVisor.hay(),localStorage.getItem('cal1.d3')]",modo))
+    pag("KPMotor._k().closeModal();const to=KPCaptura.muestra('dmf:','dominada',[.62,.7,.85,1.2]);to.slug='dominadas-pronas-clasicas-pull-ups';to.t=Date.now();window.__to=to;KPSerie.abre(to);return to.rep.length",modo);time.sleep(3);foto(pre+'3d_serie');l=pag(LLENO,modo);T(modo+': la serie en 3D se ve',bool(l) and l[3]>12,l);di('3D serie',pag(MIDE,modo,t=30));di('vídeo en',pag("return KPSerie.tipoVideo()",modo))
+    r=pag("const b=document.createElement('button');document.body.appendChild(b);window.__video=null;const t0=performance.now();KPSerie.video(__to,b,{});for(let i=0;i<80&&!window.__video;i++)await new Promise(r=>setTimeout(r,500));const v=window.__video;const q=document.createElement('video');let d=null;if(v){q.src=URL.createObjectURL(v);q.muted=true;d=await Promise.race([new Promise(r=>{q.onloadedmetadata=()=>r([q.videoWidth,q.videoHeight,q.duration]);q.onerror=()=>r('no se puede reproducir')}),new Promise(r=>setTimeout(()=>r('sin datos'),6000))])}const x=b.textContent;b.remove();return v?[v.type,v.size,Math.round(performance.now()-t0),d,x]:['sin vídeo',x]",modo,t=70);di('vídeo hecho',r);T(modo+': el vídeo sale y se puede ver',bool(r) and len(r)>3 and isinstance(r[3],list) and r[3][0]==720,r)
+    pag("const e=document.querySelector('.es3 [data-se=x]');if(e)e.click();return !!e",modo)
+    pag("KPMotor._k().closeModal();location.hash='#perfil';return 1",modo);time.sleep(2);foto(pre+'3d_cuerpo');pag("location.hash='#hoy';return 1",modo);time.sleep(.5)
 # ---------- partes ----------
 def web():
     sim('openurl',UD,'http://localhost:8123/index.html')
@@ -119,7 +132,7 @@ def web():
     robot('activa',app=SAF);calibra('safari');dedo('[data-po=meta][data-v="3"]');dedo('[data-po=dom][data-v="8"]');T('un dedo elige meta y dominadas',pag("return [KPWeb.ui.m,KPWeb.ui.d]")==[3,8]);foto('safari_meta')
     pag("document.querySelector('.po-num').scrollIntoView();return 1");foto('safari_portada2');pag("document.querySelector('.po-pant').scrollIntoView();return 1");foto('safari_portada3',1);pag("document.querySelector('#po-inst').scrollIntoView();return 1");foto('safari_portada4');pag('scrollTo(0,0);return 1');time.sleep(.8)
     calibra('safari');dedo('.po-cta [data-po=empieza]',q=1.2);T('entra en la entrevista',pag("return !!document.querySelector('.pleno')"));foto('safari_entrevista');errores('safari')
-    siembra('safari');vuelta('safari','safari_')
+    siembra('safari');vuelta('safari','safari_');tres('safari','safari_')
     calibra('safari');pag("KPWeb.iOS;document.querySelector('[data-wb=instala]').click();return 1");foto('safari_instalar',.8);pag("document.querySelector('#modal [data-close]').click();return 1")
     # charla con teclado
     pag("const e=document.querySelector('[data-e3=charla]');if(e)e.click();return !!e");time.sleep(.7);dedo('#ch-t',q=1.6);foto('safari_teclado');di('con teclado',pag(MED));robot('escribe',app=SAF,texto='Tengo 25 minutos');time.sleep(.5);robot('toca',app=SAF,l=['intro','enviar','return','ir'],t=3,exacto=True);time.sleep(1);foto('safari_charla');pag("document.activeElement.blur();const e=document.querySelector('#modal [data-close]');if(e)e.click();return 1");time.sleep(.8);m=pag(MED) or {};T('al cerrar el teclado la página vuelve a su sitio',m.get('y')==0 and abs(m.get('vv',0)-m.get('h',0))<3,m);foto('safari_tras_teclado')
@@ -195,7 +208,7 @@ def app():
     if not abre('arranque1'):foto('app_no');return
     foto('app_bienvenida');figura('bienvenida','app');m=comprueba('bienvenida','app');di('medidas app',m);di('estado',pag("return [navigator.standalone,matchMedia('(display-mode: standalone)').matches,document.querySelector('.bien3')?1:0,Object.keys(localStorage).length]",'app'));T('empieza vacía: bienvenida',pag("return !!document.querySelector('.bien3')",'app'))
     st=[robot('estado',app=b).get('v') for b in (APP,)];di('com.apple.webapp',st);calibra('app');dedo('[data-act=login-ver]','app',1.5);foto('app_login');dedo('#lg-email','app',1.5);foto('app_login_teclado');pag("document.activeElement.blur();return 1",'app');time.sleep(.8);di('tras teclado',pag(MED,'app'))
-    siembra('app');vuelta('app','app_');calibra('app');dedo('[data-e3=empieza]','app',1.3);foto('app_musica');dedo('[data-wb=son][data-v=solo]','app',2);foto('app_calienta');dedo('[data-fo=ca-no]','app',.9);foto('app_serie');figura('app serie','app');comprueba('app serie','app')
+    siembra('app');vuelta('app','app_');tres('app','app_');calibra('app');dedo('[data-e3=empieza]','app',1.3);foto('app_musica');dedo('[data-wb=son][data-v=solo]','app',2);foto('app_calienta');dedo('[data-fo=ca-no]','app',.9);foto('app_serie');figura('app serie','app');comprueba('app serie','app')
     dedo('[data-ss=log]','app',1.6);T('app: Hecho apunta la serie',pag("return KPMotor._k().S.open.sets.length",'app')==1);di('app descanso',pag("return [KPWeb.suena(),navigator.audioSession&&navigator.audioSession.type,(navigator.mediaSession.metadata||{}).title,(navigator.wakeLock?1:0)]",'app'));foto('app_descanso')
     robot('bloquea');time.sleep(5);robot('bloquea');foto('app_bloqueado',1.5);time.sleep(3);foto('app_bloqueado2');robot('casa');time.sleep(1.5);foto('app_fuera');abre('arranque2');di('al volver',pag("return [KPWeb.suena(),KPMotor._k().S.open&&KPMotor._k().S.open.restEndAt-Date.now(),KPMotor._k().S.workouts.length]",'app'));foto('app_vuelve')
     pag("document.querySelector('[data-ss=rest-skip]')?.click();return 1",'app');time.sleep(.5);calibra('app');m=robot('marco').get('v') or [0,0,390,844]
