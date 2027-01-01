@@ -1,8 +1,8 @@
-**4.1 · El 3D aguanta**
+**4.1 · Más firme en cualquier móvil**
 
-- En móviles que van justos, el 3D ya no se apaga por unos tirones sueltos: baja la calidad y sigue.
-- Si aun así tiene que volver a las figuras planas, te lo dice y te recuerda dónde se enciende.
 - La cámara ya no pierde segundos cuando el móvil se atasca un momento, ni en los combos ni con el juez de los estáticos.
+- El juez cuenta también el primer segundo: si aguantas 10 limpios, salen 10.
+- El 3D ya no se apaga por unos tirones sueltos: baja la calidad y sigue. Y si tiene que volver a las figuras planas, te lo dice y te recuerda dónde se enciende.
 
 ---
 
