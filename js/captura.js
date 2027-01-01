@@ -14,6 +14,15 @@ function graba(f,p){
   if(!rec||!f.w||!f.l)return;if(rec.f.length>3600)rec.f.splice(0,300);var a=new Float32Array(132),i;
   for(i=0;i<33;i++){a[i*4]=f.w[i].x;a[i*4+1]=-f.w[i].y;a[i*4+2]=-f.w[i].z;a[i*4+3]=f.l[i].v;}rec.f.push({t:f.t,a:a,p:p==null?1:p});rec.ar=f.ar;
 }
+/* Velocidad de la repetición que acaba de contar: lo que tarda en pasar la zona central del tramo que cuesta. No son metros: sirve para comparar
+   unas repeticiones con otras mientras dura la serie (los metros por segundo salen al acabar, con la serie ya limpia) */
+function viva(z,sube){
+  if(!rec||!z||rec.f.length<8)return 0;var f=rec.f,n=f.length,a=n-1,i,pk,lo=9,x,y,t1,t2;while(a>0&&f[a].t>z.t-z.dur-60)a--;pk=a;for(i=a;i<n;i++)if(f[i].p>f[pk].p)pk=i;
+  function cruce(k,c){var A=f[k],B=f[k+1];return !B||B.p===A.p?A.t:A.t+(B.t-A.t)*M.max(0,M.min(1,(c-A.p)/(B.p-A.p)));}
+  if(sube){for(i=a;i<=pk;i++)lo=M.min(lo,f[i].p);x=lo+(f[pk].p-lo)*.2;y=lo+(f[pk].p-lo)*.8;for(i=pk;i>a&&f[i].p>x;i--);t1=cruce(i,x);while(i<pk-1&&f[i+1].p<y)i++;t2=cruce(i,y);}
+  else{for(i=pk;i<n;i++)lo=M.min(lo,f[i].p);x=lo+(f[pk].p-lo)*.2;y=lo+(f[pk].p-lo)*.8;for(i=n-1;i>pk&&f[i].p<y;i--);t1=cruce(i,y);while(i<n-2&&f[i+1].p>x)i++;t2=cruce(i,x);}
+  var dt=(t2-t1)/1000;return dt>.05&&f[pk].p-lo>.25?(f[pk].p-lo)*.6/dt:0;
+}
 /* ---------- Limpiar ---------- */
 /* Paso bajo sin retraso: el mismo filtro hacia delante y hacia atrás */
 function suave(x,fc,fs){
@@ -144,6 +153,16 @@ function mide(to){
 }
 /* Repeticiones que quedaban, por lo que has frenado. Orientativo: cada persona frena a su manera */
 function reserva(cae){return cae<.10?'4 o más':cae<.20?'3 o 4':cae<.30?'2 o 3':cae<.45?'1 o 2':'0 o 1';}
+/* Perfil de carga y velocidad en dominadas: con dos cargas distintas, la recta dice con cuánto subirías solo una vez.
+   El último kilo se mueve a 0,20 ± 0,05 m/s (Sánchez-Moreno y otros, 2017, 52 hombres): de ahí sale la horquilla. l = [{kg, pc, v, t}] */
+var VMAX=.20,VDUDA=.065; /* .05 de unas personas a otras y lo que baila la cámara */
+function perfil(l){
+  var g={},q=[];l.forEach(function(x){if(!(x.v>.05)||x.kg<0)return;var k=M.round(x.kg*2)/2;if(!g[k]||x.v>g[k].v)g[k]={kg:k,tot:x.pc+k,pc:x.pc,v:x.v,t:x.t};});for(var k in g)q.push(g[k]);q.sort(function(a,b){return a.kg-b.kg;});
+  var o={pts:q,falta:null};if(!q.length)return null;if(q.length<2||q[q.length-1].tot-q[0].tot<7.5){o.falta=q.length<2?'otra':'lejos';return o;}
+  var n=q.length,mx=0,mv=0,xx=0,xy=0;q.forEach(function(p){mx+=p.tot/n;mv+=p.v/n;});q.forEach(function(p){xx+=(p.tot-mx)*(p.tot-mx);xy+=(p.tot-mx)*(p.v-mv);});var b=xy/xx,a=mv-b*mx;
+  if(!(b<-.002)){o.falta='raro';return o;}var pc=q.reduce(function(u,p){return p.t>u.t?p:u;},q[0]).pc;function en(v){return (v-a)/b-pc;}
+  o.a=a;o.b=b;o.pc=pc;o.rm=en(VMAX);o.lo=en(VMAX+VDUDA);o.hi=en(VMAX-VDUDA);if(o.rm>pc*1.3||o.rm<q[q.length-1].kg-4){o.falta='raro';}return o;
+}
 /* Parte de la serie que se ve: desde justo antes de la primera repetición hasta justo después de la última */
 function corta(rec_,cont,seg){
   if(!rec_||rec_.f.length<12)return null;var r=Object.assign({},rec_);
@@ -158,6 +177,6 @@ function muestra(cod,tipo,du){
   du.forEach(function(d,j){var a=PP.length,n=M.round(d*FPS),tope=1-.05*M.max(0,j-du.length+2);mete(function(u){return s_(u)*tope;},n);var b=PP.length;mete(tope,4);mete(function(u){return (1-s_(u))*tope;},30);rep.push({a:a,b:b,c:PP.length-1,p:tope});mete(0,7+j);});
   var P0=PP[0],to={v:1,slug:'dominadas-pronas-clasicas-pull-ups',cod:cod,tipo:tipo,seg:false,t:Date.now(),n:PP.length,g:P0.g,d:guardaP(PP),rep:rep,sim:true,ej:1};mide(to);return to;
 }
-var API={muestra:muestra,guardaP:guardaP,usa:usa,empieza:empieza,graba:graba,corta:corta,procesa:procesa,poseDe:poseDe,base:base,mide:mide,reserva:reserva,punto:punto,altura:altura,mitad:mitad,angulo:angulo,FPS:FPS,TAM:TAM,rec:function(){return rec;},olvida:function(){rec=null;}};
+var API={viva:viva,perfil:perfil,VMAX:VMAX,muestra:muestra,guardaP:guardaP,usa:usa,empieza:empieza,graba:graba,corta:corta,procesa:procesa,poseDe:poseDe,base:base,mide:mide,reserva:reserva,punto:punto,altura:altura,mitad:mitad,angulo:angulo,FPS:FPS,TAM:TAM,rec:function(){return rec;},olvida:function(){rec=null;}};
 if(nodo)module.exports=API;else{raiz.KPCaptura=API;usa({F:raiz.KPFigura,K3:raiz.KP3D,S3:raiz.KPPose,X:raiz.KPFisica,C:raiz.KPContador});}
 })(typeof window!=='undefined'?window:this);

@@ -1583,9 +1583,9 @@ function empiezaCoach(r){
 function abreCamara(ix){
   var o=S.open;if(!o||!o.items[ix])return;var it=o.items[ix],tp=KPV.camDe(it.slug);if(!tp)return;var n=setsDone(ix).length;S.ui.activeIx=ix;S.ui.hold=null;o.restEndAt=0;saveOpen();
   window.KPCamara.abre({slug:it.slug,tipo:tp,meta:(it.target&&it.target.length)?it.target[Math.min(n,it.target.length-1)]:0,serie:'Serie '+(n+1)+' de '+Math.max(it.sets,n+1),marca:bestSingle(it.slug),
-    fin:function(r){if(!S.open)return;S.ui.activeIx=ix;var d=draftFor(ix);if(r.seg)d.seconds=r.valor;else d.reps=r.valor;d.cam=r.seg?{s:1}:{p:r.prof,m:r.medias||0,r:r.ritmo};var se3=r.seg?null:window.KPSerie.sensacion(window.KPSerie.ultima(it.slug));if(se3)d.cam.v=Math.round(se3.cae*100);logSet(true);
+    fin:function(r){if(!S.open)return;S.ui.activeIx=ix;var d=draftFor(ix);if(r.seg)d.seconds=r.valor;else d.reps=r.valor;d.cam=r.seg?{s:1}:{p:r.prof,m:r.medias||0,r:r.ritmo};var se3=r.seg?null:window.KPSerie.sensacion(window.KPSerie.ultima(it.slug));if(se3)d.cam.v=Math.round(se3.cae*100);logSet(true);if(!r.seg&&S.open&&S.open.sets.length)window.KPSerie.anota(it.slug,S.open.sets[S.open.sets.length-1].load);
       if(se3&&S.open){var us=S.open.sets[S.open.sets.length-1];if(us&&us.slug===it.slug){us.feel=se3.f;us.vel=1;saveOpen();}if(KPV.camDe&&!(S.state.aj.cam||{}).muda)say(se3.cae<.1?'Casi no has frenado. Te quedaban cuatro o más.':'Has frenado un '+Math.round(se3.cae*100)+' por ciento. Te quedaban '+se3.res.replace(/\d/g,function(x){return ['cero','una','dos','tres','cuatro'][+x]||x;})+'.');}
-      toast((r.seg?r.valor+' s guardados':plural(r.valor,'repetición guardada','repeticiones guardadas'))+(r.seg?'':' · recorrido '+r.prof+' %'+(r.medias?' · '+plural(r.medias,'media','medias'):'')));},
+      toast((r.seg?r.valor+' s guardados':plural(r.valor,'repetición guardada','repeticiones guardadas'))+(r.seg?'':' · recorrido '+r.prof+'\u00a0%'+(r.medias?' · '+plural(r.medias,'media','medias'):'')));},
     cierra:function(){if(S.ui.session)renderSession();}});
 }
 function prepara(it){var pr=prescription(it);it.target=pr.target;it.prest=pr.rest;it.pload=pr.load;it.phase=pr.phase;return it;}

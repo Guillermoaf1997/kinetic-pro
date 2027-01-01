@@ -104,7 +104,7 @@ function pintaCuerpo(v,ts){
   var e=E.cuerpo({act:act,col:col,az:v.az,el:v.el,asp:w/h,sexo:sexo(),res:v.una?0:M.sin(ts/1100),zoom:v.zoom,oscuro:1,suelo:v.una?false:undefined});e.w=w;e.h=h;e.tpo=0;e.sombra=Q.sombra;e.borde=1;var g=K3.dibuja(e);if(!g)return false;v.esc=e;v.g.clearRect(0,0,w,h);v.g.drawImage(g.c,g.x,g.y,w,h,0,0,w,h);return true;
 }
 /* ---------- Fuerzas dibujadas encima ---------- */
-var NOMJ={hombro:'Hombro',codo:'Codo',cadera:'Cadera',rodilla:'Rodilla',core:'Abdomen y lumbar',tobillo:'Tobillo'};
+var NOMJ={hombro:'Hombro',codo:'Codo',cadera:'Cadera',rodilla:'Rodilla',core:'Core',tobillo:'Tobillo'};
 function cuerpoDe(cod){var S=K&&K.S&&K.S.state,MO=raiz.KPMotor,kg=70,aj=S&&S.aj||{};try{kg=MO&&MO.peso()||70;}catch(e){}return {kg:kg,cm:aj.alt||(sexo()?166:178),sx:sexo(),las:/\blas\b/.test(cod)?M.max(5,ultLastre(cod)):0};}
 function ultLastre(){return 10;}
 function kgBrazo(nm){return nm/9.81/.62;} /* «como sujetar X kg con el brazo estirado» */
@@ -116,8 +116,10 @@ function etiqueta(g,x,y,t,s,r,w,h,cl){
   g.fillStyle='#b9b1a3';g.textBaseline='alphabetic';g.textAlign='left';g.fillText(t,x+8*r,y+13*r);g.fillStyle='#F4EEE2';g.font='600 '+M.round(14.5*r)+'px Oswald,"Arial Narrow",sans-serif';g.fillText(s,x+8*r,y+27.5*r);return [x,y,an,al];
 }
 function pisa(a,l){return l.some(function(b){return a[0]<b[0]+b[2]+4&&a[0]+a[2]+4>b[0]&&a[1]<b[1]+b[3]+4&&a[1]+a[3]+4>b[1];});}
+/* El cuerpo de quien mira, con los kilos que haya añadido en el estudio */
+function conLastre(v){var o=cuerpoDe(v.cod);if(v.las)o.las=(o.las||0)+v.las;return o;}
 function dibujaFuerzas(v,e,g,w,h){
-  var r=v.r||1,o=cuerpoDe(v.cod),f=X.calcula(e.P,o),VP=e.VP,px=function(p){return K3.pantalla(VP,p,w,h);},V=K3.V,cam=e.cam.o;v.fz=f;
+  var r=v.r||1,o=conLastre(v),f=X.calcula(e.P,o),VP=e.VP,px=function(p){return K3.pantalla(VP,p,w,h);},V=K3.V,cam=e.cam.o;v.fz=f;
   /* línea de la gravedad */
   var c=px(f.c),s=px([f.c[0],e.ysuelo,f.c[2]]);g.save();g.lineCap='round';
   g.strokeStyle='rgba(244,238,226,.55)';g.setLineDash([5*r,5*r]);g.lineWidth=1.6*r;g.beginPath();g.moveTo(c[0],c[1]);g.lineTo(s[0],s[1]);g.stroke();g.setLineDash([]);
@@ -126,12 +128,21 @@ function dibujaFuerzas(v,e,g,w,h){
   f.ap.forEach(function(a){if(a.kg<1)return;var L=.10+.34*a.kg/f.tot,n=V.lar(a.F),d=V.por(a.F,1/M.max(.001,n)),q=px(a.p),z=px(V.mas(a.p,d,-L)),cu=e.P.mat.some(function(m){return /^(barra|barraf|anilla|cuerda)$/.test(m[0]);})&&a.q==='mano'&&a.p[1]>f.c[1];var i=cu?q:z,j=cu?px(V.mas(a.p,d,L)):q;g.strokeStyle=g.fillStyle='#E3B341';flecha(g,i[0],i[1],j[0],j[1],3*r);});
   /* articulaciones */
   var S=X.resumen(f),l=Object.keys(S).filter(function(k){return k!=='tobillo'&&S[k]>=12;}).sort(function(a,b){return S[b]-S[a];}).slice(0,3),mx=M.max(90,o.kg*2.1),puestas=[],P=e.P;
+  var arcos=[];
   l.forEach(function(k){
     var j,sd='';if(k==='core')j=E.mezc(P.pel,P.nb,.2);else{var n={hombro:'sh',codo:'el',cadera:'hip',rodilla:'kn'}[k],a=f.n[k+'L'],b=f.n[k+'R'];sd=M.abs(a-b)>6?(a>b?'L':'R'):V.lar(V.res(P[n+'L'],cam))<V.lar(V.res(P[n+'R'],cam))?'L':'R';j=P[n+sd];}
     var q=px(j),p=M.min(1,S[k]/mx),ra=(13+13*p)*r,cl=color(p);g.strokeStyle=g.fillStyle=cl;g.lineWidth=(2.4+2.6*p)*r;g.beginPath();g.arc(q[0],q[1],ra,-2.5,1.5);g.stroke();var en=1.5;g.save();g.translate(q[0]+ra*M.cos(en),q[1]+ra*M.sin(en));g.rotate(en+M.PI/2);g.beginPath();g.moveTo(8*r,0);g.lineTo(-3*r,-6*r);g.lineTo(-3*r,6*r);g.closePath();g.fill();g.restore();
-    var t=NOMJ[k],s=M.round(S[k])+' N·m',der=q[0]>w*.5,prueba=[[der?ra+8*r:-ra-96*r,-16*r],[der?-ra-96*r:ra+8*r,-16*r],[-40*r,-ra-42*r],[-40*r,ra+10*r],[der?ra+8*r:-ra-96*r,-58*r],[der?ra+8*r:-ra-96*r,26*r]],ok=null;
-    for(var z=0;z<prueba.length&&!ok;z++){var x0=M.max(4*r,M.min(w-96*r,q[0]+prueba[z][0])),y0=M.max(4*r,M.min(h-36*r,q[1]+prueba[z][1])),bx=[x0,y0,92*r,32*r];if(!pisa(bx,puestas))ok=bx;}
-    if(ok)puestas.push(etiqueta(g,ok[0],ok[1],t,s,r,w,h,cl));
+    arcos.push({k:k,q:q,ra:ra,cl:cl});
+  });
+  /* etiquetas: después de todos los arcos, sin pisar ninguno, y quietas mientras el sitio siga libre */
+  var cajas=arcos.map(function(a){return [a.q[0]-a.ra-3*r,a.q[1]-a.ra-3*r,2*a.ra+6*r,2*a.ra+8*r];});v.et=v.et||{};
+  arcos.forEach(function(a){
+    g.font='500 '+M.round(12*r)+'px Barlow,system-ui,sans-serif';var t=NOMJ[a.k],an=M.max(g.measureText(t).width+14*r,64*r),al=32*r,q=a.q,ra=a.ra+7*r,si=[];
+    [0,26,54,86,120].forEach(function(d){d*=r;[[ra+d,-al/2],[-ra-d-an,-al/2],[-an/2,-ra-d-al],[-an/2,ra+d],[ra*.7+d,-ra*.7-d*.7-al],[-ra*.7-d-an,-ra*.7-d*.7-al],[ra*.7+d,ra*.7+d*.7],[-ra*.7-d-an,ra*.7+d*.7]].forEach(function(z){si.push(z);});});
+    function caja(z){return [M.max(4*r,M.min(w-an-4*r,q[0]+z[0])),M.max(4*r,M.min(h-al-4*r,q[1]+z[1])),an,al];}function vale(z){return z&&!pisa(caja(z),puestas.concat(cajas));}
+    var u=v.et[a.k],z=u!=null&&vale(si[u])?u:-1;for(var i=0;i<si.length&&z<0;i++)if(vale(si[i]))z=i;if(z<0)return;v.et[a.k]=z;var c=caja(si[z]),cx=M.max(c[0],M.min(c[0]+c[2],q[0])),cy=M.max(c[1],M.min(c[1]+c[3],q[1])),di=M.hypot(cx-q[0],cy-q[1]);
+    if(di>a.ra+16*r){g.strokeStyle=a.cl;g.globalAlpha=.6;g.lineWidth=1.2*r;g.beginPath();g.moveTo(q[0]+(cx-q[0])*a.ra/di,q[1]+(cy-q[1])*a.ra/di);g.lineTo(cx,cy);g.stroke();g.globalAlpha=1;}
+    puestas.push(etiqueta(g,c[0],c[1],t,M.round(S[a.k])+' N·m',r,w,h,a.cl));
   });
   g.restore();
 }
@@ -176,13 +187,13 @@ function monta(el){
 /* Números en palabras: cuánto hace cada articulación ahora mismo */
 function numeros(v){
   var f=v.fz;if(!f)return '';var S=X.resumen(f),l=Object.keys(S).filter(function(k){return k!=='tobillo'&&S[k]>=8;}).sort(function(a,b){return S[b]-S[a];}).slice(0,3),ma=f.ap.filter(function(a){return a.q==='mano';}),km=0;ma.forEach(function(a){km+=a.kg;});
-  var h='<dl>'+l.map(function(k){return '<div><dt>'+NOMJ[k]+'</dt><dd class="num">'+M.round(S[k])+'<small> N·m</small></dd></div>';}).join('')+(ma.length&&km>1?'<div><dt>'+(ma.length>1?'En cada mano':'En la mano')+'</dt><dd class="num">'+M.round(km/ma.length)+'<small> kg</small></dd></div>':'')+'</dl>';
-  if(l.length)h+='<p class="small muted">'+(l[0]==='core'?'El abdomen y la lumbar hacen':({hombro:'Cada hombro hace',codo:'Cada codo hace',cadera:'Cada cadera hace',rodilla:'Cada rodilla hace'})[l[0]])+' la fuerza de sujetar <b class="num">'+M.round(kgBrazo(S[l[0]]))+' kg</b> con el brazo estirado. Calculado para '+K.fmtN(f.kg)+' kg y '+cuerpoDe(v.cod).cm+' cm, quieto en ese punto.</p>';
+  var h='<dl>'+l.map(function(k){return '<div><dt>'+NOMJ[k]+'</dt><dd class="num">'+M.round(S[k])+'<small> N·m</small></dd></div>';}).join('')+(ma.length&&km>1?'<div><dt>'+(ma.length>1?'Cada mano':'La mano')+'</dt><dd class="num">'+M.round(km/ma.length)+'<small> kg</small></dd></div>':'')+'</dl>';
+  if(l.length)h+='<p class="small muted">'+(l[0]==='core'?'El core hace':({hombro:'Cada hombro hace',codo:'Cada codo hace',cadera:'Cada cadera hace',rodilla:'Cada rodilla hace'})[l[0]])+' la fuerza de sujetar <b class="num">'+M.round(kgBrazo(S[l[0]]))+' kg</b> con el brazo estirado. Calculado para '+K.fmtN(f.kg)+' kg y '+cuerpoDe(v.cod).cm+' cm, quieto en ese punto.</p>';
   return h;
 }
 /* Curva de esfuerzo de todo el recorrido */
-function curva(cod){
-  var x=F.parte(cod),o=cuerpoDe(cod),l=[],i,sx=sexo();for(i=0;i<=24;i++)l.push(X.resumen(X.calcula(raiz.KPPose.pose(x[0],x[1],i/24,sx),o)));
+function curva(cod,las){
+  var x=F.parte(cod),o=conLastre({cod:cod,las:las}),l=[],i,sx=sexo();for(i=0;i<=24;i++)l.push(X.resumen(X.calcula(raiz.KPPose.pose(x[0],x[1],i/24,sx),o)));
   var mx={},d=F.MOV[x[0]];l.forEach(function(r){for(var k in r)mx[k]=M.max(mx[k]||0,r[k]);});return {l:l,mx:mx,o:o,iso:!!d.iso};
 }
 /* Familias de palancas: del paso más fácil a la posición completa */
@@ -205,6 +216,10 @@ function heroe(host,cod,o){
   else if(v.cod!==cod){v.cod=cod;v.id=F.parte(cod)[0];v.az=q.az;v.el=q.el;v.mece=1;v.t0=performance.now();v.hecho=0;}
   v.ox=o.ox||0;v.oy=o.oy||0;v.zoom=o.zoom||1;v.sexo=o.sexo;return v;
 }
+/* ---------- Fotos fijas para las tarjetas de compartir ---------- */
+function copia(e,w,h){e.w=w;e.h=h;e.tpo=0;e.sombra=true;e.borde=1;var g=K3.dibuja(e);if(!g)return null;var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(g.c,g.x,g.y,w,h,0,0,w,h);return c;}
+function fotoCuerpo(color,az,w,h){if(!hay())return null;var t=tinte(color);return copia(E.cuerpo({act:t.act,col:t.col,az:az,el:5,asp:w/h,sexo:sexo(),res:0,zoom:1,oscuro:1,suelo:false}),w,h);}
+function fotoEj(cod,w,h,zoom){if(!hay()||!F.existe(cod))return null;var d=F.MOV[F.parte(cod)[0]];return copia(E.escena(cod,d.v==null?.85:d.v,{asp:w/h,sexo:sexo(),zoom:zoom||1}),w,h);}
 /* ---------- Estudio a pantalla completa ---------- */
 function estudio(cod,o){
   o=o||{};if(!hay()){K.toast('Este aparato no puede mostrar el 3D');return;}var h=document.createElement('div');h.className='es3';h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');h.setAttribute('aria-label','Estudio 3D');
@@ -212,18 +227,22 @@ function estudio(cod,o){
   document.body.appendChild(h);document.documentElement.classList.add('es3-on');anima(h);var v=h.querySelector('.v3')._v3;
   function cierra(){h.remove();document.documentElement.classList.remove('es3-on');document.removeEventListener('keydown',tecla,true);}
   function tecla(e){if(e.key==='Escape'){e.stopPropagation();cierra();}}document.addEventListener('keydown',tecla,true);h._cierra=cierra;
-  h.addEventListener('click',function(e){var b=e.target.closest('[data-es]');if(!b)return;var a=b.getAttribute('data-es');if(a==='x')cierra();else if(a==='med'){K.pideMedidas(function(){h.querySelector('.es3-p').innerHTML=panel(cod);});}else if(a==='paso'){cod=b.getAttribute('data-c');v.pon(cod);h.querySelector('.es3-c b').textContent=nombre(cod);h.querySelector('.es3-p').innerHTML=panel(cod);}});
+  h.addEventListener('click',function(e){var b=e.target.closest('[data-es]');if(!b)return;var a=b.getAttribute('data-es');if(a==='x')cierra();else if(a==='med'){K.pideMedidas(function(){h.querySelector('.es3-p').innerHTML=panel(cod,v.las);});}else if(a==='paso'){cod=b.getAttribute('data-c');v.pon(cod);h.querySelector('.es3-c b').textContent=nombre(cod);h.querySelector('.es3-p').innerHTML=panel(cod,v.las);}});
+  /* añadir peso: los números y las flechas cambian mientras se arrastra; la curva, al soltar */
+  h.addEventListener('input',function(e){if(e.target.id!=='las3')return;v.las=+e.target.value;v.sucia=1;h.querySelector('.las3 output').textContent='+'+v.las+' kg';var f=h.querySelector('.v3 [data-v=fue]');if(f&&f.getAttribute('aria-pressed')!=='true')f.click();});
+  h.addEventListener('change',function(e){if(e.target.id!=='las3')return;var p=h.querySelector('.es3-p'),t=p.scrollTop;p.innerHTML=panel(cod,v.las);p.scrollTop=t;var n=h.querySelector('#las3');if(n)n.focus({preventScroll:true});});
   return h;
 }
 function cerrarEstudio(){var h=document.querySelector('.es3');if(h){h._cierra();return true;}return false;}
 function nombre(cod){var x=F.parte(cod),f=FAM[x[0]];if(f){var p=f.p.filter(function(q){return q[0]===pasoDe(x[1]);})[0];return ({pl:'Plancha',fl:'Front lever',bl:'Back lever',hf:'Bandera'})[x[0]]+(p&&p[0]?': '+p[1].toLowerCase():' '+(p?p[1].toLowerCase():''));}var s=raiz.PATRON&&Object.keys(raiz.PATRON).filter(function(k){return raiz.PATRON[k].split('|')[0]===cod;})[0];return s&&K.spoken?K.spoken(s):'Estudio 3D';}
-function panel(cod){
-  var c=curva(cod),l=Object.keys(c.mx).filter(function(k){return k!=='tobillo'&&c.mx[k]>=10;}).sort(function(a,b){return c.mx[b]-c.mx[a];}).slice(0,3),h='',W=300,H=92,m=M.max.apply(null,l.map(function(k){return c.mx[k];}).concat([40])),col=['#EB4332','#E3B341','#8fb0c9'];
+function panel(cod,las){
+  var c=curva(cod,las),l=Object.keys(c.mx).filter(function(k){return k!=='tobillo'&&c.mx[k]>=10;}).sort(function(a,b){return c.mx[b]-c.mx[a];}).slice(0,3),h='',W=300,H=92,m=M.max.apply(null,l.map(function(k){return c.mx[k];}).concat([40])),col=['#EB4332','#E3B341','#8fb0c9'];
   if(!c.iso&&l.length){var tope=0;c.l.forEach(function(r,i){if(r[l[0]]>c.l[tope][l[0]])tope=i;});var pc=M.round(tope/24*100);
     h+='<section><div class="label">Dónde cuesta más</div><svg class="cur3" viewBox="0 0 '+W+' '+(H+4)+'" role="img" aria-label="Esfuerzo a lo largo del recorrido">'+l.map(function(k,i){return '<path d="M'+c.l.map(function(r,j){return (j*W/24).toFixed(1)+' '+(H-r[k]/m*(H-12)).toFixed(1);}).join('L')+'" stroke="'+col[i]+'"/>';}).join('')+'<circle cx="'+(tope*W/24).toFixed(1)+'" cy="'+(H-c.l[tope][l[0]]/m*(H-12)).toFixed(1)+'" r="4.500" fill="'+col[0]+'"/></svg><div class="ley3">'+l.map(function(k,i){return '<span><i style="background:'+col[i]+'"></i>'+NOMJ[k]+' <b class="num">'+M.round(c.mx[k])+' N·m</b></span>';}).join('')+'</div><p class="small muted">De izquierda a derecha, el recorrido entero. El '+NOMJ[l[0]].toLowerCase().replace('abdomen y lumbar','tronco')+' llega a su máximo '+(pc<12?'justo al empezar':pc>88?'al final del recorrido':'al '+pc+' % del recorrido')+'.</p></section>';}
   var p=palancas(cod);if(p)h+='<section><div class="label">Cambia de paso</div><div class="pas3">'+p.l.map(function(q){return '<button data-es="paso" data-c="'+q.cod+'" aria-pressed="'+(q.k===p.yo)+'"><b class="num">'+M.round(q.p*100)+' %</b><span>'+q.n+'</span></button>';}).join('')+'</div></section>';
+  h+='<section class="las3"><label for="las3" class="label">Y si le añades peso</label><output class="num" for="las3">+'+(las||0)+' kg</output><input id="las3" class="v3-r" type="range" min="0" max="60" step="1" value="'+(las||0)+'"></section>';
   return h+'<button class="btn sm ghost" data-es="med" style="align-self:flex-start">Cambiar mi peso y altura</button>';
 }
 F.html=html;F.anima=anima;
-raiz.KPVisor={heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
+raiz.KPVisor={fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
 })(window);

@@ -236,3 +236,10 @@ SOFTWARE.
    limitations under the License.
 
 ===========================================================================
+
+ATLETA EN 3D (atleta/cuerpo.bin)
+Construido para Kinetic Pro a partir de la malla base y las formas de MakeHuman, que sus autores publican con CC0 1.0 (dominio
+público): http://www.makehumancommunity.org/ · https://creativecommons.org/publicdomain/zero/1.0/deed.es
+Los músculos, las fibras, la ropa, el esqueleto y el movimiento son propios.
+
+===========================================================================

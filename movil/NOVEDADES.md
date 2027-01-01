@@ -1,3 +1,19 @@
+**Kinetic Pro 4 · El 3D**
+
+- **Un atleta en 3D para cada ejercicio.** Los 722, cada uno con su agarre, su material y su ritmo. Gíralo con el dedo, páralo donde quieras y mira qué músculos trabajan.
+- **Cuánta fuerza haces de verdad.** Con tu peso y tu altura: los kilos que lleva cada mano, lo que hace cada articulación, en qué punto cuesta más y cuánto pide el siguiente paso de la plancha, el front lever, el back lever o la bandera.
+- **Tu serie, en 3D.** Haz la serie con la cámara y al acabar la ves desde cualquier lado: la velocidad de cada repetición, dónde has frenado, cuántas te quedaban, tu técnica al lado de la ideal y tu mejor repetición de fantasma. Y la compartes en vídeo.
+- **Tu máximo en dominadas, sin probarlo.** Con dos cargas distintas calcula con cuántos kilos harías una sola.
+- **Rayos X en directo.** Tus músculos encendidos encima de la imagen de la cámara, y la velocidad de cada repetición al momento.
+- **El plan se ajusta solo con la cámara.** Por lo que frenas sabe si la serie ha sido fácil, justa o al fallo.
+- **Mapa del cuerpo en 3D** en Perfil › Cuerpo, y en cada descanso ves lo que llevas trabajado.
+- **Tarjetas nuevas** para compartir, con tu cuerpo en 3D.
+- Todo pasa en tu móvil: la imagen de la cámara no se guarda ni sale de él. Si el móvil va justo, vuelve solo a las figuras planas (también se puede en Perfil › Ajustes).
+
+Tus entrenos, marcas y planes siguen igual.
+
+---
+
 **3.5 · Para cualquier pantalla**
 
 - **Tablet y móvil tumbado:** la figura a un lado y la serie al otro. Antes, en apaisado, el botón tapaba el número.
