@@ -1,7 +1,10 @@
 **Kinetic Pro 4 · El 3D**
 
 - **Un atleta en 3D para cada ejercicio.** Los 722, cada uno con su agarre, su material y su ritmo. Gíralo con el dedo, páralo donde quieras y mira qué músculos trabajan.
-- **Cuánta fuerza haces de verdad.** Con tu peso y tu altura: los kilos que lleva cada mano, lo que hace cada articulación, en qué punto cuesta más y cuánto pide el siguiente paso de la plancha, el front lever, el back lever o la bandera.
+- **Combos.** Junta elementos en la barra, las anillas, las paralelas o el suelo y el atleta los hace seguidos, con sus enlaces. Ves cuánta fuerza pide cada momento y hasta qué segundo llegarías hoy, entrenas las piezas que te faltan y lo mandas en vídeo o con un enlace que se abre en cualquier móvil.
+- **Cuánta fuerza haces de verdad.** Con tu peso y tu altura: los kilos que lleva cada mano, lo que hace cada articulación y en qué punto cuesta más.
+- **Cuánta te falta.** Con tus segundos en cualquier paso de la plancha, el front lever, el back lever o la bandera, te dice cuánto aguantarías los demás y qué marca necesitas para pasar al siguiente.
+- **Un juez para los estáticos.** La cámara mide los grados que te apartas de la línea, con los cortes de la gimnasia olímpica, te corrige en voz alta y cuenta los segundos limpios. Si la línea se rompe, el plan no sube.
 - **Tu serie, en 3D.** Haz la serie con la cámara y al acabar la ves desde cualquier lado: la velocidad de cada repetición, dónde has frenado, cuántas te quedaban, tu técnica al lado de la ideal y tu mejor repetición de fantasma. Y la compartes en vídeo.
 - **Tu máximo en dominadas, sin probarlo.** Con dos cargas distintas calcula con cuántos kilos harías una sola.
 - **Rayos X en directo.** Tus músculos encendidos encima de la imagen de la cámara, y la velocidad de cada repetición al momento.

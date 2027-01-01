@@ -210,9 +210,20 @@ function palancas(cod,kg){
   var l=f.p.map(function(p){var par=[p[0]].concat(resto).filter(Boolean).join(','),r=X.resumen(X.calcula(raiz.KPPose.pose(x[0],par,x[0]==='pl'?.5:t,o.sx),o));return {k:p[0],n:p[1],v:r[f.j],cod:x[0]+':'+par};}),m=l[l.length-1].v;
   l.forEach(function(p){p.p=p.v/m;});return {n:f.n,j:f.j,l:l,yo:pasoDe(x[1]),o:o};
 }
-function palancasHTML(cod){
-  var p=palancas(cod);if(!p)return '';var i=-1;p.l.forEach(function(q,k){if(q.k===p.yo)i=k;});var s=p.l[i+1];
-  return '<section class="pal3"><div class="label">Cuánto pide cada paso</div>'+p.l.map(function(q,k){return '<div class="pal3-f'+(k===i?' yo':'')+'"><span>'+q.n+'</span><i style="--p:'+(q.p*100).toFixed(1)+'%"></i><b class="num">'+M.round(q.p*100)+' %</b><small class="num">'+M.round(q.v)+' N·m</small></div>';}).join('')+'<p class="small muted">'+(p.j==='hombro'?'Fuerza que hace cada hombro':'Fuerza que hace el costado')+' con tus '+K.fmtN(p.o.kg)+' kg'+(s?'. De aquí al siguiente paso hay un '+M.round((s.v/p.l[i].v-1)*100)+' % más':'')+'.</p></section>';
+/* Tu fuerza en una familia, sacada de lo que has aguantado en cualquiera de sus pasos: lo que pide ese paso entre la parte de tu máximo que
+   dice el tiempo (KPFisica.parteDe). Mandan los últimos cuatro meses; si no hay nada, tu mejor marca de siempre */
+function fuerzaDe(p,id){
+  if(!K||!K.S||!K.EX)return null;var q={},me=[null,null],lim=Date.now()-1204e7;K.EX.forEach(function(e){if(e.measure!=='seconds')return;var x=F.parte(raiz.KPVistas.cod(e.slug)||'');if(x[0]===id&&!/(^|,)una(,|$)/.test(x[1]))q[e.slug]=pasoDe(x[1]);});
+  function mira(s,t){var k=q[s.slug];if(k==null||!(s.seconds>=3)||s.load||s.parc)return;var z=p.l.filter(function(y){return y.k===k;})[0];if(!z)return;var fu=z.v/X.parteDe(s.seconds),i=t>=lim?0:1;if(!me[i]||fu>me[i].fu)me[i]={fu:fu,s:Math.round(s.seconds),k:k,n:z.n,t:t};}
+  K.S.workouts.forEach(function(w){(w.sets||[]).forEach(function(s){mira(s,w.startedAt);});});if(K.S.open)K.S.open.sets.forEach(function(s){mira(s,Date.now());});return me[0]||me[1];
+}
+function seg3(t){return t>=60?'más de 60 s':t>=1?'≈ '+M.round(t)+' s':'aún no';}
+function palancasHTML(cod,mudo){
+  var p=palancas(cod);if(!p)return '';var i=-1;p.l.forEach(function(q,k){if(q.k===p.yo)i=k;});var s=p.l[i+1],u=mudo?null:fuerzaDe(p,F.parte(cod)[0]),m=p.l[p.l.length-1].v,tx='',de=function(q){return q.n.charAt(0).toLowerCase()+q.n.slice(1);};
+  if(u){p.l.forEach(function(q){q.t=X.aguanta(q.v/u.fu);if(q.k===u.k)q.t=M.max(q.t,u.s);});var no=p.l.filter(function(q){return q.t<2.5;})[0],si=no?p.l[p.l.indexOf(no)-1]:null,ult=p.l[p.l.length-1];
+    tx='<p>Tu mejor marca es de <b class="num">'+u.s+' s</b> en '+de(u)+'. '+(no?'Para '+de(no)+' te falta un <b class="num">'+M.max(1,M.round((no.v/1.03/u.fu-1)*100))+' %</b> de fuerza'+(si?': la tendrás cuando aguantes unos <b class="num">'+M.round(X.aguanta(si.v*1.03/no.v))+' s</b> en '+de(si):'')+'.':'Tienes fuerza para aguantar '+de(ult)+' unos <b class="num">'+M.round(ult.t)+' s</b>.')+'</p>';}
+  return '<section class="pal3'+(u?' tu':'')+'"'+(u?' style="--f:'+M.min(100,u.fu/m*100).toFixed(1)+'%"':'')+'><div class="label">Cuánto pide cada paso</div>'+p.l.map(function(q,k){return '<div class="pal3-f'+(k===i?' yo':'')+(u&&q.t<2.5?' no':'')+'"><span>'+q.n+'</span><i style="--p:'+(q.p*100).toFixed(1)+'%"></i><b class="num">'+M.round(q.p*100)+' %</b><small class="num">'+(u?(q.k===u.k?u.s+' s':seg3(q.t)):M.round(q.v)+' N·m')+'</small></div>';}).join('')+(u?'<div class="pal3-t num"><span>Tu fuerza</span></div>':'')+tx+
+    '<p class="small muted">'+(u?'La fuerza sale de tu marca y de cuánto se aguanta cerca del máximo. Es una estimación: no cuenta la técnica.':(p.j==='hombro'?'Fuerza que hace cada hombro':'Fuerza que hace el costado')+' con tus '+K.fmtN(p.o.kg)+' kg'+(s?'. De aquí al siguiente paso hay un '+M.round((s.v/p.l[i].v-1)*100)+' % más':'')+'.'+(mudo?'':' Cuando registres segundos en cualquiera de ellos, te digo cuánta fuerza te falta para el siguiente.'))+'</p></section>';
 }
 /* Figura grande de la portada: se gira con el dedo sin estorbar al pasar la página */
 function heroe(host,cod,o){
@@ -252,5 +263,5 @@ function panel(cod,las){
   return h+'<button class="btn sm ghost" data-es="med" style="align-self:flex-start">Cambiar mi peso y altura</button>';
 }
 F.html=html;F.anima=anima;
-raiz.KPVisor={ponVel:ponVel,cicla:cicla,medidas:medidas,fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_vig:function(ts){vigila(ts);},_v:function(){return vivas;}};
+raiz.KPVisor={fuerzaDe:fuerzaDe,ponVel:ponVel,cicla:cicla,medidas:medidas,fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_vig:function(ts){vigila(ts);},_v:function(){return vivas;}};
 })(window);

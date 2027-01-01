@@ -63,6 +63,7 @@ function dePie(P,id,t,sx){
 var REF={};
 function pose(id,par,t,sx){
   if(PROPIA[id])return PROPIA[id](t,op(par));
+  if(/^(rm|oso)$/.test(id)&&op(par).esc){var Pe=pose(id,par.replace('esc','x'),0,sx),de=(id==='rm'?.055:-.055)*suav(t);[['nb',1],['cab',1],['pel',.55],['hipL',.55],['hipR',.55],['knL',.22],['knR',.22]].forEach(function(z){Pe[z[0]]=K.V.sum(Pe[z[0]],[0,de*(id==='oso'&&/kn|hip|pel/.test(z[0])?0:z[1]),0]);});Pe.su=M.max(0,(Pe.su||0)-t*.6);return Pe;}
   var mv=F.MOV[id],o=mv.f(t,par),P=deQ(F.arma(o),o,id,op(par),t,mv,par);
   if(P.fija){ /* barra o paralelas: no se mueven, son las muñecas las que se colocan para rodearlas */
     var k=id+'|'+par,r=REF[k];if(!r){var o0=mv.f(0,par),P0=t===0?P:deQ(F.arma(o0),o0,id,op(par),0,mv,par);r=REF[k]={L:puno(P0,'L'),R:puno(P0,'R')};}
@@ -78,8 +79,29 @@ function pose(id,par,t,sx){
     if(P.fija){manos(P,P.brz,P.ag,P.izq,P.fro,P.up);['L','R'].forEach(function(s){if(!P.brz[s].una)alcanza(P,s,P.barra[s]);});}else if(P.ag==='n')manos(P,P.brz,P.ag,P.izq,P.fro,P.up);}
   else if(PIE[id])dePie(P,id,t,sx||0);
   if(EQ[id]&&apo&&!P.fija&&!PROPIA[id])acerca(P,1,0);
+  var kr=recto(id,op(par),t);if(kr>0)estira(P,kr);if(id==='pte'){var S0=P.shL,W0=P.wrL,r2=(W0[0]-S0[0])*(W0[0]-S0[0])+(W0[2]-S0[2])*(W0[2]-S0[2]);if(r2<.28)asienta(P,W0[1]+M.sqrt(.3-r2)-S0[1],F.H.L);}if(ESC[id]&&op(par).esc)escapulas(P,t,ESC[id]);
   return P;
 }
+/* ---------- Codos bloqueados ----------
+   En un front lever, un L-sit, una cruz o colgado abajo del todo, el codo va recto. El cuerpo baja (o sube) por la vertical lo que falte: así no
+   pierde el equilibrio. En las dominadas y los remos solo cuenta el punto de abajo. 1 = siempre recto */
+var RECTO={fl:1,bl:1,ls:1,pl:1,stc:1,inv:1,lim:1,cg:1,col:1,bal:1,vic:1,mal:1,prs:1,cruz:1,lean:1},ABAJO={dmf:.3,com:.3,mu:.2,dm:.2,dmi:.2,pul:.2,hef:.25,plc:-.3,rm:.2},ESC={dm:.05,hs:-.045};
+function recto(id,pa,t){
+  if(pa.rem||pa.fle||pa.hea||pa.toa||pa.tip||pa.vue)return 0;if(id==='fd')return pa.iso?1:suav(1-t/.2);if(id==='hs')return pa.iso||pa.esc?1:suav(1-t/.2);
+  if(id==='dm'&&pa.esc||RECTO[id])return 1;if(pa.iso||pa.neg&&0)return 0;var z=ABAJO[id];return z?suav(z>0?1-t/z:1+(1-t)/z):0;
+}
+function suav(x){x=M.max(0,M.min(1,x));return x*x*(3-2*x);}
+function estira(P,k){
+  var V=K.V,L=F.H.L,MX=.5478,it,h,n;
+  for(it=0;it<(P.fija?3:1);it++){h=0;n=0;
+    ['L','R'].forEach(function(s){if(P.brz[s].una)return;var S=P['sh'+s],W=P['wr'+s],r2=(W[0]-S[0])*(W[0]-S[0])+(W[2]-S[2])*(W[2]-S[2]),dy=W[1]-S[1],nu=MX*MX-r2;if(nu<.0016||P.w&&M.abs(dy)<.15)return;h+=dy-(dy<0?-1:1)*M.sqrt(nu);n++;});
+    if(!n){ /* brazos en cruz: las manos se abren */['L','R'].forEach(function(s){if(P.brz[s].una)return;var S=P['sh'+s];P['wr'+s]=V.mas(S,V.uni(V.res(P['wr'+s],S)),MX);});brazos(P);break;}
+    h=h/n*k;if(M.abs(h)<.0008)break;h=M.max(-.12,M.min(.12,h));CUER.concat(['elL','elR'],P.brz.L.una?['wrL']:[],P.brz.R.una?['wrR']:[]).forEach(function(m){P[m]=V.sum(P[m],[0,h,0]);});
+    if(P.fija){manos(P,P.brz,P.ag,P.izq,P.fro,P.up);['L','R'].forEach(function(s){if(!P.brz[s].una)alcanza(P,s,P.barra[s]);});}else brazos(P);}
+  return P;
+}
+/* Retracciones y elevaciones escapulares: el brazo no se dobla, es el tronco el que sube o baja entre los hombros */
+function escapulas(P,t,d){var V=K.V;['pel','nb','cab','hipL','hipR','knL','knR','anL','anR','toeL','toeR'].forEach(function(n){P[n]=V.sum(P[n],[0,d*t,0]);});P.su=M.max(0,P.su-t*.9);}
 /* Centro del puño cerrado: por ahí pasa la barra */
 var PU=.083,PP=.026;
 function puno(P,s){var V=K.V;return V.mas(V.mas(P['wr'+s],P['hd'+s],P.ag==='l'?.062:PU),P['hp'+s],P.ag==='l'?.032:PP);}
@@ -226,7 +248,7 @@ var PROPIA={
  mal:function(t,o){var V=K.V,b=o.anl?.85:o.par?.34:.045,z=-.34,w=o.fle&&o.anl?.62-.30*t:.62,d=o.fle?(o.anl?.17+.33*t:.17+.16*t):.17+.006*M.sin(t*6.28),zz=o.fle&&!o.anl?-.20*t:0,hom=[0,b+d,0+zz],up=[0,.02,1],pel=V.mas(hom,V.uni(up),-.5);
    return monta({pel:pel,up:up,fro:[0,-1,0],cup:[0,.25,1],W:{L:[w,b,z],R:[-w,b,z]},d:function(s,sg){return o.par?[sg*.7,-.7,0]:V.uni([sg*.8,0,-.3]);},codo:function(){return [0,.05,0];},pier:rectas([0,-.01,-1],o.str?.55:.02)},'mal',o.anl?[['anilla',2.3]]:o.par?[['suelo',-3,3]]:[['suelo',-3,3]],o.anl?'n':o.par?'l':'s',w);},
  /* victoriana: boca arriba, con las manos a la altura de la cadera */
- vic:function(t,o){var V=K.V,b=o.anl?1.15:1.05,d=o.rem?-.30+.34*t:.045+.006*M.sin(t*6.28),w=.56,hom=[0,b+d,0];return monta({pel:[0,b+d,.5],up:[0,.02,-1],fro:[0,1,0],cup:[0,.22,-1],W:{L:[w,b,.40],R:[-w,b,.40]},d:function(s,sg){return [0,-.3,1];},codo:function(s,sg,iz){return V.sum(V.por(iz,sg*.1),[0,o.rem?-.22*(1-t):-.02,-.05]);},pier:rectas([0,.01,1],.02)},'vic',o.anl?[['anilla',2.6]]:[['suelo',-3,3],['paral',-.5,1.1,1.05]],o.anl?'n':'l',w);},
+ vic:function(t,o){var V=K.V,b=o.anl?1.15:1.05,d=o.rem?-.30+.34*t:.045+.006*M.sin(t*6.28),w=o.rem?.56:.572,hom=[0,b+d,0];return monta({pel:[0,b+d,.5],up:[0,.02,-1],fro:[0,1,0],cup:[0,.22,-1],W:{L:[w,b,.40],R:[-w,b,.40]},d:function(s,sg){return [0,-.3,1];},codo:function(s,sg,iz){return V.sum(V.por(iz,sg*.1),[0,o.rem?-.22*(1-t):-.02,-.05]);},pier:rectas([0,.01,1],.02)},'vic',o.anl?[['anilla',2.6]]:[['suelo',-3,3],['paral',-.5,1.1,1.05]],o.anl?'n':'l',w);},
  /* sentadillas a una pierna que cruzan la otra */
  dra:function(t,o){var V=K.V,h=o.haw,pel=V.mez([-.02,.915,0],h?[0,.47,-.24]:[.02,.36,-.17],t),inc=(h?34:28)*t*R,up=[0,M.cos(inc),M.sin(inc)],A={R:{p:[-.06,.07,0],d:[-.18,-.27,.94]}},H=V.sum(pel,[.1,0,0]),kR=dobla(V.sum(pel,[-.1,0,0]),A.R.p,.43,.42,[-.10,.4,.6],[0,0,1],0),P;
    var a1=h?V.mez([.16,.09,-.06],V.sum(kR,[.10,.075,-.01]),M.min(1,t*1.5)):V.mez([.16,.09,-.04],o.pis?[-.34,.30,.52]:[-.60,.13,.30],t),r1=h?V.mez([.16,.5,.1],[.62,.50,.12],M.min(1,t*1.5)):V.mez([.16,.5,.05],[-.05,.20,-.20],t);if(V.lar(V.res(a1,H))>.848)a1=V.mas(H,V.uni(V.res(a1,H)),.848);A.L={p:a1,r:r1,d:h?[.3,.35,.9]:[-.55,.15,.8]};
@@ -247,9 +269,9 @@ var PROPIA={
    A[ap]={p:[x+g*.02,.07+.30*M.max(0,v-.35),0],d:[g*.2,-.27,.94]};A[li_]={p:[x*.9+g*(.10-.34*c),.26+.12*v,-.42*c-.05],r:[x*.9-g*.10,.36,.10],d:[0,-.8,.3]};
    return monta({pel:pel,up:[g*.14*c,1,.42*c+.1],fro:[0,0,1],W:{L:[x*.9+.26-.2*(la>0?c:0),pel[1]+.25,.35-.5*(la<0?c:0)],R:[x*.9-.26+.2*(la<0?c:0),pel[1]+.25,.35-.5*(la>0?c:0)]},codo:function(s,sg){return [sg*.2,-.12,-.15];},pier:piesSuelo(A)},'pat2',[['suelo',-3,3]],'x',.2);},
  /* dominada comando: la barra pasa al lado de la cabeza */
- com:function(t){var V=K.V,L=F.H.L,P=pose('dm','',t),d=[.13*t,0,.17*t];CUER.forEach(function(n){P[n]=V.sum(P[n],d);});P.fija=false;P.barra=null;P.mat=[['barraz',2.17]];P.wrL=[.03,2.11,.10];P.wrR=[-.03,2.11,-.04];P.elL=V.sum(P.elL,[.1,0,.1]);P.elR=V.sum(P.elR,[-.1,0,.1]);brazos(P);P.ag='v';P.agS=null;P.barra=null;for(var i=0;i<3;i++){manos(P,P.brz,'v',P.izq,P.fro,P.up);alcanza(P,'L',[0,2.17,.10]);alcanza(P,'R',[0,2.17,-.05]);}return P;},
+ com:function(t){var V=K.V,L=F.H.L,P=pose('dm','',t),d=[.13*t,0,.17*t];CUER.forEach(function(n){P[n]=V.sum(P[n],d);});P.fija=false;P.barra=null;P.mat=[['barraz',2.17]];P.wrL=[.03,2.11,.10];P.wrR=[-.03,2.11,-.04];P.elL=V.sum(P.elL,[.1,0,.1]);P.elR=V.sum(P.elR,[-.1,0,.1]);brazos(P);P.ag='v';P.agS=null;P.barra=null;for(var i=0;i<4;i++){manos(P,P.brz,'v',P.izq,P.fro,P.up);alcanza(P,'L',[0,2.17,.10]);alcanza(P,'R',[0,2.17,-.05]);var f=(V.lar(V.res(P.wrL,P.shL))+V.lar(V.res(P.wrR,P.shR)))/2-.5478;if(i<3&&f<0){var b=f*1.05*suav(1-t/.3);CUER.concat(['elL','elR']).forEach(function(n){P[n]=V.sum(P[n],[0,b,0]);});}}return P;},
  /* aperturas que bajan hacia la cadera con las palmas al frente */
- plc:function(t,o){var V=K.V,H=o.alt?.55:o.ele?.35:.13,sy=H+.52-.46*t,P=prona(0,sy,{L:[.25+.40*t,H+.03*t,.02-.22*t],R:[-.25-.40*t,H+.03*t,.02-.22*t]},null,o.ele?.55:0);P.mat=[['suelo',-3,3],['anilla',2.2]].concat(o.ele?[['caja',-1.75,-1.14,.5]]:[]);P.ag='n';manos(P,P.brz,'n',P.izq,P.fro,P.up);return P;},
+ plc:function(t,o){var V=K.V,H=o.alt?.55:o.ele?.35:.13,sy=H+.52-.46*t,ab=o.alt?.40:.457,P=prona(0,sy,{L:[.25+ab*t,H+.03*t,.02-.22*t],R:[-.25-ab*t,H+.03*t,.02-.22*t]},null,o.ele?.55:0);P.mat=[['suelo',-3,3],['anilla',2.2]].concat(o.ele?[['caja',-1.75,-1.14,.5]]:[]);P.ag='n';manos(P,P.brz,'n',P.izq,P.fro,P.up);return P;},
  /* giro del tronco con las anillas al frente */
  rot:function(t){var V=K.V,a=38*M.sin(t*2*M.PI)*R,A=[0,.07,0],up=V.uni([0,.86,-.5]),pel=V.mas(A,up,.85),fro=V.gira([0,0,1],up,a),hom=V.mas(pel,up,.5),W=V.sum(hom,V.por(V.uni([M.sin(a)*1.05,.12,M.cos(a)]),.53));return monta({pel:pel,up:up,fro:fro,W:{L:V.sum(W,[.07,0,0]),R:V.sum(W,[-.07,0,0])},codo:function(){return [0,-.05,0];},pier:function(s,sg,H){var p=[sg*.13,.07,0],d=V.uni(V.res(p,H));return [V.mas(H,d,.43),V.mas(H,d,.849),V.sum(V.mas(H,d,.849),V.por(V.uni([sg*.15,.55,.8]),.15))];}},'rot',[['suelo',-3,3],['anilla',2.5]],'n',.1);},
  /* elevación lateral con el cuerpo inclinado de lado */
@@ -274,6 +296,6 @@ function parado(res){
   var y=(res||0)*.0035;return monta({pel:[0,.932,0],up:[0,1,0],fro:[0,0,1],W:{L:[.335,.90+y,.035],R:[-.335,.90+y,.035]},d:function(s,sg){return K.V.uni([sg*.08,-1,.10]);},codo:function(s,sg){return [sg*.10,0,-.16];},
     pier:function(s,sg){return [[sg*.118,.502,.022],[sg*.142,.078,-.012],[sg*.182,.032,.128]];}},'parado',[['suelo',-3,3]],'x',.3);
 }
-var API={alcanza:alcanza,monta:monta,parado:parado,puno:puno,usa:usa,pose:pose,deQ:deQ,D:D,PROPIA:PROPIA,op:op,dobla:dobla,manos:manos,SH:SH,HI:HI};
+var API={funde:funde,suav:suav,CUER:CUER,alcanza:alcanza,monta:monta,parado:parado,puno:puno,usa:usa,pose:pose,deQ:deQ,D:D,PROPIA:PROPIA,op:op,dobla:dobla,manos:manos,SH:SH,HI:HI};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else{raiz.KPPose=API;usa(raiz.KPFigura,raiz.KP3D,raiz.KPFisica);}
 })(typeof window!=='undefined'?window:this);
