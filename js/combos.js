@@ -95,7 +95,7 @@ function pinta(){
   if(w.modo==='ver')h+='<section class="cb3-de"><h2>'+esc(w.de)+' te manda un combo</h2><p>Gíralo, frénalo y mira cuánta fuerza pide. Si te ves, cámbialo y devuélveselo.</p><button class="btn primary big" data-cb="mio">Hacerlo mío</button></section>';
   h+='<section><ol class="cb3-l">'+w.o.el.map(fila).join('')+'</ol>'+(w.o.el.length<C.MAX?'<button class="btn" data-cb="anade">Añadir elemento</button>':'')+'</section><section class="cb3-f"></section>';
   h+='<section class="cb3-g">'+(w.pa==='guarda'?'<div class="field"><label for="cb-n">Ponle nombre</label><input class="input" id="cb-n" maxlength="32" autocomplete="off" value="'+esc(w.n)+'" placeholder="Mi combo"></div><div class="two"><button class="btn primary" data-cb="guarda">Guardar</button><button class="btn" data-cb="vuelve">Cancelar</button></div>':
-    w.pa==='manda'?'<button class="btn primary big" data-cb="video">Compartir en vídeo</button><button class="btn big" data-cb="enlace">Mandar un enlace</button><p class="small muted">Con el enlace, quien lo reciba lo ve en 3D en su móvil, lo gira y lo puede cambiar. Sin instalar nada.</p>':
+    w.pa==='manda'?'<button class="btn primary big" data-cb="video">Compartir en vídeo</button><button class="btn big" data-cb="enlace">Mandar un enlace</button>'+(raiz.KPRA.puede()?'<button class="btn big" data-cb="real">Ponerlo delante de ti</button>':'')+'<p class="small muted">Con el enlace, quien lo reciba lo ve en 3D en su móvil, lo gira y lo puede cambiar. Sin instalar nada.'+(raiz.KPRA.puede()?' O ponlo en tu parque con la cámara, a tamaño real, y grábalo.':'')+'</p>':
     '<div class="two"><button class="btn primary" data-cb="comparte">Compartir</button><button class="btn" data-cb="nombre">'+(guardado()?'Guardado':'Guardar')+'</button></div>'+(w.modo==='ver'?'':'<button class="btn" data-cb="partes">Entrenar las piezas</button>'+(hecho()?'<p class="cb3-ok">Sacado el '+K.fmtDate(hecho())+'</p>':'<button class="btn ghost" data-cb="sacado">Lo he sacado</button>')))+'</section>';
   var m=mios();h+='<section><div class="row"><div class="label grow">Otros combos</div><button class="btn sm ghost" data-cb="nuevo">Empezar de cero</button></div><div class="cb3-o">'+m.map(function(x){return otro(x.n,x.c,true);}).join('')+C.HECHOS.map(function(x){return otro(x[0],x[1]);}).join('')+'</div></section>';
   p.innerHTML=h;if(w.cur)$1('.cb3-f').innerHTML=w.cur;minis();
@@ -154,6 +154,7 @@ function pulsa(a,b){
   else if(a==='partes'){if(K.S.open){K.toast('Termina primero el entreno en curso');return;}if(!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}var pz=piezas(w.o),ti=w.n||'Mi combo';if(!pz.length)return;cierra();K.empiezaCoach({titulo:ti,items:pz});}
   else if(a==='sacado'){if(!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}guarda(w.n||'Mi combo',C.texto(w.o),Date.now());pinta();p.scrollTop=y;raiz.KPVistas.confeti(w.h);K.vib([60,60,60,60,240]);K.fanfarria();K.say('¡Sacado! '+(w.n||''));}
   else if(a==='enlace')manda(b);
+  else if(a==='real')raiz.KPRA.abre({combo:C.texto(w.o),n:w.n||'Mi combo'});
   else if(a==='video')video(b);
 }
 function manda(b){
@@ -195,7 +196,7 @@ function escaparate(h,t){
 var INDICE=null;
 function deFicha(slug){
   if(!V3().hay())return '';if(!INDICE){INDICE={};['a','p','s','b'].forEach(function(ap){Object.keys(C.EL[ap]).forEach(function(k){INDICE[C.EL[ap][k][1]]=ap+'.'+k;});});}
-  var c=raiz.KPVistas.cod(slug);if(/^dmf:?$/.test(c))c='dm:';if(c&&c.indexOf(':')<0)c+=':';var t=INDICE[c];return t?'<button class="btn" data-cbo="'+t+'">Úsalo en un combo</button>':'';
+  var c=raiz.KPVistas.cod(slug);if(/^dmf:?$/.test(c))c='dm:';if(c&&c.indexOf(':')<0)c+=':';var t=INDICE[c];var ra=c&&raiz.KPRA.puede()?'<button class="btn" data-rav="'+esc(raiz.KPVistas.cod(slug))+'" data-n="'+esc(K.spoken(slug))+'">Verlo a tamaño real</button>':'',cb=t?'<button class="btn" data-cbo="'+t+'">Úsalo en un combo</button>':'';return ra&&cb?'<div class="two">'+cb.replace('Úsalo en un combo','En un combo')+ra.replace('Verlo a','A')+'</div>':cb+ra;
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-cbo]');if(!b)return;e.preventDefault();var t=b.getAttribute('data-cbo');if(K.$('modal').innerHTML)K.closeModal();
   if(!t){abre();return;}var ap=t.charAt(0),k=t.slice(2),x=C.EL[ap][k],ya=C.HECHOS.filter(function(q){return q[1].charAt(0)===ap&&('.'+q[1].slice(2)+'.').match(new RegExp('\\.'+k+'\\d*\\.'));})[0];abre(ya?{c:ya[1],n:ya[0]}:{c:t+(x[2]==='u'?'':x[5]),n:x[0]});});
