@@ -903,6 +903,7 @@ function openExDetail(slug){
   if(best.any){h+='<p class="num"><b>'+(e.measure==='seconds'?best.seconds+' s':best.reps+' repeticiones')+'</b>'+(best.load?' · lastre máx. '+fmtN(best.load)+' kg':'')+'</p>';}
   else h+='<p class="muted">Todavía no lo has entrenado.</p>';
   h+='</div>';
+  h+='<section class="se3-fi" data-sh="'+esc(slug)+'" hidden></section>';
   if(hist.length){h+='<div><div class="label">Últimas veces</div><div class="stack" style="gap:8px">'+hist.map(function(x){return '<div class="small"><b>'+esc(fmtDate(x.w.startedAt))+'</b> · <span class="num">'+x.sets.map(setText).join(', ')+'</span></div>';}).join('')+'</div></div>';}
   var pg=S.state.prog[slug];
   if(pg){h+='<div class="card flat"><div class="row"><div class="label grow">Tu progresión</div><span class="phase p'+pg.phase+'">'+faseDe(slug,pg.phase||1)+'</span></div><p class="small num">Próximo objetivo: '+(pg.target||[]).join(' · ')+(e.measure==='seconds'?' s':' rep')+(pg.phase>=2&&pg.rest?' · descanso '+pg.rest+' s':'')+(pg.load?' · lastre '+fmtN(pg.load)+' kg':'')+'</p><p class="small muted">'+pg.sessions+' '+(pg.sessions===1?'sesión':'sesiones')+' registradas</p></div>';}
@@ -1092,7 +1093,7 @@ function viewPerfil(){
   var pt=S.ui.pftab||'resumen';
   h+='<div class="chips tira" role="group" aria-label="Secciones del perfil">'+PFTABS.map(function(t){return '<button class="chip" aria-pressed="'+(pt===t[0])+'" data-pftab="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div></div>';
   if(pt==='records'){
-    h+=KPV.camino();var rl=recordsList();
+    h+='<section class="card" data-sh="" hidden></section>'+KPV.camino();var rl=recordsList();
     h+='<section class="stack"><h2>Récords por ejercicio</h2>';
     if(!rl.length)h+='<div class="card empty">Aún no hay récords: entrena y aparecerán aquí.</div>';
     h+='<div class="stack rejilla">';
@@ -1190,7 +1191,7 @@ function importaPreguntando(txt){
 }
 function pegaDatos(){
   var mal=function(m){toast(m);};
-  try{navigator.clipboard.readText().then(function(t){var d;try{d=JSON.parse(t);}catch(e){}if(!d||d.app!=='mi-calistenia'){mal('No hay datos copiados. En Safari: Instalar, «Copiar mis datos»');return;}Store.lsSet('localOnly',true);if(!iniciado)arranca({state:null,open:null,workouts:[]});var r=applyImport(t);if(typeof r==='string'){mal(r);return;}Store.lsSet('visto3',1);render();toast('Aquí está todo lo que habías hecho');},function(){mal('Toca «Pegar» cuando el iPhone te lo pregunte');});}catch(e){mal('Este navegador no deja pegar desde aquí');}
+  try{navigator.clipboard.readText().then(function(t){var d;try{d=JSON.parse(t);}catch(e){}if(!d||d.app!=='mi-calistenia'){mal('No hay datos copiados. En Safari: Instalar, «Copiar mis datos»');return;}Store.lsSet('localOnly',true);if(!iniciado)arranca({state:null,open:null,workouts:[]});var r=applyImport(t);if(typeof r==='string'){mal(r);return;}Store.lsSet('visto3',1);Store.lsSet('visto4',1);render();toast('Aquí está todo lo que habías hecho');},function(){mal('Toca «Pegar» cuando el iPhone te lo pregunte');});}catch(e){mal('Este navegador no deja pegar desde aquí');}
 }
 function applyImport(txt){
   var d;try{d=JSON.parse(txt);}catch(e){return 'El texto no es una copia válida (no se puede leer).';}
@@ -1563,7 +1564,7 @@ var K={S:S,EX:EX,estadoNuevo:estadoNuevo,conCuenta:function(){return Store.mode=
   saveState:saveState,saveWorkout:saveWorkout,sortWorkouts:sortWorkouts,render:function(){render();},say:say,tone:tone,vib:vib,fanfarria:fanfarria,unlockAudio:unlockAudio,takeWake:takeWake,dropWake:dropWake,nplug:nplug,nsafe:nsafe,empiezaCoach:empiezaCoach,ficha:openExDetail,pideMedidas:pideMedidas,clock:fmtClock,fmtDate:fmtDate,
   dev:miDev,guarda:function(k,v){Store.lsSet(k,v);},guardado:function(k){return Store.lsGet(k);},timedState:timedState,campana:function(){campana(0,.26);},abre:abreSesion,deshazCambio:deshazCambio,cambioPend:cambioPend,botonVolver:botonVolver,openSession:openSession,closeSession:closeSession,renderSession:renderSession,saveOpen:saveOpen,setsDone:setsDone,completo:completo,avanza:avanza,draftFor:draftFor,firstPending:firstPending,lastSetsFor:lastSetsFor,leeInputs:readMainInputs,saveFinish:saveFinish,sayTarget:sayTarget,avisoNativo:avisoNativo,tick:tickSession,
   guardaNivel:function(w){S.workouts.push(w);sortWorkouts();saveWorkout(w);},borraNivel:function(id){if(S.workouts.some(function(w){return w.id===id;}))dropWorkout(id);}};
-var PT=window.KPPantalla,KPV=window.KPVistas,M3=window.KPMotor,P3=window.KPEntrenador,MP=window.KPMapa,FO=window.KPFoco;PT.inicia(K);KPV.inicia(K);window.KPVisor.inicia(K);window.KPCamara.inicia(K);M3.inicia(K);P3.inicia(K);MP.inicia(K);FO.inicia(K);if(WEB)WEB.inicia(K);if(!NATIVE)historial();
+var PT=window.KPPantalla,KPV=window.KPVistas,M3=window.KPMotor,P3=window.KPEntrenador,MP=window.KPMapa,FO=window.KPFoco;PT.inicia(K);KPV.inicia(K);window.KPVisor.inicia(K);window.KPSerie.inicia(K);window.KPCamara.inicia(K);M3.inicia(K);P3.inicia(K);MP.inicia(K);FO.inicia(K);if(WEB)WEB.inicia(K);if(!NATIVE)historial();
 
 /* Sesión del entrenador: los números ya vienen puestos */
 function abreSesion(o,tit){
@@ -1582,7 +1583,8 @@ function empiezaCoach(r){
 function abreCamara(ix){
   var o=S.open;if(!o||!o.items[ix])return;var it=o.items[ix],tp=KPV.camDe(it.slug);if(!tp)return;var n=setsDone(ix).length;S.ui.activeIx=ix;S.ui.hold=null;o.restEndAt=0;saveOpen();
   window.KPCamara.abre({slug:it.slug,tipo:tp,meta:(it.target&&it.target.length)?it.target[Math.min(n,it.target.length-1)]:0,serie:'Serie '+(n+1)+' de '+Math.max(it.sets,n+1),marca:bestSingle(it.slug),
-    fin:function(r){if(!S.open)return;S.ui.activeIx=ix;var d=draftFor(ix);if(r.seg)d.seconds=r.valor;else d.reps=r.valor;d.cam=r.seg?{s:1}:{p:r.prof,m:r.medias||0,r:r.ritmo};logSet(true);
+    fin:function(r){if(!S.open)return;S.ui.activeIx=ix;var d=draftFor(ix);if(r.seg)d.seconds=r.valor;else d.reps=r.valor;d.cam=r.seg?{s:1}:{p:r.prof,m:r.medias||0,r:r.ritmo};var se3=r.seg?null:window.KPSerie.sensacion(window.KPSerie.ultima(it.slug));if(se3)d.cam.v=Math.round(se3.cae*100);logSet(true);
+      if(se3&&S.open){var us=S.open.sets[S.open.sets.length-1];if(us&&us.slug===it.slug){us.feel=se3.f;us.vel=1;saveOpen();}if(KPV.camDe&&!(S.state.aj.cam||{}).muda)say(se3.cae<.1?'Casi no has frenado. Te quedaban cuatro o más.':'Has frenado un '+Math.round(se3.cae*100)+' por ciento. Te quedaban '+se3.res.replace(/\d/g,function(x){return ['cero','una','dos','tres','cuatro'][+x]||x;})+'.');}
       toast((r.seg?r.valor+' s guardados':plural(r.valor,'repetición guardada','repeticiones guardadas'))+(r.seg?'':' · recorrido '+r.prof+' %'+(r.medias?' · '+plural(r.medias,'media','medias'):'')));},
     cierra:function(){if(S.ui.session)renderSession();}});
 }
@@ -1911,15 +1913,11 @@ function arranca(d){
   route();widget();recogeDescanso();enlaces();retoma();setTimeout(estreno,900);if(!NATIVE){var ir=/[?&]ir=(\w+)/.exec(location.search);if(ir){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}setTimeout(function(){irA(ir[1]);},300);}}
   if(!S.open&&M3.planActivo())setTimeout(function(){if(!S.open&&!S.ui.session&&!$('modal').innerHTML){P3.alAbrir();if(!$('modal').innerHTML)render();}},400);
 }
-/* La primera vez que se abre la versión 3 con datos de antes: qué hay de nuevo. Una sola vez */
+/* La primera vez que se abre la versión 4 con datos de antes: qué hay de nuevo. Una sola vez */
 function estreno(){
-  if(!Store.lsGet('visto3')&&(!S.workouts.length||M3.planActivo()))Store.lsSet('visto3',1); /* quien estrena la app o ya tiene plan no necesita que le cuente las novedades */
-  if(Store.lsGet('visto3')||S.open||S.ui.session||$('modal').innerHTML||(location.hash&&location.hash!=='#hoy'))return;Store.lsSet('visto3',1);Store.lsSet('visto2',1);
-  var X=M3.X,l=[[X.DOM,'Un entrenador, no una lista','Dos minutos de preguntas y tienes un programa con cada serie, repetición y kilo calculados. Después de cada entreno decide si subes, repites o bajas, y te dice por qué.'],
-    ['front-lever-completo-full-front-lever',M3.E.PROGS.length+' programas en un mapa','Resistencia, streetlifting, estáticos, equilibrios, freestyle y salud. Con y sin lastre. Toca lo que sueñas y te traza la ruta con semanas.'],
-    [X.PIN,'Háblale','«Me molesta el codo y tengo 25 minutos.» Y la sesión cambia al momento.'],
-    ['360-muscle-up','Entrenar es otra cosa','Un ejercicio a la vez, un toque por serie. Circuitos contra tu fantasma, intentos de pino que cuenta la cámara y tu propia competición de lastre.']];
-  modal('<div class="sh"><h3 class="grow">Kinetic Pro 3</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><div class="stack" style="gap:12px">'+l.map(function(x){return '<div class="row" style="gap:12px;align-items:flex-start">'+KPV.th(x[0])+'<div class="grow"><b>'+x[1]+'</b><p class="small muted">'+x[2]+'</p></div></div>';}).join('')+'</div><p class="small muted">Tus entrenos, marcas y rutinas siguen aquí. Los programas de antes están en Planes › Clásicos.</p><button class="btn primary big" data-e3="entrevista">Conocer a mi entrenador</button></div>',{label:'Novedades'});
+  if(!Store.lsGet('visto4')&&!S.workouts.length)Store.lsSet('visto4',1); /* quien estrena la app no necesita que le cuente las novedades */
+  if(Store.lsGet('visto4')||S.open||S.ui.session||$('modal').innerHTML||document.querySelector('.es3')||(location.hash&&location.hash!=='#hoy'))return;
+  window.KPVisor.carga().then(function(ok){if(S.open||S.ui.session||$('modal').innerHTML||S.ui.tab!=='hoy')return;Store.lsSet('visto4',1);Store.lsSet('visto3',1);Store.lsSet('visto2',1);if(ok)window.KPSerie.novedades();});
 }
 function esperandoNube(){
   $('main').innerHTML='<div class="card"><h3>Aún no han llegado tus datos</h3><p class="muted">Parece que no hay conexión. En cuanto vuelva, aparecerán solos. Si quieres, empieza ya: lo que hagas se juntará con lo que tienes en la nube, sin perder nada.</p><button class="btn primary" data-act="sin-esperar">Empezar ya</button></div>';

@@ -170,6 +170,6 @@ function parado(res){
   var y=(res||0)*.0035;return monta({pel:[0,.932,0],up:[0,1,0],fro:[0,0,1],W:{L:[.335,.90+y,.035],R:[-.335,.90+y,.035]},d:function(s,sg){return K.V.uni([sg*.08,-1,.10]);},codo:function(s,sg){return [sg*.10,0,-.16];},
     pier:function(s,sg){return [[sg*.118,.502,.022],[sg*.142,.078,-.012],[sg*.182,.032,.128]];}},'parado',[['suelo',-3,3]],'x',.3);
 }
-var API={parado:parado,puno:puno,usa:usa,pose:pose,deQ:deQ,D:D,PROPIA:PROPIA,op:op,dobla:dobla,manos:manos,SH:SH,HI:HI};
+var API={alcanza:alcanza,monta:monta,parado:parado,puno:puno,usa:usa,pose:pose,deQ:deQ,D:D,PROPIA:PROPIA,op:op,dobla:dobla,manos:manos,SH:SH,HI:HI};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else{raiz.KPPose=API;usa(raiz.KPFigura,raiz.KP3D,raiz.KPFisica);}
 })(typeof window!=='undefined'?window:this);

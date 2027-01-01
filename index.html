@@ -82,6 +82,14 @@ document.addEventListener('click',function(e){var b=!(window.KPWeb&&KPWeb.lista)
       <div class="po-cta"><strong class="po-fec num" id="po-fec" aria-live="polite"></strong><button class="btn primary big" data-po="empieza">Empezar gratis</button><p>Dos minutos y tienes tu plan. Sin cuenta.</p></div>
     </div>
   </section>
+  <section class="po-sec po-3d" id="po-3d" hidden>
+    <div class="po-cab"><h2>Gíralo. Frénalo. Mira lo que pide</h2><p>Cada ejercicio lo hace un atleta en 3D. Se encienden los músculos que trabajan y ves cuánta fuerza hace cada articulación con tu peso y tu altura.</p></div>
+    <div class="po-3c"><div id="po-v3"></div><div class="po-3l"><div class="chips" id="po-v3c" role="group" aria-label="Elige un ejercicio"></div><div id="po-pal"></div></div></div>
+  </section>
+  <section class="po-sec po-serie" id="po-serie" hidden>
+    <div class="po-cab"><h2>La cámara te ve. El 3D te lo enseña</h2><p>Apoya el móvil y entrena: cuenta las repeticiones él solo. Al acabar, tu serie aparece en 3D con la velocidad de cada repetición, dónde has frenado y cuántas te quedaban. La imagen nunca sale de tu móvil.</p></div>
+    <div id="po-se"></div>
+  </section>
   <section class="po-sec po-num">
     <div class="po-cab"><h2>Los números los pone él</h2><p>Después de cada entreno decide si subes, repites o bajas, y te dice por qué. Esto es un programa de verdad: de 8 a 15 dominadas en doce semanas.</p></div>
     <div class="po-esc" id="po-esc"></div>
@@ -156,6 +164,8 @@ document.addEventListener('click',function(e){var b=!(window.KPWeb&&KPWeb.lista)
 <script src="js/entrenador.js"></script>
 <script src="js/mapa.js"></script>
 <script src="js/foco.js"></script>
+<script src="js/captura.js"></script>
+<script src="js/serie3d.js"></script>
 <script src="js/camara.js"></script>
 <script src="firebase-bundle.js"></script>
 <script src="firebase-config.js"></script>

@@ -141,7 +141,7 @@ function pinta(mant){
   }
   else if(p==='tu'){
     h=cabEnt('Dos datos tuyos','El peso entra en la cuenta: tu cuerpo también es carga. El resto sirve para comparar tus marcas.');
-    h+='<div class="label">Tu peso</div>'+paso2('kg',I.kg||75,1,'kg')+'<div class="label">Para las tablas de referencia</div><div class="seg3 ancho" role="group"><button data-e3="en-sexo" data-v="h" aria-pressed="'+(I.sexo==='h')+'">Hombre</button><button data-e3="en-sexo" data-v="m" aria-pressed="'+(I.sexo==='m')+'">Mujer</button></div>'+sigue('Seguir',!I.sexo);
+    h+='<div class="label">Tu peso</div>'+paso2('kg',I.kg||75,1,'kg')+'<div class="label">Tu altura</div>'+paso2('cm',lee('cm'),1,'cm')+'<div class="label">Para las tablas de referencia</div><div class="seg3 ancho" role="group"><button data-e3="en-sexo" data-v="h" aria-pressed="'+(I.sexo==='h')+'">Hombre</button><button data-e3="en-sexo" data-v="m" aria-pressed="'+(I.sexo==='m')+'">Mujer</button></div>'+sigue('Seguir',!I.sexo);
   }
   else if(p==='marcas'){
     var q=quePregunto();h=cabEnt('Tus marcas de hoy','Una sola serie, con buena técnica. A ojo vale: el primer día lo mido yo.');
@@ -170,8 +170,8 @@ function libreta(){
 }
 /* −  número  + , con pulsación mantenida */
 function paso2(k,v,d,u){return '<div class="st3"><button data-st="'+esc(k)+'" data-d="'+(-d)+'" aria-label="Menos">−</button><label><input inputmode="decimal" data-stv="'+esc(k)+'" value="'+K.fmtN(v||0)+'" aria-label="'+esc(u)+'"><span class="small muted">'+u+'</span></label><button data-st="'+esc(k)+'" data-d="'+d+'" aria-label="Más">+</button></div>';}
-function lee(k){if(k==='kg')return I.kg||75;var q=k.split(':'),s=q.slice(1).join(':');return q[0]==='m'?I.mar[s]||0:q[0]==='k'?I.car[s].kg:q[0]==='r'?I.car[s].r:I.vr[s].s;}
-function escribe(k,v){v=Math.max(0,v);if(k==='kg'){I.kg=Math.min(250,Math.max(30,v));return I.kg;}var q=k.split(':'),s=q.slice(1).join(':');if(q[0]==='m')return I.mar[s]=Math.min(999,Math.round(v));if(q[0]==='k')return I.car[s].kg=Math.min(400,v);if(q[0]==='r')return I.car[s].r=Math.max(1,Math.min(30,Math.round(v)));return I.vr[s].s=Math.max(1,Math.min(120,Math.round(v)));}
+function lee(k){if(k==='kg')return I.kg||75;if(k==='cm')return I.cm||S().state.aj.alt||(I.sexo==='m'?165:176);var q=k.split(':'),s=q.slice(1).join(':');return q[0]==='m'?I.mar[s]||0:q[0]==='k'?I.car[s].kg:q[0]==='r'?I.car[s].r:I.vr[s].s;}
+function escribe(k,v){v=Math.max(0,v);if(k==='kg'){I.kg=Math.min(250,Math.max(30,v));return I.kg;}if(k==='cm'){I.cm=Math.round(Math.min(230,Math.max(120,v)));return I.cm;}var q=k.split(':'),s=q.slice(1).join(':');if(q[0]==='m')return I.mar[s]=Math.min(999,Math.round(v));if(q[0]==='k')return I.car[s].kg=Math.min(400,v);if(q[0]==='r')return I.car[s].r=Math.max(1,Math.min(30,Math.round(v)));return I.vr[s].s=Math.max(1,Math.min(120,Math.round(v)));}
 function corto(s){return K.spoken(s).replace(/ en suelo.*| en paralelas.*| completa?$| completo$/,'').replace(/^Mantenimiento de /,'').replace('Single-Leg / Straddle','Straddle');}
 /* Se preguntan los básicos y lo que pidan los programas del camino elegido */
 function camino(){return I.meta?M.ruta(I.meta):E.PROGS.filter(function(p){return p.mo===I.modo;}).map(function(p){return p.id;});}
@@ -190,7 +190,7 @@ function guarda(){
   Object.keys(I.mar).forEach(function(s){var v=I.mar[s],a=M.vale(s);if(v===a&&!I.wid)return;if(v<a)pf.real[s]=ah-1;if(v>0)mete(s,v);});
   Object.keys(I.car).forEach(function(s){var d=I.car[s];if(d.kg>0&&d.r>0)mete(s,d.r,d.kg);});
   Object.keys(I.vr).forEach(function(l){var d=I.vr[l];if(d.i>=0&&d.s>0&&d.s!==M.vale(E.LAD[l][d.i]))mete(E.LAD[l][d.i],d.s);});
-  M.ent().perfil=pf;st.equip=I.eq.slice();st.onboarded=true;st.aj.cuerpo=pf.sexo==='m'?'f':'m';var b=(st.body||[]),u=b.length?b.reduce(function(x,y){return y.t>x.t?y:x;}):null;if(I.kg&&(!u||Math.abs(u.kg-I.kg)>=.5)){st.body=b;st.body.push({t:ah,kg:I.kg});}
+  M.ent().perfil=pf;st.equip=I.eq.slice();st.onboarded=true;st.aj.cuerpo=pf.sexo==='m'?'f':'m';st.aj.alt=lee('cm');var b=(st.body||[]),u=b.length?b.reduce(function(x,y){return y.t>x.t?y:x;}):null;if(I.kg&&(!u||Math.abs(u.kg-I.kg)>=.5)){st.body=b;st.body.push({t:ah,kg:I.kg});}
   if(sets.length){I.wid=K.uid('');K.guardaNivel({id:I.wid,templateId:null,name:'Marcas de la entrevista',startedAt:ah,endedAt:ah,date:K.dateKey(ah),effort:null,notes:'',items:items,sets:sets,test:true,level:true});}else I.wid=null;
   K.saveState();
 }

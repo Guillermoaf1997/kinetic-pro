@@ -35,13 +35,13 @@ function pinta(v,ts,ya){
   var r=M.min(Q.dpr,raiz.devicePixelRatio||1),w=M.round(b.width*r),h=M.round(b.height*r),k=M.min(1,1500/M.max(w,h));w=M.max(8,M.round(w*k));h=M.max(8,M.round(h*k));
   if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
   v.t=t_(v,ts);var q=E.cuadro(v.id,F.parte(v.cod)[1]),me=v.mece&&!quieto?8*M.sin((ts-v.t0)/4200):0,e=E.escena(v.cod,v.t,{asp:w/h,sexo:v.sexo==null?sexo():v.sexo,az:(v.az==null?q.az:v.az)+me,el:v.el==null?q.el:v.el,zoom:v.zoom||1,sin:v.sin});
-  e.w=w;e.h=h;e.tpo=ts/1000;e.sombra=Q.sombra;e.borde=!v.toca;if(v.antes)v.antes(e,ts);var g=K3.dibuja(e);if(!g)return false;
+  e.w=w;e.h=h;e.tpo=ts/1000;e.sombra=Q.sombra;e.borde=!v.toca;if(v.ox||v.oy){e.cam.ox=-(v.ox||0);e.cam.oy=v.oy||0;}if(v.antes)v.antes(e,ts);var g=K3.dibuja(e);if(!g)return false;
   v.g.clearRect(0,0,w,h);v.g.drawImage(g.c,g.x,g.y,w,h,0,0,w,h);v.r=r*k;if(v.luego)v.luego(e,v.g,w,h);return true;
 }
 function paso(ts){
   raf=0;if(document.hidden){raf=requestAnimationFrame(paso);ultRaf=0;return;}
   vivas=vivas.filter(function(v){if(!v.c.isConnected&&!v.fija){if(v.fin)v.fin();return false;}return true;});
-  var n=0;vivas.forEach(function(v){if(ts-(v.u||0)<(v.rap?15:Q.ms)-2)return;if(quieto&&!v.toca&&v.hecho&&!v.sucia)return;if(v.una&&v.hecho&&!v.sucia)return;if(v.cuerpo&&v.toca&&!v.gira&&!v.rap&&!v.vaz&&!v.sel&&v.hecho&&!v.sucia&&ts-(v.u||0)<90)return;if(v.cuerpo?pintaCuerpo(v,ts):pinta(v,ts)){v.u=ts;v.hecho=1;v.sucia=0;n++;}});
+  var n=0;vivas.forEach(function(v){if(ts-(v.u||0)<(v.rap?15:Q.ms)-2)return;if(quieto&&!v.toca&&v.hecho&&!v.sucia)return;if(v.una&&v.hecho&&!v.sucia)return;if(v.cuerpo&&v.toca&&!v.gira&&!v.rap&&!v.vaz&&!v.sel&&v.hecho&&!v.sucia&&ts-(v.u||0)<90)return;if(v.propia?v.propia(v,ts):v.cuerpo?pintaCuerpo(v,ts):pinta(v,ts)){v.u=ts;v.hecho=1;v.sucia=0;n++;}});
   if(n)vigila(ts);else ultRaf=0;
   if(vivas.length)raf=requestAnimationFrame(paso);
 }
@@ -188,6 +188,14 @@ function palancasHTML(cod){
   var p=palancas(cod);if(!p)return '';var i=-1;p.l.forEach(function(q,k){if(q.k===p.yo)i=k;});var s=p.l[i+1];
   return '<section class="pal3"><div class="label">Cuánto pide cada paso</div>'+p.l.map(function(q,k){return '<div class="pal3-f'+(k===i?' yo':'')+'"><span>'+q.n+'</span><i style="--p:'+(q.p*100).toFixed(1)+'%"></i><b class="num">'+M.round(q.p*100)+' %</b><small class="num">'+M.round(q.v)+' N·m</small></div>';}).join('')+'<p class="small muted">'+(p.j==='hombro'?'Fuerza que hace cada hombro':'Fuerza que hace el costado')+' con tus '+K.fmtN(p.o.kg)+' kg'+(s?'. De aquí al siguiente paso hay un '+M.round((s.v/p.l[i].v-1)*100)+' % más':'')+'.</p></section>';
 }
+/* Figura grande de la portada: se gira con el dedo sin estorbar al pasar la página */
+function heroe(host,cod,o){
+  if(!hay())return null;var v=host._h,q=E.cuadro.apply(null,F.parte(cod));if(!v){host.innerHTML='<canvas class="v3-c" role="img" aria-label="Movimiento en 3D. Arrastra para girarlo."></canvas>';var c=host.firstChild,P=null;v=host._h=alta({c:c,cod:cod,id:F.parte(cod)[0],mece:1,az:q.az,el:q.el,zoom:1,vaz:0});
+    c.addEventListener('pointerdown',function(e){P=[e.clientX,e.clientY];v.rap=1;v.vaz=0;try{c.setPointerCapture(e.pointerId);}catch(z){}});c.addEventListener('pointermove',function(e){if(!P)return;var dx=e.clientX-P[0],dy=e.clientY-P[1];v.az-=dx*.45;v.vaz=v.vaz*.5-dx*.225;v.el=M.max(-20,M.min(70,v.el+dy*.25));v.mece=0;P=[e.clientX,e.clientY];});
+    var fin=function(){P=null;v.rap=0;};c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',fin);v.antes=function(){if(!v.rap&&M.abs(v.vaz)>.02){v.az+=v.vaz;v.vaz*=.93;}};}
+  else if(v.cod!==cod){v.cod=cod;v.id=F.parte(cod)[0];v.az=q.az;v.el=q.el;v.mece=1;v.t0=performance.now();v.hecho=0;}
+  v.ox=o.ox||0;v.oy=o.oy||0;v.zoom=o.zoom||1;v.sexo=o.sexo;return v;
+}
 /* ---------- Estudio a pantalla completa ---------- */
 function estudio(cod,o){
   o=o||{};if(!hay()){K.toast('Este aparato no puede mostrar el 3D');return;}var h=document.createElement('div');h.className='es3';h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');h.setAttribute('aria-label','Estudio 3D');
@@ -208,5 +216,5 @@ function panel(cod){
   return h+'<button class="btn sm ghost" data-es="med" style="align-self:flex-start">Cambiar mi peso y altura</button>';
 }
 F.html=html;F.anima=anima;
-raiz.KPVisor={siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
+raiz.KPVisor={heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
 })(window);
