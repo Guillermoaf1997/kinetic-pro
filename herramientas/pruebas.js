@@ -86,5 +86,14 @@ const fl=['tuck','adv','str',''].map(x=>H('fl:'+x,1));T('y cada paso del front l
  T('con el móvil torcido se corrige',juzga('fl:',id,90,8*A,8*A).r.g<4&&juzga('fl:',id,90,8*A,0).r.g>4,juzga('fl:',id,90,8*A,8*A).r);T('de frente no juzga',juzga('fl:',id,0).r.fuera==='lado');
  T('los codos del front lever, el L-sit y la cruz van rectos',['fl:','fl:str','bl:','ls:par','cruz:','dmf:'].every(k=>{const x=F.parte(k),P=S.pose(x[0],x[1],k==='dmf:'?0:.5);return V.lar(V.res(P.wrL,P.shL))>.545;}));
  T('aguantar más es hacerlo más lejos del máximo',X.parteDe(5)>.98&&X.parteDe(30)>.6&&X.parteDe(30)<.75&&X.aguanta(X.parteDe(20))>19&&X.aguanta(X.parteDe(20))<21,[X.parteDe(5),X.parteDe(30)]);}
+/* combos: textos, enlaces entre elementos y que el cuerpo no salte ni atraviese el suelo */
+{const B=require('../js/combo3d.js');B.usa({F:F,K3:K,S3:S,X:X});const mal=[];for(const ap in B.EL)for(const k in B.EL[ap])if(!F.existe(B.EL[ap][k][1]))mal.push(ap+'.'+k);T('todos los elementos de los combos tienen figura',!mal.length,mal);
+ T('el texto de un combo va y vuelve',B.HECHOS.every(h=>B.texto(B.lee(h[1]))===h[1]));T('lo que no se reconoce se ignora',B.lee('x.mu')===null&&B.lee('b.zz')===null&&B.lee('b.constructor.__proto__')===null&&B.texto(B.lee('b.f4999.dm0.<b>.mu'))==='b.f430.dm3.mu',B.lee('b.f4999.dm0.<b>.mu'));
+ const P0=['pel','cab','elL','elR','wrL','wrR','knL','knR','anL','anR','toeL','toeR'],q=[];
+ /* cada elemento con cada elemento de su aparato */
+ for(const ap in B.EL){const ks=Object.keys(B.EL[ap]);for(const a of ks)for(const z of ks){const c=B.monta({ap,el:[{k:a,v:1},{k:z,v:1}]}),t0=c.el[0].t1,t1=c.el[1].t0;let an=null,pe=0,ba=9,nan=0;for(let t=t0-.05;t<=t1+.05;t+=1/20){const P=B.pose(c,t);for(const m of P0){if(P[m].some(x=>!isFinite(x)))nan++;if(an)pe=Math.max(pe,V.lar(V.res(P[m],an[m]))*20);if(P[m][1]<ba)ba=P[m][1];}an=P;}
+   if(nan||pe>26||ba<-.06)q.push(ap+'.'+a+'.'+z+' v'+pe.toFixed(0)+' y'+ba.toFixed(2)+(nan?' NaN':''));}}
+ T('los enlaces de cualquier elemento con cualquier otro son continuos',!q.length,q.slice(0,8).concat(q.length));
+ const c=B.monta(B.lee('b.f43.k43')),f=B.fuerza(c,{kg:75,cm:178,sx:0});T('el pico de las dos palancas está en una de ellas',Math.abs(f.mx.v-138)<14,f.mx);T('con poca fuerza se suelta antes de acabar y con mucha no',B.aguante(f,90)<4&&B.aguante(f,400)===null,[B.aguante(f,90),B.aguante(f,150)]);}
 console.log('3D, física y series',ok+'/'+n);}
 if(FALLOS){console.error(FALLOS+' pruebas han fallado');process.exit(1);}

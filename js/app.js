@@ -759,6 +759,7 @@ function viewHoy(){
   var tc=testCandidate();
   if(tc)h+='<div class="exrow" style="cursor:default"><span class="grow"><span class="t">Test de máximo: '+esc(exName(tc))+'</span><br><span class="small muted">Hace más de 4 semanas sin medirlo. Una serie al máximo con buena técnica y la app recalibra tus objetivos.</span></span><button class="btn sm soft" data-act="test" data-slug="'+esc(tc)+'">Hacer test</button></div>';
   rest.forEach(function(c){h+='<div class="exrow" style="cursor:default"><span class="grow"><span class="t">'+esc(c.title)+'</span><br><span class="small muted">'+esc(c.kind)+' · '+esc(c.label)+'</span></span><button class="btn sm soft" data-act="'+c.act+'" data-id="'+esc(c.id)+'">Empezar</button></div>';});
+  h+='<div class="exrow nb-ya" style="cursor:default"><span class="grow"><span class="t">Combos en 3D</span><br><span class="small muted">Encadena elementos, mira cómo queda y cuánta fuerza pide, y mándalo</span></span><button class="btn sm soft" data-cbo="">Abrir</button></div>';
   h+='<div class="exrow nb-ya" style="cursor:default"><span class="grow"><span class="t">Contar con la cámara</span><br><span class="small muted">Haz una serie y la IA cuenta, mide el recorrido y te corrige</span></span><button class="btn sm soft" data-act="cam-elige">Abrir</button></div>';
   h+='<div class="exrow nb-ya" style="cursor:default"><span class="grow"><span class="t">Retar a un amigo</span><br><span class="small muted">Le mandas un enlace con tu marca. La cámara le cuenta a él, sin instalar nada</span></span><button class="btn sm soft" data-rt="elige">Retar</button></div>';
   h+='<div class="exrow nb-ya" style="cursor:default"><span class="grow"><span class="t">Apuntar otro deporte</span><br><span class="small muted">Boxeo, fútbol, correr… cuenta para la racha y la recuperación</span></span><button class="btn sm soft" data-kv="act">Apuntar</button></div>';
@@ -891,7 +892,7 @@ function openExDetail(slug){
   h+='<div class="row"><span class="badge num">'+fmtD(e.difficulty)+'<small>/10</small></span><span class="muted">'+esc(catLabel(e.category))+' · '+bandOf(e.difficulty)+' · '+esc(equipOf(slug))+'</span></div>';
   h+='<div class="meter" aria-hidden="true">';for(var i=1;i<=10;i++)h+='<i class="'+(i<=Math.round(e.difficulty)?'on':'')+'"></i>';h+='</div>';
   if(e.como)h+='<div><div class="label">Cómo se hace</div><p>'+esc(e.como)+'</p></div>';
-  h+=KPV.fichaPal(slug)+KPV.fichaMus(slug);
+  h+=KPV.fichaPal(slug)+CB.deFicha(slug)+KPV.fichaMus(slug);
   var fm=e.fam>=0?FAMS[e.fam]:null;
   if(fm){
     if(fm.seg)h+='<div class="banner warn" role="note"><b>Precaución:</b> '+esc(fm.seg)+'</div>';
@@ -1566,7 +1567,7 @@ var K={listo:function(){return iniciado;},estrena:estrena,apuntaPrueba:apuntaPru
   saveState:saveState,saveWorkout:saveWorkout,sortWorkouts:sortWorkouts,render:function(){render();},say:say,tone:tone,vib:vib,fanfarria:fanfarria,unlockAudio:unlockAudio,takeWake:takeWake,dropWake:dropWake,nplug:nplug,nsafe:nsafe,empiezaCoach:empiezaCoach,ficha:openExDetail,pideMedidas:pideMedidas,clock:fmtClock,fmtDate:fmtDate,
   dev:miDev,guarda:function(k,v){Store.lsSet(k,v);},guardado:function(k){return Store.lsGet(k);},timedState:timedState,campana:function(){campana(0,.26);},abre:abreSesion,deshazCambio:deshazCambio,cambioPend:cambioPend,botonVolver:botonVolver,openSession:openSession,closeSession:closeSession,renderSession:renderSession,saveOpen:saveOpen,setsDone:setsDone,completo:completo,avanza:avanza,draftFor:draftFor,firstPending:firstPending,lastSetsFor:lastSetsFor,leeInputs:readMainInputs,saveFinish:saveFinish,sayTarget:sayTarget,avisoNativo:avisoNativo,tick:tickSession,
   guardaNivel:function(w){S.workouts.push(w);sortWorkouts();saveWorkout(w);},borraNivel:function(id){if(S.workouts.some(function(w){return w.id===id;}))dropWorkout(id);}};
-var RT=window.KPRetos;RT.inicia(K);
+var RT=window.KPRetos;RT.inicia(K);var CB=window.KPCombos;CB.inicia(K);
 var PT=window.KPPantalla,KPV=window.KPVistas,M3=window.KPMotor,P3=window.KPEntrenador,MP=window.KPMapa,FO=window.KPFoco;PT.inicia(K);KPV.inicia(K);window.KPVisor.inicia(K);window.KPSerie.inicia(K);window.KPCamara.inicia(K);M3.inicia(K);P3.inicia(K);MP.inicia(K);FO.inicia(K);if(WEB)WEB.inicia(K);if(!NATIVE)historial();
 
 /* Sesión del entrenador: los números ya vienen puestos */
