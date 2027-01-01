@@ -1,0 +1,60 @@
+sw.js 200 application/javascript; charset=utf-8 2968
+OK    versión publicada = versión probada 
+css/portada.css 200 text/css; charset=utf-8 11801
+css/v4.css 200 text/css; charset=utf-8 26267
+js/web.js 200 application/javascript; charset=utf-8 35435
+js/lector.js 200 application/javascript; charset=utf-8 17692
+js/combos.js 200 application/javascript; charset=utf-8 35339
+atleta/cuerpo.bin 200 application/octet-stream 843216
+img/portada.jpg 200 image/jpeg 70473
+icons/arranque/1206x2622.png 200 image/png 9830
+manifest.json 200 application/json; charset=utf-8 2128
+ia/vision_bundle.mjs 200 text/javascript; charset=utf-8 136948
+ia/vision_wasm_internal.wasm 200 application/wasm 11153617
+ia/pose_landmarker_lite.task 200 application/octet-stream 5777746
+camino: De 8 a 15 dominadas | 12 | De 15 a 30 dominadas | 36 · Unas 48 semanas: hacia diciembre de 2027
+OK    webkit: de la portada al plan 
+webkit plan res-8-15 pasos 6
+OK    webkit: las cinco hojas de estilo 
+[['app.css', 334], ['v3.css', 405], ['pantallas.css', 331], ['v4.css', 316], ['portada.css', 107]]
+OK    webkit: 50 programas 
+webkit 3D True
+OK    webkit: el atleta en 3D 
+OK    webkit: el combo en 3D 
+OK    webkit: sin errores 
+camino: De 8 a 15 dominadas | 12 | De 15 a 30 dominadas | 36 · Unas 48 semanas: hacia diciembre de 2027
+OK    webkit: de la portada al plan 
+webkit plan res-8-15 pasos 6
+OK    webkit: las cinco hojas de estilo 
+[['app.css', 334], ['v3.css', 405], ['pantallas.css', 331], ['v4.css', 316], ['portada.css', 107]]
+OK    webkit: 50 programas 
+webkit 3D True
+OK    webkit: el atleta en 3D 
+OK    webkit: el combo en 3D 
+OK    webkit: sin errores 
+camino: De 8 a 15 dominadas | 12 | De 15 a 30 dominadas | 36 · Unas 48 semanas: hacia diciembre de 2027
+OK    webkit: de la portada al plan 
+webkit plan res-8-15 pasos 6
+OK    webkit: las cinco hojas de estilo 
+[['app.css', 334], ['v3.css', 405], ['pantallas.css', 331], ['v4.css', 316], ['portada.css', 107]]
+OK    webkit: 50 programas 
+webkit 3D True
+OK    webkit: el atleta en 3D 
+OK    webkit: el combo en 3D 
+OK    webkit: sin errores 
+camino: De 8 a 15 dominadas | 12 | De 15 a 30 dominadas | 36 · Unas 48 semanas: hacia diciembre de 2027
+OK    chrome: de la portada al plan 
+chrome plan res-8-15 pasos 6
+OK    chrome: las cinco hojas de estilo 
+[['app.css', 334], ['v3.css', 405], ['pantallas.css', 331], ['v4.css', 316], ['portada.css', 107]]
+OK    chrome: 50 programas 
+chrome 3D True
+OK    chrome: el atleta en 3D 
+OK    chrome: el combo en 3D 
+OK    la cámara cuenta en la web publicada 
+OK    abre sin conexión 
+OK    el plan sigue sin conexión 
+OK    modo entreno sin conexión 
+OK    recargada a mitad de entreno, sigue dentro 
+OK    chrome: sin errores 
+30/30

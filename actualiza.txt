@@ -1,0 +1,35 @@
+Performing Streamed Install
+Success
+  toca SEGUIR SIN CUENTA (SOLO EN ESTE MÓVIL)
+  toca AHORA NO: SOY PRINCIPIANTE
+  toca SESIONES
+  toca EMPEZAR
+  toca REGISTRAR SERIE 1 DE 4
+  no encuentro /^saltar$/i Kinetic Pro | Kinetic Pro | KINETIC·PRO | CALISTENIA | SESIONES | Arma tus propias rutinas con tu catálogo | NUEVA SESIÓN | ENTRENO RÁPIDO | EMOM / AMRAP | EMPUJE A | 5 ejercicios · 16 series · ~35 min | Sesión de empuje de nivel básico a medio. | 1.  | Flexiones estándar / neutras en suelo  | (4 × 8–12) | 2.  | Flexiones declinadas estándar  | (3 × 6–10) | 3.  | Fondos en banco/silla  | (3 × 8–12) | 4.  | Flexiones en V (Pike push-ups)  | (3 × 6–10) | 5.  | Plancha frontal sobre antebrazos  | (3 × 40 s) | EMPEZAR | EDITAR | DUPLICAR | ELIMINAR | TIRÓN A | 4 ejercicios · 14 series · ~35 min | Remo y dominadas asistidas, más core. | 1.  | Remo australiano neutro  | (4 × 8–12) | 2.  | Dominada
+  toca REGISTRAR SERIE 1 DE 4
+  toca SALTAR
+  toca TERMINAR ENTRENO
+  toca GUARDAR ENTRENO
+  toca CERRAR
+  toca PERFIL
+antes: Kinetic Pro | Kinetic Pro | KINETIC·PRO | CALISTENIA | PERFIL | Tu progreso y tus datos | Secciones del perfil | RESUMEN | CUERPO | RÉCORDS | HISTORIAL | AJUSTES | ÍNDICE KINETIC | NOVATO | 58 | Empuje 2,9, Tirón 0, Core 0, Piernas 0, Estáticos 0 sobre 10 | Camino a Aprendiz | 62 puntos para Aprendiz. | Lo que más te haría subir: tirón: todavía no hay ninguna marca. | Cómo se calcula | LO SIGUIENTE QUE VAS A SACAR | METAS | 50 flexiones seguidas 8 de 10 Faltan 3 o más entrenos para poder calcula
+OK    la 2.3 tiene un entreno
+Performing Streamed Install
+Success
+OK    se instala encima de la anterior
+["versionCode=11","versionName=4.1"]
+nueva: Kinetic Pro · Tu entrenador de calistenia | Kinetic Pro | KINETIC·PRO | CALISTENIA | VIERNES, 1 DE ENERO | HOY | TU ÚNICO RIVAL ES EL DE LA SEMANA PASADA. | Guardado solo en este móvil. | GUARDAR EN LA NUBE | Ocultar aviso | Entreno de hoy | ENTRENO DE HOY | HECHO ✓ | Empuje A · 1 serie · 1 min | Descansa y come bien: la mejora llega en la recuperación. | Tu entrenador | PARA TI | TU ENTRENADOR TE ESTÁ ESPERANDO | Dime qué quieres conseguir. Miro tus marcas, elijo el programa y calculo cada serie, repetición y kilo de aquí al final. Después de cada entreno decido si subes, repites o bajas. | S
+OK    sale la pantalla de novedades (hay entrenos guardados)
+  toca CERRAR
+hoy: Kinetic Pro · Tu entrenador de calistenia | Kinetic Pro | KINETIC·PRO | CALISTENIA | VIERNES, 1 DE ENERO | HOY | TU ÚNICO RIVAL ES EL DE LA SEMANA PASADA. | Guardado solo en este móvil. | GUARDAR EN LA NUBE | Ocultar aviso | Entreno de hoy | ENTRENO DE HOY | HECHO ✓ | Empuje A · 1 serie · 1 min | Descansa y come bien: la mejora llega en la recuperación. | Tu entrenador | PARA TI | TU ENTRENADOR TE ESTÁ ESPERANDO | Dime qué quieres conseguir. Miro tus marcas, elijo el programa y calculo cada seri
+  toca PERFIL
+después: Kinetic Pro · Tu entrenador de calistenia | Kinetic Pro | KINETIC·PRO | CALISTENIA | PERFIL | Tu progreso y tus datos | Secciones del perfil | RESUMEN | CUERPO | RÉCORDS | HISTORIAL | AJUSTES | ÍNDICE KINETIC | NOVATO | 58 | Empuje 2,9, Tirón 0, Core 0, Piernas 0, Estáticos 0 sobre 10 | Camino a Aprendiz | 62 puntos para Aprendiz. | Lo que más te haría subir: tirón: todavía no hay ninguna marca. | Cómo se calcula | LO SIGUIENTE QUE VAS A SACAR | METAS | 50 flexiones seguidas 8 de 10 Faltan 3 o más entrenos para poder calcular la fecha | Tu primera dominada 0 de 30 s Entrénalo y te diré cuándo llegarás | 1 | entrenos en total | 1 | esta semana | 1 | últimos 30 días | 1 | series registradas | 
+OK    conserva el entreno
+3.5 Performing Streamed Install
+Success
+  toca Gratis y sin cuenta. Si luego quieres tenerlo en varios dispositivos, la creas en Perfil.
+OK    se instala encima de la 3.5
+["versionCode=11","versionName=4.1"]
+tras la 3.5: Kinetic Pro · Tu entrenador de calistenia | Kinetic Pro | KINETIC·PRO | CALISTENIA | Movimiento en 3D | TU ENTRENADOR DE CALISTENIA | Dos minutos de preguntas y sales con tu plan: cada serie, repetición y kilo hasta lo que quieras sacar. | EMPEZAR | YA TENGO CUENTA | Gratis y sin cuenta. Si luego quieres tenerlo en varios dispositivos, la creas en Perfil.
+OK    sin cierres
+6/6
