@@ -148,7 +148,7 @@ function fichaPred(slug){
   var e=K.EXMAP[slug],b=K.bestSingle(slug);if(!b)return '';var m=K.exLimits(slug).mastery,metas=[m,Math.ceil(m*1.5/5)*5,m*2].filter(function(x){return x>b;}),g=metas[0];if(!g)return '';var p=Q.predice(K,slug,g);if(p.e==='faltan'||p.e==='hecho')return '';
   return '<div class="card flat"><div class="label">Tu próxima marca: '+g+(e.measure==='seconds'?' s':' repeticiones')+'</div><p class="small">'+textoPred(p)+(p.e==='fecha'?' (entre el '+fecha(p.de)+' y el '+fecha(p.a)+')':'')+'.</p></div>';
 }
-function fichaCam(slug){var n=0,s=0;S().workouts.forEach(function(w){(w.sets||[]).forEach(function(x){if(x.slug===slug&&x.cam&&x.cam.p){n++;s+=x.cam.p;}});});return n?'<p class="small muted num">Técnica con cámara: '+Math.round(s/n)+' % de recorrido medio en '+K.plural(n,'serie','series')+'.</p>':'';}
+function fichaCam(slug){var n=0,s=0,b=null;S().workouts.forEach(function(w){(w.sets||[]).forEach(function(x){if(x.slug===slug&&x.cam&&x.cam.l>0&&(!b||x.cam.l>b.l||x.cam.l===b.l&&x.cam.g<b.g))b={l:x.cam.l,g:x.cam.g||0,t:x.at||w.startedAt};if(x.slug===slug&&x.cam&&x.cam.p){n++;s+=x.cam.p;}});});if(b)return '<p class="small muted num">Tu mejor línea con la cámara: '+b.l+' s limpios, con '+b.g+'° de desvío medio, el '+K.fmtDate(b.t)+'.</p>';return n?'<p class="small muted num">Técnica con cámara: '+Math.round(s/n)+' % de recorrido medio en '+K.plural(n,'serie','series')+'.</p>':'';}
 
 /* ===== Final del entreno ===== */
 function confeti(host){
