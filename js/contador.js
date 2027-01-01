@@ -256,7 +256,7 @@ function Juez(id){this.i=id;this.fil={};this.his=[];this.limpio=0;this.t=0;this.
   var mn=Math.min;this.recta=Math.max(id.ca[0],id.ca[1])>=150;this.ele=!this.recta&&mn(id.ca[0],id.ca[1])>=70&&mn(id.ro[0],id.ro[1])>=155;}
 Juez.prototype.v=function(k,x,t){return (this.fil[k]=this.fil[k]||new Euro(1,.015)).v(x,t);};
 /* cuenta = si en este momento corre el reloj de la postura */
-Juez.prototype.pon=function(f,cuenta){
+Juez.prototype.pon=function(f,cuenta,desde){
   var l=f.l,id=this.i,t=f.t,dt=this.t?Math.min(250,t-this.t):0,du=this.t?Math.min(this.g==null?250:1000,t-this.t):0;this.t=t;this.fuera='';if(!l){this.g=null;return this.sal();}
   var ar=f.ar,co=Math.cos(f.ro||0),si=Math.sin(f.ro||0),p=l.map(function(a){var x=(a.x-.5)*ar,y=a.y-.5;return {x:x*co+y*si,y:y*co-x*si,v:a.v};});
   var z=Math.min(p[HOM[0]].v,p[CAD[0]].v)>=Math.min(p[HOM[1]].v,p[CAD[1]].v)?0:1,h=p[HOM[z]],c=p[CAD[z]],T;if(id.fre){var me=function(q){return {x:(p[q[0]].x+p[q[1]].x)/2,y:(p[q[0]].y+p[q[1]].y)/2,v:Math.max(p[q[0]].v,p[q[1]].v)};};h=me(HOM);c=me(CAD);}T=Math.hypot(h.x-c.x,h.y-c.y);
@@ -278,10 +278,15 @@ Juez.prototype.pon=function(f,cuenta){
   if(Math.min(id.co[0],id.co[1])>=158){var b=[z,1-z].filter(function(i){return Math.min(p[COD[i]].v,p[MUN[i]].v)>.5;})[0];if(b!=null)D.push(['co',Math.max(0,Math.abs(180-this.v('co'+b,A(HOM[b],COD[b],MUN[b]),t))-Math.abs(180-id.co[b]))]);}
   var g=0,q='',s=0;D.forEach(function(d){var x=Math.max(0,Math.abs(d[1])-(d[0]==='tr'&&!id.tum?7:HOL[d[0]]));if(x>g){g=x;q=d[0];s=d[2]||(d[1]>0?1:-1);}});
   this.g=g;this.q=q;this.s=s;this.tr=tr;this.z=z;
-  /* si el móvil se atasca un momento y a la vuelta sigues ahí, ese rato también cuenta */
-  if(cuenta&&du){this.de+=du;if(g<=15)this.limpio+=du;this.sum+=g*du;this.n+=du;if(!this.peor||g>this.peor.g)this.peor={g:Math.round(g),q:q,s:s,t:Math.round(this.de/1000)};
-    var j=Math.floor(this.de/500);while(this.his.length<j)this.his.push({g:g,q:q});if(!this.his[j])this.his[j]={g:g,q:q};else if(g>this.his[j].g)this.his[j]={g:g,q:q};}
+  if(!cuenta){this.pre=(this.pre||[]).filter(function(x){return t-x[0]<1300;});this.pre.push([t,du,g,q,s]);return this.sal();}
+  /* el reloj arranca cuando ya llevas un momento quieto: ese primer segundo se juzga con lo que se ha visto */
+  if(this.pre){if(desde&&!this.n)this.pre.forEach(function(x){if(x[0]>desde)self.suma(x[1],x[2],x[3],x[4]);});this.pre=null;}
+  this.suma(du,g,q,s); /* si el móvil se atasca un momento y a la vuelta sigues ahí, ese rato también cuenta */
   return this.sal();
+};
+Juez.prototype.suma=function(du,g,q,s){
+  if(!du)return;this.de+=du;if(g<=15)this.limpio+=du;this.sum+=g*du;this.n+=du;if(!this.peor||g>this.peor.g)this.peor={g:Math.round(g),q:q,s:s,t:Math.round(this.de/1000)};
+  var j=Math.floor(this.de/500);while(this.his.length<j)this.his.push({g:g,q:q});if(!this.his[j])this.his[j]={g:g,q:q};else if(g>this.his[j].g)this.his[j]={g:g,q:q};
 };
 Juez.prototype.sal=function(){return {g:this.g,q:this.q,s:this.s,n:nivel(this.g),fuera:this.fuera||''};};
 function nivel(g){return g==null?-1:g<5?0:g<=15?1:g<=30?2:3;}
@@ -292,7 +297,7 @@ Juez.prototype.orden=function(){var i=this.i;
   if(Math.abs(i.tr)>50)return i.tr<0?(this.q==='ca'?'Cuerpo recto: aprieta el abdomen':'Más vertical'):'Pecho arriba';
   if(this.q==='ca'&&Math.abs(this.s)===3)return this.s>0?'Sube las piernas':'Baja las piernas';return this.s>0?'Sube la cadera':'Baja la cadera';};
 /* limpio: segundos con 15 grados o menos · media: desviación media · his: lo peor de cada medio segundo */
-Juez.prototype.resumen=function(){if(this.n<1200)return null;for(var i=0;i<this.his.length;i++)if(!this.his[i])this.his[i]=this.his[i-1]||{g:0,q:''};return {limpio:Math.round(this.limpio/1000),media:Math.round(this.sum/this.n),peor:this.peor,his:this.his.map(function(h){return [Math.round(h.g),h.q];})};};
+Juez.prototype.resumen=function(){if(this.n<1200)return null;for(var i=0;i<this.his.length;i++)if(!this.his[i])this.his[i]=this.his[i-1]||{g:0,q:''};return {todo:this.de-this.limpio<350?1:0,limpio:Math.round(this.limpio/1000),media:Math.round(this.sum/this.n),peor:this.peor,his:this.his.map(function(h){return [Math.round(h.g),h.q];})};};
 
 var API={Juez:Juez,nivel:nivel,TJ:TJ,Contador:Contador,Aguante:Aguante,PERF:PERF,PUERTAS:PUERTAS,linea:linea,tronco:tronco};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else raiz.KPContador=API;
