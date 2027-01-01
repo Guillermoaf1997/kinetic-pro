@@ -22,7 +22,7 @@ function anima(cont){
   cont=cont||document;
   if(hay()){
     cont.querySelectorAll('svg[data-fx]').forEach(function(s){var vb=(s.getAttribute('viewBox')||'0 0 3 2').split(' '),d=document.createElement('div');d.innerHTML=lienzo(s.getAttribute('data-fx'),vb[2]/vb[3]);var c=d.firstChild;c.className=s.getAttribute('class')+' fx3';if(s.getAttribute('style'))c.setAttribute('style',s.getAttribute('style'));s.parentNode.replaceChild(c,s);});
-    cont.querySelectorAll('canvas[data-fx3]').forEach(function(c){if(c._v)return;var x=F.parte(c.getAttribute('data-fx3'));alta({c:c,cod:c.getAttribute('data-fx3'),id:x[0],mece:1});});
+    cont.querySelectorAll('canvas[data-fx3]').forEach(function(c){if(c._v)return;var x=F.parte(c.getAttribute('data-fx3'));var hoy=!!c.closest('.ses3-v');alta({c:c,cod:c.getAttribute('data-fx3'),id:x[0],mece:1,tope:hoy?22:0,solo:hoy,zoom:hoy?.95:1});}); /* en la tarjeta de hoy: solo su sombra, y a los 22 s se queda quieto para no gastar batería */
   }
   cont.querySelectorAll('[data-v3]').forEach(monta);if(hay())cont.querySelectorAll('[data-c3]').forEach(montaCuerpo);
   anima0(cont);if(!listo&&quiere())carga();
@@ -46,13 +46,18 @@ function pinta(v,ts,ya){
   var r=M.min(Q.dpr,raiz.devicePixelRatio||1),w=M.round(b.width*r),h=M.round(b.height*r),k=M.min(1,1500/M.max(w,h));w=M.max(8,M.round(w*k));h=M.max(8,M.round(h*k));
   if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
   v.t=t_(v,ts);var q=E.cuadro(v.id,F.parte(v.cod)[1]),me=v.mece&&!quieto?8*M.sin((ts-v.t0)/4200):0,e=E.escena(v.cod,v.t,{asp:w/h,sexo:v.sexo==null?sexo():v.sexo,az:(v.az==null?q.az:v.az)+me,el:v.el==null?q.el:v.el,zoom:v.zoom||1,sin:v.sin});
-  e.w=w;e.h=h;e.tpo=ts/1000;e.sombra=Q.sombra;e.borde=!v.toca;if(v.ox||v.oy){e.cam.ox=-(v.ox||0);e.cam.oy=v.oy||0;}if(v.antes)v.antes(e,ts);var g=K3.dibuja(e);if(!g)return false;
+  e.w=w;e.h=h;e.tpo=ts/1000;e.sombra=Q.sombra;e.borde=!v.toca;if(v.solo&&Q.sombra)e.solo=1;if(v.ox||v.oy){e.cam.ox=-(v.ox||0);e.cam.oy=v.oy||0;}if(v.antes)v.antes(e,ts);var g=K3.dibuja(e);if(!g)return false;
   v.g.clearRect(0,0,w,h);v.g.drawImage(g.c,g.x,g.y,w,h,0,0,w,h);v.r=r*k;if(v.luego)v.luego(e,v.g,w,h);return true;
+}
+/* Con tope de segundos: cuando se cumple, acaba el gesto y se queda en su mejor momento. Al salir de la pantalla y volver, empieza otra vez */
+function descansa(v,ts){
+  var b=v.c.getBoundingClientRect(),d=F.MOV[v.id];if(b.bottom<0||b.top>innerHeight){v.ido=1;return false;}if(v.ido){v.ido=0;v.t0=ts;return false;}
+  return ts-v.t0>v.tope*1000&&(!!d.iso||M.abs(v.t-(d.v==null?.85:d.v))<.05||ts-v.t0>v.tope*1000+7000);
 }
 function paso(ts){
   raf=0;if(document.hidden){raf=requestAnimationFrame(paso);ultRaf=0;return;}
   vivas=vivas.filter(function(v){if(!v.c.isConnected&&!v.fija){if(v.fin)v.fin();return false;}return true;});
-  var n=0;vivas.forEach(function(v){if(ts-(v.u||0)<(v.rap?15:Q.ms)-2)return;if(quieto&&!v.toca&&v.hecho&&!v.sucia)return;if(v.una&&v.hecho&&!v.sucia)return;if(v.cuerpo&&v.toca&&!v.gira&&!v.rap&&!v.vaz&&!v.sel&&v.hecho&&!v.sucia&&ts-(v.u||0)<90)return;if(v.propia?v.propia(v,ts):v.cuerpo?pintaCuerpo(v,ts):pinta(v,ts)){v.u=ts;v.hecho=1;v.sucia=0;n++;}});
+  var n=0;vivas.forEach(function(v){if(ts-(v.u||0)<(v.rap?15:Q.ms)-2)return;if(quieto&&!v.toca&&v.hecho&&!v.sucia)return;if(v.una&&v.hecho&&!v.sucia)return;if(v.tope&&v.hecho&&!v.sucia&&descansa(v,ts))return;if(v.cuerpo&&v.toca&&!v.gira&&!v.rap&&!v.vaz&&!v.sel&&v.hecho&&!v.sucia&&ts-(v.u||0)<90)return;if(v.propia?v.propia(v,ts):v.cuerpo?pintaCuerpo(v,ts):pinta(v,ts)){v.u=ts;v.hecho=1;v.sucia=0;n++;}});
   if(n)vigila(ts);else ultRaf=0;
   if(vivas.length)raf=requestAnimationFrame(paso);
 }

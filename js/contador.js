@@ -276,7 +276,7 @@ Juez.prototype.pon=function(f,cuenta){
   else if(this.ele&&lados.length){var an=0;lados.forEach(function(i){an+=self.v('ca'+i,A(HOM[i],CAD[i],ROD[i]),t)/lados.length;});D.push(['ca',Math.max(0,an-Math.min(id.ca[0],id.ca[1])),2]);}
   if(Math.max(id.ro[0],id.ro[1])>=155)D.push(['ro',dos('ro',pi,id.ro,155,function(i){return A(CAD[i],ROD[i],TOB[i]);})]);
   if(Math.min(id.co[0],id.co[1])>=158){var b=[z,1-z].filter(function(i){return Math.min(p[COD[i]].v,p[MUN[i]].v)>.5;})[0];if(b!=null)D.push(['co',Math.max(0,Math.abs(180-this.v('co'+b,A(HOM[b],COD[b],MUN[b]),t))-Math.abs(180-id.co[b]))]);}
-  var g=0,q='',s=0;D.forEach(function(d){var x=Math.max(0,Math.abs(d[1])-HOL[d[0]]);if(x>g){g=x;q=d[0];s=d[2]||(d[1]>0?1:-1);}});
+  var g=0,q='',s=0;D.forEach(function(d){var x=Math.max(0,Math.abs(d[1])-(d[0]==='tr'&&!id.tum?7:HOL[d[0]]));if(x>g){g=x;q=d[0];s=d[2]||(d[1]>0?1:-1);}});
   this.g=g;this.q=q;this.s=s;this.tr=tr;this.z=z;
   if(cuenta&&dt){this.de+=dt;if(g<=15)this.limpio+=dt;this.sum+=g*dt;this.n+=dt;if(!this.peor||g>this.peor.g)this.peor={g:Math.round(g),q:q,s:s,t:Math.round(this.de/1000)};
     var j=Math.floor(this.de/500);if(!this.his[j])this.his[j]={g:g,q:q};else if(g>this.his[j].g)this.his[j]={g:g,q:q};}

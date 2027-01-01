@@ -145,7 +145,7 @@ final class Descanso {
         v.setChronometer(R.id.crono, SystemClock.elapsedRealtime() + falta, null, true);
         v.setChronometerCountDown(R.id.crono, true);
         v.setTextViewText(R.id.texto, texto);
-        PendingIntent mas = PendingIntent.getBroadcast(c, 3, new Intent(c, DescansoReceiver.class).setAction(DescansoReceiver.MAS), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent mas = PendingIntent.getBroadcast(c, 3, new Intent(c, DescansoReceiver.class).setAction(DescansoReceiver.MAS).addFlags(Intent.FLAG_RECEIVER_FOREGROUND), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = nota(c, CANAL_CUENTA).setContentTitle("Descanso").setContentText(texto).setOngoing(true).setOnlyAlertOnce(true)
                 .setShowWhen(false).setCategory(Notification.CATEGORY_PROGRESS).setCustomContentView(v).setStyle(new Notification.DecoratedCustomViewStyle())
                 .addAction(new Notification.Action.Builder((Icon) null, "+15 s", mas).build())
