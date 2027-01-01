@@ -12,8 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {maq: macos-15, rama: prueba-2-pub, lista: "iPhone 17@26.2:web,instala,app"}
-          - {maq: macos-15, rama: prueba-2-movil, lista: "iPad mini (A17 Pro)@26.2:web,instala,app|iPhone SE (3rd generation)@18.6:web"}
+          - {maq: macos-26, rama: prueba-2-pub, lista: "iPhone 17@26:web,instala,app"}
+          - {maq: macos-15-intel, rama: prueba-2-movil, lista: "iPhone 17@26:web|iPad mini (A17 Pro)@26:web"}
     runs-on: ${{ matrix.maq }}
     timeout-minutes: 110
     steps:
