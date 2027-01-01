@@ -1,3 +1,11 @@
+**4.1 · El 3D aguanta**
+
+- En móviles que van justos, el 3D ya no se apaga por unos tirones sueltos: baja la calidad y sigue.
+- Si aun así tiene que volver a las figuras planas, te lo dice y te recuerda dónde se enciende.
+- La cámara sigue mejor tu combo cuando el móvil se salta imágenes.
+
+---
+
 **Kinetic Pro 4 · El 3D**
 
 - **Un atleta en 3D para cada ejercicio.** Los 722, cada uno con su agarre, su material y su ritmo. Gíralo con el dedo, páralo donde quieras y mira qué músculos trabajan.

@@ -71,7 +71,7 @@ function escala(){var o=V3.cuerpoDe('fx:');return o.cm/178;}
 
 /* ---------- Ventana con el análisis ---------- */
 function abre(to){
-  if(!to)return;if(!V3.hay()){K.toast('Este aparato no puede mostrar el 3D');return;}var h=document.createElement('div'),sg=to.seg,n=to.rep.length;h.className='es3 se3';h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');h.setAttribute('aria-label','Tu serie en 3D');
+  if(!to)return;if(!V3.hay()){K.toast(V3.porque());return;}var h=document.createElement('div'),sg=to.seg,n=to.rep.length;h.className='es3 se3';h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');h.setAttribute('aria-label','Tu serie en 3D');
   h.innerHTML='<div class="es3-c"><div class="grow"><b>'+esc(K.spoken(to.slug))+'</b><span class="small muted num">'+(sg?M.round(to.n/C3.FPS)+' segundos':K.plural(n,'repetición','repeticiones'))+' · '+K.fmtDate(to.t)+'</span></div><button class="btn sm ghost" data-se="x">Cerrar</button></div>'+
     '<div class="v3 v3-gr on"><div class="v3-e"><canvas class="v3-c" tabindex="0" role="img" aria-label="Tu serie en 3D. Arrastra para girarla."></canvas><div class="se3-n num" aria-hidden="true"></div><span class="v3-h" aria-hidden="true">'+V3.IC.giro+'Arrastra para girar</span></div>'+
     '<div class="v3-m"><button class="v3-i" data-se="play" aria-label="Pausar">'+V3.IC.pausa+'</button><div class="se3-t"><input class="v3-r" type="range" min="0" max="'+(to.n-1)+'" value="0" aria-label="Momento de la serie">'+to.rep.map(function(z){return '<i style="left:'+(z.b/(to.n-1)*100).toFixed(1)+'%"></i>';}).join('')+'</div><button class="v3-i num" data-se="vel" aria-label="Velocidad 1×">1×</button></div>'+
