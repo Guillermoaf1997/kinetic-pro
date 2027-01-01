@@ -8,6 +8,7 @@ Estructura
 - index.html ............ esqueleto de la página
 - css/app.css, css/v3.css  estilos (v3: entrenador, mapa y modo entreno)
 - css/pantallas.css ..... lo que cambia en apaisado, tablet, ordenador y tele. En vertical, el móvil no se toca
+- css/v4.css ............ visor 3D, serie en 3D y novedades de la versión 4
 - css/portada.css ....... portada para quien llega por primera vez (solo web)
 - js/app.js ............. lógica de la app (sesiones, voz guía, temporizadores, guardado, pantallas)
 - js/motor.js ........... motor del entrenador: calcula cada sesión, decide si subes, repites o bajas y prevé el plan entero
@@ -24,6 +25,13 @@ Estructura
 - js/camara.js .......... entrenador con cámara (pantalla, voz y dibujo)
 - js/contador.js ........ qué cuenta como repetición o como aguante en cada tipo de ejercicio
 - js/figura.js .......... figuras animadas
+- js/motor3d.js ......... motor 3D propio (WebGL2, sin librerías): cuerpo con huesos, sombras, músculos encendidos y rayos X
+- js/pose3d.js .......... de la postura plana de cada ejercicio a la del atleta en 3D: agarres, apoyos y equilibrio
+- js/escena3d.js ........ barras, anillas, paralelas, cajas y cámara de cada ejercicio
+- js/visor3d.js ......... visor de las fichas, mapa del cuerpo, fuerzas dibujadas y estudio a pantalla completa
+- js/fisica.js .......... cuánto peso lleva cada apoyo y cuánta fuerza hace cada articulación (masas de De Leva, 1996)
+- js/captura.js ......... convierte los puntos de la cámara en tu serie en 3D y la mide (velocidad, recorrido, perfil de fuerza)
+- js/serie3d.js ......... la ventana de la serie, el vídeo para compartir y los rayos X en directo
 - js/sync.js ............ junta los datos del móvil y de la nube sin perder nada
 - data/ejercicios.js .... catálogo: ejercicios, familias, escaleras de progresión y movilidad
 - data/evoluciones.js ... los 50 programas del entrenador, sus escaleras, circuitos y fuentes
@@ -31,6 +39,7 @@ Estructura
 - data/movimientos.js ... posturas de las figuras
 - data/patrones.js ...... figura y tipo de cámara de cada ejercicio
 - data/cuerpo.js ........ dibujo del cuerpo
+- atleta/cuerpo.bin ..... el cuerpo del atleta (hombre y mujer) con sus músculos
 - ia/ ................... detector de postura (MediaPipe), se ejecuta en el propio dispositivo
 - icons/arranque/ ....... pantalla de arranque de la app instalada en cada iPhone y iPad (tamaños exactos)
 - img/ .................. imágenes de la portada, del enlace al compartir y de la ventana de instalar (no van en el APK)
@@ -44,13 +53,14 @@ Lo que en index.html va entre <!--web--> y <!--/web--> solo sale en la web: movi
 ANTES DE SUBIR CAMBIOS: python3 herramientas/version.py
 Pone al día la versión y la lista de archivos de sw.js. Sin eso, la web instalada seguiría mostrando la versión anterior.
 
-PRUEBAS: node herramientas/pruebas.js (sincronización y cámara) y node herramientas/entrenador.js (los 50 programas enteros,
+PRUEBAS: node herramientas/pruebas.js (sincronización, cámara, posturas, física y series en 3D) y node herramientas/entrenador.js (los 50 programas enteros,
 semana a semana, con personas de tres niveles). GitHub las pasa en cada cambio.
 
 El formato de cada ejercicio está explicado al principio de data/ejercicios.js, el de los programas en data/evoluciones.js,
 el de las figuras en data/movimientos.js y el de la cámara en js/contador.js.
 
 Privacidad: la imagen de la cámara se analiza en el dispositivo. No se graba, no se guarda y no sale de él.
+De las series con cámara se guardan solo los puntos del cuerpo, en el propio dispositivo, para poder verlas en 3D.
 
-Licencias: fuentes Anton, Oswald y Barlow (SIL Open Font License 1.1, en la carpeta fonts). MediaPipe (Apache 2.0) y
-dibujo del cuerpo (MIT), en ia/LICENCIAS.txt.
+Licencias: fuentes Anton, Oswald y Barlow (SIL Open Font License 1.1, en la carpeta fonts). MediaPipe (Apache 2.0),
+dibujo del cuerpo (MIT) y base del atleta en 3D (MakeHuman, CC0), en ia/LICENCIAS.txt.

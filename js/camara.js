@@ -66,7 +66,7 @@ function abre(o){
   if(v)cierra();var cf=cfg(),e=K.EXMAP[o.slug],h=document.createElement('div');h.id='camara';h.className='cam';
   v={h:h,o:o,on:true,aj:0,ms:0,est:'carga',err:0,tl:0,rep:0};
   v.seg=o.tipo.charAt(0)==='=';v.P=v.seg?null:C.PERF[o.tipo];nuevo();
-  h.innerHTML='<div class="cam-img"><video playsinline muted autoplay></video><canvas></canvas><div class="cam-prof" aria-hidden="true"><u></u><i></i></div><div class="cam-aviso" role="status"></div><div class="cam-fig"></div></div><div class="cam-mar"><div class="cam-num num" aria-live="off">0</div><div class="cam-sub"></div></div><div class="cam-top"><button data-cam="cierra" aria-label="Cerrar la cámara">✕</button><div class="grow"><b>'+K.esc(K.spoken(o.slug))+'</b><span class="num">'+K.esc(o.serie||'')+(o.meta?' · objetivo '+o.meta+(v.seg?' s':''):'')+'</span></div>'+(raiz.KPSerie&&raiz.KPSerie.puede(o.slug)?'<button data-cam="rx" class="cam-rx" aria-pressed="'+(cf.rx===0?'false':'true')+'" aria-label="Rayos X: ver tus músculos en directo">Rayos X</button>':'')+'<button data-cam="gira" aria-label="Cambiar de cámara"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4M4 4v4h4M4 13a8 8 0 0 0 14.3 4M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'+
+  h.innerHTML='<div class="cam-img"><video playsinline muted autoplay></video><canvas></canvas><div class="cam-prof" aria-hidden="true"><u></u><i></i></div><div class="cam-aviso" role="status"></div><div class="cam-fig"></div></div><div class="cam-mar"><div class="cam-num num" aria-live="off">0</div><div class="cam-sub"></div><div class="cam-vel" aria-hidden="true" hidden></div></div><div class="cam-top"><button data-cam="cierra" aria-label="Cerrar la cámara">✕</button><div class="grow"><b>'+K.esc(K.spoken(o.slug))+'</b><span class="num">'+K.esc(o.serie||'')+(o.meta?' · objetivo '+o.meta+(v.seg?' s':''):'')+'</span></div>'+(raiz.KPSerie&&raiz.KPSerie.puede(o.slug)?'<button data-cam="rx" class="cam-rx" aria-pressed="'+(cf.rx===0?'false':'true')+'" aria-label="Rayos X: ver tus músculos en directo">Rayos X</button>':'')+'<button data-cam="gira" aria-label="Cambiar de cámara"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4M4 4v4h4M4 13a8 8 0 0 0 14.3 4M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'+
     '<div class="cam-pie">'+(v.seg?'':'<button data-cam="menos" aria-label="Quitar una repetición">−1</button>')+'<button class="ppal" data-cam="fin">Terminar serie</button>'+(v.seg?'':'<button data-cam="mas" aria-label="Añadir una repetición">+1</button>')+'</div>';
   if(raiz.KPSerie)raiz.KPSerie.empieza(o);
   document.body.appendChild(h);v.V=$1('video');v.c=$1('canvas');v.g=v.c.getContext('2d');
@@ -75,7 +75,7 @@ function abre(o){
   var cam=enciende().catch(function(er){falla(er);throw er;}),eng=carga(function(x){if(v&&v.est==='carga')$1('.cam-aviso').innerHTML='<b>Preparando el entrenador…</b><span class="pbar"><i style="width:'+Math.round(x*100)+'%"></i></span>'+(K.NATIVE?'':'<span class="small">Solo la primera vez: unos 10 MB. Después funciona sin conexión.</span>');});
   Promise.all([cam,eng]).then(function(){if(!v)return;estado('busca');v.raf=requestAnimationFrame(bucle);},function(er){if(v&&v.est!=='error')falla(er);});
 }
-function nuevo(){v.k=v.seg?new C.Aguante(v.o.tipo.slice(1)):new C.Contador(v.o.tipo,{estricto:cfg().est});}
+function nuevo(){v.vel=[];v.alFallo=0;velocidad();v.k=v.seg?new C.Aguante(v.o.tipo.slice(1)):new C.Contador(v.o.tipo,{estricto:cfg().est});}
 function estado(e){
   if(!v)return;v.est=e;v.h.setAttribute('data-est',e);var a=$1('.cam-aviso'),f=$1('.cam-fig');
   if(e==='carga')a.innerHTML='<b>Preparando el entrenador…</b>';
@@ -86,6 +86,12 @@ function estado(e){
 function dice(t,cl,ms){if(!v)return;var a=$1('.cam-aviso');a.innerHTML='<b class="'+(cl||'')+'">'+K.esc(t)+'</b>';clearTimeout(v.ta);v.ta=setTimeout(function(){if(v&&v.est==='cuenta')a.innerHTML='';},ms||2200);}
 function habla(t){if(!cfg().muda)K.say(t);}
 function num(n,golpe){var x=$1('.cam-num');x.textContent=n;if(golpe){x.classList.remove('golpe');void x.offsetWidth;x.classList.add('golpe');}}
+/* Velocidad en directo: una barra por repetición, del claro (rápida) al rojo (frenada), y cuánto has perdido ya */
+function velocidad(r){
+  var h=$1('.cam-vel');if(!h)return 0;if(r&&raiz.KPCaptura)v.vel.push(raiz.KPCaptura.viva(r,v.P.cuenta==='pico'));var l=v.vel.slice(-10),mx=Math.max.apply(null,v.vel.concat([.001])),u=v.vel[v.vel.length-1],cae=v.vel.length>2&&u?Math.max(0,1-u/mx):0;
+  h.hidden=v.seg||v.vel.filter(Boolean).length<2;if(h.hidden){h.innerHTML='';return 0;}
+  h.innerHTML='<b class="num">'+(cae>=.05?'−'+Math.round(cae*100)+' %':'A tope')+'</b><span>'+l.map(function(x){var c=Math.max(0,Math.min(1,(1-x/mx)/.5));return '<i style="height:'+Math.round(Math.max(.06,x/mx)*100)+'%;background:rgb('+[237-2*c,230-163*c,216-166*c].map(Math.round).join(',')+')"></i>';}).join('')+'</span><small>velocidad</small>';return cae;
+}
 function total(){return Math.max(0,(v.seg?v.k.seg:v.k.reps)+v.aj);}
 
 /* ---------- Cada fotograma ---------- */
@@ -112,13 +118,14 @@ function evento(e){
   if(e.e==='listo'){if(v.est==='busca'){estado('listo');K.tone(880,.12);K.vib(40);habla('Listo.');}}
   else if(e.e==='empieza'){estado('cuenta');v.cierre=0;if(v.seg){K.tone(1046,.25,.18);K.vib(80);habla('¡Aguanta!');}}
   else if(e.e==='rep'){
-    if(v.est!=='cuenta')estado('cuenta');v.cierre=0;var n=total(),r=e.r,ex='',fr=String(n);num(n,true);K.vib(25);
+    if(v.est!=='cuenta')estado('cuenta');v.cierre=0;var n=total(),r=e.r,ex='',fr=String(n),cae=velocidad(r);num(n,true);K.vib(25);
     var mal=r.linea>.2?'Aprieta el abdomen: se te cae la cadera.':r.linea<-.34?'Baja un poco la cadera.':'';
     if(o.marca&&n===o.marca+1){ex='¡Récord!';fr+='. ¡Récord!';K.tone(1318,.3,.18);}
     else if(o.meta&&n===o.meta){ex='¡Objetivo!';fr+='. ¡Objetivo!';K.tone(1174,.25,.16);}
     else if(o.meta&&n===o.meta-1&&!mal)fr+='. ¡Una más!';
     else K.tone(700,.06,.1);
-    if(ex)dice(ex,'oro',2600);else if(mal){dice(mal,'mal');if(!v.tc||e.r.t-v.tc>7000){v.tc=e.r.t;fr+='. '+mal;}}else if(r.p>=1&&n%3===0)dice('Recorrido completo','ok',900);
+    if(!ex&&!mal&&cae>=.5&&v.vel.length>3&&!v.alFallo){v.alFallo=1;fr+='. Casi al fallo.';dice('Casi al fallo','oro',2200);}
+    else if(ex)dice(ex,'oro',2600);else if(mal){dice(mal,'mal');if(!v.tc||e.r.t-v.tc>7000){v.tc=e.r.t;fr+='. '+mal;}}else if(r.p>=1&&n%3===0)dice('Recorrido completo','ok',900);
     $1('.cam-sub').textContent=v.k.medias?K.plural(v.k.medias,'media sin contar','medias sin contar'):(o.meta?'de '+o.meta:'');
     habla(fr);
   }

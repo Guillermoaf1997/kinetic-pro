@@ -116,8 +116,10 @@ function etiqueta(g,x,y,t,s,r,w,h,cl){
   g.fillStyle='#b9b1a3';g.textBaseline='alphabetic';g.textAlign='left';g.fillText(t,x+8*r,y+13*r);g.fillStyle='#F4EEE2';g.font='600 '+M.round(14.5*r)+'px Oswald,"Arial Narrow",sans-serif';g.fillText(s,x+8*r,y+27.5*r);return [x,y,an,al];
 }
 function pisa(a,l){return l.some(function(b){return a[0]<b[0]+b[2]+4&&a[0]+a[2]+4>b[0]&&a[1]<b[1]+b[3]+4&&a[1]+a[3]+4>b[1];});}
+/* El cuerpo de quien mira, con los kilos que haya añadido en el estudio */
+function conLastre(v){var o=cuerpoDe(v.cod);if(v.las)o.las=(o.las||0)+v.las;return o;}
 function dibujaFuerzas(v,e,g,w,h){
-  var r=v.r||1,o=cuerpoDe(v.cod),f=X.calcula(e.P,o),VP=e.VP,px=function(p){return K3.pantalla(VP,p,w,h);},V=K3.V,cam=e.cam.o;v.fz=f;
+  var r=v.r||1,o=conLastre(v),f=X.calcula(e.P,o),VP=e.VP,px=function(p){return K3.pantalla(VP,p,w,h);},V=K3.V,cam=e.cam.o;v.fz=f;
   /* línea de la gravedad */
   var c=px(f.c),s=px([f.c[0],e.ysuelo,f.c[2]]);g.save();g.lineCap='round';
   g.strokeStyle='rgba(244,238,226,.55)';g.setLineDash([5*r,5*r]);g.lineWidth=1.6*r;g.beginPath();g.moveTo(c[0],c[1]);g.lineTo(s[0],s[1]);g.stroke();g.setLineDash([]);
@@ -190,8 +192,8 @@ function numeros(v){
   return h;
 }
 /* Curva de esfuerzo de todo el recorrido */
-function curva(cod){
-  var x=F.parte(cod),o=cuerpoDe(cod),l=[],i,sx=sexo();for(i=0;i<=24;i++)l.push(X.resumen(X.calcula(raiz.KPPose.pose(x[0],x[1],i/24,sx),o)));
+function curva(cod,las){
+  var x=F.parte(cod),o=conLastre({cod:cod,las:las}),l=[],i,sx=sexo();for(i=0;i<=24;i++)l.push(X.resumen(X.calcula(raiz.KPPose.pose(x[0],x[1],i/24,sx),o)));
   var mx={},d=F.MOV[x[0]];l.forEach(function(r){for(var k in r)mx[k]=M.max(mx[k]||0,r[k]);});return {l:l,mx:mx,o:o,iso:!!d.iso};
 }
 /* Familias de palancas: del paso más fácil a la posición completa */
@@ -214,6 +216,10 @@ function heroe(host,cod,o){
   else if(v.cod!==cod){v.cod=cod;v.id=F.parte(cod)[0];v.az=q.az;v.el=q.el;v.mece=1;v.t0=performance.now();v.hecho=0;}
   v.ox=o.ox||0;v.oy=o.oy||0;v.zoom=o.zoom||1;v.sexo=o.sexo;return v;
 }
+/* ---------- Fotos fijas para las tarjetas de compartir ---------- */
+function copia(e,w,h){e.w=w;e.h=h;e.tpo=0;e.sombra=true;e.borde=1;var g=K3.dibuja(e);if(!g)return null;var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(g.c,g.x,g.y,w,h,0,0,w,h);return c;}
+function fotoCuerpo(color,az,w,h){if(!hay())return null;var t=tinte(color);return copia(E.cuerpo({act:t.act,col:t.col,az:az,el:5,asp:w/h,sexo:sexo(),res:0,zoom:1,oscuro:1,suelo:false}),w,h);}
+function fotoEj(cod,w,h,zoom){if(!hay()||!F.existe(cod))return null;var d=F.MOV[F.parte(cod)[0]];return copia(E.escena(cod,d.v==null?.85:d.v,{asp:w/h,sexo:sexo(),zoom:zoom||1}),w,h);}
 /* ---------- Estudio a pantalla completa ---------- */
 function estudio(cod,o){
   o=o||{};if(!hay()){K.toast('Este aparato no puede mostrar el 3D');return;}var h=document.createElement('div');h.className='es3';h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');h.setAttribute('aria-label','Estudio 3D');
@@ -221,18 +227,22 @@ function estudio(cod,o){
   document.body.appendChild(h);document.documentElement.classList.add('es3-on');anima(h);var v=h.querySelector('.v3')._v3;
   function cierra(){h.remove();document.documentElement.classList.remove('es3-on');document.removeEventListener('keydown',tecla,true);}
   function tecla(e){if(e.key==='Escape'){e.stopPropagation();cierra();}}document.addEventListener('keydown',tecla,true);h._cierra=cierra;
-  h.addEventListener('click',function(e){var b=e.target.closest('[data-es]');if(!b)return;var a=b.getAttribute('data-es');if(a==='x')cierra();else if(a==='med'){K.pideMedidas(function(){h.querySelector('.es3-p').innerHTML=panel(cod);});}else if(a==='paso'){cod=b.getAttribute('data-c');v.pon(cod);h.querySelector('.es3-c b').textContent=nombre(cod);h.querySelector('.es3-p').innerHTML=panel(cod);}});
+  h.addEventListener('click',function(e){var b=e.target.closest('[data-es]');if(!b)return;var a=b.getAttribute('data-es');if(a==='x')cierra();else if(a==='med'){K.pideMedidas(function(){h.querySelector('.es3-p').innerHTML=panel(cod,v.las);});}else if(a==='paso'){cod=b.getAttribute('data-c');v.pon(cod);h.querySelector('.es3-c b').textContent=nombre(cod);h.querySelector('.es3-p').innerHTML=panel(cod,v.las);}});
+  /* añadir peso: los números y las flechas cambian mientras se arrastra; la curva, al soltar */
+  h.addEventListener('input',function(e){if(e.target.id!=='las3')return;v.las=+e.target.value;v.sucia=1;h.querySelector('.las3 output').textContent='+'+v.las+' kg';var f=h.querySelector('.v3 [data-v=fue]');if(f&&f.getAttribute('aria-pressed')!=='true')f.click();});
+  h.addEventListener('change',function(e){if(e.target.id!=='las3')return;var p=h.querySelector('.es3-p'),t=p.scrollTop;p.innerHTML=panel(cod,v.las);p.scrollTop=t;var n=h.querySelector('#las3');if(n)n.focus({preventScroll:true});});
   return h;
 }
 function cerrarEstudio(){var h=document.querySelector('.es3');if(h){h._cierra();return true;}return false;}
 function nombre(cod){var x=F.parte(cod),f=FAM[x[0]];if(f){var p=f.p.filter(function(q){return q[0]===pasoDe(x[1]);})[0];return ({pl:'Plancha',fl:'Front lever',bl:'Back lever',hf:'Bandera'})[x[0]]+(p&&p[0]?': '+p[1].toLowerCase():' '+(p?p[1].toLowerCase():''));}var s=raiz.PATRON&&Object.keys(raiz.PATRON).filter(function(k){return raiz.PATRON[k].split('|')[0]===cod;})[0];return s&&K.spoken?K.spoken(s):'Estudio 3D';}
-function panel(cod){
-  var c=curva(cod),l=Object.keys(c.mx).filter(function(k){return k!=='tobillo'&&c.mx[k]>=10;}).sort(function(a,b){return c.mx[b]-c.mx[a];}).slice(0,3),h='',W=300,H=92,m=M.max.apply(null,l.map(function(k){return c.mx[k];}).concat([40])),col=['#EB4332','#E3B341','#8fb0c9'];
+function panel(cod,las){
+  var c=curva(cod,las),l=Object.keys(c.mx).filter(function(k){return k!=='tobillo'&&c.mx[k]>=10;}).sort(function(a,b){return c.mx[b]-c.mx[a];}).slice(0,3),h='',W=300,H=92,m=M.max.apply(null,l.map(function(k){return c.mx[k];}).concat([40])),col=['#EB4332','#E3B341','#8fb0c9'];
   if(!c.iso&&l.length){var tope=0;c.l.forEach(function(r,i){if(r[l[0]]>c.l[tope][l[0]])tope=i;});var pc=M.round(tope/24*100);
     h+='<section><div class="label">Dónde cuesta más</div><svg class="cur3" viewBox="0 0 '+W+' '+(H+4)+'" role="img" aria-label="Esfuerzo a lo largo del recorrido">'+l.map(function(k,i){return '<path d="M'+c.l.map(function(r,j){return (j*W/24).toFixed(1)+' '+(H-r[k]/m*(H-12)).toFixed(1);}).join('L')+'" stroke="'+col[i]+'"/>';}).join('')+'<circle cx="'+(tope*W/24).toFixed(1)+'" cy="'+(H-c.l[tope][l[0]]/m*(H-12)).toFixed(1)+'" r="4.500" fill="'+col[0]+'"/></svg><div class="ley3">'+l.map(function(k,i){return '<span><i style="background:'+col[i]+'"></i>'+NOMJ[k]+' <b class="num">'+M.round(c.mx[k])+' N·m</b></span>';}).join('')+'</div><p class="small muted">De izquierda a derecha, el recorrido entero. El '+NOMJ[l[0]].toLowerCase().replace('abdomen y lumbar','tronco')+' llega a su máximo '+(pc<12?'justo al empezar':pc>88?'al final del recorrido':'al '+pc+' % del recorrido')+'.</p></section>';}
   var p=palancas(cod);if(p)h+='<section><div class="label">Cambia de paso</div><div class="pas3">'+p.l.map(function(q){return '<button data-es="paso" data-c="'+q.cod+'" aria-pressed="'+(q.k===p.yo)+'"><b class="num">'+M.round(q.p*100)+' %</b><span>'+q.n+'</span></button>';}).join('')+'</div></section>';
+  h+='<section class="las3"><label for="las3" class="label">Y si le añades peso</label><output class="num" for="las3">+'+(las||0)+' kg</output><input id="las3" class="v3-r" type="range" min="0" max="60" step="1" value="'+(las||0)+'"></section>';
   return h+'<button class="btn sm ghost" data-es="med" style="align-self:flex-start">Cambiar mi peso y altura</button>';
 }
 F.html=html;F.anima=anima;
-raiz.KPVisor={heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
+raiz.KPVisor={fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
 })(window);

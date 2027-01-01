@@ -77,7 +77,7 @@ function bombeo(o){
   var V3=raiz.KPVisor,B=raiz.KPCuerpo;if(!V3||!V3.hay()||!o.sets.length)return '';
   /* Si la serie se ha hecho con la cámara, lo que se enseña es la propia serie */
   var u=o.sets[o.sets.length-1],t3=raiz.KPSerie&&raiz.KPSerie.ultima(u.slug);if(t3&&t3.t>u.at-9e4)return raiz.KPSerie.tarjeta(t3);
-  if(PT.es('lat')&&PT.es('ap'))return '';var c=B.carga(o);
+  if(PT.es('ap')&&raiz.innerHeight<600)return '';var c=B.carga(o);
   return V3.giratorio(function(m){var x=Math.min(1,(c[m]||0)/6);if(x<.04)return null;x=.28+.72*x;return 'rgb('+[[96,235],[52,67],[34,50]].map(function(a){return Math.round(a[0]+(a[1]-a[0])*x);}).join(',')+')';},'fo-c3');
 }
 function trasIntento(o,it,u){
