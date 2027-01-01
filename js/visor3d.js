@@ -13,7 +13,8 @@ function hay(){return listo&&quiere();}
 function sexo(){var a=K&&K.S&&K.S.state&&K.S.state.aj;return a&&a.cuerpo==='f'?1:0;}
 function carga(){
   if(pide)return pide;if(!quiere()||!K3.soporta())return pide=Promise.resolve(false);
-  return pide=K3.carga(raiz.KP_ATLETA||'atleta/cuerpo.bin').then(function(ok){listo=!!ok;if(listo){document.documentElement.classList.add('d3');var m=document.getElementById('main');if(K&&K.S&&K.S.state&&m&&m.querySelector('svg.cuerpo')&&!document.querySelector('#modal>*')&&!K.S.ui.session&&!K.S.ui.editor&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))K.render();anima(document);}return listo;}).catch(function(){pide=null;return false;});
+  var ht=document.documentElement;ht.classList.add('d3e'); /* mientras llega el atleta, la figura plana de Hoy espera un momento: así no parpadea */
+  return pide=K3.carga(raiz.KP_ATLETA||'atleta/cuerpo.bin').then(function(ok){listo=!!ok;ht.classList.remove('d3e');if(listo){document.documentElement.classList.add('d3');var m=document.getElementById('main');if(K&&K.S&&K.S.state&&m&&m.querySelector('svg.cuerpo')&&!document.querySelector('#modal>*')&&!K.S.ui.session&&!K.S.ui.editor&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))K.render();anima(document);}return listo;}).catch(function(){ht.classList.remove('d3e');pide=null;return false;});
 }
 /* ---------- Figuras normales ---------- */
 function lienzo(c,asp){return '<canvas class="fx fx3" data-fx3="'+c+'" width="'+M.round(640*asp)+'" height="640" role="img" aria-label="Movimiento en 3D"></canvas>';}
