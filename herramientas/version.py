@@ -4,7 +4,7 @@ Uso: python3 herramientas/version.py          -> actualiza sw.js
 import glob, hashlib, os, re, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 F = ['index.html', 'manifest.json', 'firebase-bundle.js', 'firebase-config.js']
-for p in ['css/*.css', 'js/*.js', 'data/*.js', 'fonts/*.woff2', 'icons/*.png']:
+for p in ['css/*.css', 'js/*.js', 'data/*.js', 'fonts/*.woff2', 'icons/*.png', 'atleta/*.bin']:
     F += sorted(glob.glob(p))
 F = [f.replace(os.sep, '/') for f in F if 'maskable' not in f]
 h = hashlib.sha256()

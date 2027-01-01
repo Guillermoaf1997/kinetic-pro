@@ -6,7 +6,7 @@ W = 'www'
 shutil.rmtree(W, ignore_errors=True); os.makedirs(W)
 for f in ['index.html', 'firebase-bundle.js', 'firebase-config.js']:
     shutil.copy('../' + f, W + '/' + f)
-for d in ['css', 'js', 'data', 'fonts', 'icons', 'ia']:
+for d in ['css', 'js', 'data', 'fonts', 'icons', 'ia', 'atleta']:
     shutil.copytree('../' + d, W + '/' + d)
 os.remove(W + '/js/web.js'); os.remove(W + '/css/portada.css')
 shutil.rmtree(W + '/icons/arranque')

@@ -29,9 +29,21 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Kinetic Pro">
+<!--web-->
+<script>
+/* Con mala cobertura puede fallar una petición suelta en la primera visita: la hoja de estilos se vuelve a pedir y, si es un guion, se recarga
+   la página (dos veces como mucho). Desde la segunda visita todo sale del propio dispositivo */
+addEventListener('error',function(e){var t=e.target,n;if(!t||!t.tagName)return;
+  if(t.tagName==='LINK'&&t.rel==='stylesheet'){n=(+t.getAttribute('data-r')||0)+1;if(n<4)setTimeout(function(){var l=t.cloneNode();l.setAttribute('data-r',n);l.href=t.href.split('?')[0]+'?r='+n;t.parentNode.replaceChild(l,t);},300*n);}
+  else if(t.tagName==='SCRIPT'&&t.src.indexOf(location.origin+'/')===0){try{n=+sessionStorage.getItem('cal1.r')||0;if(n<2){sessionStorage.setItem('cal1.r',n+1);setTimeout(function(){location.reload();},700);}}catch(x){}}
+},true);
+addEventListener('load',function(){if(window.KPWeb&&KPWeb.lista)try{sessionStorage.removeItem('cal1.r');}catch(x){}});
+</script>
+<!--/web-->
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/v3.css">
 <link rel="stylesheet" href="css/pantallas.css">
+<link rel="stylesheet" href="css/v4.css">
 <!--web-->
 <link rel="stylesheet" href="css/portada.css">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -69,6 +81,14 @@ document.addEventListener('click',function(e){var b=!(window.KPWeb&&KPWeb.lista)
       <div class="po-ruta" id="po-ruta" aria-live="polite"><p>Tu entrenador de calistenia calcula el camino con tus números: cada serie, repetición y kilo.</p></div>
       <div class="po-cta"><strong class="po-fec num" id="po-fec" aria-live="polite"></strong><button class="btn primary big" data-po="empieza">Empezar gratis</button><p>Dos minutos y tienes tu plan. Sin cuenta.</p></div>
     </div>
+  </section>
+  <section class="po-sec po-3d" id="po-3d" hidden>
+    <div class="po-cab"><h2>Gíralo. Frénalo. Mira lo que pide</h2><p>Cada ejercicio lo hace un atleta en 3D. Se encienden los músculos que trabajan y ves cuánta fuerza hace cada articulación con tu peso y tu altura.</p></div>
+    <div class="po-3c"><div id="po-v3"></div><div class="po-3l"><div class="chips" id="po-v3c" role="group" aria-label="Elige un ejercicio"></div><div id="po-pal"></div></div></div>
+  </section>
+  <section class="po-sec po-serie" id="po-serie" hidden>
+    <div class="po-cab"><h2>La cámara te ve. El 3D te lo enseña</h2><p>Apoya el móvil y entrena: cuenta las repeticiones él solo. Al acabar, tu serie aparece en 3D con la velocidad de cada repetición, dónde has frenado y cuántas te quedaban. La imagen nunca sale de tu móvil.</p></div>
+    <div id="po-se"></div>
   </section>
   <section class="po-sec po-num">
     <div class="po-cab"><h2>Los números los pone él</h2><p>Después de cada entreno decide si subes, repites o bajas, y te dice por qué. Esto es un programa de verdad: de 8 a 15 dominadas en doce semanas.</p></div>
@@ -129,6 +149,11 @@ document.addEventListener('click',function(e){var b=!(window.KPWeb&&KPWeb.lista)
 <script src="data/cuerpo.js"></script>
 <script src="js/figura.js"></script>
 <script src="data/movimientos.js"></script>
+<script src="js/motor3d.js"></script>
+<script src="js/fisica.js"></script>
+<script src="js/pose3d.js"></script>
+<script src="js/escena3d.js"></script>
+<script src="js/visor3d.js"></script>
 <script src="js/cuerpo.js"></script>
 <script src="js/contador.js"></script>
 <script src="js/sync.js"></script>
@@ -139,6 +164,8 @@ document.addEventListener('click',function(e){var b=!(window.KPWeb&&KPWeb.lista)
 <script src="js/entrenador.js"></script>
 <script src="js/mapa.js"></script>
 <script src="js/foco.js"></script>
+<script src="js/captura.js"></script>
+<script src="js/serie3d.js"></script>
 <script src="js/camara.js"></script>
 <script src="firebase-bundle.js"></script>
 <script src="firebase-config.js"></script>
