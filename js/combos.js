@@ -12,7 +12,8 @@ function nombreLibre(n){return String(n||'').replace(/[\u0000-\u001f\u007f-\u009
 function mios(){var a=K.S.state&&K.S.state.aj;return a&&Array.isArray(a.cmb)?a.cmb.map(function(x){var o=x&&C.lee(x.c);return o?Object.assign({},x,{c:C.texto(o),n:nombreLibre(x.n)||'Mi combo'}):null;}).filter(Boolean):[];}
 function guarda(n,c,ok){var m=mios(),a=m.filter(function(x){return x.c===c;})[0],l=m.filter(function(x){return x.c!==c&&x.n!==n;}),y={n:n,c:c,t:Date.now()};if(ok||a&&a.ok)y.ok=ok||a.ok;l.unshift(y);K.S.state.aj.cmb=l.slice(0,24);K.saveState();}
 function olvida(c){K.S.state.aj.cmb=mios().filter(function(x){return x.c!==c;});K.saveState();}
-function enlace(o,n,de){return BASE+'?combo='+C.texto(o)+(n?'&n='+encodeURIComponent(n):'')+(de?'&de='+encodeURIComponent(de):'');}
+/* vio = lo ha hecho delante de la cámara */
+function enlace(o,n,de,vio){return BASE+'?combo='+C.texto(o)+(n?'&n='+encodeURIComponent(n):'')+(de?'&de='+encodeURIComponent(de):'')+(vio?'&v=1':'');}
 
 /* El ejercicio del catálogo con el que se prepara cada elemento */
 var HSPU='flexiones-de-pino-libre-handstand-push-up-hspu',PINO='pino-libre-handstand-hold',LSIT='l-sit-en-suelo-paralelas',Q={q1:'tuck-planche-en-suelo-paralelas',q2:'advanced-tuck-planche',q3:'straddle-planche-en-suelo-paralelas',q4:'full-planche-en-paralelas-suelo'},FK={f1:'tuck-front-lever',f2:'advanced-tuck-front-lever',f3:'single-leg-straddle-front-lever',f4:'front-lever-completo-full-front-lever',k1:'tuck-back-lever',k2:'advanced-tuck-back-lever',k3:'single-leg-straddle-back-lever',k4:'back-lever-completo'};
@@ -56,7 +57,7 @@ function abre(o){
     '<div class="v3 v3-gr on"><div class="v3-e"><canvas class="v3-c" tabindex="0" role="img" aria-label="Tu combo en 3D. Arrastra para girarlo."></canvas><div class="cb3-a" aria-hidden="true"></div><span class="v3-h" aria-hidden="true">'+V3().IC.giro+'Arrastra para girar</span></div>'+
     '<div class="v3-m"><button class="v3-i" data-cb="play" aria-label="Pausar">'+V3().IC.pausa+'</button><div class="se3-t"><input class="v3-r" type="range" min="0" max="1000" value="0" aria-label="Momento del combo"><span class="cb3-ma" aria-hidden="true"></span></div><button class="v3-i num" data-cb="vel" aria-label="Velocidad 1×">1×</button><button class="v3-i" data-cb="fue" aria-pressed="false" aria-label="Ver las fuerzas">'+'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="es3-p"></div>';
   document.body.appendChild(h);document.documentElement.classList.add('es3-on');
-  w={h:h,o:C.lee(ini.c)||C.lee(C.HECHOS[1][1]),n:nombreLibre(ini.n),de:limpia(o.de),sel:-1,modo:o.de?'ver':'',pa:''};
+  w={h:h,o:C.lee(ini.c)||C.lee(C.HECHOS[1][1]),n:nombreLibre(ini.n),de:limpia(o.de),sel:-1,modo:o.de?'ver':'',pa:'',vis:o.vis||null,vio:o.vio||0};w.tv=w.vis?C.texto(w.o):'';
   var cv=h.querySelector('.v3-c'),ra=h.querySelector('.v3-r'),v=w.v=V3().alta({c:cv,cb:C.monta(w.o),i:0,vel:1,az:-52,el:9,zoom:1,vaz:0,toca:1,mece:1,propia:cuadroA}),P={},dist=0;
   v.luego=function(d){if(!w)return;if(!v.ra)ra.value=M.round(v.i/v.cb.T*1000);rotulo(d);};
   cv.addEventListener('pointerdown',function(e){P[e.pointerId]=[e.clientX,e.clientY];v.rap=1;v.vaz=0;dist=0;try{cv.setPointerCapture(e.pointerId);}catch(z){}});
@@ -92,13 +93,28 @@ function pinta(){
   var p=$1('.es3-p'),h='';
   if(w.pa==='pon'){p.innerHTML=elige();p.scrollTop=0;minis();return;}
   if(w.pa==='nuevo'){p.innerHTML='<section><div class="row"><h3 class="grow">¿Dónde lo montas?</h3><button class="btn sm ghost" data-cb="vuelve">Volver</button></div><div class="cb3-ap">'+Object.keys(C.AP).map(function(a){return '<button class="btn" data-cb="ap" data-v="'+a+'">'+C.AP[a].n+'</button>';}).join('')+'</div></section>';return;}
-  if(w.modo==='ver')h+='<section class="cb3-de"><h2>'+esc(w.de)+' te manda un combo</h2><p>Gíralo, frénalo y mira cuánta fuerza pide. Si te ves, cámbialo y devuélveselo.</p><button class="btn primary big" data-cb="mio">Hacerlo mío</button></section>';
+  if(w.modo==='ver')h+='<section class="cb3-de"><h2>'+esc(w.de)+(w.vio?' ha hecho este combo':' te manda un combo')+'</h2><p>'+(w.vio?'Lo ha hecho delante de la cámara y la app lo ha reconocido. ':'')+'Gíralo, frénalo y mira cuánta fuerza pide. Si te ves, cámbialo y devuélveselo.</p><button class="btn primary big" data-cb="mio">Hacerlo mío</button></section>';
+  if(w.vis&&C.texto(w.o)===w.tv)h+=visto();
   h+='<section><ol class="cb3-l">'+w.o.el.map(fila).join('')+'</ol>'+(w.o.el.length<C.MAX?'<button class="btn" data-cb="anade">Añadir elemento</button>':'')+'</section><section class="cb3-f"></section>';
   h+='<section class="cb3-g">'+(w.pa==='guarda'?'<div class="field"><label for="cb-n">Ponle nombre</label><input class="input" id="cb-n" maxlength="32" autocomplete="off" value="'+esc(w.n)+'" placeholder="Mi combo"></div><div class="two"><button class="btn primary" data-cb="guarda">Guardar</button><button class="btn" data-cb="vuelve">Cancelar</button></div>':
     w.pa==='manda'?'<button class="btn primary big" data-cb="video">Compartir en vídeo</button><button class="btn big" data-cb="enlace">Mandar un enlace</button>'+(raiz.KPRA.puede()?'<button class="btn big" data-cb="real">Ponerlo delante de ti</button>':'')+'<p class="small muted">Con el enlace, quien lo reciba lo ve en 3D en su móvil, lo gira y lo puede cambiar. Sin instalar nada.'+(raiz.KPRA.puede()?' O ponlo en tu parque con la cámara, a tamaño real, y grábalo.':'')+'</p>':
-    '<div class="two"><button class="btn primary" data-cb="comparte">Compartir</button><button class="btn" data-cb="nombre">'+(guardado()?'Guardado':'Guardar')+'</button></div>'+(w.modo==='ver'?'':'<button class="btn" data-cb="partes">Entrenar las piezas</button>'+(hecho()?'<p class="cb3-ok">Sacado el '+K.fmtDate(hecho())+'</p>':'<button class="btn ghost" data-cb="sacado">Lo he sacado</button>')))+'</section>';
+    '<div class="two"><button class="btn primary" data-cb="comparte">Compartir</button><button class="btn" data-cb="nombre">'+(guardado()?'Guardado':'Guardar')+'</button></div>'+(w.modo==='ver'?'':(camara()?'<button class="btn" data-cb="hazlo">Hazlo delante de la cámara</button>':'')+'<button class="btn" data-cb="partes">Entrenar las piezas</button>'+(hecho()?'<p class="cb3-ok">Sacado el '+K.fmtDate(hecho())+'</p>':'<button class="btn ghost" data-cb="sacado">Lo he sacado</button>')))+'</section>';
   var m=mios();h+='<section><div class="row"><div class="label grow">Otros combos</div><button class="btn sm ghost" data-cb="nuevo">Empezar de cero</button></div><div class="cb3-o">'+m.map(function(x){return otro(x.n,x.c,true);}).join('')+C.HECHOS.map(function(x){return otro(x[0],x[1]);}).join('')+'</div></section>';
   p.innerHTML=h;if(w.cur)$1('.cb3-f').innerHTML=w.cur;minis();
+}
+/* Lo que ha reconocido la cámara, con los segundos de verdad y lo limpia que ha ido cada figura */
+var TIN=['#7FC26B','#E3B341','#FF8A65','#EB4332'];
+function visto(){
+  var l=w.vis,s=0,li=0;l.forEach(function(x){if(x.seg){s+=x.seg;li+=x.lim||0;}});
+  return '<section class="cb3-vi"><h2>Lo has hecho</h2><p>'+(l.length===1?'He reconocido un elemento':'He reconocido '+l.length+' elementos seguidos')+(s>=1?', con <b class="num">'+K.fmtN(M.round(s*10)/10)+' s</b> aguantando'+(l.some(function(x){return x.lim!=null;})?' y <b class="num">'+K.fmtN(M.round(M.min(s,li)*10)/10)+'</b> con la línea limpia':''):'')+'. Si algo no cuadra, cámbialo abajo.</p><ul>'+l.filter(function(x){return x.seg;}).map(function(x){var n=x.g==null?-1:raiz.KPContador.nivel(x.g);return '<li><b>'+esc(x.n)+'</b><span class="num">'+K.fmtN(M.round(x.seg*10)/10)+' s</span><span class="num" style="color:'+(n<0?'var(--muted)':TIN[n])+'">'+(n<0?'':x.g+'° '+(n?'de desvío':'línea limpia'))+'</span></li>';}).join('')+'</ul></section>';
+}
+/* Hacerlo de verdad: la cámara lo lee y vuelve aquí con lo que ha visto */
+function camara(){return !!(raiz.KPCamara&&raiz.KPLector&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);}
+function hazlo(ap){
+  if(K.S.open){K.toast('Termina primero el entreno en curso');return;}
+  function va(a){K.closeModal();cierra();raiz.KPCamara.directa({ap:a,fin:function(r){var d=new Date();V3().carga().then(function(ok){if(!ok){K.toast('Combo reconocido: '+r.l.map(function(x){return x.n;}).join(', '));return;}abre({c:r.t,n:'Combo del '+d.getDate()+' de '+d.toLocaleDateString('es-ES',{month:'long'}),vis:r.l});raiz.KPVistas.confeti(w.h);K.vib([60,60,60,60,240]);K.fanfarria();});}});}
+  K.modal('<div class="sh"><h3 class="grow">Tu combo, delante de la cámara</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><p>Hazlo seguido y la app va diciendo lo que reconoce: palancas, planchas, pino, L-sit, muscle-ups, dominadas, fondos, giros… con sus segundos.</p><ul class="pasos"><li><b>Apoya el móvil de lado</b>, en horizontal, a unos 3 metros.</li><li><b>Ponte de perfil</b> y comprueba que cabes entero, también colgado o en el pino.</li><li><b>No toques nada.</b> Cuando pares unos segundos, se guarda solo.</li></ul><div class="label">¿Dónde lo haces?</div><div class="cb3-ap">'+Object.keys(C.AP).map(function(a){return '<button class="btn'+(a===ap?' primary':'')+'" data-va="'+a+'">'+C.AP[a].n+'</button>';}).join('')+'</div><p class="small muted">La imagen se analiza dentro del móvil. No se graba ni se envía a ningún sitio.</p></div>',{label:'Hacer un combo delante de la cámara'});
+  K.$('modal').querySelectorAll('[data-va]').forEach(function(b){b.onclick=function(){va(b.getAttribute('data-va'));};});
 }
 function hecho(){var t=C.texto(w.o),l=mios().filter(function(x){return x.c===t&&x.ok;});return l.length?l[0].ok:0;}
 function guardado(){var t=C.texto(w.o);return mios().some(function(x){return x.c===t;});}
@@ -154,15 +170,16 @@ function pulsa(a,b){
   else if(a==='mio'){w.modo='';pinta();p.scrollTop=0;}
   else if(a==='comparte'){w.pa='manda';pinta();p.scrollTop=y;}
   else if(a==='nombre'){if(guardado()){olvida(C.texto(w.o));K.toast('Quitado de tus combos');pinta();p.scrollTop=y;return;}w.pa='guarda';pinta();p.scrollTop=y;$1('#cb-n').focus();}
-  else if(a==='guarda'){w.n=nombreLibre($1('#cb-n').value)||'Mi combo';if(K.estrena&&!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}guarda(w.n,C.texto(w.o));w.pa='';pinta();cabeza();p.scrollTop=y;K.toast('Combo guardado');}
+  else if(a==='guarda'){w.n=nombreLibre($1('#cb-n').value)||'Mi combo';if(K.estrena&&!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}guarda(w.n,C.texto(w.o),w.vis&&C.texto(w.o)===w.tv?Date.now():0);w.pa='';pinta();cabeza();p.scrollTop=y;K.toast('Combo guardado');}
   else if(a==='partes'){if(K.S.open){K.toast('Termina primero el entreno en curso');return;}if(!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}var pz=piezas(w.o),ti=w.n||'Mi combo';if(!pz.length)return;cierra();K.empiezaCoach({titulo:ti,items:pz});}
+  else if(a==='hazlo')hazlo(w.o.ap);
   else if(a==='sacado'){if(!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}guarda(w.n||'Mi combo',C.texto(w.o),Date.now());pinta();p.scrollTop=y;raiz.KPVistas.confeti(w.h);K.vib([60,60,60,60,240]);K.fanfarria();K.say('¡Sacado! '+(w.n||''));}
   else if(a==='enlace')manda(b);
   else if(a==='real')raiz.KPRA.abre({combo:C.texto(w.o),n:w.n||'Mi combo'});
   else if(a==='video')video(b);
 }
 function manda(b){
-  var url=enlace(w.o,w.n,limpia(K.S.state&&K.S.state.aj&&K.S.state.aj.nombre)),tx='Mira este combo'+(w.n?': '+w.n:'')+'. ¿Te sale?',N=K.nplug('Nativo');
+  var vi=!!w.vis&&C.texto(w.o)===w.tv,url=enlace(w.o,w.n,limpia(K.S.state&&K.S.state.aj&&K.S.state.aj.nombre),vi),tx=(vi?'He hecho este combo':'Mira este combo')+(w.n&&!vi?': '+w.n:'')+'. ¿Te sale?',N=K.nplug('Nativo');
   if(N){K.toast('Preparando el combo…');foto(1080,1350).then(function(c){return N.comparte({nombre:'combo-kinetic.png',mime:'image/png',datos:c.toDataURL('image/png').split(',')[1],texto:tx+' '+url});}).catch(function(){K.toast('No se pudo compartir');});return;}
   function copia(){var ok=function(){K.toast('Enlace copiado. Pégalo en el chat');b.textContent='Enlace copiado';};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx+' '+url).then(ok,ensena);else ensena();}
   function ensena(){var t=$1('.cb3-g');if(!t)return;var i=t.querySelector('.rt3-u')||document.createElement('textarea');i.className='input rt3-u';i.readOnly=true;i.rows=4;i.value=tx+' '+url;i.setAttribute('aria-label','Mensaje con el enlace');t.appendChild(i);i.focus();i.select();}
@@ -208,7 +225,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-cbo]
 function inicia(k){
   K=k;esc=k.esc;if(K.NATIVE||!/[?&]combo=/.test(location.search))return;
   setTimeout(function(){var P,o=null;try{P=new URLSearchParams(location.search);o=C.lee(P.get('combo'));}catch(e){}try{history.replaceState(history.state,'',location.pathname+location.hash);}catch(e){}
-    if(o)abre({c:C.texto(o),n:nombreLibre(P.get('n')),de:limpia(P.get('de'))||'Alguien'});},0);
+    if(o)abre({c:C.texto(o),n:nombreLibre(P.get('n')),de:limpia(P.get('de'))||'Alguien',vio:P.get('v')==='1'});},0);
 }
-raiz.KPCombos={escaparate:escaparate,inicia:inicia,abre:abre,cierra:cierra,deFicha:deFicha,enlace:enlace,cartel:cartel,plan:plan,foto:foto,mios:mios,_w:function(){return w;}};
+raiz.KPCombos={hazlo:hazlo,camara:camara,escaparate:escaparate,inicia:inicia,abre:abre,cierra:cierra,deFicha:deFicha,enlace:enlace,cartel:cartel,plan:plan,foto:foto,mios:mios,_w:function(){return w;}};
 })(window);

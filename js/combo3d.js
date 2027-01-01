@@ -59,7 +59,10 @@ var OFF={};
 /* Lleva la figura de un ejercicio a este aparato: el agarre siempre en el mismo sitio. El back lever se gira para que las manos no se crucen */
 function en(ap,cod,t,sx){
   var x=F.parte(cod),id=x[0],P=S3.pose(id,x[1],t,sx),A=AP[ap],k=ap+cod,d=OFF[k];
-  if(!d){var P0=t===0?P:S3.pose(id,x[1],0,sx),g=media(S3.puno(P0,'L'),S3.puno(P0,'R'));d=OFF[k]=[0,A.y==null?0:A.y-g[1],-g[2]];}
+  if(!d){var P0=t===0?P:S3.pose(id,x[1],0,sx),g=media(S3.puno(P0,'L'),S3.puno(P0,'R'));d=[0,A.y==null?0:A.y-g[1],-g[2]];
+    /* el pino de las paralelas sale del de suelo: al cerrar la mano la muñeca sube, y el cuerpo con ella, o los codos se doblarían */
+    if(ap==='p'&&id==='hs')for(var it=0;it<3;it++){var Q=pon(copia(P0,function(p){return V.sum(p,d);}),ap);d=[0,media(Q.wrL,Q.wrR)[1]-media(P0.wrL,P0.wrR)[1],d[2]];}
+    OFF[k]=d;}
   var da=id==='bl';P=copia(P,function(p){p=V.sum(p,d);return da?[-p[0],p[1],-p[2]]:p;},da?function(v){return [-v[0],v[1],-v[2]];}:null);
   return pon(P,ap,id==='gir');
 }
@@ -121,7 +124,7 @@ function tramo(c,t){var l=c.S,i=0;while(i<l.length-1&&t>=l[i+1].t)i++;return l[i
 function pose(c,t,sx){
   t=M.max(0,M.min(c.T,t));var z=tramo(c,t),u=z.d?(t-z.t)/z.d:0,ap=c.o.ap,P;
   if(z.q0)P=en(ap,z.q0[0],0,sx);
-  else if(z.s)P=en(ap,z.s,z.q===1?1-.12*(1-M.cos((t-z.t)*1.9)):.5+.35*M.sin((t-z.t)*1.9),sx);
+  else if(z.s)P=en(ap,z.s,z.q===1?1-.02*(1-M.cos((t-z.t)*1.9)):.5+.35*M.sin((t-z.t)*1.9),sx);
   else if(z.r)P=en(ap,z.r,ciclo((u*z.n)%1),sx);
   else if(z.v)P=en(ap,z.v,u<.5?suave(u*2):suave(2-u*2),sx);
   else if(z.c)P=en(ap,z.c,z.t0+(z.t1-z.t0)*suave(u),sx);
@@ -175,6 +178,6 @@ function puntos(c){
 /* Para empezar sin una pantalla en blanco: [nombre, texto] */
 var HECHOS=[['Primeros enlaces','b.dm3.lc4.tb2.sc'],['Subo, bajo y aguanto','b.mu.fb3.f15.dm2'],['Las dos palancas','b.f43.k43.dm2'],['Final de campeonato','b.g3.mu.fb2.f44.fr2.k44'],
   ['L, plancha y pino','p.ls4.q13.hs4.fd3'],['Plancha de principio a fin','p.q33.q43.pf1.hs4.ls3'],['Suelo para empezar','s.fx5.cr4.hs3'],['Press y equilibrio','s.ls4.q33.hs4.hp2'],['Anillas clásicas','a.mu.ls3.hs3.cz2.k43']];
-var API={usa:usa,AP:AP,EL:EL,MAX:MAX,lee:lee,texto:texto,dato:dato,valor:valor,tope:tope,monta:monta,pose:pose,donde:donde,fuerza:fuerza,aguante:aguante,dureza:dureza,puntos:puntos,centro:centro,paso:paso,HECHOS:HECHOS};
+var API={usa:usa,AP:AP,EL:EL,MAX:MAX,en:en,quieto:quieto,lee:lee,texto:texto,dato:dato,valor:valor,tope:tope,monta:monta,pose:pose,donde:donde,fuerza:fuerza,aguante:aguante,dureza:dureza,puntos:puntos,centro:centro,paso:paso,HECHOS:HECHOS};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else{raiz.KPCombo3D=API;usa({F:raiz.KPFigura,K3:raiz.KP3D,S3:raiz.KPPose,X:raiz.KPFisica});}
 })(typeof window!=='undefined'?window:this);

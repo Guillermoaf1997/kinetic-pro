@@ -211,7 +211,7 @@ function vivo(f,slug,t,c,g,esp){
   [['L',0],['R',1]].forEach(function(z){var a=z[1],u=z[0],g1=a?-1:1;P['sh'+u]=V.mez(e(nu[11+a]),V.mas(e(S),la,g1*.2),.35);P['hip'+u]=V.mas(e(H),la,g1*.1);P['el'+u]=e(nu[13+a]);P['wr'+u]=e(nu[15+a]);P['kn'+u]=e(nu[25+a]);P['an'+u]=e(nu[27+a]);P['toe'+u]=V.mas(P['an'+u],V.uni(V.res(nu[31+a],nu[27+a])),.15);P['eb'+u]=V.por(la,-1);});
   P.brz={L:{d:V.uni(V.res(P.wrL,P.elL))},R:{d:V.uni(V.res(P.wrR,P.elR))}};var man=munieca(l)?'b':'x';S3.manos(P,P.brz,man,la,fo,up);
   if(man==='x')[['L',0],['R',1]].forEach(function(z){var a=z[1],u=z[0];if(M.min(l[17+a].v,l[19+a].v)<.5)return;var d=V.uni(V.res(C3.mitad(nu[17+a],nu[19+a]),nu[15+a])),hl=V.res(nu[19+a],nu[17+a]);hl=V.mas(hl,d,-V.esc(hl,d));if(V.lar(hl)<.01)return;hl=V.uni(hl);P['hd'+u]=d;P['hl'+u]=hl;P['hp'+u]=V.uni(V.por(V.cru(d,hl),a?1:-1));});
-  var W=c.width,Hh=c.height,x=F.parte(raiz.KPVistas.cod(slug)),act={},A=E.activos(x[0],x[1]);for(var m in A)act[m]=A[m]*(.35+.65*M.max(0,M.min(1,t)));
+  var W=c.width,Hh=c.height,x=F.parte(slug.indexOf(':')>=0?slug:raiz.KPVistas.cod(slug)),act={},A=E.activos(x[0],x[1]);for(var m in A)act[m]=A[m]*(.35+.65*M.max(0,M.min(1,t)));
   /* la imagen ocupa el lienzo sin recortes laterales: misma cuenta que al dibujar los puntos */
   var vw=ar,vh=1,en=M.max(W/vw,Hh/vh),alto=k/es*(Hh/(vh*en)),sc={cuerpos:[{P:P,sexo:V3.sexo(),act:act,modo:1.25}],cam:{o:[0,0,8],c:[0,0,0],orto:alto/2},suelo:false,sombra:false,w:W,h:Hh,tpo:f.t/1000};
   var d=K3.dibuja(sc);if(!d)return false;g.save();if(esp){g.translate(W,0);g.scale(-1,1);}g.drawImage(d.c,d.x,d.y,W,Hh,0,0,W,Hh);g.restore();return true;

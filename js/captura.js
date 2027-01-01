@@ -177,6 +177,7 @@ function ideal(cod){
   function di(a,b){var u=[b[0]-a[0],b[1]-a[1]],l=M.hypot(u[0],u[1])||1;return [u[0]/l,u[1]/l];}
   var H=q(mitad(P.shL,P.shR)),C_=q(mitad(P.hipL,P.hipR)),o={tum:tum,fre:M.abs(V.esc(P.izq,[0,1,0]))>.7,tr:M.atan2(C_[1]-H[1],M.abs(C_[0]-H[0]))*180/M.PI,ca:[],ro:[],co:[],t:di(H,C_),m:[],e:[]};
   ['L','R'].forEach(function(s){var sh=q(P['sh'+s]),hi=q(P['hip'+s]),kn=q(P['kn'+s]),a=q(P['an'+s]);o.ca.push(an(sh,hi,kn));o.ro.push(an(hi,kn,a));o.co.push(an(sh,q(P['el'+s]),q(P['wr'+s])));o.m.push(di(hi,kn));o.e.push(di(kn,a));});
+  if(x[0]==='bl')o.co=[0,0]; /* con los brazos detrás de la espalda la cámara no ve bien los codos: ahí no se juzgan */
   return o;
 }
 /* Una serie de ejemplo, para enseñar qué se ve: repeticiones cada vez más lentas con la técnica de la ficha */
