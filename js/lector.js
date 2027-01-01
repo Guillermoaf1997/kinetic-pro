@@ -65,14 +65,17 @@ var TOPE=2.35;
 
 /* ---------- El lector ---------- */
 function Lector(ap){
-  this.ap=ap;this.E=C3.EL[ap];this.ref=referencias(ap);this.lista=[];this.r=null;this.t=0;this.T=0;this.mir=0;this.fre=0;this.sy=null;this.aire=0;this.h=null;this.est='busca';this.dm=0;this.fo=0;this.pi=0;this.fx=0;this.tb=0;this.tu=0;this.trMin=90;this.col=0;this.apo=0;this.vtr=0;this.vca=0;this.n=0;
+  this.ap=ap;this.E=C3.EL[ap];this.ref=referencias(ap);this.lista=[];this.r=null;this.t=0;this.T=0;this.mir=0;this.fre=null;this.sy=null;this.aire=0;this.otra=0;this.fr0=9;this.h=null;this.est='busca';this.dm=0;this.fo=0;this.pi=0;this.fx=0;this.tb=0;this.tu=0;this.trMin=90;this.col=0;this.apo=0;this.vtr=0;this.vca=0;this.n=0;
 }
 var L=Lector.prototype;
 /* El aparato manda en el nombre de los fondos */
 L.fondo=function(){return this.ap==='b'?'fb':'fd';};
 L.mete=function(k,x){var u=this.lista[this.lista.length-1],e=Object.assign({k:k,v:1,n:this.E[k][0],t:this.t},x||{});this.lista.push(e);if(u)u.ab=0;e.ab=1;return e;};
 /* Una repetición más: se suma a lo que llevas o abre elemento nuevo */
-L.rep=function(k,ev){if(!this.E[k])return;var u=this.lista[this.lista.length-1],e=u&&u.ab&&u.k===k&&this.t-(u.tr||0)<9000?u:null;if(e)e.v++;else e=this.mete(k,{r:1});e.tr=this.t;this.tu=this.t;this.cierra(ev);ev.push({e:'rep',k:k,n:e.n,v:e.v,una:this.E[k][2]==='u'});};
+L.rep=function(k,ev){if(!this.E[k])return;var fa={fr:'f',ft:'f',pf:'q',hp:'hs'}[k],h0=this.h;
+  /* el instante en la postura antes de la primera repetición es parte de la repetición, no un elemento */
+  if(fa){if(h0&&h0.x&&h0.fam===fa)this.cierra(ev);var p0=this.lista[this.lista.length-1];if(p0&&!p0.r&&p0.fam===fa&&p0.seg<1.5)this.lista.pop();}
+  var u=this.lista[this.lista.length-1],e=u&&u.ab&&u.k===k&&this.t-(u.tr||0)<9000?u:null;if(e)e.v++;else e=this.mete(k,{r:1});e.tr=this.t;this.tu=this.t;this.cierra(ev);ev.push({e:'rep',k:k,n:e.n,v:e.v,una:this.E[k][2]==='u'});};
 /* Los segundos que valen: desde que la postura está colocada hasta que se deshace, comparándote contigo */
 function firme(b){
   if(b.length<4)return null;function md(i){var l=b.slice(M.floor(b.length*.3),M.ceil(b.length*.9)+1).map(function(x){return x[i];}).sort(function(x,y){return x-y;});return l[l.length>>1];}
@@ -95,7 +98,7 @@ L.pon=function(f){
   z.cara=r.cara+(q.cara-r.cara)*M.min(1,a*.6);z.vis=q.vis;z.vm=q.vm;z.vp=q.vp;z.T=q.T;this.r=z;this.tv=t;this.n++;if(this.est==='busca')this.est='listo';
   this.vtr+=((z.tr-v0)/dt*1000-this.vtr)*M.min(1,dt/180);this.vca+=((z.ca-c0)/dt*1000-this.vca)*M.min(1,dt/180);
   var by=(p[27].y*p[27].v+p[28].y*p[28].v)/M.max(.01,p[27].v+p[28].v);if(q.vp>.5){if(this.sy==null||by>this.sy)this.sy=by;else this.sy+=(by-this.sy)*M.min(1,dt/60000);this.aire=(this.sy-by)/this.T;}
-  if(z.tr>58)this.fre+=(q.fr-this.fre)*M.min(1,dt/900);
+  if(z.tr>58)this.fre=this.fre==null?q.fr:this.fre+(q.fr-this.fre)*M.min(1,dt/900);
   if(z.tr>58&&q.mi)this.mir+=(q.mi-this.mir)*M.min(1,dt/420);
   this.reps(z,p,dt,ev,q);this.estatico(z,f,dt,ev);
   return this.sal(ev);
@@ -111,9 +114,9 @@ L.reps=function(z,p,dt,ev,q){
     if(this.mir&&h>.2){var g=M.atan2((Q.x-H.x)*(this.mir>0?1:-1),Q.y-H.y)*G;if(this.gi==null)this.gi=g;else{while(g-this.gi>180)g-=360;while(g-this.gi<-180)g+=360;this.gi+=(g-this.gi)*M.min(1,dt/70);}this.giM=M.max(this.giM||0,this.gi);}
     if(de&&h>.84&&M.abs(this.vtr)<70){if(this.giM>232&&M.abs(this.gi)<50&&!this.aguanto)this.rep('sc',ev);this.gi=null;this.giM=0;this.aguanto=0;}
     if(h>.5&&!this.col){this.col=1;this.trMin=90;}if(this.col)this.trMin=M.min(this.trMin,z.tr);
-    /* en un 360 la cara mira un momento al otro lado */
-    if(h>.84||M.abs(this.mir)<.35)this.otra=this.otra>70&&M.abs(this.mir)>=.35?this.otra:0;else if(de&&(this.giM||0)<70&&q.mi*this.mir<-.12)this.otra=(this.otra||0)+dt;
-    if(de&&h>.84){if(this.otra>70&&this.dm){this.rep('g3',ev);}else if(this.dm===2)this.rep('dm',ev);this.otra=0;this.dm=1;this.trMin=90;}
+    /* un 360 de perfil: al subir, los hombros se abren de golpe (estás de espaldas y luego de frente) y vuelven a cerrarse. En una dominada, no */
+    if(h>.8&&de&&this.otra<2)this.fr0=this.fre==null?9:this.fre;else if(h<.72&&de&&(this.giM||0)<70&&this.fr0<.35&&q.fr>M.max(.56,this.fr0+.28))this.otra++;
+    if(de&&h>.84){if(this.otra>1&&this.dm)this.rep('g3',ev);else if(this.dm===2)this.rep('dm',ev);this.otra=0;this.dm=1;this.trMin=90;}
     else if(de&&h<.48&&h>-.3&&this.dm===1&&(z.co<150||h<.42))this.dm=2;
     else if(!de&&h>.3)this.dm=0;
     if(h<-.42&&z.tr>10&&this.col){ /* ha pasado de debajo a encima */
@@ -121,7 +124,7 @@ L.reps=function(z,p,dt,ev,q){
     /* pies a la barra */
     if(h>.6&&z.tr>-25){if(z.pv<.72&&this.tb===1&&z.ca<82&&z.ro>138)this.tb=2;else if(z.pv>1.55){if(this.tb===2&&this.trTb>-30&&(this.giM||0)<80)this.rep('tb',ev);this.tb=1;this.trTb=90;}}else if(z.tr<-30)this.tb=0;if(this.tb===2)this.trTb=M.min(this.trTb,z.tr);
     /* remos en front lever */
-    if(tum&&h>.12&&z.cara>0){if(z.co>148){if(this.fr===2)this.rep(z.ca<135?'ft':'fr',ev);this.fr=1;}else if(z.co<108&&this.fr===1){this.fr=2;this.cierra(ev);}}else if(!tum)this.fr=0;
+    if(tum&&h>.05&&z.cara>0){if(h>.56&&z.co>138){if(this.fr===2)this.rep(z.ca<135?'ft':'fr',ev);this.fr=1;}else if((z.co<108||h<.42)&&this.fr===1){this.fr=2;this.cierra(ev);}}else if(!tum)this.fr=0;
   }else if(tum&&h<-.12&&this.fam==='q'){ /* flexiones en plancha: después de haberla aguantado, sin bajar los pies */
     if(z.pv>-.3&&z.co>140)this.pf=0;else if(z.co>146){if(this.pf===2)this.rep('pf',ev);this.pf=1;}else if(z.co<112&&this.pf===1){this.pf=2;this.cierra(ev);}
   }else this.pf=0;
