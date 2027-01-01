@@ -47,7 +47,7 @@ function maniqui(P,cam){
 var REF={};
 function referencias(ap){
   if(REF[ap])return REF[ap];var E=C3.EL[ap],l=[];
-  function mete(k,cod,t,neu){var P=C3.en(ap,cod,t),r=rasgos(maniqui(P));r.k=k;r.neu=neu||0;if(/^[fkq]3$/.test(k))r.ab=.72;r.cod=cod;r.fam=neu?'':/^[fkq]\d/.test(k)?k.charAt(0):/^(ls|lt|vs)$/.test(k)?'l':k;l.push(r);}
+  function mete(k,cod,t,neu){var P=C3.en(ap,cod,t),r=rasgos(maniqui(P));r.k=k;r.neu=neu||0;r.cod=cod;r.fam=neu?'':/^[fkq]\d/.test(k)?k.charAt(0):/^(ls|lt|vs)$/.test(k)?'l':k;l.push(r);}
   Object.keys(E).forEach(function(k){var d=E[k];if(d[2]!=='s'||k==='ml')return;mete(k,d[1],C3.quieto(d[1]));});
   (ap==='b'?[['dm:',0],['dm:',1],['dm:',.5],['mu:',1],['fd:bar',1]]:ap==='a'?[['dm:anl',0],['dm:anl',1],['dm:anl',.5],['fd:anl',0],['fd:anl',1]]:ap==='p'?[['fd:',0],['fd:',1]]:[['fx:',0],['fx:',1]]).forEach(function(z,i){mete('n'+i,z[0],z[1],1);});
   return REF[ap]=l;
@@ -56,7 +56,7 @@ function referencias(ap){
 function parecido(a,b){
   var tum=M.abs(b.tr)<50,s=0;function m(x,t){x/=t;s+=x*x;}
   m(a.tr-b.tr,15);m(a.hv-b.hv,b.fam==='k'?.75:.38);m(a.ca-b.ca,21);if(tum&&M.abs(a.tr)<55)m(a.hx-b.hx,.34);
-  if(a.vp>.3){m(a.ro-b.ro,25);if(b.ro>150&&a.ro>140&&tum){m(a.lp-b.lp,.6);m(a.ab-M.min(.72,b.ab),.3);}}
+  if(a.vp>.3)m(a.ro-b.ro,25);
   if(a.vm>.3&&b.fam!=='k')m(M.min(0,a.co-b.co+6),26);
   if(tum&&b.hv>.3&&a.cara*b.cara<0)s+=9*M.min(1,M.abs(a.cara)*1.6);
   return M.sqrt(s);
@@ -65,7 +65,7 @@ var TOPE=2.35;
 
 /* ---------- El lector ---------- */
 function Lector(ap){
-  this.ap=ap;this.E=C3.EL[ap];this.ref=referencias(ap);this.lista=[];this.r=null;this.t=0;this.T=0;this.mir=0;this.fre=null;this.sy=null;this.aire=0;this.otra=0;this.fr0=9;this.h=null;this.est='busca';this.dm=0;this.fo=0;this.pi=0;this.fx=0;this.tb=0;this.tu=0;this.trMin=90;this.col=0;this.apo=0;this.vtr=0;this.vca=0;this.n=0;
+  this.ap=ap;this.E=C3.EL[ap];this.ref=referencias(ap);this.lista=[];this.r=null;this.t=0;this.T=0;this.mir=0;this.fre=null;this.sy=null;this.aire=0;this.otra=0;this.fr0=9;this.st=null;this.h=null;this.est='busca';this.dm=0;this.fo=0;this.pi=0;this.fx=0;this.tb=0;this.tu=0;this.trMin=90;this.col=0;this.apo=0;this.vtr=0;this.vca=0;this.n=0;
 }
 var L=Lector.prototype;
 /* El aparato manda en el nombre de los fondos */
@@ -135,6 +135,9 @@ L.reps=function(z,p,dt,ev,q){
 /* Lo que se aguanta */
 L.estatico=function(z,f,dt,ev){
   var t=this.t,b=null,d=99,nd=99,i,l=this.ref;for(i=0;i<l.length;i++){var x=parecido(z,l[i]);if(l[i].neu)nd=M.min(nd,x);else if(l[i].k==='cz'&&!(this.aire>.3&&this.ba))continue;else if(x<d){d=x;b=l[i];}}
+  /* piernas abiertas o juntas, de lado, casi no se distingue: se ven más cortas y con los pies separados. Se decide con la media de medio segundo, y en la duda, juntas */
+  if(M.abs(z.tr)<45&&z.ro>140){var st=(1.7-z.lp)/.26+(z.ab-.1)/.3;this.st=this.st==null?st:this.st+(st-this.st)*M.min(1,dt/450);}else this.st=null;
+  if(b&&this.st!=null&&/^[fkq][34]$/.test(b.k)){var kq=b.k.charAt(0)+(this.st>1.65?'3':'4'),bq=l.filter(function(x){return x.k===kq;})[0];if(bq)b=bq;}
   var h=this.h,quieto=M.abs(this.vtr)<(h&&h.x?60:30)&&M.abs(this.vca)<(h&&h.x?95:48);if(b&&(d>(b.k==='ln'?1.5:TOPE)||nd<d+(b.k==='ln'?.5:-.05)))b=null;this.d=d;if(b)this.fam=b.fam;else if(nd<1.4)this.fam='';
   if(b&&(quieto||h&&h.fam===b.fam)){
     if(h&&h.fam!==b.fam){if(h.x&&t-h.tu<380)return;this.cierra(ev);h=null;}
