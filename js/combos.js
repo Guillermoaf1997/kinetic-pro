@@ -57,7 +57,7 @@ function abre(o){
     '<div class="v3 v3-gr on"><div class="v3-e"><canvas class="v3-c" tabindex="0" role="img" aria-label="Tu combo en 3D. Arrastra para girarlo."></canvas><div class="cb3-a" aria-hidden="true"></div><span class="v3-h" aria-hidden="true">'+V3().IC.giro+'Arrastra para girar</span></div>'+
     '<div class="v3-m"><button class="v3-i" data-cb="play" aria-label="Pausar">'+V3().IC.pausa+'</button><div class="se3-t"><input class="v3-r" type="range" min="0" max="1000" value="0" aria-label="Momento del combo"><span class="cb3-ma" aria-hidden="true"></span></div><button class="v3-i num" data-cb="vel" aria-label="Velocidad 1×">1×</button><button class="v3-i" data-cb="fue" aria-pressed="false" aria-label="Ver las fuerzas">'+'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="es3-p"></div>';
   document.body.appendChild(h);document.documentElement.classList.add('es3-on');
-  w={h:h,o:C.lee(ini.c)||C.lee(C.HECHOS[1][1]),n:nombreLibre(ini.n),de:limpia(o.de),sel:-1,modo:o.de?'ver':'',pa:'',vis:o.vis||null,vio:o.vio||0};w.tv=w.vis?C.texto(w.o):'';
+  w={h:h,o:C.lee(ini.c)||C.lee(C.HECHOS[1][1]),n:nombreLibre(ini.n),de:limpia(o.de),sel:-1,modo:o.de?'ver':'',pa:'',vis:o.vis||null,vio:o.vio||0,reto:o.reto||null};w.tv=w.vis?C.texto(w.o):'';
   var cv=h.querySelector('.v3-c'),ra=h.querySelector('.v3-r'),v=w.v=V3().alta({c:cv,cb:C.monta(w.o),i:0,vel:1,az:-52,el:9,zoom:1,vaz:0,toca:1,mece:1,propia:cuadroA}),P={},dist=0;
   v.luego=function(d){if(!w)return;if(!v.ra)ra.value=M.round(v.i/v.cb.T*1000);rotulo(d);};
   cv.addEventListener('pointerdown',function(e){P[e.pointerId]=[e.clientX,e.clientY];v.rap=1;v.vaz=0;dist=0;try{cv.setPointerCapture(e.pointerId);}catch(z){}});
@@ -93,7 +93,7 @@ function pinta(){
   var p=$1('.es3-p'),h='';
   if(w.pa==='pon'){p.innerHTML=elige();p.scrollTop=0;minis();return;}
   if(w.pa==='nuevo'){p.innerHTML='<section><div class="row"><h3 class="grow">¿Dónde lo montas?</h3><button class="btn sm ghost" data-cb="vuelve">Volver</button></div><div class="cb3-ap">'+Object.keys(C.AP).map(function(a){return '<button class="btn" data-cb="ap" data-v="'+a+'">'+C.AP[a].n+'</button>';}).join('')+'</div></section>';return;}
-  if(w.modo==='ver')h+='<section class="cb3-de"><h2>'+esc(w.de)+(w.vio?' ha hecho este combo':' te manda un combo')+'</h2><p>'+(w.vio?'Lo ha hecho delante de la cámara y la app lo ha reconocido. ':'')+'Gíralo, frénalo y mira cuánta fuerza pide. Si te ves, cámbialo y devuélveselo.</p><button class="btn primary big" data-cb="mio">Hacerlo mío</button></section>';
+  if(w.modo==='ver')h+='<section class="cb3-de"><h2>'+esc(w.de)+(w.vio?' ha hecho este combo':' te manda un combo')+'</h2><p>'+(w.vio?'Lo ha hecho delante de la cámara y la app lo ha reconocido. ':'')+'Gíralo, frénalo y mira cuánta fuerza pide. Si te ves, cámbialo y devuélveselo.</p>'+(camara()?'<button class="btn primary big" data-cb="hazlo">Hacerlo delante de la cámara</button><button class="btn big" data-cb="mio">Hacerlo mío y cambiarlo</button>':'<button class="btn primary big" data-cb="mio">Hacerlo mío</button>')+'</section>';
   if(w.vis&&C.texto(w.o)===w.tv)h+=visto();
   h+='<section><ol class="cb3-l">'+w.o.el.map(fila).join('')+'</ol>'+(w.o.el.length<C.MAX?'<button class="btn" data-cb="anade">Añadir elemento</button>':'')+'</section><section class="cb3-f"></section>';
   h+='<section class="cb3-g">'+(w.pa==='guarda'?'<div class="field"><label for="cb-n">Ponle nombre</label><input class="input" id="cb-n" maxlength="32" autocomplete="off" value="'+esc(w.n)+'" placeholder="Mi combo"></div><div class="two"><button class="btn primary" data-cb="guarda">Guardar</button><button class="btn" data-cb="vuelve">Cancelar</button></div>':
@@ -102,17 +102,23 @@ function pinta(){
   var m=mios();h+='<section><div class="row"><div class="label grow">Otros combos</div><button class="btn sm ghost" data-cb="nuevo">Empezar de cero</button></div><div class="cb3-o">'+m.map(function(x){return otro(x.n,x.c,true);}).join('')+C.HECHOS.map(function(x){return otro(x[0],x[1]);}).join('')+'</div></section>';
   p.innerHTML=h;if(w.cur)$1('.cb3-f').innerHTML=w.cur;minis();
 }
+/* ¿Has hecho el combo que te mandaron? Mismos elementos en el mismo orden, aunque metas otros por medio, y al menos lo mismo de cada uno */
+function compara(o,l){
+  var i=0,f=[],n=0;o.el.forEach(function(e){var j=i,x=C.dato(o,e);while(j<l.length&&l[j].k!==e.k)j++;if(j<l.length){i=j+1;if(x.t!=='u'&&l[j].v<e.v){f.push(x.n.toLowerCase()+' hasta '+(x.t==='s'?e.v+' s':e.v));}else n++;}else f.push(x.n.toLowerCase()+(x.t==='u'?'':' '+(x.t==='s'?e.v+' s':'× '+e.v)));});
+  return {n:n,de:o.el.length,f:f};
+}
 /* Lo que ha reconocido la cámara, con los segundos de verdad y lo limpia que ha ido cada figura */
 var TIN=['#7FC26B','#E3B341','#FF8A65','#EB4332'];
 function visto(){
   var l=w.vis,s=0,li=0;l.forEach(function(x){if(x.seg){s+=x.seg;li+=x.lim||0;}});
-  return '<section class="cb3-vi"><h2>Lo has hecho</h2><p>'+(l.length===1?'He reconocido un elemento':'He reconocido '+l.length+' elementos seguidos')+(s>=1?', con <b class="num">'+K.fmtN(M.round(s*10)/10)+' s</b> aguantando'+(l.some(function(x){return x.lim!=null;})?li>=s-.1?', siempre con la línea limpia':', <b class="num">'+K.fmtN(M.round(li*10)/10)+'</b> con la línea limpia':''):'')+'. Si algo no cuadra, cámbialo abajo.</p><ul>'+l.filter(function(x){return x.seg;}).map(function(x){var n=x.g==null?-1:raiz.KPContador.nivel(x.g);return '<li><b>'+esc(x.n)+'</b><span class="num">'+K.fmtN(M.round(x.seg*10)/10)+' s</span><span class="num" style="color:'+(n<0?'var(--muted)':TIN[n])+'">'+(n<0?'':x.g+'° '+(n?'de desvío':'línea limpia'))+'</span></li>';}).join('')+'</ul></section>';
+  var rt=w.reto&&compara(C.lee(w.reto.t),l);
+  return '<section class="cb3-vi"><h2>Lo has hecho</h2>'+(rt?'<p class="cb3-rt">'+(rt.f.length?'Del combo de '+esc(w.reto.de)+' te salen <b class="num">'+rt.n+' de '+rt.de+'</b>. Te falta: '+rt.f.map(esc).join(', ')+'.':'Has hecho entero el combo de '+esc(w.reto.de)+'. Devuélveselo.')+'</p>':'')+'<p>'+(l.length===1?'He reconocido un elemento':'He reconocido '+l.length+' elementos seguidos')+(s>=1?', con <b class="num">'+K.fmtN(M.round(s*10)/10)+' s</b> aguantando'+(l.some(function(x){return x.lim!=null;})?li>=s-.1?', siempre con la línea limpia':', <b class="num">'+K.fmtN(M.round(li*10)/10)+'</b> con la línea limpia':''):'')+'. Si algo no cuadra, cámbialo abajo.</p><ul>'+l.filter(function(x){return x.seg;}).map(function(x){var n=x.g==null?-1:raiz.KPContador.nivel(x.g);return '<li><b>'+esc(x.n)+'</b><span class="num">'+K.fmtN(M.round(x.seg*10)/10)+' s</span><span class="num" style="color:'+(n<0?'var(--muted)':TIN[n])+'">'+(n<0?'':x.g+'° '+(n?'de desvío':'línea limpia'))+'</span></li>';}).join('')+'</ul></section>';
 }
 /* Hacerlo de verdad: la cámara lo lee y vuelve aquí con lo que ha visto */
 function camara(){return !!(raiz.KPCamara&&raiz.KPLector&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);}
-function hazlo(ap){
+function hazlo(ap,reto){
   if(K.S.open){K.toast('Termina primero el entreno en curso');return;}
-  function va(a){K.closeModal();cierra();raiz.KPCamara.directa({ap:a,fin:function(r){var d=new Date();V3().carga().then(function(ok){if(!ok){K.toast('Combo reconocido: '+r.l.map(function(x){return x.n;}).join(', '));return;}abre({c:r.t,n:'Combo del '+d.getDate()+' de '+d.toLocaleDateString('es-ES',{month:'long'}),vis:r.l});raiz.KPVistas.confeti(w.h);K.vib([60,60,60,60,240]);K.fanfarria();});}});}
+  function va(a){K.closeModal();cierra();raiz.KPCamara.directa({ap:a,fin:function(r){var d=new Date();V3().carga().then(function(ok){if(!ok){K.toast('Combo reconocido: '+r.l.map(function(x){return x.n;}).join(', '));return;}abre({c:r.t,n:'Combo del '+d.getDate()+' de '+d.toLocaleDateString('es-ES',{month:'long'}),vis:r.l,reto:reto&&reto.t.charAt(0)===a?reto:null});raiz.KPVistas.confeti(w.h);K.vib([60,60,60,60,240]);K.fanfarria();});}});}
   K.modal('<div class="sh"><h3 class="grow">Tu combo, delante de la cámara</h3><button class="btn sm ghost" data-close="1">Cerrar</button></div><div class="sb"><p>Hazlo seguido y la app va diciendo lo que reconoce: palancas, planchas, pino, L-sit, muscle-ups, dominadas, fondos, giros… con sus segundos.</p><ul class="pasos"><li><b>Apoya el móvil de lado</b>, en horizontal, a unos 3 metros.</li><li><b>Ponte de perfil</b>, un poco en diagonal para que el poste no te tape, y comprueba que cabes entero también colgado o en el pino.</li><li><b>No toques nada.</b> Cuando pares unos segundos, se guarda solo.</li></ul><div class="label">¿Dónde lo haces?</div><div class="cb3-ap">'+Object.keys(C.AP).map(function(a){return '<button class="btn'+(a===ap?' primary':'')+'" data-va="'+a+'">'+C.AP[a].n+'</button>';}).join('')+'</div><p class="small muted">La imagen se analiza dentro del móvil. No se graba ni se envía a ningún sitio.</p></div>',{label:'Hacer un combo delante de la cámara'});
   K.$('modal').querySelectorAll('[data-va]').forEach(function(b){b.onclick=function(){va(b.getAttribute('data-va'));};});
 }
@@ -172,7 +178,7 @@ function pulsa(a,b){
   else if(a==='nombre'){if(guardado()){olvida(C.texto(w.o));K.toast('Quitado de tus combos');pinta();p.scrollTop=y;return;}w.pa='guarda';pinta();p.scrollTop=y;$1('#cb-n').focus();}
   else if(a==='guarda'){w.n=nombreLibre($1('#cb-n').value)||'Mi combo';if(K.estrena&&!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}guarda(w.n,C.texto(w.o),w.vis&&C.texto(w.o)===w.tv?Date.now():0);w.pa='';pinta();cabeza();p.scrollTop=y;K.toast('Combo guardado');}
   else if(a==='partes'){if(K.S.open){K.toast('Termina primero el entreno en curso');return;}if(!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}var pz=piezas(w.o),ti=w.n||'Mi combo';if(!pz.length)return;cierra();K.empiezaCoach({titulo:ti,items:pz});}
-  else if(a==='hazlo')hazlo(w.o.ap);
+  else if(a==='hazlo')hazlo(w.o.ap,w.modo==='ver'?{t:C.texto(w.o),de:w.de}:null);
   else if(a==='sacado'){if(!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}guarda(w.n||'Mi combo',C.texto(w.o),Date.now());pinta();p.scrollTop=y;raiz.KPVistas.confeti(w.h);K.vib([60,60,60,60,240]);K.fanfarria();K.say('¡Sacado! '+(w.n||''));}
   else if(a==='enlace')manda(b);
   else if(a==='real')raiz.KPRA.abre({combo:C.texto(w.o),n:w.n||'Mi combo'});
@@ -227,5 +233,5 @@ function inicia(k){
   setTimeout(function(){var P,o=null;try{P=new URLSearchParams(location.search);o=C.lee(P.get('combo'));}catch(e){}try{history.replaceState(history.state,'',location.pathname+location.hash);}catch(e){}
     if(o)abre({c:C.texto(o),n:nombreLibre(P.get('n')),de:limpia(P.get('de'))||'Alguien',vio:P.get('v')==='1'});},0);
 }
-raiz.KPCombos={hazlo:hazlo,camara:camara,escaparate:escaparate,inicia:inicia,abre:abre,cierra:cierra,deFicha:deFicha,enlace:enlace,cartel:cartel,plan:plan,foto:foto,mios:mios,_w:function(){return w;}};
+raiz.KPCombos={compara:compara,hazlo:hazlo,camara:camara,escaparate:escaparate,inicia:inicia,abre:abre,cierra:cierra,deFicha:deFicha,enlace:enlace,cartel:cartel,plan:plan,foto:foto,mios:mios,_w:function(){return w;}};
 })(window);

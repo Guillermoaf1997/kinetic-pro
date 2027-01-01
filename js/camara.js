@@ -46,7 +46,8 @@ function carga(av){
 function enciende(){
   apaga();var cf=cfg();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.reject({name:'NoCam'});
-  return navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:cf.tras?'environment':'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}}).then(function(s){
+  var pide=function(x){return navigator.mediaDevices.getUserMedia({audio:false,video:x});};
+  return pide({facingMode:cf.tras?'environment':'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}).catch(function(e){if(e&&e.name==='OverconstrainedError')return pide(true);throw e;}).then(function(s){
     if(!v){s.getTracks().forEach(function(t){t.stop();});return;}
     v.s=s;var V=v.V;V.srcObject=s;V.onloadedmetadata=V.onresize=encuadra;V.classList.toggle('esp',!cf.tras);s.getVideoTracks()[0].onended=function(){if(v&&!document.hidden)enciende().catch(falla);};
     return V.play();
@@ -57,7 +58,7 @@ function encuadra(){if(!v||!v.V.videoWidth)return;v.h.style.setProperty('--ar',(
 function gira(libre){var n=K.nplug('Nativo');if(n)K.nsafe(n.gira({libre:libre}));}
 function apaga(){if(v&&v.s){v.s.getTracks().forEach(function(t){t.onended=null;t.stop();});v.s=null;}}
 function falla(e){
-  if(!v)return;var n=e&&e.name,m=n==='NotAllowedError'||n==='SecurityError'?'Falta el permiso de la cámara. '+(K.NATIVE?'Actívalo en Ajustes › Aplicaciones › Kinetic Pro › Permisos.':'Actívalo en el candado de la barra de direcciones.'):n==='NotFoundError'||n==='NoCam'?'No encuentro ninguna cámara en este dispositivo.':n==='NotReadableError'?'Otra aplicación está usando la cámara. Ciérrala y prueba otra vez.':'No se pudo iniciar el entrenador ('+((e&&e.message)||n||'error')+').';
+  if(!v)return;var n=e&&e.name,m=n==='NotAllowedError'||n==='SecurityError'?'Falta el permiso de la cámara. '+(K.NATIVE?'Actívalo en Ajustes › Aplicaciones › Kinetic Pro › Permisos.':'Actívalo en el candado de la barra de direcciones.'):n==='NotFoundError'||n==='OverconstrainedError'||n==='NoCam'?'No encuentro ninguna cámara en este dispositivo.':n==='NotReadableError'?'Otra aplicación está usando la cámara. Ciérrala y prueba otra vez.':'No se pudo iniciar el entrenador ('+((e&&e.message)||n||'error')+').';
   estado('error');$1('.cam-aviso').innerHTML='<b>'+K.esc(m)+'</b><div class="row" style="justify-content:center"><button class="btn sm" data-cam="otra">Reintentar</button><button class="btn sm primary" data-cam="cierra">Apuntar a mano</button></div>';
 }
 
