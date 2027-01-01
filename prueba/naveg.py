@@ -20,12 +20,14 @@ async def uno(pw,mo):
             await p.wait_for_timeout(q);f='/tmp/%s_%d_%s.png'%(mo,w*10000+h,n);await p.screenshot(path=f);ims.append(f);d=await p.evaluate(DES)
             if d or await p.evaluate("document.documentElement.scrollWidth>innerWidth+1"):mal.append((n,d))
         try:
-            await p.goto(U);await foto('portada',1200);await p.click('[data-po=meta][data-v="2"]');await p.click('[data-po=dom][data-v="8"]');await foto('meta',900)
+            await p.goto(U);await foto('portada',1200);await p.evaluate("()=>{const e=document.getElementById('po-serie');if(e&&!e.hidden)e.scrollIntoView()}");await foto('portada3',1600);await p.evaluate('()=>scrollTo(0,0)');await p.wait_for_timeout(400);await p.click('[data-po=meta][data-v="2"]');await p.click('[data-po=dom][data-v="8"]');await foto('meta',900)
             await p.click('.po-cta [data-po=empieza]');await foto('entrevista',700)
             await p.evaluate("""t=>{const [s,w]=JSON.parse(t);localStorage.clear();const q=(k,v)=>localStorage.setItem('cal1.'+k,JSON.stringify(v));q('localOnly',true);q('visto2',1);q('visto3',1);q('visto4',1);q('state',s);w.forEach(x=>q('w-'+x.id,x))}""",json.dumps([S,W]))
             await p.goto(U);await p.wait_for_selector('#main h1');await p.evaluate("()=>{const M=KPMotor,K=M._k();M.ent().perfil={sexo:'h',kg:75,dias:[0,1,2,3,4,5,6],min:60};KPEntrenador.activa('res-8-15',{dias:3});K.render()}");await foto('hoy',500)
             for t in ('ejercicios','planes','perfil'):await p.evaluate("t=>{location.hash='#'+t}",t);await foto(t,450)
-            await p.evaluate("()=>{const b=document.createElement('button');b.setAttribute('data-ex','dominadas-pronas-clasicas-pull-ups');document.getElementById('main').appendChild(b);b.click();b.remove()}");await foto('ficha',2600);tres=await p.evaluate("[window.KP3D&&KP3D.soporta(),KPVisor.hay(),localStorage.getItem('cal1.d3'),!!document.querySelector('#modal canvas')]");await p.evaluate("()=>KPMotor._k().closeModal()")
+            await p.evaluate("()=>{const b=document.createElement('button');b.setAttribute('data-ex','dominadas-pronas-clasicas-pull-ups');document.getElementById('main').appendChild(b);b.click();b.remove()}");await foto('ficha',2600);tres=await p.evaluate("[window.KP3D&&KP3D.soporta(),KPVisor.hay(),localStorage.getItem('cal1.d3'),!!document.querySelector('#modal canvas')]");await p.evaluate("()=>{KPMotor._k().closeModal();if(KPVisor.hay()){const t=KPCaptura.muestra('dmf:','dominada',[.62,.7,.85,1.2]);t.slug='dominadas-pronas-clasicas-pull-ups';KPSerie.abre(t)}}");await foto('serie3d',2200);ba=await p.evaluate("()=>[...document.querySelectorAll('.se3 .ba3 i')].map(e=>Math.round(e.getBoundingClientRect().width))");tres=(tres or [])+[ba]
+            if ba and min(ba)<20:mal.append(('barras sin ancho',ba))
+            await p.evaluate("()=>{const e=document.querySelector('.es3 [data-se=x]');if(e)e.click()}")
             await p.evaluate("()=>{location.hash='#perfil'}");await foto('cuerpo',1500)
             await p.evaluate("()=>{location.hash='#planes'}");await p.wait_for_timeout(200);await p.evaluate("()=>document.querySelector('[data-ptab=mapa]').click()");await foto('mapa',800)
             await p.evaluate("()=>{location.hash='#hoy'}");await p.wait_for_timeout(250);await p.click('[data-e3=empieza]');await p.wait_for_timeout(500)

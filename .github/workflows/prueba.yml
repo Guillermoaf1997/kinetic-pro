@@ -107,7 +107,7 @@ jobs:
           timeout 20 adb logcat -d -b crash > salida/crash.txt || true
           timeout 20 adb devices >> salida/dispositivo.txt || true; free -m >> salida/dispositivo.txt; uptime >> salida/dispositivo.txt
           mkdir /tmp/r && cp -r salida/. /tmp/r/ && cd /tmp/r && git init -q -b r && git config user.name p && git config user.email p@p && git add -A && git commit -qm resultados
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/prueba-2-pub
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" r:refs/heads/prueba-2-movil
 
   mapa:
     if: contains(github.event.head_commit.message,'mapa')
