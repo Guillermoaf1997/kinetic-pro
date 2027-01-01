@@ -80,7 +80,7 @@ def calibra(modo):
     m=robot('marco').get('v') or [0,0,390,844];x,y=m[2]/2,m[3]*.45;robot('xy',x=x,y=y);time.sleep(.5);c=pag('const c=window.__cal;const o=document.getElementById("__cal");if(o)o.remove();return c',modo)
     CAL[modo]=(x-c[0],y-c[1]) if c else CAL.get(modo,(0,0));di('  calibrado',modo,m,CAL[modo],bool(c));return bool(c)
 def dedo(sel,modo='safari',q=.6,n=0):
-    r=pag("const e=[...document.querySelectorAll(%s)].filter(x=>x.offsetParent||getComputedStyle(x).position==='fixed')[%d];if(!e)return null;e.scrollIntoView({block:'nearest'});await new Promise(r=>setTimeout(r,250));const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2,e.textContent.trim().slice(0,30)]"%(json.dumps(sel),n),modo)
+    r=pag("const e=[...document.querySelectorAll(%s)].filter(x=>x.offsetParent||getComputedStyle(x).position==='fixed')[%d];if(!e)return null;e.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,300));const b=e.getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2,e.textContent.trim().slice(0,30)]"%(json.dumps(sel),n),modo)
     if not r:di('  no está',sel);return False
     dx,dy=CAL.get(modo,(0,0));robot('xy',x=r[0]+dx,y=r[1]+dy);time.sleep(q);return True
 MED="""const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(d);const c=getComputedStyle(d),o={w:innerWidth,h:innerHeight,vv:Math.round(visualViewport.height),sx:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),y:scrollY,sa:[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].join(' '),scr:[screen.width,screen.height],cl:document.documentElement.className};d.remove();return o"""
@@ -124,6 +124,9 @@ def tres(modo,pre=''):
     r=pag("const b=document.getElementById('__bv'),t=b&&b.textContent;if(b)b.remove();return [window.__dv,t]",modo);di('vídeo hecho',r);T(modo+': el vídeo sale y se puede ver',bool(r) and bool(r[0]) and r[0][2]==720,r)
     l=pag("return [...document.querySelectorAll('.se3 .ba3 i')].map(e=>Math.round(e.getBoundingClientRect().width))",modo);T(modo+': las barras de velocidad tienen ancho',bool(l) and min(l)>20,l)
     pag("const e=document.querySelector('.es3 [data-se=x]');if(e)e.click();return !!e",modo)
+    pag("KPCombos.abre({c:'b.mu.f43.k43.dm2',n:'Las dos palancas'});return 1",modo);time.sleep(4);foto(pre+'3d_combo');l=pag(LLENO,modo);T(modo+': el combo en 3D se ve',bool(l) and l[3]>12,l);di('3D combo',pag(MIDE,modo,t=30))
+    r=pag("const w=KPCombos._w(),f=document.querySelector('.cb3-f'),q=[...document.querySelectorAll('.cb3-i')].map(e=>Math.round(e.getBoundingClientRect().height));return [w.tx,+w.v.cb.T.toFixed(1),+w.v.i.toFixed(1),f?f.textContent.slice(0,90):'',q,document.documentElement.scrollWidth<=innerWidth+1]",modo);di('combo',r);T(modo+': el combo corre, mide la fuerza y cabe',bool(r) and r[2]>1 and 'N·m' in r[3] and min(r[4])>40 and r[5],r)
+    pag("document.querySelector('.cb3 .es3-p').scrollTop=330;document.querySelector('[data-cb=anade]').click();return 1",modo);time.sleep(2.5);foto(pre+'3d_combo2');pag("document.querySelector('.cb3 [data-cb=x]').click();return 1",modo);time.sleep(.5)
     pag("KPMotor._k().closeModal();location.hash='#perfil';return 1",modo);time.sleep(2);foto(pre+'3d_cuerpo');pag("location.hash='#hoy';return 1",modo);time.sleep(.5)
 # ---------- partes ----------
 def web():
