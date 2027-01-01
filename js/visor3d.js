@@ -35,6 +35,8 @@ function ritmo(cod){
   if(h('exc')){T=5600;r=ti?[.13,.04,.71,.12]:[.66,.04,.18,.12];}else if(h('pau')){T=T+1500;r=[.28,.34,.23,.15];}else if(h('paa')){T=T+1700;r=[.28,.06,.28,.38];}else if(h('tem')){T=6000;r=ti?[.17,.17,.52,.14]:[.52,.17,.17,.14];}else if(h('rap')){T=1250;r=[.44,.03,.42,.11];}else if(h('uym')){T=5200;o=null;}else if(h('exp')&&!d.lin){T=1900;r=ti?[.20,.05,.55,.20]:[.38,.04,.16,.42];}else return RIT[cod]=d;
   return RIT[cod]=o?{T:T,r:r,v:d.v}:{uym:1,T:T,v:d.v};
 }
+/* Botón de velocidad: lo que se lee y lo que se oye, iguales */
+function ponVel(b,x){if(!b)return;var t=x===1?'1×':x===.5?'½×':'¼×';b.textContent=t;b.setAttribute('aria-label','Velocidad '+t);}
 function suav(u){return u*u*(3-2*u);}
 function cicla(cod,ms){var d=ritmo(cod);if(!d.uym)return F.ciclo(d,ms);var u=(ms%d.T)/d.T;return u<.27?suav(u/.27):u<.30?1:u<.44?1-.5*suav((u-.30)/.14):u<.58?.5+.5*suav((u-.44)/.14):u<.61?1:u<.88?1-suav((u-.61)/.27):0;}
 function t_(v,ts){var d=F.MOV[v.id];if(v.pau)return v.t||0;if(quieto&&!v.toca)return d.v==null?.85:d.v;return cicla(v.cod,(ts-v.t0)*v.vel);}
@@ -152,7 +154,7 @@ var IC={pausa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H
 function escenario(cod,o){
   o=o||{};if(!F.existe(cod))return '';
   return '<div class="v3'+(o.cl?' '+o.cl:'')+'" data-v3="'+cod+'"'+(o.fue?' data-fue="1"':'')+'><div class="v3-e">'+(hay()?'<canvas class="v3-c" tabindex="0" role="img" aria-label="Movimiento en 3D. Arrastra para girarlo; con el teclado, flechas."></canvas>':html0(cod,o.asp||1.5))+(o.tag||'')+'<span class="v3-h" aria-hidden="true">'+IC.giro+'Arrastra para girar</span></div>'+
-    '<div class="v3-m"><button class="v3-i" data-v="play" aria-label="Pausar">'+IC.pausa+'</button><input class="v3-r" type="range" min="0" max="1000" value="0" aria-label="Punto del movimiento"><button class="v3-i num" data-v="vel" aria-label="Velocidad">1×</button>'+(o.full===false?'':'<button class="v3-i" data-v="full" aria-label="Ver a pantalla completa">'+IC.full+'</button>')+'</div>'+
+    '<div class="v3-m"><button class="v3-i" data-v="play" aria-label="Pausar">'+IC.pausa+'</button><input class="v3-r" type="range" min="0" max="1000" value="0" aria-label="Punto del movimiento"><button class="v3-i num" data-v="vel" aria-label="Velocidad 1×">1×</button>'+(o.full===false?'':'<button class="v3-i" data-v="full" aria-label="Ver a pantalla completa">'+IC.full+'</button>')+'</div>'+
     '<div class="v3-o" role="group" aria-label="Qué se ve"><button data-v="mus" aria-pressed="true">Músculos</button><button data-v="fue" aria-pressed="'+(o.fue?'true':'false')+'">Fuerzas</button><button data-v="rx" aria-pressed="false">Rayos X</button></div><div class="v3-n" hidden></div></div>';
 }
 function monta(el){
@@ -174,10 +176,10 @@ function monta(el){
   ra.addEventListener('input',function(){v.ra=1;v.pau=1;v.t=ra.value/1000;v.sucia=1;boton();});ra.addEventListener('change',function(){v.ra=0;});
   function pulsa(a,b){
     if(a==='play'){if(v.pau){v.pau=0;v.ra=0;v.t0=performance.now();}else v.pau=1;boton();}
-    else if(a==='vel'){var t=v.t;v.vel=v.vel===1?.5:v.vel===.5?.25:1;v.t0=performance.now();el.querySelector('[data-v=vel]').textContent=v.vel===1?'1×':v.vel===.5?'½×':'¼×';if(v.pau)pulsa('play');}
+    else if(a==='vel'){var t=v.t;v.vel=v.vel===1?.5:v.vel===.5?.25:1;v.t0=performance.now();ponVel(el.querySelector('[data-v=vel]'),v.vel);if(v.pau)pulsa('play');}
     else if(a==='mus'){v.sin=!v.sin;b.setAttribute('aria-pressed',v.sin?'false':'true');}
     else if(a==='rx'){rx=!rx;b.setAttribute('aria-pressed',rx?'true':'false');}
-    else if(a==='fue'){fue=!fue;b.setAttribute('aria-pressed',fue?'true':'false');nu.hidden=!fue;if(fue&&v.vel===1&&!v.pau){v.vel=.5;v.t0=performance.now();el.querySelector('[data-v=vel]').textContent='½×';}}
+    else if(a==='fue'){fue=!fue;b.setAttribute('aria-pressed',fue?'true':'false');nu.hidden=!fue;if(fue&&v.vel===1&&!v.pau){v.vel=.5;v.t0=performance.now();ponVel(el.querySelector('[data-v=vel]'),.5);}}
     else if(a==='full')estudio(cod,{fue:fue});
     v.sucia=1;
   }
@@ -246,5 +248,5 @@ function panel(cod,las){
   return h+'<button class="btn sm ghost" data-es="med" style="align-self:flex-start">Cambiar mi peso y altura</button>';
 }
 F.html=html;F.anima=anima;
-raiz.KPVisor={cicla:cicla,medidas:medidas,fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
+raiz.KPVisor={ponVel:ponVel,cicla:cicla,medidas:medidas,fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
 })(window);
