@@ -80,3 +80,5 @@ html:not(.ya),html:not(.ya) body{height:auto;min-height:100%}
 @media (min-width:720px){.po-fig.d3{height:clamp(30rem,70vw,44rem)}}
 @media (min-width:980px),(min-width:560px) and (max-height:560px){.po-fig.d3{left:auto;right:0;top:0;bottom:0;width:58%;height:auto}.po-3c{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:44px;align-items:start}.po-3c .v3-e{height:clamp(24rem,42vw,36rem)}#portada .ej3{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center}#portada .ej3-v{height:clamp(22rem,40vw,34rem)}}
 @media (min-width:560px) and (max-height:560px){.po-fig.d3{bottom:auto;height:calc(100*var(--svh) - 50px)}#portada .v3-e,#portada .ej3-v{height:calc(88*var(--svh))}}
+
+.po-cmb{display:flex;flex-direction:column;align-items:flex-start;gap:16px}.po-cmb[hidden]{display:none}.po-cmb .po-cab{margin-bottom:8px}#po-cb{width:100%}@media (min-width:980px){#po-cb .cb3-es{height:34rem}}

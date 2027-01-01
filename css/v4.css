@@ -120,3 +120,6 @@ canvas.fx3{background:none}
 .cb3-ca{position:sticky;top:-10px;background:#0c0b0a;z-index:1;padding:10px 0;margin-top:-10px}.cb3-ap{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cb3-de h2{margin:0}.cb3-de p{margin:0}
 @media (min-width:900px) and (min-height:520px){.cb3 .es3-p{max-height:none}.cb3-a b,.cb3-a i{font-size:2.600rem}}
 @media (orientation:landscape) and (max-height:519px){.cb3 .es3-p{max-height:none}}
+.cb3-es{position:relative;height:clamp(18rem,84vw,26rem);border-radius:4px;overflow:hidden;background:radial-gradient(95% 78% at 50% 34%,#2b2723 0,#171513 46%,#0d0c0b 100%)}.cb3-es canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.nov4-k{margin:0 -16px}.nov4-k .cb3-es{border-radius:0}@media (min-width:46rem){.nov4-k{margin:0}.nov4-k .cb3-es{border-radius:4px}}
+.cb3-ok{margin:0;align-self:center;text-align:center;color:var(--gold);font-weight:600}

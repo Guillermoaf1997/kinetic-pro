@@ -10,9 +10,25 @@ function limpia(n){return raiz.KPRetos.limpia(n);}
 function nombreLibre(n){return String(n||'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e<>"&{}\\]/g,'').replace(/\s+/g,' ').trim().slice(0,32);}
 /* ---------- Guardados: viajan con los ajustes, así que están en todos tus aparatos ---------- */
 function mios(){var a=K.S.state&&K.S.state.aj;return a&&Array.isArray(a.cmb)?a.cmb.filter(function(x){return x&&C.lee(x.c);}):[];}
-function guarda(n,c){var l=mios().filter(function(x){return x.c!==c&&x.n!==n;});l.unshift({n:n,c:c,t:Date.now()});K.S.state.aj.cmb=l.slice(0,24);K.saveState();}
+function guarda(n,c,ok){var m=mios(),a=m.filter(function(x){return x.c===c;})[0],l=m.filter(function(x){return x.c!==c&&x.n!==n;}),y={n:n,c:c,t:Date.now()};if(ok||a&&a.ok)y.ok=ok||a.ok;l.unshift(y);K.S.state.aj.cmb=l.slice(0,24);K.saveState();}
 function olvida(c){K.S.state.aj.cmb=mios().filter(function(x){return x.c!==c;});K.saveState();}
 function enlace(o,n,de){return BASE+'?combo='+C.texto(o)+(n?'&n='+encodeURIComponent(n):'')+(de?'&de='+encodeURIComponent(de):'');}
+
+/* El ejercicio del catálogo con el que se prepara cada elemento */
+var HSPU='flexiones-de-pino-libre-handstand-push-up-hspu',PINO='pino-libre-handstand-hold',LSIT='l-sit-en-suelo-paralelas',Q={q1:'tuck-planche-en-suelo-paralelas',q2:'advanced-tuck-planche',q3:'straddle-planche-en-suelo-paralelas',q4:'full-planche-en-paralelas-suelo'},FK={f1:'tuck-front-lever',f2:'advanced-tuck-front-lever',f3:'single-leg-straddle-front-lever',f4:'front-lever-completo-full-front-lever',k1:'tuck-back-lever',k2:'advanced-tuck-back-lever',k3:'single-leg-straddle-back-lever',k4:'back-lever-completo'};
+var SLUG={b:Object.assign({dm:'dominadas-pronas-clasicas-pull-ups',dx:'dominadas-explosivas-al-abdomen-waist-to-bar',mu:'muscle-up-estricto-en-barra',po:'pull-overs-estrictos-en-barra-alta',fb:'fondos-en-barra-recta',tb:'toques-de-pies-a-la-barra-toes-to-bar',lc:LSIT,lm:'limpiaparabrisas-colgado-en-barra-windshield-wipers',sc:'skin-the-cat-dinamico-en-barra-alta',fs:'elevaciones-completas-desde-cuelgue-a-front-lever',ft:'remos-en-tuck-front-lever-en-barra',fr:'remos-en-full-front-lever',ba:'balanceo-controlado-en-barra-kipping-swing-basico',g3:'giro-de-180-360-en-barra-bar-spin-360-spin',g7:'720-spin-colgado-desprendido'},FK),
+  a:Object.assign({},FK,{dm:'dominadas-en-anillas-neutras-giratorias',mu:'muscle-ups-en-anillas-estrictos',fd:'fondos-en-anillas',hp:'flexiones-en-pino-en-anillas-pies-en-correas',ls:'l-sit-en-anillas',lt:LSIT,sc:'skin-the-cat-dinamico-en-anillas',f4:'front-lever-en-anillas',k4:'back-lever-en-anillas',q1:Q.q1,q3:Q.q3,q4:'full-planche-en-anillas',ml:'full-maltese-en-paralelas-suelo-anillas',hs:PINO,cz:'iron-cross-cruz-de-hierro-en-anillas'}),
+  p:Object.assign({fd:'fondos-en-barras-paralelas-libres',hp:HSPU,pf:'fondos-en-full-planche',lt:LSIT,ls:LSIT,vs:'v-sit-en-paralelas',hs:PINO},Q),s:Object.assign({fx:'flexiones-estandar-neutras-en-suelo',ln:'lean-planche-inclinacion-de-plancha',hp:HSPU,pf:'flexiones-en-full-planche',lt:LSIT,ls:LSIT,cr:'crow-pose-posicion-del-cuervo',hs:PINO,pr:'press-de-pino-desde-parado-en-straddle-straddle-press-to-handstand'},Q)};
+/* Entrenarlo por partes: cada pieza una vez, con las series y los números que te tocan hoy. Si tu fuerza no llega a un estático, se entrena el paso
+   más duro que sí puedes aguantar: es el que te lleva hasta él */
+var PASO={fl:{tuck:FK.f1,adv:FK.f2,uni:FK.f2,str:FK.f3,'':FK.f4},bl:{tuck:FK.k1,adv:FK.k2,str:FK.k3,'':FK.k4},pl:{tuck:Q.q1,adv:Q.q2,str:Q.q3,'':Q.q4}};
+function piezas(o){
+  var ya={},l=[];o.el.forEach(function(e){
+    var s=SLUG[o.ap][e.k],cod=C.EL[o.ap][e.k][1],est=C.EL[o.ap][e.k][2]==='s',id=cod.split(':')[0],seg=M.min(e.v,8);if(!s||!K.EXMAP[s])return;
+    if(est&&PASO[id]){var p=V3().palancas(cod),u=p&&V3().fuerzaDe(p,id);if(u){var t=p.l.map(function(q){return raiz.KPFisica.aguanta(q.v/u.fu);}),i=-1;p.l.forEach(function(q,k){if(q.k===p.yo)i=k;});while(i>0&&t[i]<5)i--;if(i>=0){s=PASO[id][p.l[i].k]||s;seg=M.max(3,M.min(20,M.round(t[i]*.65)));}}}
+    if(ya[s])return;ya[s]=1;var it=K.newItem(s);if(K.exMeasure(s)==='seconds'){it.sets=4;it.rest=120;it.seconds=seg;}l.push(it);});
+  return l;
+}
 
 /* ---------- Dibujo ---------- */
 function cuadro(c,t){var p=C.centro(c,t),b=c.o.ap==='s'?1.02:1.2,a=.62;return {su:c.su||0,l:[[p[0]-a,p[1]-b,p[2]-a,0],[p[0]+a,p[1]+b,p[2]+a,0],[p[0]-a,p[1]-b,p[2]+a,0],[p[0]+a,p[1]+b,p[2]-a,0]],az:-52,el:9};}
@@ -56,10 +72,11 @@ function abre(o){
 }
 function cierra(){if(w)w.h._cierra();}
 function pausa(x){w.v.pau=x;var b=$1('[data-cb=play]');b.innerHTML=x?V3().IC.play:V3().IC.pausa;b.setAttribute('aria-label',x?'Reproducir':'Pausar');}
+function letrero(o,d){if(d.e===2)return '';if(d.e)return '<span>'+C.paso(o,d.i)+'</span>';var e=o.el[d.i],x=C.dato(o,e);return '<b>'+x.n+'</b><i class="num">'+(x.t==='s'?d.s+' s':x.t==='n'?d.rep+' de '+e.v:'')+'</i>';}
 /* Qué está haciendo ahora, encima del 3D, y la fila que toca marcada */
 function rotulo(d){
-  var k=d.i+'|'+d.e+'|'+d.rep+'|'+d.s;if(w.ur===k)return;w.ur=k;var e=w.o.el[d.i],x=C.dato(w.o,e),p=d.e?C.paso(w.o,d.i):'';
-  $1('.cb3-a').innerHTML=d.e===2?'':d.e?'<span>'+(p||'')+'</span>':'<b>'+esc(x.n)+'</b><i class="num">'+(x.t==='s'?d.s+' s':x.t==='n'?d.rep+' de '+e.v:'')+'</i>';
+  var k=d.i+'|'+d.e+'|'+d.rep+'|'+d.s;if(w.ur===k)return;w.ur=k;
+  $1('.cb3-a').innerHTML=letrero(w.o,d);
   w.h.querySelectorAll('.cb3-i').forEach(function(li,i){li.classList.toggle('ya',i===d.i&&d.e!==2);});
 }
 /* Algo ha cambiado: se vuelve a montar y se enseña desde el elemento tocado */
@@ -79,10 +96,11 @@ function pinta(){
   h+='<section><ol class="cb3-l">'+w.o.el.map(fila).join('')+'</ol>'+(w.o.el.length<C.MAX?'<button class="btn" data-cb="anade">Añadir elemento</button>':'')+'</section><section class="cb3-f"></section>';
   h+='<section class="cb3-g">'+(w.pa==='guarda'?'<div class="field"><label for="cb-n">Ponle nombre</label><input class="input" id="cb-n" maxlength="32" autocomplete="off" value="'+esc(w.n)+'" placeholder="Mi combo"></div><div class="two"><button class="btn primary" data-cb="guarda">Guardar</button><button class="btn" data-cb="vuelve">Cancelar</button></div>':
     w.pa==='manda'?'<button class="btn primary big" data-cb="video">Compartir en vídeo</button><button class="btn big" data-cb="enlace">Mandar un enlace</button><p class="small muted">Con el enlace, quien lo reciba lo ve en 3D en su móvil, lo gira y lo puede cambiar. Sin instalar nada.</p>':
-    '<div class="two"><button class="btn primary" data-cb="comparte">Compartir</button><button class="btn" data-cb="nombre">'+(guardado()?'Guardado':'Guardar')+'</button></div>')+'</section>';
+    '<div class="two"><button class="btn primary" data-cb="comparte">Compartir</button><button class="btn" data-cb="nombre">'+(guardado()?'Guardado':'Guardar')+'</button></div>'+(w.modo==='ver'?'':'<button class="btn" data-cb="partes">Entrenar las piezas</button>'+(hecho()?'<p class="cb3-ok">Sacado el '+K.fmtDate(hecho())+'</p>':'<button class="btn ghost" data-cb="sacado">Lo he sacado</button>')))+'</section>';
   var m=mios();h+='<section><div class="row"><div class="label grow">Otros combos</div><button class="btn sm ghost" data-cb="nuevo">Empezar de cero</button></div><div class="cb3-o">'+m.map(function(x){return otro(x.n,x.c,true);}).join('')+C.HECHOS.map(function(x){return otro(x[0],x[1]);}).join('')+'</div></section>';
   p.innerHTML=h;if(w.cur)$1('.cb3-f').innerHTML=w.cur;minis();
 }
+function hecho(){var t=C.texto(w.o),l=mios().filter(function(x){return x.c===t&&x.ok;});return l.length?l[0].ok:0;}
 function guardado(){var t=C.texto(w.o);return mios().some(function(x){return x.c===t;});}
 function otro(n,c,mio){var o=C.lee(c),yo=c===C.texto(w.o);return '<button data-cb="otro" data-c="'+c+'" data-n="'+esc(n)+'"'+(yo?' aria-current="true"':'')+'><b>'+esc(n)+'</b><span class="num">'+C.AP[o.ap].n+' · '+K.fmtN(C.dureza(o))+(mio?' · tuyo':'')+'</span></button>';}
 function fila(e,i){
@@ -133,6 +151,8 @@ function pulsa(a,b){
   else if(a==='comparte'){w.pa='manda';pinta();p.scrollTop=y;}
   else if(a==='nombre'){if(guardado()){olvida(C.texto(w.o));K.toast('Quitado de tus combos');pinta();p.scrollTop=y;return;}w.pa='guarda';pinta();p.scrollTop=y;$1('#cb-n').focus();}
   else if(a==='guarda'){w.n=nombreLibre($1('#cb-n').value)||'Mi combo';if(K.estrena&&!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}guarda(w.n,C.texto(w.o));w.pa='';pinta();cabeza();p.scrollTop=y;K.toast('Combo guardado');}
+  else if(a==='partes'){if(K.S.open){K.toast('Termina primero el entreno en curso');return;}if(!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}var pz=piezas(w.o),ti=w.n||'Mi combo';if(!pz.length)return;cierra();K.empiezaCoach({titulo:ti,items:pz});}
+  else if(a==='sacado'){if(!K.estrena()){K.toast('Espera un momento: están llegando tus datos');return;}guarda(w.n||'Mi combo',C.texto(w.o),Date.now());pinta();p.scrollTop=y;raiz.KPVistas.confeti(w.h);K.vib([60,60,60,60,240]);K.fanfarria();K.say('¡Sacado! '+(w.n||''));}
   else if(a==='enlace')manda(b);
   else if(a==='video')video(b);
 }
@@ -163,6 +183,13 @@ function plan(){var c=C.monta(w.o),v=c.T>17?M.min(1.7,c.T/17):1;return {o:w.o,n:
 function video(b){var p=plan();raiz.KPSerie.graba(function(g,W,H,s,T){cartel(g,W,H,p,s,T);},p.T,b,'combo');}
 function foto(W,H){var p=plan(),c=document.createElement('canvas');c.width=W;c.height=H;var x=p.c.el.slice().sort(function(a,b){return C.dato(p.o,p.o.el[b.i]).d-C.dato(p.o,p.o.el[a.i]).d;})[0],L=document.fonts&&document.fonts.load?Promise.all(['400 100px Anton','600 40px Oswald'].map(function(f){return document.fonts.load(f,'COMBO 123');})).catch(function(){}):Promise.resolve();return L.then(function(){cartel(c.getContext('2d'),W,H,p,M.max(.6,(x.t0+(x.t1-x.t0)*.6)/p.vel),p.T);return c;});}
 
+/* Un combo en marcha dentro de otra pantalla: portada y novedades. Se gira con el dedo sin estorbar al pasar la página */
+function escaparate(h,t){
+  if(!V3().hay()||!h)return;var o=C.lee(t),v=h._cv,a;if(!o)return;
+  if(!v){h.innerHTML='<div class="cb3-es"><canvas role="img" aria-label="Combo en 3D. Arrastra para girarlo."></canvas><div class="cb3-a" aria-hidden="true"></div></div>';var c=h.querySelector('canvas'),P=null,q=raiz.matchMedia&&raiz.matchMedia('(prefers-reduced-motion: reduce)').matches;v=h._cv=V3().alta({c:c,cb:C.monta(o),i:0,vel:1,az:-52,el:9,zoom:1,vaz:0,mece:q?0:1,pau:q,propia:cuadroA});
+    c.addEventListener('pointerdown',function(e){P=[e.clientX,e.clientY];v.rap=1;v.vaz=0;try{c.setPointerCapture(e.pointerId);}catch(z){}});c.addEventListener('pointermove',function(e){if(!P)return;var dx=e.clientX-P[0];v.az-=dx*.45;v.vaz=v.vaz*.5-dx*.225;v.mece=0;P=[e.clientX,e.clientY];});var fin=function(){P=null;v.rap=0;};c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',fin);}
+  v.cb=C.monta(o);v.i=v.pau?v.cb.el[0].t0+.3:0;a=h.querySelector('.cb3-a');var ur='';v.luego=function(d){var k=d.i+'|'+d.e+'|'+d.rep+'|'+d.s;if(k===ur)return;ur=k;a.innerHTML=letrero(v.cb.o,d);};
+}
 /* ---------- Entradas ---------- */
 /* Botón de las fichas: un combo que empieza en ese ejercicio */
 var INDICE=null;
@@ -178,5 +205,5 @@ function inicia(k){
   setTimeout(function(){var P,o=null;try{P=new URLSearchParams(location.search);o=C.lee(P.get('combo'));}catch(e){}try{history.replaceState(history.state,'',location.pathname+location.hash);}catch(e){}
     if(o)abre({c:C.texto(o),n:nombreLibre(P.get('n')),de:limpia(P.get('de'))||'Alguien'});},0);
 }
-raiz.KPCombos={inicia:inicia,abre:abre,cierra:cierra,deFicha:deFicha,enlace:enlace,cartel:cartel,plan:plan,foto:foto,mios:mios,_w:function(){return w;}};
+raiz.KPCombos={escaparate:escaparate,inicia:inicia,abre:abre,cierra:cierra,deFicha:deFicha,enlace:enlace,cartel:cartel,plan:plan,foto:foto,mios:mios,_w:function(){return w;}};
 })(window);

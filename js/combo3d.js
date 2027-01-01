@@ -17,25 +17,25 @@ var AP={
    l en L · p plancha con los pies en el suelo · h plancha sin pies · v pino · x cruz.
    [nombre, código 3D, tipo (n repeticiones, s segundos, u una vez), empieza, acaba, valor de salida, dificultad, grupo] */
 var EL={
- b:{dm:['Dominadas','dm:','n','c','c',3,4,'Tirón'],dx:['Dominada explosiva','dm:exp','n','c','c',1,7.5,'Tirón'],mu:['Muscle-up','mu:','u','c','a',1,8,'Tirón'],po:['Pullover','pul:','u','c','a',1,3.5,'Tirón'],fb:['Fondos en barra','fd:bar','n','a','a',3,5.5,'Empuje'],
-  tb:['Pies a la barra','cg:ttb','n','c','c',2,5,'Core'],lc:['L colgado','cg:','s','c','c',4,3.5,'Core'],lm:['Limpiaparabrisas','lim:','n','c','c',2,8,'Core'],iv:['Invertido','inv:','s','i','i',3,4,'Core'],sc:['Skin the cat','stc:','u','c','c',1,5.5,'Core'],
+ b:{dm:['Dominadas','dm:','n','c','c',3,5.5,'Tirón'],dx:['Dominada explosiva','dm:exp','n','c','c',1,8,'Tirón'],mu:['Muscle-up','mu:','u','c','a',1,8,'Tirón'],po:['Pullover','pul:','u','c','a',1,6,'Tirón'],fb:['Fondos en barra','fd:bar','n','a','a',3,7,'Empuje'],
+  tb:['Pies a la barra','cg:ttb','n','c','c',2,6,'Core'],lc:['L colgado','cg:','s','c','c',4,4,'Core'],lm:['Limpiaparabrisas','lim:','n','c','c',2,6.5,'Core'],iv:['Invertido','inv:','s','i','i',3,4,'Core'],sc:['Skin the cat','stc:','u','c','c',1,5.5,'Core'],
   f1:['Front lever recogido','fl:tuck','s','f','f',5,5,'Front lever'],f2:['Front lever recogido avanzado','fl:adv','s','f','f',5,6.5,'Front lever'],f3:['Front lever con piernas abiertas','fl:str','s','f','f',4,7.5,'Front lever'],f4:['Front lever','fl:','s','f','f',3,9,'Front lever'],fs:['Elevaciones a front lever','fl:sub','n','c','c',2,9,'Front lever'],ft:['Remos en front lever recogido','fl:rem,tuck','n','f','f',3,7,'Front lever'],fr:['Dominadas en front lever','fl:rem','n','f','f',2,9.8,'Front lever'],
   k1:['Back lever recogido','bl:tuck','s','k','k',5,4.5,'Back lever'],k2:['Back lever recogido avanzado','bl:adv','s','k','k',5,6,'Back lever'],k3:['Back lever con piernas abiertas','bl:str','s','k','k',4,7,'Back lever'],k4:['Back lever','bl:','s','k','k',3,8,'Back lever'],
-  ba:['Balanceo','bal:','n','c','c',2,2,'Freestyle'],g3:['Giro de 360','gir:','u','c','c',1,8.5,'Freestyle'],g7:['Giro de 720','gir:v720','u','c','c',1,9.8,'Freestyle']},
- a:{dm:['Dominadas','dm:anl','n','c','c',3,5,'Tirón'],mu:['Muscle-up','mu:anl','u','c','a',1,8.5,'Tirón'],fd:['Fondos','fd:anl','n','a','a',3,6.5,'Empuje'],hp:['Flexiones de pino','hs:anl,lib','n','v','v',1,9.5,'Empuje'],
-  ls:['L-sit','ls:anl','s','l','l',4,6.5,'Core'],lt:['L-sit recogido','ls:anl,tuck','s','l','l',5,4.5,'Core'],sc:['Skin the cat','stc:anl','u','c','c',1,6,'Core'],iv:['Invertido','inv:anl','s','i','i',3,4,'Core'],
-  f1:['Front lever recogido','fl:tuck,anl','s','f','f',5,5.5,'Front lever'],f2:['Front lever recogido avanzado','fl:adv,anl','s','f','f',5,7,'Front lever'],f3:['Front lever con piernas abiertas','fl:str,anl','s','f','f',4,8,'Front lever'],f4:['Front lever','fl:anl','s','f','f',3,9.2,'Front lever'],
+  ba:['Balanceo','bal:','n','c','c',2,2,'Freestyle'],g3:['Giro de 360','gir:','u','c','c',1,7,'Freestyle'],g7:['Giro de 720','gir:v720','u','c','c',1,9.8,'Freestyle']},
+ a:{dm:['Dominadas','dm:anl','n','c','c',3,6,'Tirón'],mu:['Muscle-up','mu:anl','u','c','a',1,8,'Tirón'],fd:['Fondos','fd:anl','n','a','a',3,7,'Empuje'],hp:['Flexiones de pino','hs:anl,lib','n','v','v',1,9.3,'Empuje'],
+  ls:['L-sit','ls:anl','s','l','l',4,6.5,'Core'],lt:['L-sit recogido','ls:anl,tuck','s','l','l',5,5,'Core'],sc:['Skin the cat','stc:anl','u','c','c',1,6,'Core'],iv:['Invertido','inv:anl','s','i','i',3,4,'Core'],
+  f1:['Front lever recogido','fl:tuck,anl','s','f','f',5,5,'Front lever'],f2:['Front lever recogido avanzado','fl:adv,anl','s','f','f',5,6.5,'Front lever'],f3:['Front lever con piernas abiertas','fl:str,anl','s','f','f',4,7.5,'Front lever'],f4:['Front lever','fl:anl','s','f','f',3,8.5,'Front lever'],
   k1:['Back lever recogido','bl:tuck,anl','s','k','k',5,5,'Back lever'],k2:['Back lever recogido avanzado','bl:adv,anl','s','k','k',5,6.5,'Back lever'],k3:['Back lever con piernas abiertas','bl:str,anl','s','k','k',4,7.5,'Back lever'],k4:['Back lever','bl:anl','s','k','k',3,8.5,'Back lever'],
-  q1:['Plancha recogida','pl:tuck,anl','s','h','h',4,8,'Plancha'],q3:['Plancha con piernas abiertas','pl:str,anl','s','h','h',3,9.4,'Plancha'],q4:['Plancha completa','pl:anl','s','h','h',3,9.8,'Plancha'],ml:['Maltesa','mal:anl','s','h','h',2,10,'Plancha'],
-  hs:['Pino','hs:anl,lib,iso','s','v','v',4,9,'Equilibrio'],cz:['Cristo','cruz:','s','x','x',2,10,'Cristo']},
- p:{fd:['Fondos','fd:','n','a','a',3,4,'Empuje'],hp:['Flexiones de pino','hs:par','n','v','v',2,8.5,'Empuje'],pf:['Flexiones en plancha','pl:par,fle','n','h','h',1,9.9,'Plancha'],
-  lt:['L-sit recogido','ls:par,tuck','s','l','l',5,3,'Core'],ls:['L-sit','ls:par','s','l','l',4,5,'Core'],vs:['V-sit','ls:par,v65','s','l','l',3,8,'Core'],
-  q1:['Plancha recogida','pl:tuck,par','s','h','h',5,7,'Plancha'],q2:['Plancha recogida avanzada','pl:adv,par','s','h','h',4,7.8,'Plancha'],q3:['Plancha con piernas abiertas','pl:str,par','s','h','h',3,8.8,'Plancha'],q4:['Plancha completa','pl:par','s','h','h',3,9.5,'Plancha'],
-  hs:['Pino','hs:par,iso,lib','s','v','v',5,7,'Equilibrio']},
- s:{fx:['Flexiones','fx:','n','p','p',5,2.5,'Empuje'],ln:['Plancha inclinada','lean:','s','p','p',5,4.5,'Empuje'],hp:['Flexiones de pino','hs:lib','n','v','v',2,8.5,'Empuje'],pf:['Flexiones en plancha','pl:fle','n','h','h',1,9.8,'Plancha'],
-  lt:['L-sit recogido','ls:tuck','s','l','l',5,4,'Core'],ls:['L-sit','ls:','s','l','l',4,6,'Core'],
-  cr:['Cuervo','crow:','s','h','h',4,3,'Equilibrio'],hs:['Pino','hs:iso,lib','s','v','v',5,6.5,'Equilibrio'],pr:['Press a pino','prs:','u','h','v',1,8,'Equilibrio'],
-  q1:['Plancha recogida','pl:tuck','s','h','h',5,7,'Plancha'],q2:['Plancha recogida avanzada','pl:adv','s','h','h',4,7.8,'Plancha'],q3:['Plancha con piernas abiertas','pl:str','s','h','h',3,8.8,'Plancha'],q4:['Plancha completa','pl:','s','h','h',3,9.5,'Plancha']}
+  q1:['Plancha recogida','pl:tuck,anl','s','h','h',4,7,'Plancha'],q3:['Plancha con piernas abiertas','pl:str,anl','s','h','h',3,9.3,'Plancha'],q4:['Plancha completa','pl:anl','s','h','h',3,9.8,'Plancha'],ml:['Maltesa','mal:anl','s','h','h',2,9.8,'Plancha'],
+  hs:['Pino','hs:anl,lib,iso','s','v','v',4,9,'Equilibrio'],cz:['Cristo','cruz:','s','x','x',2,9.6,'Cristo']},
+ p:{fd:['Fondos','fd:','n','a','a',3,6.5,'Empuje'],hp:['Flexiones de pino','hs:par','n','v','v',2,8.5,'Empuje'],pf:['Flexiones en plancha','pl:par,fle','n','h','h',1,9.8,'Plancha'],
+  lt:['L-sit recogido','ls:par,tuck','s','l','l',5,4,'Core'],ls:['L-sit','ls:par','s','l','l',4,5.5,'Core'],vs:['V-sit','ls:par,v65','s','l','l',3,8.5,'Core'],
+  q1:['Plancha recogida','pl:tuck,par','s','h','h',5,5,'Plancha'],q2:['Plancha recogida avanzada','pl:adv,par','s','h','h',4,7,'Plancha'],q3:['Plancha con piernas abiertas','pl:str,par','s','h','h',3,8.5,'Plancha'],q4:['Plancha completa','pl:par','s','h','h',3,9.5,'Plancha'],
+  hs:['Pino','hs:par,iso,lib','s','v','v',5,6,'Equilibrio']},
+ s:{fx:['Flexiones','fx:','n','p','p',5,4,'Empuje'],ln:['Plancha inclinada','lean:','s','p','p',5,4,'Empuje'],hp:['Flexiones de pino','hs:lib','n','v','v',2,8.5,'Empuje'],pf:['Flexiones en plancha','pl:fle','n','h','h',1,9.8,'Plancha'],
+  lt:['L-sit recogido','ls:tuck','s','l','l',5,5,'Core'],ls:['L-sit','ls:','s','l','l',4,6,'Core'],
+  cr:['Cuervo','crow:','s','h','h',4,3,'Equilibrio'],hs:['Pino','hs:iso,lib','s','v','v',5,6,'Equilibrio'],pr:['Press a pino','prs:','u','h','v',1,9,'Equilibrio'],
+  q1:['Plancha recogida','pl:tuck','s','h','h',5,5,'Plancha'],q2:['Plancha recogida avanzada','pl:adv','s','h','h',4,7,'Plancha'],q3:['Plancha con piernas abiertas','pl:str','s','h','h',3,8.5,'Plancha'],q4:['Plancha completa','pl:','s','h','h',3,9.5,'Plancha']}
 };
 var TREP={dm:1.9,dx:1.7,fb:1.8,fd:1.8,tb:2.1,lm:2.4,fs:2.8,ft:1.8,fr:2.1,ba:1.9,hp:2.4,pf:2.3,fx:1.6},TUNA={mu:1.9,po:2.4,sc:4.2,g3:1.9,g7:2,pr:2.6},GIRO={c:0,f:90,i:180,k:270,a:0,l:0,x:0,p:73,h:90,v:180},COLGADO={c:1,f:1,i:1,k:1};
 
