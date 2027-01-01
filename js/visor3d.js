@@ -3,12 +3,12 @@
 (function(raiz){
 'use strict';
 var M=Math,F=raiz.KPFigura,K3=raiz.KP3D,E=raiz.KPEscena,X=raiz.KPFisica,K=null,esc,$;
-var html0=F.html,anima0=F.anima,mini0=F.mini,listo=false,pide=null,vivas=[],raf=0,quieto=false,Q={dpr:2,sombra:true,ms:33,n:2},lentos=0,ultRaf=0;
+var html0=F.html,anima0=F.anima,mini0=F.mini,listo=false,pide=null,vivas=[],raf=0,quieto=false,Q={dpr:2,sombra:true,ms:33,n:2},lentos=0,ultRaf=0,hoyNo=false;
 try{quieto=raiz.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
 function guarda(k,v){try{raiz.localStorage.setItem('cal1.'+k,v);}catch(e){}}
 function lee(k){try{return raiz.localStorage.getItem('cal1.'+k);}catch(e){return null;}}
 /* ¿Toca 3D? Lo apaga quien quiera en Ajustes, y se apaga solo si el aparato no llega */
-function quiere(){var a=K&&K.S&&K.S.state&&K.S.state.aj;return !(a&&a.fig==='2d')&&lee('d3')!=='no';}
+function quiere(){var a=K&&K.S&&K.S.state&&K.S.state.aj;return !hoyNo&&!(a&&a.fig==='2d')&&lee('d3')!=='no';}
 function hay(){return listo&&quiere();}
 function sexo(){var a=K&&K.S&&K.S.state&&K.S.state.aj;return a&&a.cuerpo==='f'?1:0;}
 function carga(){
@@ -27,7 +27,7 @@ function anima(cont){
   cont.querySelectorAll('[data-v3]').forEach(monta);if(hay())cont.querySelectorAll('[data-c3]').forEach(montaCuerpo);
   anima0(cont);if(!listo&&quiere())carga();
 }
-function alta(v){v.c._v=v;v.g=v.c.getContext('2d');v.t0=performance.now();v.vel=v.vel||1;vivas.push(v);if(!raf)raf=requestAnimationFrame(paso);return v;}
+function alta(v){tregua=performance.now()+900;v.c._v=v;v.g=v.c.getContext('2d');v.t0=performance.now();v.vel=v.vel||1;vivas.push(v);if(!raf)raf=requestAnimationFrame(paso);return v;}
 /* Ritmo de cada variante: negativas lentas, pausas, tempo, una y media… */
 var TIRA=/^(dm|dmf|rm|cur|mu|fp|cg|cu|hef|dmi|com|bay|cad|gir)$/,RIT={};
 function ritmo(cod){
@@ -56,9 +56,13 @@ function paso(ts){
   if(n)vigila(ts);else ultRaf=0;
   if(vivas.length)raf=requestAnimationFrame(paso);
 }
-/* Si va a tirones baja la calidad; si ni así, vuelve a las figuras planas en este aparato */
+/* Si va a tirones baja la calidad. Solo si con la más baja sigue a tirones un buen rato vuelve a las figuras planas, y solo por esta vez: se queda
+   así para siempre cuando ya ha pasado en tres días de uso. Lo que frena por otra cosa (la cámara, grabar un vídeo, abrir una ventana) no cuenta */
+var bien=0,tregua=0;
 function vigila(ts){
-  if(ultRaf){var d=ts-ultRaf;if(d>75&&d<900)lentos++;else if(d<45)lentos=M.max(0,lentos-1);if(lentos>14){lentos=0;if(Q.n===2){Q={dpr:1.25,sombra:true,ms:40,n:1};}else if(Q.n===1){Q={dpr:1,sombra:false,ms:50,n:0};}else if(!raiz.KP3D_SIEMPRE){apaga();guarda('d3','no');}}}
+  var o=raiz.KPCamara&&raiz.KPCamara.abierta()||raiz.KPSerie&&raiz.KPSerie.ocupado&&raiz.KPSerie.ocupado();if(o)tregua=ts+1500;
+  if(ultRaf&&ts>tregua){var d=ts-ultRaf;if(d>75&&d<900){lentos++;bien=0;}else if(d<45){lentos=M.max(0,lentos-1);if(++bien===900&&lee('d3f'))guarda('d3f','');}
+    if(lentos>(Q.n?16:60)){lentos=0;tregua=ts+1500;if(Q.n===2)Q={dpr:1.25,sombra:true,ms:40,n:1};else if(Q.n===1)Q={dpr:1,sombra:false,ms:50,n:0};else if(!raiz.KP3D_SIEMPRE){var h=new Date().toDateString(),l=(lee('d3f')||'').split('|').filter(Boolean);if(l.indexOf(h)<0)l.push(h);guarda('d3f',l.join('|'));if(l.length>2)guarda('d3','no');hoyNo=true;apaga();}}}
   ultRaf=ts;
 }
 /* Vuelve a las figuras planas sin recargar */
@@ -67,7 +71,7 @@ function apaga(){
   document.querySelectorAll('canvas[data-fx3]').forEach(function(c){var d=document.createElement('div'),a=c.clientWidth/M.max(1,c.clientHeight);d.innerHTML=html0(c.getAttribute('data-fx3'),a||1.5);var s=d.firstChild;if(s&&c.parentNode){s.setAttribute('class',c.className.replace(' fx3',''));c.parentNode.replaceChild(s,c);}});
   vivas=[];anima0(document);
 }
-function enciende(){guarda('d3','si');lentos=0;Q={dpr:2,sombra:true,ms:33,n:2};return carga();}
+function enciende(){guarda('d3','si');guarda('d3f','');hoyNo=false;lentos=0;Q={dpr:2,sombra:true,ms:33,n:2};return carga();}
 
 /* ---------- Miniaturas ---------- */
 var MIN={};
@@ -248,5 +252,5 @@ function panel(cod,las){
   return h+'<button class="btn sm ghost" data-es="med" style="align-self:flex-start">Cambiar mi peso y altura</button>';
 }
 F.html=html;F.anima=anima;
-raiz.KPVisor={ponVel:ponVel,cicla:cicla,medidas:medidas,fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
+raiz.KPVisor={ponVel:ponVel,cicla:cicla,medidas:medidas,fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_vig:function(ts){vigila(ts);},_v:function(){return vivas;}};
 })(window);
