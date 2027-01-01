@@ -31,6 +31,8 @@ Estructura
 - js/visor3d.js ......... visor de las fichas, mapa del cuerpo, fuerzas dibujadas y estudio a pantalla completa
 - js/fisica.js .......... cuánto peso lleva cada apoyo y cuánta fuerza hace cada articulación (masas de De Leva, 1996)
 - js/captura.js ......... convierte los puntos de la cámara en tu serie en 3D y la mide (velocidad, recorrido, perfil de fuerza)
+- js/combo3d.js ......... combos: enlaza elementos en la barra, las anillas, las paralelas o el suelo y calcula la fuerza de cada instante
+- js/combos.js .......... pantalla de los combos: montar, ver, guardar, compartir en vídeo o con un enlace
 - js/serie3d.js ......... la ventana de la serie, el vídeo para compartir y los rayos X en directo
 - js/retos.js ........... retos por enlace: «te reto: 12 dominadas». Todo va en el enlace, no hay servidor
 - js/sync.js ............ junta los datos del móvil y de la nube sin perder nada
@@ -54,7 +56,7 @@ Lo que en index.html va entre <!--web--> y <!--/web--> solo sale en la web: movi
 ANTES DE SUBIR CAMBIOS: python3 herramientas/version.py
 Pone al día la versión y la lista de archivos de sw.js. Sin eso, la web instalada seguiría mostrando la versión anterior.
 
-PRUEBAS: node herramientas/pruebas.js (sincronización, cámara, posturas, física y series en 3D) y node herramientas/entrenador.js (los 50 programas enteros,
+PRUEBAS: node herramientas/pruebas.js (sincronización, cámara, juez, posturas, física, series y combos en 3D) y node herramientas/entrenador.js (los 50 programas enteros,
 semana a semana, con personas de tres niveles). GitHub las pasa en cada cambio.
 
 El formato de cada ejercicio está explicado al principio de data/ejercicios.js, el de los programas en data/evoluciones.js,
