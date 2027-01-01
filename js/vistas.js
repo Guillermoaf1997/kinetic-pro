@@ -17,8 +17,10 @@ var ojo=null;
 function pinta(e){if(e._ok)return;e._ok=1;var s=e.getAttribute('data-th'),V3=raiz.KPVisor;
   if(V3&&V3.hay()&&hayFig(s)){var c=null;try{c=V3.mini3(cod(s),e.classList.contains('g')?192:144);}catch(x){}if(c){e.textContent='';e.appendChild(c);return;}}
   e.innerHTML=mini(s)||'<i>'+esc((K.exName(s)||'?').charAt(0))+'</i>';}
+/* El título al lado del atleta: si una palabra no cabe (o la letra del móvil es grande), encoge un poco en vez de partirse */
+function encaja(h){h.style.fontSize='';for(var i=0;i<4&&h.scrollWidth>h.clientWidth+1;i++)h.style.fontSize=(parseFloat(h.style.fontSize||getComputedStyle(h).fontSize)*h.clientWidth/h.scrollWidth*.985).toFixed(1)+'px';}
 function vivo(cont){
-  cont=cont||document;F.anima(cont);if(raiz.KPSerie)raiz.KPSerie.anima(cont);if(raiz.KPWeb)raiz.KPWeb.tac(cont);var l=cont.querySelectorAll('[data-th]');if(!l.length)return;
+  cont=cont||document;F.anima(cont);cont.querySelectorAll('.ses3.conf h2').forEach(encaja);if(raiz.KPSerie)raiz.KPSerie.anima(cont);if(raiz.KPWeb)raiz.KPWeb.tac(cont);var l=cont.querySelectorAll('[data-th]');if(!l.length)return;
   if(!('IntersectionObserver' in raiz)){l.forEach(pinta);return;}
   if(!ojo)ojo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pinta(e.target);ojo.unobserve(e.target);}});},{rootMargin:'300px'});
   l.forEach(function(e,i){if(e._ok)return;if(i<14)pinta(e);else ojo.observe(e);}); /* las primeras, ya: si no, parpadean al repintar */
