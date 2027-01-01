@@ -32,6 +32,7 @@ Estructura
 - js/fisica.js .......... cuánto peso lleva cada apoyo y cuánta fuerza hace cada articulación (masas de De Leva, 1996)
 - js/captura.js ......... convierte los puntos de la cámara en tu serie en 3D y la mide (velocidad, recorrido, perfil de fuerza)
 - js/serie3d.js ......... la ventana de la serie, el vídeo para compartir y los rayos X en directo
+- js/retos.js ........... retos por enlace: «te reto: 12 dominadas». Todo va en el enlace, no hay servidor
 - js/sync.js ............ junta los datos del móvil y de la nube sin perder nada
 - data/ejercicios.js .... catálogo: ejercicios, familias, escaleras de progresión y movilidad
 - data/evoluciones.js ... los 50 programas del entrenador, sus escaleras, circuitos y fuentes

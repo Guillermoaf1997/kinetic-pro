@@ -93,7 +93,8 @@ function abre(to){
     else if(a==='ideal'||a==='est'||a==='fue'||a==='mejor'){v[a]=!v[a];b.setAttribute('aria-pressed',v[a]?'true':'false');if((a==='ideal'||a==='mejor')&&v[a]){var ot=a==='ideal'?'mejor':'ideal',bt=h.querySelector('[data-se='+ot+']');v[ot]=false;if(bt)bt.setAttribute('aria-pressed','false');}h.querySelector('.se3-f').hidden=!v.mejor||!v.fan;if((a==='ideal'||a==='mejor')&&v[a]&&v.vel===1){v.vel=.5;h.querySelector('[data-se=vel]').textContent='½×';}}
     else if(a==='rep'){var k=+b.getAttribute('data-k'),z=to.rep[k],s=to.rep[k+1];if(v.solo===k){v.solo=null;v.ini=v.fin=null;}else{v.solo=k;v.ini=M.max(0,z.a-5);v.fin=s?s.a:M.min(to.n-1,z.c+18);v.i=v.ini;}v.pau=0;bo();h.querySelectorAll('.ba3 button').forEach(function(x,j){x.setAttribute('aria-pressed',v.solo===j?'true':'false');});}
     else if(a==='video')video(to,b,{az:v.az,ideal:v.ideal});
-    else if(a==='borra')K.ask('¿Borrar esta serie en 3D?','La serie apuntada en tu historial se queda.','Borrar',true).then(function(ok){if(!ok)return;borra(to.t).then(function(){if(ult===to)ult=null;cierra();K.render();});});
+    else if(a==='borra'){if(!b._si){b._si=1;b.textContent='¿Seguro? Borrar';setTimeout(function(){if(b.isConnected){b._si=0;b.textContent='Borrar';}},4000);return;}borra(to.t).then(function(){if(ult===to)ult=null;cierra();K.render();});}
+    else if(a==='reta'){cierra();raiz.KPRetos.lanza(to.slug,to.seg?M.round(to.n/C3.FPS):n,true);}
   });
   return h;
 }
@@ -113,7 +114,7 @@ function informe(to){
     if(m.asim!=null&&M.abs(m.asim)>=8)l.push('El codo '+(m.asim>0?'derecho':'izquierdo')+' se dobla <b class="num">'+M.abs(M.round(m.asim))+'°</b> más que el otro.');else if(m.asim!=null)l.push('Los dos brazos trabajan igual.');
     h+=l.map(function(x){return '<p>'+x+'</p>';}).join('')+'</section>';
   }
-  return h+'<button class="btn primary big" data-se="video">Compartir en vídeo</button><div class="row"><p class="small muted grow">Se guarda solo en este aparato. La imagen de la cámara no se guarda nunca.</p><button class="btn sm ghost" data-se="borra">Borrar</button></div>';
+  return h+'<button class="btn primary big" data-se="video">Compartir en vídeo</button>'+(to.ej?'':'<button class="btn" data-se="reta">Retar a un amigo con esta serie</button>')+'<div class="row"><p class="small muted grow">Se guarda solo en este aparato. La imagen de la cámara no se guarda nunca.</p><button class="btn sm ghost" data-se="borra">Borrar</button></div>';
 }
 /* Perfil de fuerza: la velocidad con cada carga y, con dos o más, tu máximo sin tener que probarlo */
 function perfilDe(slug,l){var es=escala();l=l.filter(function(t){return t.slug===slug&&t.tipo==='dominada'&&!t.seg&&!t.ej&&t.m&&t.m.mejor>0&&!/(^|[:,])(una|asi|gom|jun)/.test(t.cod)&&(t.kg||0)>=0&&Date.now()-t.t<120*864e5;});if(!l.length)return null;return C3.perfil(l.map(function(t){return {kg:t.kg||0,pc:t.pc||V3.cuerpoDe(t.cod).kg,v:t.m.mejor*es,t:t.t};}));}
@@ -147,17 +148,36 @@ function cartel(g,W,H,to,s,T,o){
     tx('Medido en 3D con Kinetic Pro',W/2,H-70,'600 30px Oswald','#EDE6D8','center');g.globalAlpha=1;
   }
 }
-function video(to,bo,o){
+/* Graba en tiempo real lo que pinta dib(g,W,H,s,T) durante T segundos */
+function graba(dib,T,bo,slug){
   if(grabando)return;var tp=tipoVideo();if(!tp){K.toast('Este navegador no puede crear vídeos. Prueba con Chrome o Safari al día');return;}
-  grabando=true;var W=720,H=1280,c=document.createElement('canvas'),g,T=M.max(6.5,M.min(14,to.n/C3.FPS*(to.n/C3.FPS>12?.62:1)+3.5)),tr=[],t0=0,tx=bo.textContent,vivo=true;c.width=W;c.height=H;g=c.getContext('2d');
+  grabando=true;var W=720,H=1280,c=document.createElement('canvas'),g,tr=[],t0=0,tx=bo.textContent,vivo=true;c.width=W;c.height=H;g=c.getContext('2d');
   Promise.all(['400 60px Anton','600 30px Oswald'].map(function(f){return document.fonts&&document.fonts.load?document.fonts.load(f,'KINETIC 123'):null;})).catch(function(){}).then(function(){
-    cartel(g,W,H,to,0,T,o);var st=c.captureStream(30),mr=new raiz.MediaRecorder(st,{mimeType:tp,videoBitsPerSecond:7e6});mr.ondataavailable=function(e){if(e.data&&e.data.size)tr.push(e.data);};
+    dib(g,W,H,0,T);var st=c.captureStream(30),mr=new raiz.MediaRecorder(st,{mimeType:tp,videoBitsPerSecond:7e6});mr.ondataavailable=function(e){if(e.data&&e.data.size)tr.push(e.data);};
     return new Promise(function(ok,no){mr.onstop=function(){ok(new Blob(tr,{type:tp.split(';')[0]}));};mr.onerror=function(e){no(e.error||e);};mr.start(500);bo.disabled=true;
-      (function paso(ts){if(!vivo)return;if(!t0)t0=ts;var s=(ts-t0)/1000;if(!bo.isConnected){vivo=false;mr.stop();no({name:'AbortError'});return;}if(s>=T){cartel(g,W,H,to,T,T,o);setTimeout(function(){mr.stop();},120);return;}cartel(g,W,H,to,s,T,o);bo.textContent='Creando el vídeo… '+M.ceil(T-s)+' s';raiz.requestAnimationFrame(paso);})(0||performance.now());});
-  }).then(function(b){bo.textContent=tx;bo.disabled=false;grabando=false;return manda(b,to,bo);}).catch(function(e){grabando=false;bo.textContent=tx;bo.disabled=false;if(!(e&&e.name==='AbortError')){if(raiz.console)console.warn('vídeo',e);K.toast('No se pudo crear el vídeo');}});
+      (function paso(ts){if(!vivo)return;if(!t0)t0=ts;var s=(ts-t0)/1000;if(!bo.isConnected){vivo=false;mr.stop();no({name:'AbortError'});return;}if(s>=T){dib(g,W,H,T,T);setTimeout(function(){mr.stop();},120);return;}dib(g,W,H,s,T);bo.textContent='Creando el vídeo… '+M.ceil(T-s)+' s';raiz.requestAnimationFrame(paso);})(performance.now());});
+  }).then(function(b){bo.textContent=tx;bo.disabled=false;grabando=false;return manda(b,{slug:slug},bo);}).catch(function(e){grabando=false;bo.textContent=tx;bo.disabled=false;if(!(e&&e.name==='AbortError')){if(raiz.console)console.warn('vídeo',e);K.toast('No se pudo crear el vídeo');}});
 }
+function video(to,bo,o){var d=to.n/C3.FPS;graba(function(g,W,H,s,T){cartel(g,W,H,to,s,T,o);},M.max(6.5,M.min(14,d*(d>12?.62:1)+3.5)),bo,to.slug);}
+/* Vídeo de un récord hecho sin cámara: el atleta lo hace, el número sube desde la marca de antes hasta la nueva y queda el sello */
+function fondo(g,W,H,c){var f=g.createRadialGradient(W/2,H*.42,40,W/2,H*.42,H*.62);f.addColorStop(0,c||'#2b2723');f.addColorStop(.55,'#161412');f.addColorStop(1,'#0c0b0a');g.fillStyle=f;g.fillRect(0,0,W,H);}
+function cartelRec(g,W,H,o,s,T){
+  var FIN=2.5,cod=raiz.KPVistas.cod(o.slug),x=F.parte(cod),d=F.MOV[x[0]],q=E.cuadro(x[0],x[1]),u=M.min(1,s/(T-FIN)),t=V3.cicla(cod,s*1000*1.15),fin=s>T-FIN?M.min(1,(s-(T-FIN))/.4):0,ent=M.min(1,s/.5),sec=K.exMeasure(o.slug)==='seconds';
+  var e=E.escena(cod,t,{az:q.az-80+230*(u*u*(3-2*u)),el:q.el+5*M.sin(s*.7),asp:W/H,zoom:.92,sexo:V3.sexo(),fov:.44});e.cam.oy=.12;e.w=W;e.h=H;e.tpo=s;var z=K3.dibuja(e);
+  fondo(g,W,H,'#3a1a14');if(z)g.drawImage(z.c,z.x,z.y,W,H,0,0,W,H);
+  function tx(t,x,y,fu,c,a,mw){g.font=fu;g.fillStyle=c;g.textAlign=a||'left';g.textBaseline='alphabetic';var w=g.measureText(t).width;g.save();g.translate(x,y);if(mw&&w>mw)g.scale(mw/w,mw/w);g.fillText(t,0,0);g.restore();}
+  var so=g.createLinearGradient(0,H*.66,0,H);so.addColorStop(0,'rgba(12,11,10,0)');so.addColorStop(1,'rgba(12,11,10,.94)');g.fillStyle=so;g.fillRect(0,H*.66,W,H*.34);so=g.createLinearGradient(0,0,0,H*.2);so.addColorStop(0,'rgba(12,11,10,.8)');so.addColorStop(1,'rgba(12,11,10,0)');g.fillStyle=so;g.fillRect(0,0,W,H*.2);
+  var nom=K.spoken(o.slug).toUpperCase(),k=M.max(0,M.min(1,(s-.5)/(T-FIN-1.2)));k=1-M.pow(1-k,3);var n=M.round((o.antes||0)+(o.v-(o.antes||0))*k);
+  g.globalAlpha=ent*(1-fin);tx('KINETIC·PRO',44,74,'400 34px Anton','#EB4332');tx(o.dom?'DOMINADO':'NUEVO RÉCORD',44,142,'400 62px Anton','#E3B341','left',W-88);
+  tx(String(n)+(sec?' S':''),44,H-118,'400 230px Anton','#EDE6D8','left',W-88);tx(nom,44,H-54,'400 56px Anton','#EDE6D8','left',W-88);g.globalAlpha=1;
+  if(fin){g.globalAlpha=fin*.72;g.fillStyle='#0c0b0a';g.fillRect(0,0,W,H);g.globalAlpha=fin;tx('KINETIC·PRO',W/2,H*.13,'400 46px Anton','#EB4332','center');
+    g.save();g.translate(W/2,H*.30);g.rotate(-.07);var es=1.35-.35*M.min(1,fin*1.1);g.scale(es,es);g.font='400 112px Anton';var st=o.dom?'DOMINADO':'RÉCORD',w=g.measureText(st).width;g.strokeStyle='#E3B341';g.lineWidth=11;g.strokeRect(-w/2-34,-104,w+68,150);tx(st,0,16,'400 112px Anton','#E3B341','center');g.restore();
+    tx(String(o.v)+(sec?' S':''),W/2,H*.62,'400 330px Anton','#EDE6D8','center',W-88);tx(nom,W/2,H*.69,'400 72px Anton','#EDE6D8','center',W-88);if(o.antes)tx('ANTES '+o.antes+(sec?' S':''),W/2,H*.745,'600 38px Oswald','#A8A196','center');
+    tx('¿Me superas?',W/2,H*.86,'400 58px Anton','#EB4332','center');g.globalAlpha=1;}
+}
+function videoRecord(o,bo){graba(function(g,W,H,s,T){cartelRec(g,W,H,o,s,T);},7.5,bo,o.slug);}
 function manda(b,to,bo){
-  var ex=/mp4/.test(b.type)?'mp4':'webm',nom='kinetic-'+to.slug.split('-').slice(0,3).join('-')+'.'+ex,txt='Medido en 3D con Kinetic Pro',N=K.nplug('Nativo');raiz.__video=b;
+  var ex=/mp4/.test(b.type)?'mp4':'webm',nom='kinetic-'+to.slug.split('-').slice(0,3).join('-')+'.'+ex,txt='Hecho con Kinetic Pro',N=K.nplug('Nativo');raiz.__video=b;
   if(N)return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]);};r.onerror=no;r.readAsDataURL(b);}).then(function(d){return N.comparte({nombre:nom,mime:b.type,datos:d,texto:txt});});
   var f=new File([b],nom,{type:b.type});
   if(navigator.canShare&&navigator.canShare({files:[f]})){ /* compartir exige un toque reciente: el vídeo ha tardado unos segundos, así que se pide otro */
@@ -207,13 +227,13 @@ function novedades(){
     '<section class="nov4-a"><div class="nov4-f"></div><h2>Un atleta en 3D para cada ejercicio</h2><p>Gíralo con el dedo, frénalo y mira qué músculos trabajan. Lo tienes en todas las fichas y mientras entrenas.</p></section>'+
     '<section><h2>Cuánta fuerza haces de verdad</h2><p>Los kilos que lleva cada mano y lo que hace cada articulación, con tu cuerpo. Ponle tus medidas:</p><div class="two"><div class="field"><label for="n4-kg">Peso (kg)</label><input class="input num" id="n4-kg" inputmode="decimal" value="'+K.fmtN(kg)+'"></div><div class="field"><label for="n4-cm">Altura (cm)</label><input class="input num" id="n4-cm" inputmode="numeric" value="'+cm+'"></div></div><div class="seg3 ancho" role="group" aria-label="Silueta"><button data-n4="sx" data-v="m" aria-pressed="'+!f+'">Hombre</button><button data-n4="sx" data-v="f" aria-pressed="'+f+'">Mujer</button></div><div class="nov4-p"></div></section>'+
     '<section><h2>Tu serie, en 3D</h2><p>Haz una serie con la cámara. Al acabar la verás desde cualquier lado, con la velocidad de cada repetición, dónde has frenado y cuántas te quedaban. Y la compartes en vídeo. La imagen no sale de tu móvil.</p><div class="nov4-e"></div></section>'+
-    '<section><h2>Y además</h2><ul><li><b>Rayos X en directo:</b> tus músculos encendidos encima de la imagen de la cámara, y la velocidad de cada repetición.</li><li><b>Tu máximo en dominadas</b> sin probarlo: con dos cargas distintas, te lo calcula.</li><li><b>Mapa del cuerpo en 3D</b> en Perfil › Cuerpo: gíralo y toca un músculo.</li><li><b>En el descanso</b> ves lo que llevas trabajado.</li></ul><p class="small muted">Si tu móvil va justo, en Perfil › Ajustes puedes volver a las figuras planas.</p></section></div><div class="nov4-b"><button class="btn primary big" data-n4="x">A entrenar</button></div>';
+    '<section><h2>Y además</h2><ul><li><b>Rayos X en directo:</b> tus músculos encendidos encima de la imagen de la cámara, y la velocidad de cada repetición.</li><li><b>Tu máximo en dominadas</b> sin probarlo: con dos cargas distintas, te lo calcula.</li><li><b>Reta a un amigo:</b> le mandas un enlace con tu marca y la cámara le cuenta a él, sin instalar nada.</li><li><b>Mapa del cuerpo en 3D</b> en Perfil › Cuerpo: gíralo y toca un músculo.</li><li><b>En el descanso</b> ves lo que llevas trabajado.</li></ul><p class="small muted">Si tu móvil va justo, en Perfil › Ajustes puedes volver a las figuras planas.</p></section></div><div class="nov4-b"><button class="btn primary big" data-n4="x">A entrenar</button></div>';
   document.body.appendChild(h);document.documentElement.classList.add('es3-on');var C=h.querySelector.bind(h);V3.heroe(C('.nov4-f'),'fl:',{zoom:.93});
   function pal(){C('.nov4-p').innerHTML=V3.palancasHTML('fl:');}pal();ejemplo(C('.nov4-e'));
-  function mide(){var k=parseFloat(String(C('#n4-kg').value).replace(',','.')),c=parseInt(C('#n4-cm').value,10),st=K.S.state;if(k>20&&k<300&&M.abs(k-V3.cuerpoDe('fx:').kg)>.05){st.body=st.body||[];st.body.push({t:Date.now(),kg:M.round(k*10)/10});}if(c>=120&&c<=230)st.aj.alt=c;K.saveState();pal();}
+  function mide(){V3.medidas(C('#n4-kg').value,C('#n4-cm').value);pal();}
   h.addEventListener('change',mide);
   function cierra(){mide();h.remove();document.documentElement.classList.remove('es3-on');document.removeEventListener('keydown',tec,true);K.render();}function tec(e){if(e.key==='Escape'){e.stopPropagation();cierra();}}document.addEventListener('keydown',tec,true);h._cierra=cierra;
   h.addEventListener('click',function(e){var b=e.target.closest('[data-n4]');if(!b)return;if(b.getAttribute('data-n4')==='x')cierra();else{K.S.state.aj.cuerpo=b.getAttribute('data-v');K.saveState();h.querySelectorAll('[data-n4=sx]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});pal();}});
 }
-raiz.KPSerie={anota:anota,perfilHTML:perfilHTML,guarda:guarda,novedades:novedades,ejemplo:ejemplo,sensacion:sensacion,inicia:function(k){K=k;esc=k.esc;},empieza:empieza,acaba:acaba,ultima:ultima,abre:abre,tarjeta:tarjeta,anima:function(c){anima(c);enganchaH(c);},lista:lista,vivo:vivo,video:video,tipoVideo:tipoVideo,cartel:cartel,escena:escena,puede:puede,guarda:guarda,_pon:function(t){ult=t;},informe:informe};
+raiz.KPSerie={videoRecord:videoRecord,cartelRec:cartelRec,anota:anota,perfilHTML:perfilHTML,guarda:guarda,novedades:novedades,ejemplo:ejemplo,sensacion:sensacion,inicia:function(k){K=k;esc=k.esc;},empieza:empieza,acaba:acaba,ultima:ultima,abre:abre,tarjeta:tarjeta,anima:function(c){anima(c);enganchaH(c);},lista:lista,vivo:vivo,video:video,tipoVideo:tipoVideo,cartel:cartel,escena:escena,puede:puede,guarda:guarda,_pon:function(t){ult=t;},informe:informe};
 })(window);

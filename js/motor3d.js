@@ -153,11 +153,18 @@ function monta(){
 }
 function arranca(){
   if(gl)return true;if(typeof document==='undefined')return false;cv=document.createElement('canvas');cv.width=cv.height=2;
-  try{gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true,depth:true,powerPreference:'high-performance',preserveDrawingBuffer:false});}catch(e){gl=null;}
+  try{gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true,depth:true,preserveDrawingBuffer:false});}catch(e){gl=null;}
   if(!gl)return false;
-  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();perdido=true;});cv.addEventListener('webglcontextrestored',function(){try{monta();perdido=false;}catch(e){}});
+  escucha(cv);
   try{monta();}catch(e){if(raiz.console)console.warn('3D',e);gl=null;return false;}return true;
 }
+/* Android puede quitarle la gráfica a la app cuando pasa al fondo. Lo normal es que la devuelva; si no, se empieza con un lienzo nuevo */
+var tRe=0;
+function escucha(c){
+  c.addEventListener('webglcontextlost',function(e){e.preventDefault();if(c!==cv)return;perdido=true;clearTimeout(tRe);tRe=setTimeout(rehace,2500);});
+  c.addEventListener('webglcontextrestored',function(){if(c!==cv)return;clearTimeout(tRe);try{pk=null;monta();perdido=false;}catch(e){tRe=setTimeout(rehace,1000);}});
+}
+function rehace(){if(!perdido)return;if(document.hidden){tRe=setTimeout(rehace,1500);return;}var v=cv,g=gl;gl=null;if(arranca()){pk=null;perdido=false;}else{gl=g;cv=v;}}
 /* ---------- Matrices de cámara ---------- */
 function mm(a,b){var r=new Float32Array(16),i,j,k;for(i=0;i<4;i++)for(j=0;j<4;j++){var s=0;for(k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];r[i*4+j]=s;}return r;}
 function mira(o,c,u){var f=uni(res(c,o)),s=uni(cru(f,u)),w=cru(s,f);return new Float32Array([s[0],w[0],-f[0],0,s[1],w[1],-f[1],0,s[2],w[2],-f[2],0,-esc(s,o),-esc(w,o),esc(f,o),1]);}

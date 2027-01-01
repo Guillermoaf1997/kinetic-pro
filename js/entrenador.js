@@ -85,7 +85,7 @@ function proxima(plan,t){
 }
 function invita(){
   var nue=!S().workouts.length;
-  return '<section class="ses3 inv3" aria-label="Tu entrenador"><div class="label">'+(nue?'Primer paso':'Nuevo · Kinetic Pro 3')+'</div><h2>Tu entrenador<br>te está esperando</h2><p>Dime qué quieres conseguir. Miro tus marcas, elijo el programa y calculo cada serie, repetición y kilo de aquí al final. Después de cada entreno decido si subes, repites o bajas.</p><div class="mod3">'+E.MODOS.map(function(m){return '<i style="--mo:'+m.c+'">'+esc(m.n)+'</i>';}).join('')+'</div><button class="btn primary big" data-e3="entrevista">Empezar · 2 minutos</button>'+(nue&&!S().state.onboarded?'<button class="btn sm ghost" data-act="lt-skip" style="align-self:flex-start;color:var(--muted)">Prefiero ir por libre</button>':'')+'</section>';
+  return '<section class="ses3 inv3" aria-label="Tu entrenador"><div class="label">'+(nue?'Primer paso':'Para ti')+'</div><h2>Tu entrenador<br>te está esperando</h2><p>Dime qué quieres conseguir. Miro tus marcas, elijo el programa y calculo cada serie, repetición y kilo de aquí al final. Después de cada entreno decido si subes, repites o bajas.</p><div class="mod3">'+E.MODOS.map(function(m){return '<i style="--mo:'+m.c+'">'+esc(m.n)+'</i>';}).join('')+'</div><button class="btn primary big" data-e3="entrevista">Empezar · 2 minutos</button>'+(nue&&!S().state.onboarded?'<button class="btn sm ghost" data-act="lt-skip" style="align-self:flex-start;color:var(--muted)">Prefiero ir por libre</button>':'')+'</section>';
 }
 /* Una sola línea, para quien ya tiene un programa clásico en marcha */
 function invitaMini(){return '<button class="exrow inv3m" data-e3="entrevista"><span class="grow"><span class="t">Ficha a tu entrenador</span><br><span class="small muted">Un programa con números calculados para ti y que se ajusta cada día</span></span><span aria-hidden="true">›</span></button>';}
@@ -145,7 +145,7 @@ function pinta(mant){
   }
   else if(p==='marcas'){
     var q=quePregunto();h=cabEnt('Tus marcas de hoy','Una sola serie, con buena técnica. A ojo vale: el primer día lo mido yo.');
-    h+='<div class="en-mar">'+q.map(function(s){var se=K.exMeasure(s)==='seconds';if(I.mar[s]==null)I.mar[s]=M.vale(s);return '<div class="en-m">'+V.th(s)+'<b class="grow">'+esc(K.spoken(s))+'</b>'+paso2('m:'+s,I.mar[s],se?5:1,se?'s':'reps')+'</div>';}).join('');
+    h+='<div class="en-mar">'+q.map(function(s){var se=K.exMeasure(s)==='seconds';if(I.mar[s]==null)I.mar[s]=M.vale(s);return '<div class="en-m">'+V.th(s)+'<span class="grow en-mn"><b>'+esc(K.spoken(s))+'</b>'+(V.camDe(s)&&navigator.mediaDevices?'<button data-e3="en-cam" data-v="'+esc(s)+'">Con la cámara</button>':'')+'</span>'+paso2('m:'+s,I.mar[s],se?5:1,se?'s':'reps')+'</div>';}).join('');
     cargas().forEach(function(s){var f=M.fuerza(s),d=I.car[s]||(I.car[s]={kg:f&&f.kg>0?Math.round(f.kg/1.25/1.1)*1.25:0,r:3});h+='<div class="en-m car">'+V.th(s)+'<span class="grow"><b>'+esc(K.spoken(s))+(s===X.SQB?'':', con lastre')+'</b><span class="small muted">'+(s===X.SQB?'Peso total en la barra':'Kilos añadidos')+' y repeticiones. Si no lo has hecho, deja 0.</span></span><div class="row">'+paso2('k:'+s,d.kg,2.5,'kg')+paso2('r:'+s,d.r,1,'reps')+'</div></div>';});
     escs().forEach(function(l){var L=E.LAD[l],v=I.vr[l];if(!v){var j=-1;L.forEach(function(s,i){if(M.vale(s)>=3)j=i;});v=I.vr[l]={i:j,s:j>=0?M.vale(L[j]):0};}h+='<div class="en-m car"><b>¿Hasta dónde llegas en '+esc({fl:'front lever',pl:'plancha',bl:'back lever',ban:'bandera',ls:'L-sit'}[l]||l)+'?</b><div class="en-vr"><button data-e3="en-vr" data-l="'+l+'" data-v="-1" aria-pressed="'+(v.i<0)+'"><b>Aún nada</b></button>'+L.map(function(s,i){return '<button data-e3="en-vr" data-l="'+l+'" data-v="'+i+'" aria-pressed="'+(v.i===i)+'">'+V.th(s)+'<b>'+esc(corto(s))+'</b></button>';}).join('')+'</div>'+(v.i>=0?paso2('v:'+l,v.s||5,1,'segundos'):'')+'</div>';});
     h+='</div>'+sigue('Calcular mi plan');
@@ -424,6 +424,7 @@ function accion(a,el){
   else if(a==='en-eq'){var j=I.eq.indexOf(v);if(j>=0)I.eq.splice(j,1);else I.eq.push(v);pinta(1);}
   else if(a==='en-sexo'){I.sexo=v;if(!I.kg)I.kg=v==='m'?60:75;pinta(1);}
   else if(a==='en-vr'){var L=el.getAttribute('data-l');I.vr[L]={i:+v,s:I.vr[L]&&I.vr[L].i===+v?I.vr[L].s:5};pinta(1);}
+  else if(a==='en-cam'){K.unlockAudio();raiz.KPCamara.directa({slug:v,tipo:V.camDe(v),meta:0,serie:'Tu marca de hoy',marca:0,fin:function(r){if(!I)return;I.mar[v]=r.valor;pinta(1);K.toast(K.spoken(v)+': '+r.valor+(r.seg?' s':''));}});}
   else if(a==='en-dolor'){I.dolor[z]=+v;pinta(1);}
   else if(a==='en-el'){I.el=v;I.sec=null;pinta();}
   else if(a==='en-sec'){I.sec=v||null;pinta(1);}

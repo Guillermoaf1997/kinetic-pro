@@ -6,8 +6,10 @@
 - **Tu máximo en dominadas, sin probarlo.** Con dos cargas distintas calcula con cuántos kilos harías una sola.
 - **Rayos X en directo.** Tus músculos encendidos encima de la imagen de la cámara, y la velocidad de cada repetición al momento.
 - **El plan se ajusta solo con la cámara.** Por lo que frenas sabe si la serie ha sido fácil, justa o al fallo.
+- **Reta a un amigo.** Mándale un enlace con tu marca: lo abre en cualquier móvil, la cámara le cuenta a él y te devuelve el reto. Sin instalar nada y sin cuenta.
 - **Mapa del cuerpo en 3D** en Perfil › Cuerpo, y en cada descanso ves lo que llevas trabajado.
-- **Tarjetas nuevas** para compartir, con tu cuerpo en 3D.
+- **Récords para enseñar:** la celebración es en 3D y sale un vídeo vertical listo para compartir. Las tarjetas de cada entreno también llevan tu cuerpo en 3D.
+- **Tus marcas del primer día** las puede contar la cámara, desde la propia entrevista.
 - Todo pasa en tu móvil: la imagen de la cámara no se guarda ni sale de él. Si el móvil va justo, vuelve solo a las figuras planas (también se puede en Perfil › Ajustes).
 
 Tus entrenos, marcas y planes siguen igual.

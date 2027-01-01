@@ -663,6 +663,7 @@ function salEditor(){
 }
 /* Un paso atrás. Devuelve false cuando ya no queda nada que cerrar */
 function atras(solo){
+  var e3=document.querySelectorAll('.es3');if(e3.length){e3[e3.length-1]._cierra();return true;} /* estudio 3D, serie, reto y novedades: van por encima de todo */
   if(P3.atras())return true;var lg=!$('modal').innerHTML&&document.querySelector('.login [data-act]');if(lg){lg.click();return true;}
   if($('modal').innerHTML){cierraVentana();return true;}
   if(window.KPCamara&&window.KPCamara.abierta()){window.KPCamara.cierra();return true;}
@@ -676,7 +677,7 @@ function atras(solo){
    cada ventana, y cada paso de la entrevista, tiene su entrada en el historial del navegador */
 function capas(){
   var n=0,I=P3._i(),m=$('modal').innerHTML;if(m)n++;if(m&&I&&document.querySelector('.pleno .en-top'))n+=I.i;
-  if(window.KPCamara&&window.KPCamara.abierta())n++;if(S.ui.editor)n++;if(S.ui.espejo)n++;if(S.ui.session)n++;if(document.querySelector('.login'))n++;return n;
+  if(window.KPCamara&&window.KPCamara.abierta())n++;if(S.ui.editor)n++;if(S.ui.espejo)n++;if(S.ui.session)n++;if(document.querySelector('.login'))n++;return n+document.querySelectorAll('.es3').length;
 }
 function historial(){
   var tm=0,vuelta=false,prof=0;
@@ -729,7 +730,7 @@ function viewHoy(){
   var MOTTOS=['Nadie va a hacer tus series por ti.','Disciplina antes que motivación.','Una repetición más que la última vez.','La barra no se mueve sola.','Fuerte no se nace: se entrena.','Hoy cuenta. Mañana también.','Menos excusas, más dominadas.','El progreso se gana serie a serie.','Sin prisa, pero sin pausa.','Tu único rival es el de la semana pasada.'];
   var dayN=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
   pon('c','<div class="cab-a"><header class="top"><p class="sub">'+esc(now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))+'</p><h1>Hoy</h1></header><p class="quote">'+esc(MOTTOS[dayN%MOTTOS.length])+'</p></div>');
-  pon('c',novedadBanner()+(WEB&&WEB.aviso()||storageBanner()));
+  pon('c',novedadBanner()+(WEB&&WEB.aviso()||storageBanner())+RT.tarjeta());
   var cands=todayCandidates(),done=S.workouts.filter(function(w){return dateKey(w.startedAt)===today&&!w.level;});
   if(S.open){
     var n=S.open.sets.length;
@@ -759,6 +760,7 @@ function viewHoy(){
   if(tc)h+='<div class="exrow" style="cursor:default"><span class="grow"><span class="t">Test de máximo: '+esc(exName(tc))+'</span><br><span class="small muted">Hace más de 4 semanas sin medirlo. Una serie al máximo con buena técnica y la app recalibra tus objetivos.</span></span><button class="btn sm soft" data-act="test" data-slug="'+esc(tc)+'">Hacer test</button></div>';
   rest.forEach(function(c){h+='<div class="exrow" style="cursor:default"><span class="grow"><span class="t">'+esc(c.title)+'</span><br><span class="small muted">'+esc(c.kind)+' · '+esc(c.label)+'</span></span><button class="btn sm soft" data-act="'+c.act+'" data-id="'+esc(c.id)+'">Empezar</button></div>';});
   h+='<div class="exrow nb-ya" style="cursor:default"><span class="grow"><span class="t">Contar con la cámara</span><br><span class="small muted">Haz una serie y la IA cuenta, mide el recorrido y te corrige</span></span><button class="btn sm soft" data-act="cam-elige">Abrir</button></div>';
+  h+='<div class="exrow nb-ya" style="cursor:default"><span class="grow"><span class="t">Retar a un amigo</span><br><span class="small muted">Le mandas un enlace con tu marca. La cámara le cuenta a él, sin instalar nada</span></span><button class="btn sm soft" data-rt="elige">Retar</button></div>';
   h+='<div class="exrow nb-ya" style="cursor:default"><span class="grow"><span class="t">Apuntar otro deporte</span><br><span class="small muted">Boxeo, fútbol, correr… cuenta para la racha y la recuperación</span></span><button class="btn sm soft" data-kv="act">Apuntar</button></div>';
   h+='<div class="exrow nb-ya" style="cursor:default"><span class="grow"><span class="t">Entreno rápido</span><br><span class="small muted">Dime tiempo, material y objetivo: series, EMOM o AMRAP</span></span><button class="btn sm soft" data-act="quick">Crear</button></div>';
   h+='<a class="exrow nb-ya" href="#sesiones" style="text-decoration:none;color:inherit"><span class="grow"><span class="t">Tus sesiones</span><br><span class="small muted">'+plural(S.state.templates.length,'sesión guardada','sesiones guardadas')+'</span></span><span aria-hidden="true">›</span></a>';
@@ -914,7 +916,7 @@ function openExDetail(slug){
   if(!e.reviewed)h+='<p class="small muted">Ejercicio añadido del catálogo de Kinetic: su nivel se calculó automáticamente y aún no lo has revisado.</p>';
   else if(e.claude&&!(S.state.rev&&S.state.rev[slug]))h+='<p class="small muted">Del catálogo de Kinetic. Nivel estimado por Claude con tu escala; si no te cuadra, cámbialo en <button class="btn ghost" style="min-height:0;padding:0;font-size:inherit" data-act="rev-one" data-slug="'+esc(slug)+'">ajustar nivel</button>.</p>';
   h+='<button class="btn sm ghost" data-act="te-open" data-slug="'+esc(slug)+'" style="align-self:flex-start">Ajustar objetivo a mano</button>';
-  h+='<div class="row wrap"><button class="btn primary grow" data-addto="'+esc(slug)+'">Añadir a una sesión</button><button class="btn grow" data-act="test" data-slug="'+esc(slug)+'">Probar ahora</button></div>'+(KPV.camDe(slug)?'<button class="btn cam-b" data-act="test-cam" data-slug="'+esc(slug)+'">'+ICAM+' Hacerlo con la cámara</button>':'')+'</div>';
+  h+='<div class="row wrap"><button class="btn primary grow" data-addto="'+esc(slug)+'">Añadir a una sesión</button><button class="btn grow" data-act="test" data-slug="'+esc(slug)+'">Probar ahora</button></div>'+(KPV.camDe(slug)?'<button class="btn cam-b" data-act="test-cam" data-slug="'+esc(slug)+'">'+ICAM+' Hacerlo con la cámara</button>':'')+(bestSingle(slug)?'<button class="btn sm ghost" data-rt="lanza" data-slug="'+esc(slug)+'" data-n="'+bestSingle(slug)+'">Retar a un amigo con tus '+bestSingle(slug)+(e.measure==='seconds'?' s':'')+'</button>':'')+'</div>';
   modal(h,{label:e.name,lado:'ej',id:slug});
 }
 function chooseTemplate(slug){
@@ -1558,12 +1560,13 @@ function saveFinish(eff,notes){
 }
 
 /* ====== Puente con los módulos (vistas, coach y cámara) ====== */
-var K={S:S,EX:EX,estadoNuevo:estadoNuevo,conCuenta:function(){return Store.mode==='cloud'&&Store.user?Store.user.email||Store.user.name||'tu cuenta':'';},copiaTodo:textoCopia,pegaDatos:pegaDatos,importaPreguntando:importaPreguntando,empiezaDeCero:empiezaDeCero,entrar:function(){fuera(true);Store.lista.then(renderLogin);},irA:function(d){irA(d);},
+var K={listo:function(){return iniciado;},estrena:estrena,apuntaPrueba:apuntaPrueba,S:S,EX:EX,estadoNuevo:estadoNuevo,conCuenta:function(){return Store.mode==='cloud'&&Store.user?Store.user.email||Store.user.name||'tu cuenta':'';},copiaTodo:textoCopia,pegaDatos:pegaDatos,importaPreguntando:importaPreguntando,empiezaDeCero:empiezaDeCero,entrar:function(){fuera(true);Store.lista.then(renderLogin);},irA:function(d){irA(d);},
   salta:function(){if(S.open){S.open.restEndAt=0;saveOpen();if(S.ui.session)renderSession();}},alarga:function(s){var o=S.open;if(!o||!(o.restEndAt>Date.now()))return;o.restEndAt=Math.max(Date.now()+1000,o.restEndAt+s*1000);if(s>0)o.restTotal=(o.restTotal||0)+s;saveOpen();tickSession();},EXMAP:EXMAP,LADDERS:LADDERS,EQUIP:EQUIP,SKILLS:SKILLS,NATIVE:NATIVE,esc:esc,$:$,modal:modal,closeModal:closeModal,ask:ask,toast:toast,plural:plural,fmtN:fmtN,fmtD:fmtD,uid:uid,dateKey:dateKey,
   exName:exName,exMeasure:exMeasure,exLimits:exLimits,bestSingle:bestSingle,newItem:newItem,levelPick:levelPick,itemTarget:itemTarget,chById:chById,chProgress:chProgress,chStepLabel:chStepLabel,spoken:spoken,
   saveState:saveState,saveWorkout:saveWorkout,sortWorkouts:sortWorkouts,render:function(){render();},say:say,tone:tone,vib:vib,fanfarria:fanfarria,unlockAudio:unlockAudio,takeWake:takeWake,dropWake:dropWake,nplug:nplug,nsafe:nsafe,empiezaCoach:empiezaCoach,ficha:openExDetail,pideMedidas:pideMedidas,clock:fmtClock,fmtDate:fmtDate,
   dev:miDev,guarda:function(k,v){Store.lsSet(k,v);},guardado:function(k){return Store.lsGet(k);},timedState:timedState,campana:function(){campana(0,.26);},abre:abreSesion,deshazCambio:deshazCambio,cambioPend:cambioPend,botonVolver:botonVolver,openSession:openSession,closeSession:closeSession,renderSession:renderSession,saveOpen:saveOpen,setsDone:setsDone,completo:completo,avanza:avanza,draftFor:draftFor,firstPending:firstPending,lastSetsFor:lastSetsFor,leeInputs:readMainInputs,saveFinish:saveFinish,sayTarget:sayTarget,avisoNativo:avisoNativo,tick:tickSession,
   guardaNivel:function(w){S.workouts.push(w);sortWorkouts();saveWorkout(w);},borraNivel:function(id){if(S.workouts.some(function(w){return w.id===id;}))dropWorkout(id);}};
+var RT=window.KPRetos;RT.inicia(K);
 var PT=window.KPPantalla,KPV=window.KPVistas,M3=window.KPMotor,P3=window.KPEntrenador,MP=window.KPMapa,FO=window.KPFoco;PT.inicia(K);KPV.inicia(K);window.KPVisor.inicia(K);window.KPSerie.inicia(K);window.KPCamara.inicia(K);M3.inicia(K);P3.inicia(K);MP.inicia(K);FO.inicia(K);if(WEB)WEB.inicia(K);if(!NATIVE)historial();
 
 /* Sesión del entrenador: los números ya vienen puestos */
@@ -1904,6 +1907,14 @@ var iniciado=false;
 function estadoNuevo(){return {v:2,updatedAt:0,m:{},aj:{},prog:{},plan:null,evo:{},des:{},rev:{},ent:{},body:[],challenges:['primera-dominada','cincuenta-flexiones'],templates:DEFAULT_TEMPLATES.map(function(t){return {id:uid('t-'),name:t.name,notes:t.notes||'',items:clone(t.items)};})};}
 /* Estrenar la app: sin cuenta y directo a la entrevista. La meta y las dominadas vienen de la portada */
 function empiezaDeCero(meta,dom){Store.lsSet('localOnly',true);S.workouts=[];S.open=null;arranca({state:null,open:null,workouts:[]});P3.entrevista(meta,dom);}
+/* Entrar sin cuenta y sin entrevista: quien llega por un reto quiere hacerlo ya. Devuelve false si aún se esperan los datos de su cuenta */
+function estrena(){if(iniciado)return true;if(Store.mode==='cloud'&&Store.user)return false;Store.lsSet('localOnly',true);S.workouts=[];S.open=null;arranca({state:null,open:null,workouts:[]});return iniciado;}
+/* Una serie suelta al máximo (un reto): se guarda como prueba, con su récord y su efecto en los objetivos */
+function apuntaPrueba(slug,v,nombre,extra,t0){
+  var it=newItem(slug),sec=exMeasure(slug)==='seconds',antes=bestSingle(slug),s={ix:0,slug:slug,n:1,load:0,at:Date.now(),feel:'j'},w,k;it.sets=1;it.rest=0;it.b='max';if(sec)s.seconds=v;else s.reps=v;if(extra&&extra.cam)s.cam=extra.cam;
+  w={id:uid(''),templateId:null,name:nombre,startedAt:t0||Date.now()-6e4,endedAt:Date.now(),date:dateKey(Date.now()),effort:null,notes:'',items:M3.poda([it]),sets:[s],test:true};for(k in extra)if(k!=='cam')w[k]=extra[k];
+  applyTest(slug,v);saveState();S.workouts.push(w);sortWorkouts();saveWorkout(w);return {w:w,antes:antes,pr:antes>0&&v>antes};
+}
 function arranca(d){
   if(iniciado)return;iniciado=true;fuera(false);if(WEB)WEB.quita();setTimeout(miraNovedad,1500);
   S.state=d.state?sanitizeState(d.state):estadoNuevo();Store.lsSet('state',S.state);

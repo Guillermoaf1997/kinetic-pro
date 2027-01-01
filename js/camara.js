@@ -178,5 +178,5 @@ function presenta(o){
   raiz.KPFigura.anima(K.$('modal'));
   K.$('modal').querySelector('[data-kcam]').onclick=function(){cf.visto=1;cf.est=K.$('cam-est').checked?1:0;K.saveState();K.closeModal();abre(o);};
 }
-raiz.KPCamara={inicia:function(k){K=k;},abre:presenta,abierta:function(){return !!v;},cierra:cierra,precarga:carga,_v:function(){return v;}};
+raiz.KPCamara={inicia:function(k){K=k;},abre:presenta,directa:abre,abierta:function(){return !!v;},cierra:cierra,precarga:carga,_v:function(){return v;}};
 })(window);
