@@ -196,7 +196,7 @@ function escaparate(h,t){
 var INDICE=null;
 function deFicha(slug){
   if(!V3().hay())return '';if(!INDICE){INDICE={};['a','p','s','b'].forEach(function(ap){Object.keys(C.EL[ap]).forEach(function(k){INDICE[C.EL[ap][k][1]]=ap+'.'+k;});});}
-  var c=raiz.KPVistas.cod(slug);if(/^dmf:?$/.test(c))c='dm:';if(c&&c.indexOf(':')<0)c+=':';var t=INDICE[c];var ra=c&&raiz.KPRA.puede()?'<button class="btn" data-rav="'+esc(raiz.KPVistas.cod(slug))+'" data-n="'+esc(K.spoken(slug))+'">Ponlo delante de ti</button>':'',cb=t?'<button class="btn" data-cbo="'+t+'">Úsalo en un combo</button>':'';return ra&&cb?'<div class="two">'+cb+ra+'</div>':cb+ra;
+  var c=raiz.KPVistas.cod(slug);if(/^dmf:?$/.test(c))c='dm:';if(c&&c.indexOf(':')<0)c+=':';var t=INDICE[c];var ra=c&&raiz.KPRA.puede()?'<button class="btn" data-rav="'+esc(raiz.KPVistas.cod(slug))+'" data-n="'+esc(K.spoken(slug))+'">Verlo a tamaño real</button>':'',cb=t?'<button class="btn" data-cbo="'+t+'">Úsalo en un combo</button>':'';return ra&&cb?'<div class="two">'+cb.replace('Úsalo en un combo','En un combo')+ra.replace('Verlo a','A')+'</div>':cb+ra;
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-cbo]');if(!b)return;e.preventDefault();var t=b.getAttribute('data-cbo');if(K.$('modal').innerHTML)K.closeModal();
   if(!t){abre();return;}var ap=t.charAt(0),k=t.slice(2),x=C.EL[ap][k],ya=C.HECHOS.filter(function(q){return q[1].charAt(0)===ap&&('.'+q[1].slice(2)+'.').match(new RegExp('\\.'+k+'\\d*\\.'));})[0];abre(ya?{c:ya[1],n:ya[0]}:{c:t+(x[2]==='u'?'':x[5]),n:x[0]});});
