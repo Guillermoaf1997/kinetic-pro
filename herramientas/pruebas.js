@@ -94,6 +94,6 @@ const fl=['tuck','adv','str',''].map(x=>H('fl:'+x,1));T('y cada paso del front l
  for(const ap in B.EL){const ks=Object.keys(B.EL[ap]);for(const a of ks)for(const z of ks){const c=B.monta({ap,el:[{k:a,v:1},{k:z,v:1}]}),t0=c.el[0].t1,t1=c.el[1].t0;let an=null,pe=0,ba=9,nan=0;for(let t=t0-.05;t<=t1+.05;t+=1/20){const P=B.pose(c,t);for(const m of P0){if(P[m].some(x=>!isFinite(x)))nan++;if(an)pe=Math.max(pe,V.lar(V.res(P[m],an[m]))*20);if(P[m][1]<ba)ba=P[m][1];}an=P;}
    if(nan||pe>26||ba<-.06)q.push(ap+'.'+a+'.'+z+' v'+pe.toFixed(0)+' y'+ba.toFixed(2)+(nan?' NaN':''));}}
  T('los enlaces de cualquier elemento con cualquier otro son continuos',!q.length,q.slice(0,8).concat(q.length));
- const c=B.monta(B.lee('b.f43.k43')),f=B.fuerza(c,{kg:75,cm:178,sx:0});T('el pico de las dos palancas está en una de ellas',Math.abs(f.mx.v-138)<14,f.mx);T('con poca fuerza se suelta antes de acabar y con mucha no',B.aguante(f,90)<4&&B.aguante(f,400)===null,[B.aguante(f,90),B.aguante(f,150)]);}
+ const c=B.monta(B.lee('b.f43.k43')),f=B.fuerza(c,{kg:75,cm:178,sx:0});T('el pico de las dos palancas está en una de ellas',Math.abs(f.mx.v-138)<14,f.mx);T('con poca fuerza se suelta antes de acabar y con mucha no',B.aguante(f,{t:90})<4&&B.aguante(f,{t:400})===null&&B.aguante(f,{e:20})===null,[B.aguante(f,{t:90}),B.aguante(f,{t:150})]);}
 console.log('3D, física y series',ok+'/'+n);}
 if(FALLOS){console.error(FALLOS+' pruebas han fallado');process.exit(1);}

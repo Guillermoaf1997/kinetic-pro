@@ -152,16 +152,17 @@ function paso(o,i){
 }
 /* Qué elemento se está haciendo: el índice y si es un enlace */
 function donde(c,t){var z=tramo(c,M.max(0,M.min(c.T,t)));return {i:z.i,e:z.e||0,rep:z.r?M.min(z.n,M.floor((t-z.t)/z.d*z.n)+1):0,s:z.s?M.floor(t-z.t):0};}
-/* Fuerza de cada instante: lo que hace cada hombro, cada codo y el tronco (N·m), diez veces por segundo */
+/* Fuerza de cada instante, ocho veces por segundo: [segundo, hombro, codo, tronco (N·m), 't' si tira (colgado) o 'e' si empuja (apoyado)] */
 function fuerza(c,cu){
-  var l=[],n=M.max(8,M.round(c.T*8)),i,mx={v:0,t:0,j:'hombro'};for(i=0;i<=n;i++){var t=c.T*i/n,r;try{r=X.resumen(X.calcula(pose(c,t,cu.sx),cu));}catch(e){r=null;}var h=r?r.hombro:0;l.push([t,h,r?r.codo:0,r?r.core:0]);}
+  var l=[],n=M.max(8,M.round(c.T*8)),i,mx={v:0,t:0};for(i=0;i<=n;i++){var t=c.T*i/n,r;try{r=X.resumen(X.calcula(pose(c,t,cu.sx),cu));}catch(e){r=null;}l.push([t,r?r.hombro:0,r?r.codo:0,r?r.core:0,COLGADO[EL[c.o.ap][c.o.el[tramo(c,t).i].k][3]]?'t':'e']);}
   /* un pico suelto de un fotograma no es un pico: media de tres */
-  l=l.map(function(x,k){var a=l[M.max(0,k-1)],b=l[M.min(n,k+1)];return [x[0],(a[1]+x[1]*2+b[1])/4,(a[2]+x[2]*2+b[2])/4,(a[3]+x[3]*2+b[3])/4];});
-  l.forEach(function(x){if(x[1]>mx.v){mx.v=x[1];mx.t=x[0];}});return {l:l,mx:mx};
+  l=l.map(function(x,k){var a=l[M.max(0,k-1)],b=l[M.min(n,k+1)];return [x[0],(a[1]+x[1]*2+b[1])/4,(a[2]+x[2]*2+b[2])/4,(a[3]+x[3]*2+b[3])/4,x[4]];});
+  l.forEach(function(x){if(x[1]>mx.v){mx.v=x[1];mx.t=x[0];}});return {l:l,mx:mx,tira:l.some(function(x){return x[4]==='t'&&x[1]>30;}),empuja:l.some(function(x){return x[4]==='e'&&x[1]>30;})};
 }
-/* Hasta dónde llegarías hoy: cada instante gasta una parte de lo que aguantas a esa fuerza. Cuando se ha gastado todo, sueltas. fu = tu máximo por hombro */
+/* Hasta dónde llegarías hoy: cada instante gasta una parte de lo que aguantas a esa fuerza y, cuando se ha gastado todo, sueltas. Tirar y empujar se
+   cansan por separado. fu = {t, e}: tu máximo por hombro tirando y empujando; lo que no se sabe no cuenta */
 function aguante(f,fu){
-  var g=0,i;for(i=1;i<f.l.length;i++){var dt=f.l[i][0]-f.l[i-1][0],p=f.l[i][1]/fu;if(p>1.06)return f.l[i][0];if(p>.15)g+=dt/(p<.4?79*M.pow(.4/p,1.83):M.max(.3,X.aguanta(p)));if(g>=1)return f.l[i][0];}return null;
+  var g={t:0,e:0},i;for(i=1;i<f.l.length;i++){var x=f.l[i],mx=fu[x[4]];if(!mx)continue;var dt=x[0]-f.l[i-1][0],p=x[1]/mx;if(p>1.06)return x[0];if(p>.15)g[x[4]]+=dt/(p<.4?79*M.pow(.4/p,1.83):M.max(.3,X.aguanta(p)));if(g[x[4]]>=1)return x[0];}return null;
 }
 /* Dificultad del conjunto: manda lo más duro, y pesa llevarlo encadenado */
 function dureza(o){var l=o.el.map(function(e){return EL[o.ap][e.k][6];}).sort(function(a,b){return b-a;});if(!l.length)return 0;var s=l[0]+l.slice(1).reduce(function(a,x,i){return a+x*.06/M.sqrt(i+1);},0);return M.min(10,M.round(s*10)/10);}

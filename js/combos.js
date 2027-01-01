@@ -9,7 +9,7 @@ function $1(s){return w.h.querySelector(s);}
 function limpia(n){return raiz.KPRetos.limpia(n);}
 function nombreLibre(n){return String(n||'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e<>"&{}\\]/g,'').replace(/\s+/g,' ').trim().slice(0,32);}
 /* ---------- Guardados: viajan con los ajustes, así que están en todos tus aparatos ---------- */
-function mios(){var a=K.S.state&&K.S.state.aj;return a&&Array.isArray(a.cmb)?a.cmb.filter(function(x){return x&&C.lee(x.c);}):[];}
+function mios(){var a=K.S.state&&K.S.state.aj;return a&&Array.isArray(a.cmb)?a.cmb.map(function(x){var o=x&&C.lee(x.c);return o?Object.assign({},x,{c:C.texto(o),n:nombreLibre(x.n)||'Mi combo'}):null;}).filter(Boolean):[];}
 function guarda(n,c,ok){var m=mios(),a=m.filter(function(x){return x.c===c;})[0],l=m.filter(function(x){return x.c!==c&&x.n!==n;}),y={n:n,c:c,t:Date.now()};if(ok||a&&a.ok)y.ok=ok||a.ok;l.unshift(y);K.S.state.aj.cmb=l.slice(0,24);K.saveState();}
 function olvida(c){K.S.state.aj.cmb=mios().filter(function(x){return x.c!==c;});K.saveState();}
 function enlace(o,n,de){return BASE+'?combo='+C.texto(o)+(n?'&n='+encodeURIComponent(n):'')+(de?'&de='+encodeURIComponent(de):'');}
@@ -120,12 +120,16 @@ function elige(){
 }
 /* Lo que hace cada hombro a lo largo del combo y, con tus marcas, hasta dónde llegarías hoy */
 function miFuerza(){
-  var V=V3(),l=w.o.ap==='b'?['fl','bl','pl']:w.o.ap==='a'?['fl','pl','bl']:['pl'],i;for(i=0;i<l.length;i++){var p=V.palancas(l[i]+':'),u=p&&V.fuerzaDe(p,l[i]);if(u)return {fu:u.fu,de:u.s+' s en '+(l[i]==='pl'?'plancha':l[i]==='fl'?'front lever':'back lever')+' '+u.n.toLowerCase()};}return null;
+  var V=V3(),o={};function de(l){for(var i=0;i<l.length;i++){var p=V.palancas(l[i]+':'),u=p&&V.fuerzaDe(p,l[i]);if(u)return {fu:u.fu,de:u.s+' s en '+(l[i]==='pl'?'plancha':l[i]==='fl'?'front lever':'back lever')+' '+u.n.toLowerCase()};}return null;}
+  if(/[ba]/.test(w.o.ap))o.t=de(['fl','bl']);o.e=de(['pl']);return o;
 }
 function curva(){
-  if(!w)return;var c=w.v.cb,cu=V3().cuerpoDe('fx:');cu.sx=V3().sexo();var f=C.fuerza(c,cu),W=300,H=84,me=miFuerza(),tope=M.max(f.mx.v,me?me.fu:0,40)*1.06,X1=function(t){return (t/c.T*W).toFixed(1);},Y=function(v){return (H-v/tope*(H-8)).toFixed(1);},d=C.donde(c,f.mx.t),pico=C.dato(w.o,w.o.el[d.i]).n,l=f.l.map(function(p){return X1(p[0])+' '+Y(p[1]);}).join('L'),cae=me?C.aguante(f,me.fu):null,q=cae!=null?C.donde(c,cae):null;
-  var h='<div class="label">Fuerza de cada hombro</div><svg class="cb3-c" viewBox="0 0 '+W+' '+(H+4)+'" role="img" aria-label="Fuerza a lo largo del combo. El pico es de '+M.round(f.mx.v)+' newton metro en '+esc(pico)+'"><path class="a" d="M0 '+H+'L'+l+'L'+W+' '+H+'Z"/>'+(cae!=null?'<path class="n" d="M'+X1(cae)+' 0H'+W+'V'+H+'H'+X1(cae)+'Z"/>':'')+'<path class="l" d="M'+l+'"/>'+(me?'<path class="t" d="M0 '+Y(me.fu)+'H'+W+'"/>':'')+(cae!=null?'<path class="c" d="M'+X1(cae)+' 0V'+H+'"/>':'')+'<circle cx="'+X1(f.mx.t)+'" cy="'+Y(f.mx.v)+'" r="4"/></svg>'+
-    '<p>El pico son <b class="num">'+M.round(f.mx.v)+' N·m</b>, en '+esc(pico.toLowerCase())+'. '+(me?(cae==null?'Con tu fuerza de hoy <b>lo acabarías</b>.':'Con tu fuerza de hoy llegarías al segundo <b class="num">'+M.floor(cae)+'</b>, '+(q.e?'justo antes de ':'en ')+esc(C.dato(w.o,w.o.el[q.i]).n.toLowerCase())+'.'):'Registra segundos en un front lever o en una plancha, aunque sea recogida, y te digo hasta dónde llegarías hoy.')+'</p>'+(me?'<p class="small muted">Estimado con tus '+me.de+'. La línea dorada es tu máximo.</p>':'');
+  if(!w)return;var c=w.v.cb,cu=V3().cuerpoDe('fx:');cu.sx=V3().sexo();var f=C.fuerza(c,cu),W=300,H=84,me=miFuerza(),ft=f.tira&&me.t,fe=f.empuja&&me.e,hay=ft||fe,tope=M.max(f.mx.v,ft?ft.fu:0,fe?fe.fu:0,40)*1.06,X1=function(t){return (t/c.T*W).toFixed(1);},Y=function(v){return (H-v/tope*(H-8)).toFixed(1);},d=C.donde(c,f.mx.t),pico=C.dato(w.o,w.o.el[d.i]).n,l=f.l.map(function(p){return X1(p[0])+' '+Y(p[1]);}).join('L'),cae=hay?C.aguante(f,{t:ft?ft.fu:0,e:fe?fe.fu:0}):null,q=cae!=null?C.donde(c,cae):null;
+  /* tu máximo, a la altura que toca según estés tirando o empujando */
+  var lm='',an=null;f.l.forEach(function(p){var z=p[4]==='t'?ft:fe,y=z?Y(z.fu):null;if(y)lm+=(an===y?'L':'M')+X1(p[0])+' '+y;an=y;});
+  var falta=hay&&(f.tira&&!ft?'front lever':f.empuja&&!fe?'plancha':''),de=[ft&&ft.de,fe&&fe.de].filter(Boolean).join(' y ');
+  var h='<div class="label">Fuerza de cada hombro</div><svg class="cb3-c" viewBox="0 0 '+W+' '+(H+4)+'" role="img" aria-label="Fuerza a lo largo del combo. El pico es de '+M.round(f.mx.v)+' newton metro en '+esc(pico)+'"><path class="a" d="M0 '+H+'L'+l+'L'+W+' '+H+'Z"/>'+(cae!=null?'<path class="n" d="M'+X1(cae)+' 0H'+W+'V'+H+'H'+X1(cae)+'Z"/>':'')+'<path class="l" d="M'+l+'"/>'+(lm?'<path class="t" d="'+lm+'"/>':'')+(cae!=null?'<path class="c" d="M'+X1(cae)+' 0V'+H+'"/>':'')+'<circle cx="'+X1(f.mx.t)+'" cy="'+Y(f.mx.v)+'" r="4"/></svg>'+
+    '<p>El pico son <b class="num">'+M.round(f.mx.v)+' N·m</b>, en '+esc(pico.toLowerCase())+'. '+(hay?(cae==null?'Con tu fuerza de hoy <b>lo acabarías</b>.':'Con tu fuerza de hoy llegarías al segundo <b class="num">'+M.floor(cae)+'</b>, '+(q.e?'justo antes de ':'en ')+esc(C.dato(w.o,w.o.el[q.i]).n.toLowerCase())+'.'):'Registra segundos en '+(f.tira?'un front lever':'una plancha')+', aunque sea recogid'+(f.tira?'o':'a')+', y te digo hasta dónde llegarías hoy.')+'</p>'+(hay?'<p class="small muted">Estimado con tus '+de+'. La línea dorada es tu máximo.'+(falta?' La parte de '+(falta==='plancha'?'empuje':'tirón')+' no cuenta: me falta tu marca en '+falta+'.':'')+'</p>':'');
   w.cur=h;var s=$1('.cb3-f');if(s)s.innerHTML=h;
 }
 
