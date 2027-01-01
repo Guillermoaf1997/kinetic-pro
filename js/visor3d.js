@@ -220,6 +220,8 @@ function heroe(host,cod,o){
 function copia(e,w,h){e.w=w;e.h=h;e.tpo=0;e.sombra=true;e.borde=1;var g=K3.dibuja(e);if(!g)return null;var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(g.c,g.x,g.y,w,h,0,0,w,h);return c;}
 function fotoCuerpo(color,az,w,h){if(!hay())return null;var t=tinte(color);return copia(E.cuerpo({act:t.act,col:t.col,az:az,el:5,asp:w/h,sexo:sexo(),res:0,zoom:1,oscuro:1,suelo:false}),w,h);}
 function fotoEj(cod,w,h,zoom){if(!hay()||!F.existe(cod))return null;var d=F.MOV[F.parte(cod)[0]];return copia(E.escena(cod,d.v==null?.85:d.v,{asp:w/h,sexo:sexo(),zoom:zoom||1}),w,h);}
+/* Guarda peso y altura si tienen sentido */
+function medidas(kg,cm){var k=parseFloat(String(kg).replace(',','.')),c=parseInt(cm,10),st=K.S.state;if(k>20&&k<300&&M.abs(k-cuerpoDe('fx:').kg)>.05){st.body=st.body||[];st.body.push({t:Date.now(),kg:M.round(k*10)/10});}if(c>=120&&c<=230)st.aj.alt=c;K.saveState();}
 /* ---------- Estudio a pantalla completa ---------- */
 function estudio(cod,o){
   o=o||{};if(!hay()){K.toast('Este aparato no puede mostrar el 3D');return;}var h=document.createElement('div');h.className='es3';h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');h.setAttribute('aria-label','Estudio 3D');
@@ -227,10 +229,10 @@ function estudio(cod,o){
   document.body.appendChild(h);document.documentElement.classList.add('es3-on');anima(h);var v=h.querySelector('.v3')._v3;
   function cierra(){h.remove();document.documentElement.classList.remove('es3-on');document.removeEventListener('keydown',tecla,true);}
   function tecla(e){if(e.key==='Escape'){e.stopPropagation();cierra();}}document.addEventListener('keydown',tecla,true);h._cierra=cierra;
-  h.addEventListener('click',function(e){var b=e.target.closest('[data-es]');if(!b)return;var a=b.getAttribute('data-es');if(a==='x')cierra();else if(a==='med'){K.pideMedidas(function(){h.querySelector('.es3-p').innerHTML=panel(cod,v.las);});}else if(a==='paso'){cod=b.getAttribute('data-c');v.pon(cod);h.querySelector('.es3-c b').textContent=nombre(cod);h.querySelector('.es3-p').innerHTML=panel(cod,v.las);}});
+  h.addEventListener('click',function(e){var b=e.target.closest('[data-es]');if(!b)return;var a=b.getAttribute('data-es');if(a==='x')cierra();else if(a==='med'){var o2=cuerpoDe(cod);b.outerHTML='<section class="med3 two"><div class="field"><label for="m3-kg">Peso (kg)</label><input class="input num" id="m3-kg" inputmode="decimal" value="'+K.fmtN(o2.kg)+'"></div><div class="field"><label for="m3-cm">Altura (cm)</label><input class="input num" id="m3-cm" inputmode="numeric" value="'+o2.cm+'"></div></section>';h.querySelector('#m3-kg').focus();}else if(a==='paso'){cod=b.getAttribute('data-c');v.pon(cod);h.querySelector('.es3-c b').textContent=nombre(cod);h.querySelector('.es3-p').innerHTML=panel(cod,v.las);}});
   /* añadir peso: los números y las flechas cambian mientras se arrastra; la curva, al soltar */
   h.addEventListener('input',function(e){if(e.target.id!=='las3')return;v.las=+e.target.value;v.sucia=1;h.querySelector('.las3 output').textContent='+'+v.las+' kg';var f=h.querySelector('.v3 [data-v=fue]');if(f&&f.getAttribute('aria-pressed')!=='true')f.click();});
-  h.addEventListener('change',function(e){if(e.target.id!=='las3')return;var p=h.querySelector('.es3-p'),t=p.scrollTop;p.innerHTML=panel(cod,v.las);p.scrollTop=t;var n=h.querySelector('#las3');if(n)n.focus({preventScroll:true});});
+  h.addEventListener('change',function(e){if(e.target.id==='m3-kg'||e.target.id==='m3-cm'){medidas(h.querySelector('#m3-kg').value,h.querySelector('#m3-cm').value);v.sucia=1;return;}if(e.target.id!=='las3')return;var p=h.querySelector('.es3-p'),t=p.scrollTop;p.innerHTML=panel(cod,v.las);p.scrollTop=t;var n=h.querySelector('#las3');if(n)n.focus({preventScroll:true});});
   return h;
 }
 function cerrarEstudio(){var h=document.querySelector('.es3');if(h){h._cierra();return true;}return false;}
@@ -244,5 +246,5 @@ function panel(cod,las){
   return h+'<button class="btn sm ghost" data-es="med" style="align-self:flex-start">Cambiar mi peso y altura</button>';
 }
 F.html=html;F.anima=anima;
-raiz.KPVisor={fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
+raiz.KPVisor={cicla:cicla,medidas:medidas,fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_v:function(){return vivas;}};
 })(window);

@@ -165,9 +165,10 @@ function resumenCab(w,res){
 }
 function celebra(res){
   var pr=res.filter(function(r){return r.kind==='pr';}),ma=res.filter(function(r){return r.kind==='master';});if(!pr.length&&!ma.length)return;
-  var r=pr[0]||ma[0],h=document.createElement('div');h.className='celebra';h.innerHTML='<div class="sello"><span>'+(pr.length?'Récord':'Dominado')+'</span></div>'+(hayFig(r.slug)?F.html(cod(r.slug),1.5):'')+'<p class="cel-n">'+esc(K.spoken(r.slug))+'</p>'+(r.v?'<p class="cel-v num">'+r.v+'<small>'+(K.exMeasure(r.slug)==='seconds'?' s':' reps')+'</small></p>':'')+'<p class="small muted">Toca para seguir</p>';
+  var r=pr[0]||ma[0],h=document.createElement('div'),V3=raiz.KPVisor,tres=V3&&V3.hay()&&hayFig(r.slug),vid=tres&&r.v&&raiz.KPSerie.tipoVideo(),an=/antes (\d+)/.exec(r.txt||'');h.className='celebra'+(tres?' ce3':'');h.innerHTML='<div class="sello"><span>'+(pr.length?'Récord':'Dominado')+'</span></div>'+(tres?'<div class="ce3-f"></div>':hayFig(r.slug)?F.html(cod(r.slug),1.5):'')+'<p class="cel-n">'+esc(K.spoken(r.slug))+'</p>'+(r.v?'<p class="cel-v num">'+r.v+'<small>'+(K.exMeasure(r.slug)==='seconds'?' s':' reps')+'</small></p>':'')+(vid?'<button class="btn" data-ce="video">Compartir en vídeo</button>':'')+'<p class="small muted">Toca para seguir</p>';
   document.body.appendChild(h);F.anima(h);confeti(h);K.vib([60,60,60,60,240]);K.fanfarria();K.say(pr.length?'¡Récord! '+(r.v?r.v+(K.exMeasure(r.slug)==='seconds'?' segundos':' repeticiones')+' en ':'')+K.spoken(r.slug):'¡Dominado! '+K.spoken(r.slug));
-  var q=function(){h.classList.add('sale');setTimeout(function(){h.remove();},260);};h.onclick=q;setTimeout(q,5200);
+  if(tres){var v3=V3.heroe(h.querySelector('.ce3-f'),cod(r.slug),{zoom:1.02});if(v3)v3.vaz=1.1;}
+  var q=function(){h.classList.add('sale');setTimeout(function(){h.remove();},260);},tq=setTimeout(q,tres?7000:5200);h.onclick=function(e){var b=e.target.closest('[data-ce]');if(b){clearTimeout(tq);raiz.KPSerie.videoRecord({slug:r.slug,v:r.v,antes:an?+an[1]:0,dom:!pr.length},b);return;}if(h.querySelector('[data-ce]:disabled'))return;q();};
 }
 
 /* ===== Tarjeta para compartir ===== */
