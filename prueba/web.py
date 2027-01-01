@@ -1,7 +1,7 @@
 # La web publicada de verdad: portada, entrevista, cámara, sin conexión, y la misma versión que se ha probado
 import asyncio,os,sys,time,urllib.request
 from playwright.async_api import async_playwright
-B='https://guillermoaf1997.github.io/kinetic-pro/';V='887c39b6';L=[];R=[0,0]
+B='https://guillermoaf1997.github.io/kinetic-pro/';V='0d784e8f';L=[];R=[0,0]
 def log(*a):t=' '.join(map(str,a));L.append(t);print(t,flush=True);open('salida/web.txt','w').write('\n'.join(L))
 def T(d,c,x=''):R[1]+=1;R[0]+=bool(c);log(('OK    ' if c else 'FALLA ')+d,'' if c else str(x)[:400])
 for f in ('sw.js','css/portada.css','css/v4.css','js/web.js','js/lector.js','js/combos.js','atleta/cuerpo.bin','img/portada.jpg','icons/arranque/1206x2622.png','manifest.json','ia/vision_bundle.mjs','ia/vision_wasm_internal.wasm','ia/pose_landmarker_lite.task'):

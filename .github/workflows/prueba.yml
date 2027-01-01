@@ -203,7 +203,7 @@ jobs:
           export PATH=$ANDROID_HOME/platform-tools:$PATH; echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
           curl -sSL -o nueva.apk https://github.com/${{ github.repository }}/releases/latest/download/kinetic-pro.apk
           curl -sSL -o vieja.apk https://github.com/${{ github.repository }}/releases/download/apk-3/kinetic-pro.apk
-          curl -sSL -o anterior.apk https://github.com/${{ github.repository }}/releases/download/apk-9/kinetic-pro.apk
+          curl -sSL -o anterior.apk https://github.com/${{ github.repository }}/releases/download/apk-10/kinetic-pro.apk
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           for a in vieja nueva; do echo "== $a"; ls -la $a.apk; sha256sum $a.apk; $BT/aapt2 dump badging $a.apk | grep -E "^package|sdkVersion|targetSdk|uses-permission|launchable" ; $BT/apksigner verify --print-certs $a.apk | grep -i "SHA-256\|Verified\|DN"; done | tee salida/apk.txt
       - name: Emulador
