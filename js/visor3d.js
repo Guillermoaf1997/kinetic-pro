@@ -67,10 +67,12 @@ function paso(ts){
 var bien=0,tregua=0;
 function vigila(ts){
   var o=raiz.KPCamara&&raiz.KPCamara.abierta()||raiz.KPSerie&&raiz.KPSerie.ocupado&&raiz.KPSerie.ocupado();if(o)tregua=ts+1500;
-  if(ultRaf&&ts>tregua){var d=ts-ultRaf;if(d>75&&d<900){lentos++;bien=0;}else if(d<45){lentos=M.max(0,lentos-1);if(++bien===900&&lee('d3f'))guarda('d3f','');}
-    if(lentos>(Q.n?16:60)){lentos=0;tregua=ts+1500;if(Q.n===2)Q={dpr:1.25,sombra:true,ms:40,n:1};else if(Q.n===1)Q={dpr:1,sombra:false,ms:50,n:0};else if(!raiz.KP3D_SIEMPRE){var h=new Date().toDateString(),l=(lee('d3f')||'').split('|').filter(Boolean);if(l.indexOf(h)<0)l.push(h);guarda('d3f',l.join('|'));if(l.length>2)guarda('d3','no');hoyNo=true;apaga();}}}
+  if(ultRaf&&ts>tregua){var d=ts-ultRaf;if(d>75&&d<900){lentos++;bien=0;}else if(d<(Q.n===2?45:70)){lentos=M.max(0,lentos-1);if(++bien===900&&lee('d3f'))guarda('d3f','');}
+    if(lentos>(Q.n?16:60)){lentos=0;tregua=ts+1500;if(Q.n===2)Q={dpr:1.25,sombra:true,ms:40,n:1};else if(Q.n===1)Q={dpr:1,sombra:false,ms:50,n:0};else if(!raiz.KP3D_SIEMPRE){var h=new Date().toDateString(),l=(lee('d3f')||'').split('|').filter(Boolean);if(l.indexOf(h)<0)l.push(h);guarda('d3f',l.join('|'));if(l.length>2)guarda('d3','no');hoyNo=true;apaga();if(K&&K.toast)K.toast(porque());}}}
   ultRaf=ts;
 }
+/* Por qué no hay 3D, dicho para quien lo lee */
+function porque(){var a=K&&K.S&&K.S.state&&K.S.state.aj;return !K3.soporta()?'Este aparato no puede mostrar el 3D':a&&a.fig==='2d'?'Tienes puestas las figuras planas. El 3D se enciende en Perfil › Ajustes':!quiere()?'El 3D iba a tirones: sigo con las figuras planas. Se enciende en Perfil › Ajustes':'No se ha podido cargar el 3D. Prueba otra vez con conexión';}
 /* Vuelve a las figuras planas sin recargar */
 function apaga(){
   listo=false;pide=null;document.documentElement.classList.remove('d3');
@@ -247,7 +249,7 @@ function fotoEj(cod,w,h,zoom){if(!hay()||!F.existe(cod))return null;var d=F.MOV[
 function medidas(kg,cm){var k=parseFloat(String(kg).replace(',','.')),c=parseInt(cm,10),st=K.S.state;if(k>20&&k<300&&M.abs(k-cuerpoDe('fx:').kg)>.05){st.body=st.body||[];st.body.push({t:Date.now(),kg:M.round(k*10)/10});}if(c>=120&&c<=230)st.aj.alt=c;K.saveState();}
 /* ---------- Estudio a pantalla completa ---------- */
 function estudio(cod,o){
-  o=o||{};if(!hay()){K.toast('Este aparato no puede mostrar el 3D');return;}var h=document.createElement('div');h.className='es3';h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');h.setAttribute('aria-label','Estudio 3D');
+  o=o||{};if(!hay()){K.toast(porque());return;}var h=document.createElement('div');h.className='es3';h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');h.setAttribute('aria-label','Estudio 3D');
   var n=o.n||nombre(cod);h.innerHTML='<div class="es3-c"><div class="grow"><b>'+esc(n)+'</b></div><button class="btn sm ghost" data-es="x">Cerrar</button></div>'+escenario(cod,{cl:'v3-gr',full:false,fue:o.fue!==false})+'<div class="es3-p">'+panel(cod)+'</div>';
   document.body.appendChild(h);document.documentElement.classList.add('es3-on');anima(h);var v=h.querySelector('.v3')._v3;
   function cierra(){h.remove();document.documentElement.classList.remove('es3-on');document.removeEventListener('keydown',tecla,true);}
@@ -270,5 +272,5 @@ function panel(cod,las){
   return h+'<button class="btn sm ghost" data-es="med" style="align-self:flex-start">Cambiar mi peso y altura</button>';
 }
 F.html=html;F.anima=anima;
-raiz.KPVisor={fuerzaDe:fuerzaDe,ponVel:ponVel,cicla:cicla,medidas:medidas,fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_vig:function(ts){vigila(ts);},_v:function(){return vivas;}};
+raiz.KPVisor={porque:porque,fuerzaDe:fuerzaDe,ponVel:ponVel,cicla:cicla,medidas:medidas,fotoCuerpo:fotoCuerpo,fotoEj:fotoEj,heroe:heroe,IC:IC,flecha:flecha,dibujaFuerzas:dibujaFuerzas,numeros:numeros,nombre:nombre,siluetas:siluetas,giratorio:giratorio,tinte:tinte,M32:M32,inicia:function(k){K=k;esc=k.esc;$=k.$;},hay:hay,carga:carga,anima:anima,escenario:escenario,estudio:estudio,cerrarEstudio:cerrarEstudio,mini3:mini3,palancas:palancas,palancasHTML:palancasHTML,curva:curva,apaga:apaga,enciende:enciende,alta:alta,pinta:pinta,cuerpoDe:cuerpoDe,kgBrazo:kgBrazo,sexo:sexo,quiere:quiere,etiqueta:etiqueta,_q:function(){return Q;},_vig:function(ts){vigila(ts);},_v:function(){return vivas;}};
 })(window);

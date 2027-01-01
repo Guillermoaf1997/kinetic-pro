@@ -50,7 +50,7 @@ function cuadroA(v,ts){
 /* ---------- Ventana ---------- */
 /* o = {c: texto del combo, n: nombre, de: quién lo manda} */
 function abre(o){
-  o=o||{};if(!V3().hay()){V3().carga().then(function(ok){if(ok)abre(o);else K.toast('Este aparato no puede mostrar el 3D');});return;}
+  o=o||{};if(!V3().hay()){V3().carga().then(function(ok){if(ok)abre(o);else K.toast(V3().porque());});return;}
   if(w)cierra();var m=mios(),ini=o.c?o:m[0]?{c:m[0].c,n:m[0].n}:{c:C.HECHOS[1][1],n:C.HECHOS[1][0]},h=document.createElement('div'),antes=document.activeElement;
   h.className='es3 cb3';h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');h.setAttribute('aria-label','Combos en 3D');
   h.innerHTML='<div class="es3-c"><div class="grow"><b class="cb3-t"></b><span class="small muted num cb3-s"></span></div><button class="btn sm ghost" data-cb="x">Cerrar</button></div>'+
