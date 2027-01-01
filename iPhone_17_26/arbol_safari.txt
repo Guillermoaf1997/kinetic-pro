@@ -1,0 +1,176 @@
+Attributes: Application, 0x117c3ebc0, pid: 6722, label: 'Safari'
+Element subtree:
+ →Application, 0x117c3ebc0, pid: 6722, label: 'Safari'
+    Window (Main), 0x117c3ef80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117c3f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117c3ed00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x117c3ee40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x117c3e300, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x117c3e800, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x117c3e6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x117c3e580, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x117c3e440, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x117c3dcc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=5A8292D8-44F4-4CD9-8426-2BF3B5B3499B&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                        Other, 0x10b770000, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10b770140, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10b770280, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x10b7703c0, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x10b770500, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x10b770640, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x10b770780, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10b7708c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=316C82EB-EFDB-42F3-A7DB-E23B22244A8E&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=6730'
+                                WebView, 0x10b770a00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x10b770b40, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10b770c80, {{0.0, 0.0}, {402.0, 874.0}}
+                                    WebView, 0x10b770dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10b770f00, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10b771040, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x10b771180, {{0.0, 62.0}, {402.0, 874.0}}
+                                            Other, 0x10b7712c0, {{0.0, 62.0}, {402.0, 714.0}}, label: 'Hoy · Kinetic Pro', Focused
+                                              Other, 0x10b771400, {{0.0, 62.0}, {402.0, 51.0}}, label: 'Kinetic Pro, tira', Focused
+                                                StaticText, 0x10b771540, {{52.0, 68.0}, {73.0, 37.0}}, label: 'KINETIC', value: KINETIC, Focused
+                                                StaticText, 0x10b771680, {{124.0, 68.0}, {8.0, 37.0}}, label: '·', value: ·, Focused
+                                                StaticText, 0x10b7717c0, {{131.0, 68.0}, {38.0, 37.0}}, label: 'PRO', value: PRO, Focused
+                                                StaticText, 0x10b771900, {{322.0, 78.0}, {64.0, 18.0}}, label: 'CALISTENIA', value: CALISTENIA, Focused
+                                              Other, 0x10b771a40, {{0.0, 113.0}, {402.0, 602.0}}, label: 'principal', Focused
+                                                Other, 0x10b771b80, {{16.0, -613.0}, {370.0, 98.0}}, Focused
+                                                  Other, 0x10b771cc0, {{16.0, -613.0}, {370.0, 74.0}}, label: 'cabecera de sección', Focused
+                                                    Other, 0x10b771e00, {{16.0, -613.0}, {370.0, 21.0}}, Focused
+                                                      StaticText, 0x10b771f40, {{16.0, -613.0}, {131.0, 21.0}}, label: 'VIERNES, 1 DE ENERO', value: VIERNES, 1 DE ENERO, Focused
+                                                    Other, 0x10b772080, {{16.0, -602.0}, {370.0, 63.0}}, label: 'HOY', value: 1, Focused
+                                                      StaticText, 0x10b7721c0, {{16.0, -602.0}, {63.0, 63.0}}, label: 'HOY', value: HOY, Focused
+                                                  Other, 0x10b772300, {{16.0, -535.0}, {370.0, 20.0}}, Focused
+                                                    StaticText, 0x10b772440, {{29.0, -535.0}, {271.0, 20.0}}, label: 'TU ÚNICO RIVAL ES EL DE LA SEMANA PASADA.', value: TU ÚNICO RIVAL ES ..., Focused
+                                                Other, 0x10b772580, {{16.0, -500.0}, {370.0, 82.0}}, label: 'estado de la aplicación', Focused
+                                                  StaticText, 0x10b7726c0, {{29.0, -488.0}, {180.0, 17.0}}, label: 'Ponla en tu pantalla de inicio.', value: Ponla en tu pantal..., Focused
+                                                  StaticText, 0x10b772800, {{29.0, -488.0}, {214.0, 57.0}}, label: 'Si pasas una semana sin entrar, Safari puede borrar lo que has hecho aquí.', value:  Si pasas una sema..., Focused
+                                                  Button, 0x10b772940, {{261.0, -477.0}, {66.0, 36.0}}, label: 'CÓMO', Focused
+                                                  Button, 0x10b772a80, {{334.0, -475.0}, {40.0, 32.0}}, label: 'Ahora no', Focused
+                                                Other, 0x10b772bc0, {{16.0, -402.0}, {370.0, 233.0}}, label: 'Entreno en curso, región', Focused
+                                                  Other, 0x10b772d00, {{35.0, -388.0}, {336.0, 19.0}}, Focused
+                                                    StaticText, 0x10b772e40, {{35.0, -388.0}, {114.0, 19.0}}, label: 'ENTRENO EN CURSO', value: ENTRENO EN CURSO, Focused
+                                                  Other, 0x10b772f80, {{35.0, -369.0}, {336.0, 49.0}}, label: 'VOLUMEN', value: 2, Focused
+                                                    StaticText, 0x10b7730c0, {{35.0, -369.0}, {116.0, 49.0}}, label: 'VOLUMEN', value: VOLUMEN, Focused
+                                                  Other, 0x10b773200, {{35.0, -318.0}, {336.0, 20.0}}, Focused
+                                                    StaticText, 0x10b773340, {{35.0, -317.0}, {230.0, 17.0}}, label: '1 serie registrada · empezó a las 17:31', value: 1 serie registrada..., Focused
+                                                  Button, 0x10b773480, {{35.0, -288.0}, {336.0, 58.0}}, label: 'CONTINUAR ENTRENO', Focused
+                                                  Button, 0x10b7735c0, {{35.0, -220.0}, {102.0, 36.0}}, label: 'DESCARTAR', Focused
+                                                Other, 0x10b773700, {{16.0, -153.0}, {370.0, 121.0}}, label: 'Tu semana, región', Focused
+                                                  StaticText, 0x10b773840, {{31.0, -137.0}, {79.0, 21.0}}, label: 'Tu semana', value: Tu semana, Focused
+                                                  StaticText, 0x10b773980, {{166.0, -136.0}, {205.0, 18.0}}, label: '3 días entrenados · racha de 2 días', value: 3 días entrenados ..., Focused
+                                                  StaticText, 0x10b773ac0, {{51.0, -104.0}, {9.0, 17.0}}, label: 'L', value: L, Focused
+                                                  Image, 0x10b773c00, {{38.0, -81.0}, {35.0, 34.0}}, label: 'Lunes, entrenado', Focused
+                                                  StaticText, 0x10b773d40, {{98.0, -104.0}, {11.0, 17.0}}, label: 'M', value: M, Focused
+                                                  Image, 0x10b773e80, {{86.0, -81.0}, {35.0, 34.0}}, label: 'Martes, sin entreno', Focused
+                                                  StaticText, 0x10b6a4000, {{148.0, -104.0}, {9.0, 17.0}}, label: 'X', value: X, Focused
+                                                  Image, 0x10b6a4140, {{135.0, -81.0}, {35.0, 34.0}}, label: 'Miércoles, entrenado', Focused
+                                                  StaticText, 0x10b6a4280, {{196.0, -104.0}, {10.0, 17.0}}, label: 'J', value: J, Focused
+                                                  Image, 0x10b6a43c0, {{183.0, -81.0}, {35.0, 34.0}}, label: 'Jueves, entrenado', Focused
+                                                  StaticText, 0x10b6a4500, {{245.0, -104.0}, {9.0, 17.0}}, label: 'V', value: V, Focused
+                                                  Image, 0x10b6a4640, {{232.0, -81.0}, {35.0, 34.0}}, label: 'Viernes, hoy', Focused
+                                                  StaticText, 0x10b6a4780, {{294.0, -104.0}, {9.0, 17.0}}, label: 'S', value: S, Focused
+                                                  Image, 0x10b6a48c0, {{281.0, -81.0}, {35.0, 34.0}}, label: 'Sábado, sin entreno', Focused
+                                                  StaticText, 0x10b6a4a00, {{342.0, -104.0}, {10.0, 17.0}}, label: 'D', value: D, Focused
+                                                  Image, 0x10b6a4b40, {{329.0, -81.0}, {35.0, 34.0}}, label: 'Domingo, sin entreno', Focused
+                                                Button, 0x10b6a4c80, {{16.0, -16.0}, {370.0, 154.0}}, label: 'TU CUERPO HOY HOY, ALGO SUAVE Cuádriceps: 45 % · 37 h Isquios: 45 % · 37 h Gemelos: 45 % · 37 h
+Músculos de frente Músculos de espaldas', Focused
+                                                Button, 0x10b6a4dc0, {{16.0, 154.0}, {370.0, 116.0}}, label: '500
+ÍNDICE KINETIC ACERO A 110 puntos de Forjado · +10 en 4 semanas', Focused
+                                                Other, 0x10b6a4f00, {{16.0, 278.0}, {370.0, 39.0}}, label: 'TAMBIÉN PUEDES', value: 2, Focused
+                                                  StaticText, 0x10b6a5040, {{16.0, 278.0}, {161.0, 39.0}}, label: 'TAMBIÉN PUEDES', value: TAMBIÉN PUEDES, Focused
+                                                StaticText, 0x10b6a5180, {{31.0, 334.0}, {199.0, 47.0}}, label: 'TEST DE MÁXIMO: DOMINADAS PRONAS CLÁSICAS (PULL-UPS)', value: TEST DE MÁXIMO: DO..., Focused
+                                                StaticText, 0x10b6a52c0, {{31.0, 385.0}, {219.0, 86.0}}, label: 'Hace más de 4 semanas sin medirlo. Una serie al máximo con buena técnica y la app recalibra tus objetivos.', value: Hace más de 4 sema..., Focused
+                                                Button, 0x10b6a5400, {{267.0, 386.0}, {105.0, 36.0}}, label: 'HACER TEST', Focused
+                                                StaticText, 0x10b6a5540, {{31.0, 506.0}, {99.0, 24.0}}, label: 'COMBOS EN 3D', value: COMBOS EN 3D, Focused
+                                                StaticText, 0x10b6a5680, {{31.0, 534.0}, {258.0, 40.0}}, label: 'Encadena elementos o hazlos delante de la cámara: reconoce cada uno', value: Encadena elementos..., Focused
+                                                Button, 0x10b6a57c0, {{303.0, 523.0}, {69.0, 37.0}}, label: 'ABRIR', Focused
+                                                StaticText, 0x10b6a5900, {{31.0, 609.0}, {163.0, 24.0}}, label: 'CONTAR CON LA CÁMARA', value: CONTAR CON LA CÁMARA, Focused
+                                                StaticText, 0x10b6a5a40, {{31.0, 637.0}, {214.0, 40.0}}, label: 'Haz una serie y la IA cuenta, mide el recorrido y te corrige', value: Haz una serie y la..., Focused
+                                                Button, 0x10b6a5b80, {{303.0, 626.0}, {69.0, 37.0}}, label: 'ABRIR', Focused
+                                                StaticText, 0x10b6a5cc0, {{31.0, 712.0}, {124.0, 24.0}}, label: 'RETAR A UN AMIGO', value: RETAR A UN AMIGO, Focused
+                                                StaticText, 0x10b6a5e00, {{31.0, 740.0}, {233.0, 40.0}}, label: 'Le mandas un enlace con tu marca. La cámara le cuenta a él, sin instalar nada', value: Le mandas un enlac..., Focused
+                                                Button, 0x10b6a5f40, {{303.0, 729.0}, {69.0, 37.0}}, label: 'RETAR', Focused
+                                                StaticText, 0x10b6a6080, {{31.0, 815.0}, {162.0, 24.0}}, label: 'APUNTAR OTRO DEPORTE', value: APUNTAR OTRO DEPORTE, Focused
+                                                StaticText, 0x10b6a61c0, {{31.0, 843.0}, {224.0, 40.0}}, label: 'Boxeo, fútbol, correr… cuenta para la racha y la recuperación', value: Boxeo, fútbol, cor..., Focused
+                                                Button, 0x10b6a6300, {{284.0, 832.0}, {88.0, 37.0}}, label: 'APUNTAR', Focused
+                                                StaticText, 0x10b6a6440, {{31.0, 918.0}, {113.0, 24.0}}, label: 'ENTRENO RÁPIDO', value: ENTRENO RÁPIDO, Focused
+                                                StaticText, 0x10b6a6580, {{31.0, 946.0}, {243.0, 40.0}}, label: 'Dime tiempo, material y objetivo: series, EMOM o AMRAP', value: Dime tiempo, mater..., Focused
+                                                Button, 0x10b6a66c0, {{301.0, 935.0}, {70.0, 37.0}}, label: 'CREAR', Focused
+                                                Link, 0x10b6a6800, {{16.0, 1009.0}, {370.0, 72.0}}, label: 'TUS SESIONES
+1 sesión guardada', Focused
+                                                Other, 0x10b6a6940, {{16.0, 1089.0}, {290.0, 63.0}}, label: 'LO SIGUIENTE QUE VAS A SACAR', value: 2, Focused
+                                                  StaticText, 0x10b6a6a80, {{16.0, 1089.0}, {165.0, 63.0}}, label: 'LO SIGUIENTE QUE VAS A SACAR', value: LO SIGUIENTE QUE V..., Focused
+                                                Button, 0x10b6a6bc0, {{318.0, 1103.0}, {69.0, 36.0}}, label: 'METAS', Focused
+                                                Button, 0x10b6a6d00, {{16.0, 1157.0}, {370.0, 108.0}}, label: '10 dominadas seguidas 9 de 10 · +2,1 al mes Si sigues así, hacia el 8 de enero', Focused
+                                                Button, 0x10b6a6e40, {{16.0, 1277.0}, {370.0, 108.0}}, label: '15 fondos 14 de 15 · +3,3 al mes Si sigues así, hacia el 12 de enero', Focused
+                                                Button, 0x10b6a6f80, {{16.0, 1397.0}, {370.0, 108.0}}, label: 'Pistol squat 4 de 5 · +1,4 al mes Si sigues así, hacia el 27 de enero', Focused
+                                                Button, 0x10b6a70c0, {{16.0, 1517.0}, {370.0, 108.0}}, label: 'Front lever 15 de 20 s · +3,7 s al mes Si sigues así, hacia el 3 de febrero', Focused
+                                                Other, 0x10b6a7200, {{16.0, 1633.0}, {370.0, 39.0}}, label: 'EL COACH HA VISTO…', value: 2, Focused
+                                                  StaticText, 0x10b6a7340, {{16.0, 1633.0}, {199.0, 39.0}}, label: 'EL COACH HA VISTO…', value: EL COACH HA VISTO…, Focused
+                                                StaticText, 0x10b6a7480, {{75.0, 1693.0}, {188.0, 21.0}}, label: 'Mucho empuje, poco tirón', value: Mucho empuje, poco..., Focused
+                                                Other, 0x10b6a75c0, {{75.0, 1715.0}, {296.0, 60.0}}, Focused
+                                                  StaticText, 0x10b6a7700, {{75.0, 1716.0}, {291.0, 57.0}}, label: 'En 4 semanas llevas 33 series de empuje por músculo y 16 de tirón. Añade remos o dominadas para cuidar los hombros.', value: En 4 semanas lleva..., Focused
+                                              Other, 0x10b6a7840, {{0.0, 715.0}, {402.0, 61.0}}, label: 'Secciones, navegación', Focused
+                                                Link, 0x10b6a7980, {{29.0, 750.0}, {22.0, 17.0}}, label: 'HOY', Focused
+                                                  StaticText, 0x10b6a7ac0, {{29.0, 750.0}, {22.0, 17.0}}, label: 'HOY', value: HOY, Focused
+                                                Link, 0x10b6a7c00, {{91.0, 750.0}, {59.0, 17.0}}, label: 'EJERCICIOS', Focused
+                                                  StaticText, 0x10b6a7d40, {{91.0, 750.0}, {59.0, 17.0}}, label: 'EJERCICIOS', value: EJERCICIOS, Focused
+                                                Link, 0x10b6a7e80, {{181.0, 750.0}, {40.0, 17.0}}, label: 'PLANES', Focused
+                                                  StaticText, 0x10b6b0000, {{181.0, 750.0}, {40.0, 17.0}}, label: 'PLANES', value: PLANES, Focused
+                                                Link, 0x10b6b0140, {{257.0, 750.0}, {49.0, 17.0}}, label: 'SESIONES', Focused
+                                                  StaticText, 0x10b6b0280, {{257.0, 750.0}, {49.0, 17.0}}, label: 'SESIONES', value: SESIONES, Focused
+                                                Link, 0x10b6b03c0, {{344.0, 750.0}, {36.0, 17.0}}, label: 'PERFIL', Focused
+                                                  StaticText, 0x10b6b0500, {{344.0, 750.0}, {36.0, 17.0}}, label: 'PERFIL', value: PERFIL, Focused
+                                              Other, 0x10b6b0640, {{0.0, 62.0}, {402.0, 10.0}}, Focused
+                                    Other, 0x10b6b0780, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10b6b08c0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barra de desplazamiento vertical, 1 página', value: 0 %
+                                      Other, 0x10b6b0a00, {{396.0, 441.0}, {3.0, 368.0}}
+                                    Other, 0x10b6b0b40, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de desplazamiento horizontal, 1 página', value: 0 %
+                                      Other, 0x10b6b0c80, {{65.0, 868.0}, {125.0, 3.0}}
+                                    Other, 0x10b6b0dc0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Barra de desplazamiento vertical, 1 página', value: 0 %
+                                      Other, 0x10b6b0f00, {{396.0, 441.0}, {3.0, 368.0}}
+                                    Other, 0x10b6b1040, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de desplazamiento horizontal, 1 página', value: 0 %
+                                      Other, 0x10b6b1180, {{65.0, 868.0}, {125.0, 3.0}}
+                              Other, 0x10b6b12c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de desplazamiento horizontal, 1 página', value: 0 %
+                                Other, 0x10b6b1400, {{65.0, 868.0}, {125.0, 3.0}}
+                              Other, 0x10b6b1540, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Barra de desplazamiento horizontal, 1 página', value: 0 %
+                                Other, 0x10b6b1680, {{65.0, 868.0}, {125.0, 3.0}}
+                        Other, 0x10b6b17c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x10b6b1900, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x10b6b1a40, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x10b6b1b80, {{0.0, 776.0}, {402.0, 98.0}}
+                                Other, 0x10b6b1cc0, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x10b6b1e00, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x10b6b1f40, {{0.0, 776.0}, {402.0, 98.0}}
+                                      Other, 0x10b6b2080, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x10b6b21c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x10b6b2300, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x10b6b2440, {{34.0, 792.0}, {79.3, 48.0}}
+                              Other, 0x10b6b2580, {{34.0, 792.0}, {79.3, 48.0}}
+                                Button, 0x10b6b26c0, {{34.0, 792.0}, {39.7, 48.0}}, identifier: 'BackButton', label: 'Retroceder'
+                                Button, 0x10b6b2800, {{73.7, 792.0}, {39.7, 48.0}}, identifier: 'ForwardButton', label: 'Avanzar'
+                            Other, 0x10b6b2940, {{121.3, 792.0}, {190.7, 48.0}}
+                              Other, 0x10b6b2a80, {{121.3, 792.0}, {190.7, 48.0}}
+                                Other, 0x10b6b2bc0, {{121.3, 792.0}, {190.7, 48.0}}
+                                  Other, 0x10b6b2d00, {{121.3, 792.0}, {190.7, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x10b6b2e40, {{125.3, 796.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Menú de página'
+                                      StaticText, 0x10b6b2f80, {{125.3, 796.0}, {0.0, 0.0}}
+                                    TextField, 0x10b6b30c0, {{181.3, 806.0}, {71.0, 20.3}}, identifier: 'TabBarItemTitle', label: 'Dirección', value: ‎localhost
+                                    Button, 0x10b6b3200, {{281.3, 805.7}, {17.7, 21.0}}, identifier: 'ReloadButton', label: 'actualizar'
+                            Other, 0x10b6b3340, {{320.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x10b6b3480, {{320.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x10b6b35c0, {{320.0, 792.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'Más'
+                  Other, 0x10b6b3700, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10b6b3840, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10b6b3980, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10b6b3ac0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10b6b3c00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b6b3d40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b6b3e80, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x117c3ebc0, pid: 6722, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x117c30000, pid: 6722, label: 'Safari'
+  }

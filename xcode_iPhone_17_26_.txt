@@ -1,0 +1,701 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/kinetic-pro/kinetic-pro/prueba/ios/P.xcodeproj -scheme P -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-01 17:22:04.590773+0000 UIT-Runner[5864:25626] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-01 17:22:30.023.
+Test Suite 'UIT.xctest' started at 2027-01-01 17:22:30.050.
+Test Suite 'Robot' started at 2027-01-01 17:22:30.051.
+Test Case '-[UIT.Robot testRobot]' started.
+    t =     0.42s Start Test at 2027-01-01 17:22:30.475
+    t =     1.58s Set Up
+objc[5864]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a7d4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10acc8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =   148.97s Open com.apple.mobilesafari
+    t =   149.35s     Activate com.apple.mobilesafari
+    t =   150.35s         Wait for com.apple.mobilesafari to idle
+    t =   152.35s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   160.54s Checking existence of `Button (Element at index 0)`
+    t =   164.65s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   166.64s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   166.94s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   167.20s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   167.50s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   167.78s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   168.06s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   168.36s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   225.68s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   225.91s Checking existence of `Button (Element at index 0)`
+    t =   226.04s Find the Button (Element at index 0)
+    t =   226.46s Find the "xmark.circle.fill" Button
+    t =   226.67s Find the "xmark.circle.fill" Button
+    t =   226.81s Find the "xmark.circle.fill" Button
+    t =   226.99s Find the "xmark.circle.fill" Button
+    t =   227.16s Tap "xmark.circle.fill" Button
+    t =   227.16s     Wait for com.apple.mobilesafari to idle
+    t =   227.17s     Find the "xmark.circle.fill" Button
+    t =   227.34s     Check for interrupting elements affecting "xmark.circle.fill" Button
+    t =   227.82s     Synthesize event
+    t =   228.37s     Wait for com.apple.mobilesafari to idle
+    t =   231.16s Open com.apple.mobilesafari
+    t =   231.16s     Activate com.apple.mobilesafari
+    t =   231.39s         Wait for com.apple.mobilesafari to idle
+    t =   231.61s Find the Application 'com.apple.springboard'
+    t =   232.22s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 393.3)
+    t =   232.22s     Wait for com.apple.springboard to idle
+    t =   232.23s     Find the Application 'com.apple.springboard'
+    t =   232.30s     Check for interrupting elements affecting " " Application
+    t =   232.31s         Wait for com.apple.mobilesafari to idle
+    t =   232.46s     Synthesize event
+    t =   232.48s         Find the Application 'com.apple.springboard'
+    t =   232.53s         Find the Application 'com.apple.springboard'
+    t =   232.58s         Find the Application 'com.apple.springboard'
+    t =   232.94s     Wait for com.apple.springboard to idle
+    t =   234.52s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (296.0, 419.0)
+    t =   234.52s     Wait for com.apple.springboard to idle
+    t =   234.52s     Find the Application 'com.apple.springboard'
+    t =   234.57s     Check for interrupting elements affecting " " Application
+    t =   234.58s         Wait for com.apple.mobilesafari to idle
+    t =   234.68s     Synthesize event
+    t =   234.68s         Find the Application 'com.apple.springboard'
+    t =   234.71s         Find the Application 'com.apple.springboard'
+    t =   234.76s         Find the Application 'com.apple.springboard'
+    t =   235.10s     Wait for com.apple.springboard to idle
+    t =   236.45s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (207.0, 419.0)
+    t =   236.45s     Wait for com.apple.springboard to idle
+    t =   236.46s     Find the Application 'com.apple.springboard'
+    t =   236.52s     Check for interrupting elements affecting " " Application
+    t =   236.53s         Wait for com.apple.mobilesafari to idle
+    t =   236.68s     Synthesize event
+    t =   236.69s         Find the Application 'com.apple.springboard'
+    t =   236.73s         Find the Application 'com.apple.springboard'
+    t =   236.78s         Find the Application 'com.apple.springboard'
+    t =   237.09s     Wait for com.apple.springboard to idle
+    t =   282.82s Find the Application 'com.apple.springboard'
+    t =   283.07s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 393.3)
+    t =   283.07s     Wait for com.apple.springboard to idle
+    t =   283.08s     Find the Application 'com.apple.springboard'
+    t =   283.14s     Check for interrupting elements affecting " " Application
+    t =   283.18s         Wait for com.apple.mobilesafari to idle
+    t =   283.42s     Synthesize event
+    t =   283.44s         Find the Application 'com.apple.springboard'
+    t =   283.52s         Find the Application 'com.apple.springboard'
+    t =   283.59s         Find the Application 'com.apple.springboard'
+    t =   283.95s     Wait for com.apple.springboard to idle
+    t =   285.48s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 481.0)
+    t =   285.48s     Wait for com.apple.springboard to idle
+    t =   285.49s     Find the Application 'com.apple.springboard'
+    t =   285.55s     Check for interrupting elements affecting " " Application
+    t =   285.56s         Wait for com.apple.mobilesafari to idle
+    t =   285.74s     Synthesize event
+    t =   285.75s         Find the Application 'com.apple.springboard'
+    t =   285.82s         Find the Application 'com.apple.springboard'
+    t =   285.90s         Find the Application 'com.apple.springboard'
+    t =   286.25s     Wait for com.apple.springboard to idle
+    t =   492.81s Find the Application 'com.apple.springboard'
+    t =   493.46s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 393.3)
+    t =   493.46s     Wait for com.apple.springboard to idle
+    t =   493.47s     Find the Application 'com.apple.springboard'
+    t =   493.55s     Check for interrupting elements affecting " " Application
+    t =   493.67s         Wait for com.apple.mobilesafari to idle
+    t =   493.79s     Synthesize event
+    t =   493.80s         Find the Application 'com.apple.springboard'
+    t =   493.86s         Find the Application 'com.apple.springboard'
+    t =   493.90s         Find the Application 'com.apple.springboard'
+    t =   494.26s     Wait for com.apple.springboard to idle
+    t =   506.72s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (171.7, 741.0)
+    t =   506.72s     Wait for com.apple.springboard to idle
+    t =   506.72s     Find the Application 'com.apple.springboard'
+    t =   506.81s     Check for interrupting elements affecting " " Application
+    t =   506.82s         Wait for com.apple.mobilesafari to idle
+    t =   506.96s     Synthesize event
+    t =   506.97s         Find the Application 'com.apple.springboard'
+    t =   507.01s         Find the Application 'com.apple.springboard'
+    t =   507.05s         Find the Application 'com.apple.springboard'
+    t =   507.40s     Wait for com.apple.springboard to idle
+    t =   520.25s Type 'Tengo 25 minutos' into Application 'com.apple.mobilesafari'
+    t =   520.25s     Wait for com.apple.mobilesafari to idle
+    t =   520.26s     Find the Application 'com.apple.mobilesafari'
+    t =   520.40s     Check for interrupting elements affecting "Safari" Application
+    t =   520.48s     Synthesize event
+    t =   520.99s     Wait for com.apple.mobilesafari to idle
+    t =   522.01s Get number of matches for: Elements matching predicate '(label ==[cd] "intro" OR identifier ==[cd] "intro") OR (label ==[cd] "enviar" OR identifier ==[cd] "enviar") OR (label ==[cd] "return" OR identifier ==[cd] "return") OR (label ==[cd] "ir" OR identifier ==[cd] "ir")'
+    t =   522.12s Checking existence of `Button (Element at index 0)`
+    t =   522.23s Find the Button (Element at index 0)
+    t =   522.49s Find the "Send" Button
+    t =   522.64s Find the "Send" Button
+    t =   522.74s Find the "Send" Button
+    t =   522.84s Find the "Send" Button
+    t =   522.95s Tap "Send" Button
+    t =   522.95s     Wait for com.apple.mobilesafari to idle
+    t =   522.96s     Find the "Send" Button
+    t =   523.06s     Check for interrupting elements affecting "Send" Button
+    t =   523.13s     Synthesize event
+    t =   523.45s     Wait for com.apple.mobilesafari to idle
+    t =   556.03s Find the Application 'com.apple.springboard'
+    t =   559.41s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 393.3)
+    t =   559.41s     Wait for com.apple.springboard to idle
+    t =   559.43s     Find the Application 'com.apple.springboard'
+    t =   559.48s     Check for interrupting elements affecting " " Application
+    t =   559.68s         Wait for com.apple.mobilesafari to idle
+    t =   559.85s     Synthesize event
+    t =   559.86s         Find the Application 'com.apple.springboard'
+    t =   559.96s         Find the Application 'com.apple.springboard'
+    t =   560.04s         Find the Application 'com.apple.springboard'
+    t =   560.44s     Wait for com.apple.springboard to idle
+    t =   561.83s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (203.0, 414.4)
+    t =   561.83s     Wait for com.apple.springboard to idle
+    t =   561.84s     Find the Application 'com.apple.springboard'
+    t =   561.88s     Check for interrupting elements affecting " " Application
+    t =   561.89s         Wait for com.apple.mobilesafari to idle
+    t =   561.97s     Synthesize event
+    t =   561.98s         Find the Application 'com.apple.springboard'
+    t =   562.01s         Find the Application 'com.apple.springboard'
+    t =   562.05s         Find the Application 'com.apple.springboard'
+    t =   562.38s     Wait for com.apple.springboard to idle
+    t =   591.40s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 456.0)
+    t =   591.41s     Wait for com.apple.springboard to idle
+    t =   591.42s     Find the Application 'com.apple.springboard'
+    t =   591.52s     Check for interrupting elements affecting " " Application
+    t =   591.54s         Wait for com.apple.mobilesafari to idle
+    t =   591.67s     Synthesize event
+    t =   591.68s         Find the Application 'com.apple.springboard'
+    t =   591.71s         Find the Application 'com.apple.springboard'
+    t =   591.76s         Find the Application 'com.apple.springboard'
+    t =   592.11s     Wait for com.apple.springboard to idle
+    t =   597.97s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 742.0)
+    t =   597.97s     Wait for com.apple.springboard to idle
+    t =   598.35s     Find the Application 'com.apple.springboard'
+    t =   598.40s     Check for interrupting elements affecting " " Application
+    t =   598.42s         Wait for com.apple.mobilesafari to idle
+    t =   598.54s     Synthesize event
+    t =   598.54s         Find the Application 'com.apple.springboard'
+    t =   598.58s         Find the Application 'com.apple.springboard'
+    t =   598.64s         Find the Application 'com.apple.springboard'
+    t =   598.97s     Wait for com.apple.springboard to idle
+    t =   626.42s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 675.0)
+    t =   626.42s     Wait for com.apple.springboard to idle
+    t =   626.42s     Find the Application 'com.apple.springboard'
+    t =   626.53s     Check for interrupting elements affecting " " Application
+    t =   626.55s         Wait for com.apple.mobilesafari to idle
+    t =   626.69s     Synthesize event
+    t =   626.69s         Find the Application 'com.apple.springboard'
+    t =   626.73s         Find the Application 'com.apple.springboard'
+    t =   626.79s         Find the Application 'com.apple.springboard'
+    t =   627.16s     Wait for com.apple.springboard to idle
+    t =   650.86s Pressing lock button
+    t =   661.66s Pressing lock button
+    t =   702.42s Pressing Home button
+    t =   706.32s Open com.apple.mobilesafari
+    t =   706.32s     Activate com.apple.mobilesafari
+    t =   706.37s         Wait for com.apple.mobilesafari to idle
+    t =   709.98s Setting device orientation to Landscape Left
+    t =   710.00s     Device orientation changed to Landscape Left
+    t =   710.17s     Interface orientation changed to Landscape Right
+    t =   710.30s     Wait for com.apple.mobilesafari to idle
+    t =   721.66s Setting device orientation to Portrait
+    t =   721.67s     Device orientation changed to Portrait
+    t =   721.78s     Interface orientation changed to Portrait
+    t =   721.80s     Wait for com.apple.mobilesafari to idle
+    t =   726.17s Open com.apple.mobilesafari
+    t =   726.17s     Activate com.apple.mobilesafari
+    t =   726.19s         Wait for com.apple.mobilesafari to idle
+    t =   727.38s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   727.55s Checking existence of `Button (Element at index 0)`
+    t =   727.64s Find the Button (Element at index 0)
+    t =   727.77s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   727.83s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   727.90s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   727.98s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   728.05s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   728.11s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   728.18s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   728.28s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   728.69s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   728.76s Checking existence of `Button (Element at index 0)`
+    t =   728.85s Find the Button (Element at index 0)
+    t =   728.93s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   729.00s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   729.09s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   729.17s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   729.23s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   729.32s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   729.41s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   729.47s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   729.86s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   729.93s Checking existence of `Button (Element at index 0)`
+    t =   730.01s Find the Button (Element at index 0)
+    t =   730.11s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   730.17s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   730.26s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   730.34s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   730.43s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   730.50s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   730.56s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   730.65s Get number of matches for: Elements matching predicate '(label ==[cd] "Cerrar" OR identifier ==[cd] "Cerrar") OR (label ==[cd] "Close" OR identifier ==[cd] "Close") OR (label ==[cd] "Descartar" OR identifier ==[cd] "Descartar")'
+    t =   731.79s Requesting snapshot of accessibility hierarchy for app with pid 6722
+    t =   732.80s Requesting snapshot of accessibility hierarchy for app with pid 6722
+    t =   732.97s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   733.04s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   733.12s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   733.20s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   733.27s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   733.33s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   733.41s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   733.48s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   733.55s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   733.93s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   733.99s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   734.06s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   734.16s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   734.25s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   734.34s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   734.42s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   734.49s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   734.57s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   734.96s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   735.02s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   735.11s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   735.23s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   735.30s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   735.37s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   735.44s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   735.50s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   735.58s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   735.97s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   736.04s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   736.12s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   736.19s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   736.25s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   736.33s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   736.41s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   736.46s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   736.52s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   736.91s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   736.97s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   737.05s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   737.13s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   737.20s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   737.27s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   737.35s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   737.42s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   737.49s Get number of matches for: Elements matching predicate '(label ==[cd] "ShareButton" OR identifier ==[cd] "ShareButton") OR (label ==[cd] "Compartir" OR identifier ==[cd] "Compartir")'
+    t =   739.17s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "MoreMenuButton" OR identifier CONTAINS[cd] "MoreMenuButton") OR (label CONTAINS[cd] "PageFormatMenuButton" OR identifier CONTAINS[cd] "PageFormatMenuButton") OR (label CONTAINS[cd] "Más" OR identifier CONTAINS[cd] "Más") OR (label CONTAINS[cd] "Menú de la página" OR identifier CONTAINS[cd] "Menú de la página") OR (label CONTAINS[cd] "Page Menu" OR identifier CONTAINS[cd] "Page Menu") OR (label CONTAINS[cd] "menú" OR identifier CONTAINS[cd] "menú")'
+    t =   739.25s Checking existence of `Button (Element at index 0)`
+    t =   739.33s Find the Button (Element at index 0)
+    t =   739.43s Find the "MoreMenuButton" Button
+    t =   739.52s Find the "MoreMenuButton" Button
+    t =   739.60s Find the "MoreMenuButton" Button
+    t =   739.69s Find the "MoreMenuButton" Button
+    t =   739.77s Tap "MoreMenuButton" Button
+    t =   739.78s     Wait for com.apple.mobilesafari to idle
+    t =   739.78s     Find the "MoreMenuButton" Button
+    t =   739.89s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =   739.96s     Synthesize event
+    t =   740.55s     Wait for com.apple.mobilesafari to idle
+    t =   746.61s Requesting snapshot of accessibility hierarchy for app with pid 6722
+    t =   747.79s Requesting snapshot of accessibility hierarchy for app with pid 6722
+    t =   747.99s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Compartir" OR identifier CONTAINS[cd] "Compartir") OR (label CONTAINS[cd] "Share" OR identifier CONTAINS[cd] "Share")'
+    t =   748.08s Checking existence of `Button (Element at index 0)`
+    t =   748.14s Find the Button (Element at index 0)
+    t =   748.45s Find the "ShareButton" Button
+    t =   748.54s Find the "ShareButton" Button
+    t =   748.64s Find the "ShareButton" Button
+    t =   748.73s Find the "ShareButton" Button
+    t =   748.83s Tap "ShareButton" Button
+    t =   748.83s     Wait for com.apple.mobilesafari to idle
+    t =   748.83s     Find the "ShareButton" Button
+    t =   748.92s     Check for interrupting elements affecting "ShareButton" Button
+    t =   749.00s     Synthesize event
+    t =   749.31s     Wait for com.apple.mobilesafari to idle
+    t =   758.17s Requesting snapshot of accessibility hierarchy for app with pid 6722
+    t =   759.48s Requesting snapshot of accessibility hierarchy for app with pid 6722
+    t =   759.75s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   759.89s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   760.02s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   760.15s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   760.27s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   760.38s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   760.51s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   760.63s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   760.75s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   761.16s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   761.27s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   761.38s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   761.48s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   761.62s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   761.75s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   761.87s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   762.00s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   762.13s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   762.59s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   762.75s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   762.84s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   762.92s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   763.07s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   763.17s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   763.28s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   763.36s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   763.47s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   763.90s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Ver más" OR identifier CONTAINS[cd] "Ver más") OR (label CONTAINS[cd] "Más opciones" OR identifier CONTAINS[cd] "Más opciones") OR (label CONTAINS[cd] "View More" OR identifier CONTAINS[cd] "View More")'
+    t =   764.08s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Ver más" OR identifier CONTAINS[cd] "Ver más") OR (label CONTAINS[cd] "Más opciones" OR identifier CONTAINS[cd] "Más opciones") OR (label CONTAINS[cd] "View More" OR identifier CONTAINS[cd] "View More")'
+    t =   764.25s Checking existence of `Cell (Element at index 0)`
+    t =   764.35s Find the Cell (Element at index 0)
+    t =   764.50s Find the "actionGroupCell" Cell
+    t =   764.66s Find the "actionGroupCell" Cell
+    t =   764.79s Find the "actionGroupCell" Cell
+    t =   764.91s Find the "actionGroupCell" Cell
+    t =   765.04s Tap "actionGroupCell" Cell
+    t =   765.04s     Wait for com.apple.mobilesafari to idle
+    t =   765.04s     Find the "actionGroupCell" Cell
+    t =   765.15s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   765.26s     Synthesize event
+    t =   765.58s     Wait for com.apple.mobilesafari to idle
+    t =   768.68s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   768.89s Get number of matches for: Elements matching predicate '(label CONTAINS[cd] "Añadir a pantalla de inicio" OR identifier CONTAINS[cd] "Añadir a pantalla de inicio") OR (label CONTAINS[cd] "Add to Home Screen" OR identifier CONTAINS[cd] "Add to Home Screen") OR (label CONTAINS[cd] "Añadir a inicio" OR identifier CONTAINS[cd] "Añadir a inicio")'
+    t =   769.04s Checking existence of `Cell (Element at index 0)`
+    t =   769.18s Find the Cell (Element at index 0)
+    t =   769.32s Find the "actionGroupCell" Cell
+    t =   769.43s Find the "actionGroupCell" Cell
+    t =   769.57s Find the "actionGroupCell" Cell
+    t =   769.70s Find the "actionGroupCell" Cell
+    t =   769.82s Tap "actionGroupCell" Cell
+    t =   769.82s     Wait for com.apple.mobilesafari to idle
+    t =   769.82s     Find the "actionGroupCell" Cell
+    t =   769.99s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   770.10s     Synthesize event
+    t =   770.42s     Wait for com.apple.mobilesafari to idle
+    t =   781.28s Requesting snapshot of accessibility hierarchy for app with pid 6722
+    t =   783.60s Requesting snapshot of accessibility hierarchy for app with pid 6722
+    t =   784.02s Get number of matches for: Elements matching predicate '(label ==[cd] "Añadir" OR identifier ==[cd] "Añadir") OR (label ==[cd] "Add" OR identifier ==[cd] "Add")'
+    t =   784.27s Checking existence of `Button (Element at index 0)`
+    t =   784.50s Find the Button (Element at index 0)
+    t =   784.77s Find the "Añadir" Button
+    t =   784.98s Find the "Añadir" Button
+    t =   785.17s Find the "Añadir" Button
+    t =   785.38s Find the "Añadir" Button
+    t =   785.59s Tap "Añadir" Button
+    t =   785.59s     Wait for com.apple.mobilesafari to idle
+    t =   785.60s     Find the "Añadir" Button
+    t =   785.84s     Check for interrupting elements affecting "Añadir" Button
+    t =   786.03s     Synthesize event
+    t =   786.46s     Wait for com.apple.mobilesafari to idle
+    t =   794.76s Pressing Home button
+    t =   799.21s Pressing Home button
+    t =   802.51s Find the Application 'com.apple.springboard'
+    t =   811.03s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   811.31s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   811.42s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   811.58s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   811.78s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   811.93s Checking existence of `Icon (Element at index 0)`
+    t =   812.08s Find the Icon (Element at index 0)
+    t =   812.25s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   812.43s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   812.61s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   812.78s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   813.25s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   813.39s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   813.51s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   813.58s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   813.67s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   813.74s Checking existence of `Icon (Element at index 0)`
+    t =   813.81s Find the Icon (Element at index 0)
+    t =   813.91s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   813.99s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   814.07s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   814.15s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   814.56s Press Application 'com.apple.springboard'[0.00, 0.00] -> (361.8, 367.1) for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (32.2, 367.1) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   814.56s     Wait for com.apple.springboard to idle
+    t =   814.57s     Find the Application 'com.apple.springboard'
+    t =   814.65s     Check for interrupting elements affecting " " Application
+    t =   817.77s     Synthesize event
+    t =   817.78s         Find the Application 'com.apple.springboard'
+    t =   817.86s         Find the Application 'com.apple.springboard'
+    t =   817.95s         Find the Application 'com.apple.springboard'
+    t =   818.05s         Find the Application 'com.apple.springboard'
+    t =   818.16s         Find the Application 'com.apple.springboard'
+    t =   819.25s     Wait for com.apple.springboard to idle
+    t =   822.37s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   822.49s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   822.57s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   822.67s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   822.75s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =   822.84s Checking existence of `Icon (Element at index 0)`
+    t =   822.91s Find the Icon (Element at index 0)
+    t =   823.07s Find the "Kinetic Pro" Icon
+    t =   823.16s Find the "Kinetic Pro" Icon
+    t =   823.23s Find the "Kinetic Pro" Icon
+    t =   823.31s Find the "Kinetic Pro" Icon
+    t =   823.39s Tap "Kinetic Pro" Icon
+    t =   823.39s     Wait for com.apple.springboard to idle
+    t =   823.40s     Find the "Kinetic Pro" Icon
+    t =   823.47s     Check for interrupting elements affecting "Kinetic Pro" Icon
+    t =   823.56s     Synthesize event
+    t =   828.90s     Wait for com.apple.springboard to idle
+    t =   903.39s Find the Application 'com.apple.springboard'
+    t =   903.64s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 393.3)
+    t =   903.64s     Wait for com.apple.springboard to idle
+    t =   903.64s     Find the Application 'com.apple.springboard'
+    t =   903.69s     Check for interrupting elements affecting " " Application
+    t =   903.72s         Wait for com.apple.webapp to idle
+    t =   904.28s     Synthesize event
+    t =   904.29s         Find the Application 'com.apple.springboard'
+    t =   904.34s         Find the Application 'com.apple.springboard'
+    t =   904.39s         Find the Application 'com.apple.springboard'
+    t =   904.73s     Wait for com.apple.springboard to idle
+    t =   906.16s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 698.5)
+    t =   906.16s     Wait for com.apple.springboard to idle
+    t =   906.17s     Find the Application 'com.apple.springboard'
+    t =   906.21s     Check for interrupting elements affecting " " Application
+    t =   906.22s         Wait for com.apple.webapp to idle
+    t =   906.26s     Synthesize event
+    t =   906.27s         Find the Application 'com.apple.springboard'
+    t =   906.30s         Find the Application 'com.apple.springboard'
+    t =   906.34s         Find the Application 'com.apple.springboard'
+    t =   906.67s     Wait for com.apple.springboard to idle
+    t =   912.84s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 358.0)
+    t =   912.84s     Wait for com.apple.springboard to idle
+    t =   912.85s     Find the Application 'com.apple.springboard'
+    t =   912.91s     Check for interrupting elements affecting " " Application
+    t =   912.92s         Wait for com.apple.webapp to idle
+    t =   912.96s     Synthesize event
+    t =   912.96s         Find the Application 'com.apple.springboard'
+    t =   913.00s         Find the Application 'com.apple.springboard'
+    t =   913.05s         Find the Application 'com.apple.springboard'
+    t =   913.39s     Wait for com.apple.springboard to idle
+    t =  1089.82s Find the Application 'com.apple.springboard'
+    t =  1090.31s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 393.3)
+    t =  1090.31s     Wait for com.apple.springboard to idle
+    t =  1090.32s     Find the Application 'com.apple.springboard'
+    t =  1090.36s     Check for interrupting elements affecting " " Application
+    t =  1090.46s         Wait for com.apple.webapp to idle
+    t =  1090.63s     Synthesize event
+    t =  1090.64s         Find the Application 'com.apple.springboard'
+    t =  1090.67s         Find the Application 'com.apple.springboard'
+    t =  1090.73s         Find the Application 'com.apple.springboard'
+    t =  1091.14s     Wait for com.apple.springboard to idle
+    t =  1092.75s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (203.0, 446.4)
+    t =  1092.75s     Wait for com.apple.springboard to idle
+    t =  1092.76s     Find the Application 'com.apple.springboard'
+    t =  1092.84s     Check for interrupting elements affecting " " Application
+    t =  1092.85s         Wait for com.apple.webapp to idle
+    t =  1092.98s     Synthesize event
+    t =  1092.98s         Find the Application 'com.apple.springboard'
+    t =  1093.03s         Find the Application 'com.apple.springboard'
+    t =  1093.12s         Find the Application 'com.apple.springboard'
+    t =  1093.50s     Wait for com.apple.springboard to idle
+    t =  1097.47s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 505.0)
+    t =  1097.47s     Wait for com.apple.springboard to idle
+    t =  1097.48s     Find the Application 'com.apple.springboard'
+    t =  1097.55s     Check for interrupting elements affecting " " Application
+    t =  1097.56s         Wait for com.apple.webapp to idle
+    t =  1097.67s     Synthesize event
+    t =  1097.67s         Find the Application 'com.apple.springboard'
+    t =  1097.71s         Find the Application 'com.apple.springboard'
+    t =  1097.74s         Find the Application 'com.apple.springboard'
+    t =  1098.14s     Wait for com.apple.springboard to idle
+    t =  1105.47s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 818.0)
+    t =  1105.49s     Wait for com.apple.springboard to idle
+    t =  1105.51s     Find the Application 'com.apple.springboard'
+    t =  1105.88s     Check for interrupting elements affecting " " Application
+    t =  1105.91s         Wait for com.apple.webapp to idle
+    t =  1106.32s     Synthesize event
+    t =  1106.36s         Find the Application 'com.apple.springboard'
+    t =  1106.47s         Find the Application 'com.apple.springboard'
+    t =  1106.57s         Find the Application 'com.apple.springboard'
+    t =  1107.18s     Wait for com.apple.springboard to idle
+    t =  1112.62s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 751.0)
+    t =  1112.62s     Wait for com.apple.springboard to idle
+    t =  1112.80s     Find the Application 'com.apple.springboard'
+    t =  1112.97s     Check for interrupting elements affecting " " Application
+    t =  1112.99s         Wait for com.apple.webapp to idle
+    t =  1113.34s     Synthesize event
+    t =  1113.35s         Find the Application 'com.apple.springboard'
+    t =  1113.64s         Find the Application 'com.apple.springboard'
+    t =  1113.71s         Find the Application 'com.apple.springboard'
+    t =  1114.17s     Wait for com.apple.springboard to idle
+    t =  1119.55s Pressing lock button
+    t =  1132.08s Pressing lock button
+    t =  1181.27s Pressing Home button
+    t =  1194.24s Find the Application 'com.apple.springboard'
+    t =  1194.47s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1194.70s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1194.79s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1194.91s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1195.02s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1195.09s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1195.16s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1195.27s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1195.35s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1195.76s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1195.82s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1195.89s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1195.95s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.01s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.08s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.16s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.21s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.27s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.65s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.71s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.77s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.83s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.88s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.93s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1196.98s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1197.04s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1197.09s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1197.46s Press Application 'com.apple.springboard'[0.00, 0.00] -> (361.8, 367.1) for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (32.2, 367.1) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =  1197.46s     Wait for com.apple.springboard to idle
+    t =  1197.46s     Find the Application 'com.apple.springboard'
+    t =  1197.51s     Check for interrupting elements affecting " " Application
+    t =  1197.54s         Wait for com.apple.webapp to idle
+    t =  1197.67s     Synthesize event
+    t =  1197.68s         Find the Application 'com.apple.springboard'
+    t =  1197.73s         Find the Application 'com.apple.springboard'
+    t =  1197.81s         Find the Application 'com.apple.springboard'
+    t =  1197.86s         Find the Application 'com.apple.springboard'
+    t =  1197.91s         Find the Application 'com.apple.springboard'
+    t =  1198.93s     Wait for com.apple.springboard to idle
+    t =  1200.08s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1200.15s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1200.25s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1200.30s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1200.36s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1200.42s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1200.47s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1200.54s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1200.60s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1200.98s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1201.05s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1201.11s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1201.16s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1201.24s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1201.30s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1201.36s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1201.42s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1201.48s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1201.88s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1202.02s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1202.11s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1202.20s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1202.29s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1202.37s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1202.46s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1202.55s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1202.65s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1203.06s Press Application 'com.apple.springboard'[0.00, 0.00] -> (361.8, 367.1) for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (32.2, 367.1) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =  1203.06s     Wait for com.apple.springboard to idle
+    t =  1203.07s     Find the Application 'com.apple.springboard'
+    t =  1203.14s     Check for interrupting elements affecting " " Application
+    t =  1203.15s         Wait for com.apple.webapp to idle
+    t =  1203.24s     Synthesize event
+    t =  1203.25s         Find the Application 'com.apple.springboard'
+    t =  1203.32s         Find the Application 'com.apple.springboard'
+    t =  1203.38s         Find the Application 'com.apple.springboard'
+    t =  1203.43s         Find the Application 'com.apple.springboard'
+    t =  1203.52s         Find the Application 'com.apple.springboard'
+    t =  1204.55s     Wait for com.apple.springboard to idle
+    t =  1205.70s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1205.75s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1205.81s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1205.86s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1205.91s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1205.96s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.01s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.06s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.11s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.47s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.54s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.61s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.71s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.78s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.85s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.91s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1206.96s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1207.02s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1207.49s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1207.61s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1207.71s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1207.84s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1207.97s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1208.12s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1208.20s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1208.26s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1208.32s Get number of matches for: Elements matching predicate 'label CONTAINS[cd] "Kinetic Pro" OR identifier CONTAINS[cd] "Kinetic Pro"'
+    t =  1208.38s Checking existence of `Other (Element at index 0)`
+    t =  1208.44s Find the Other (Element at index 0)
+    t =  1208.57s Find the "regular.view" Other
+    t =  1208.63s Find the "regular.view" Other
+    t =  1208.69s Find the "regular.view" Other
+    t =  1208.76s Find the "regular.view" Other
+    t =  1208.84s Tap "regular.view" Other
+    t =  1208.84s     Wait for com.apple.springboard to idle
+    t =  1208.85s     Find the "regular.view" Other
+    t =  1208.91s     Check for interrupting elements affecting "regular.view" Other
+    t =  1208.92s         Wait for com.apple.webapp to idle
+    t =  1209.04s     Synthesize event
+    t =  1209.36s     Wait for com.apple.springboard to idle
+    t =  1217.61s Find the Application 'com.apple.springboard'
+    t =  1217.65s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 393.3)
+    t =  1217.65s     Wait for com.apple.springboard to idle
+    t =  1217.66s     Find the Application 'com.apple.springboard'
+    t =  1217.69s     Check for interrupting elements affecting " " Application
+    t =  1217.69s         Wait for com.apple.webapp to idle
+    t =  1217.75s     Synthesize event
+    t =  1217.76s         Find the Application 'com.apple.springboard'
+    t =  1217.78s         Find the Application 'com.apple.springboard'
+    t =  1217.82s         Find the Application 'com.apple.springboard'
+    t =  1218.14s     Wait for com.apple.springboard to idle
+    t =  1219.08s Find the Application 'com.apple.springboard'
+    t =  1219.66s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (372.0, 92.0)
+    t =  1219.66s     Wait for com.apple.springboard to idle
+    t =  1219.67s     Find the Application 'com.apple.springboard'
+    t =  1219.72s     Check for interrupting elements affecting " " Application
+    t =  1219.73s         Wait for com.apple.webapp to idle
+    t =  1219.84s     Synthesize event
+    t =  1219.84s         Find the Application 'com.apple.springboard'
+    t =  1219.87s         Find the Application 'com.apple.springboard'
+    t =  1219.91s         Find the Application 'com.apple.springboard'
+    t =  1220.23s     Wait for com.apple.springboard to idle
+    t =  1223.23s Press Application 'com.apple.springboard'[0.00, 0.00] -> (2.0, 437.0) for 0.1 seconds, then drag to Application 'com.apple.springboard'[0.00, 0.00] -> (321.6, 437.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =  1223.23s     Wait for com.apple.springboard to idle
+    t =  1223.23s     Find the Application 'com.apple.springboard'
+    t =  1223.26s     Check for interrupting elements affecting " " Application
+    t =  1223.27s         Wait for com.apple.webapp to idle
+    t =  1223.34s     Synthesize event
+    t =  1223.34s         Find the Application 'com.apple.springboard'
+    t =  1223.37s         Find the Application 'com.apple.springboard'
+    t =  1223.40s         Find the Application 'com.apple.springboard'
+    t =  1223.43s         Find the Application 'com.apple.springboard'
+    t =  1223.46s         Find the Application 'com.apple.springboard'
+    t =  1224.48s     Wait for com.apple.springboard to idle
+    t =  1227.80s Setting device orientation to Landscape Left
+    t =  1227.81s     Device orientation changed to Landscape Left
+    t =  1227.99s     Interface orientation changed to Landscape Right
+    t =  1228.00s     Wait for com.apple.webapp to idle
+    t =  1256.00s Setting device orientation to Portrait
+    t =  1256.03s     Device orientation changed to Portrait
+    t =  1256.40s     Interface orientation changed to Portrait
+    t =  1256.41s     Wait for com.apple.webapp to idle
+    t =  1260.76s Setting device orientation to Portrait
+    t =  1260.76s     Wait for com.apple.webapp to idle
+2027-01-01 17:43:32.412728+0000 UIT-Runner[5864:107181] [Default] Task <846C1452-14E7-4A3E-9008-5646434B1EA5>.<360> failed strict content length check - expected: 2, received: 0, received (uncompressed): 0
+2027-01-01 17:43:32.428696+0000 UIT-Runner[5864:107180] [Default] Task <846C1452-14E7-4A3E-9008-5646434B1EA5>.<360> finished with error [-1005] Error Domain=NSURLErrorDomain Code=-1005 "La conexión de red se ha perdido." UserInfo={NSLocalizedDescription=La conexión de red se ha perdido., NSErrorFailingURLStringKey=http://127.0.0.1:8123/__robot, NSErrorFailingURLKey=http://127.0.0.1:8123/__robot, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+    "LocalDataTask <846C1452-14E7-4A3E-9008-5646434B1EA5>.<360>"
+), _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <846C1452-14E7-4A3E-9008-5646434B1EA5>.<360>, NSUnderlyingError=0x1183161f0 {Error Domain=kCFErrorDomainCFNetwork Code=-1005 "(null)" UserInfo={NSErrorPeerAddressKey=<CFData 0x10b5348c0 [0x1e6e940c0]>{length = 16, capacity = 16, bytes = 0x10021fbb7f0000010000000000000000}}}}
+    t =  1262.43s Tear Down
+Test Case '-[UIT.Robot testRobot]' passed (1263.245 seconds).
+Test Suite 'Robot' passed at 2027-01-01 17:43:33.722.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1263.245 (1263.670) seconds
+Test Suite 'UIT.xctest' passed at 2027-01-01 17:43:33.723.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1263.245 (1263.672) seconds
+Test Suite 'All tests' passed at 2027-01-01 17:43:33.723.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1263.245 (1263.700) seconds
+** BUILD INTERRUPTED **

@@ -1,0 +1,128 @@
+ 142.5 robot listo iPhone 17@26 26.5
+ 142.5 == web
+ 263.2 globo de Safari no sale
+ 322.8 globo de Safari, otra vez {"caja": [351.6666666666667, 544.6666666666666, 26, 26], "tipo": 9, "label": "Cerrar", "id": "xmark.circle.fill"}
+ 324.4 medidas {"w": 402, "h": 714, "vv": 714, "sx": 402, "y": 0, "sa": "0px 0px 0px 0px", "scr": [402, 874], "cl": "ios d3"}
+ 324.7 navegador ["Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1", true, true, true, true, false, 5, "iPhone"]
+ 325.2   ok    portada: nada se sale de lado 
+ 328.0   calibrado safari [0, 0, 402, 874] [0.0, 61.9666666666667] true
+ 332.0   ok    un dedo elige meta y dominadas 
+ 378.9   calibrado safari [0, 0, 402, 874] [0.0, 61.9666666666667] true
+ 383.4   ok    entra en la entrevista 
+ 396.9 pasos safari 210.6 página nueva /index.html · 210.7 PARADA de 10662 ms · 242.9 PARADA de 31676 ms · 246.4 PARADA de 3206 ms · 256.2 PARADA de 5870 ms · 257.9 PARADA de 3104 ms · 329.0 click Pino libre  · 331.0 click 8  · 380.1 click Empezar gratis  · 382.8 PARADA de 2995 ms
+ 397.1   ok    sin errores en la página (safari) 
+ 397.8 siembra 38
+ 400.3 plan 38
+ 403.1   ok    safari_hoy: nada se sale de lado 
+ 411.7   ok    safari_ejercicios: nada se sale de lado 
+ 415.1   ok    safari_ficha: nada se sale de lado 
+ 418.1   ok    safari_plan: nada se sale de lado 
+ 421.0   ok    safari_mapa: nada se sale de lado 
+ 426.7   ok    safari_perfil: nada se sale de lado 
+ 428.8 3D [true, true, null]
+ 438.6   ok    safari: el atleta en 3D se ve 
+ 441.5 3D ficha {"cuadros_s": 34.4, "ms": 0.5, "max": 1}
+ 442.0 3D sigue [true, null]
+ 452.7   ok    safari: la serie en 3D se ve 
+ 455.4 3D serie {"cuadros_s": 20, "ms": 0.3, "max": 1}
+ 455.7 vídeo en video/mp4;codecs=avc1.42E01F
+ 474.9 vídeo hecho [["video/mp4", 5167437, 720, 1280, 13.1], "Vídeo listo: enviar"]
+ 474.9   ok    safari: el vídeo sale y se puede ver 
+ 475.3   ok    safari: las barras de velocidad tienen ancho 
+ 488.2   ok    safari: el combo en 3D se ve 
+ 491.0 3D combo {"cuadros_s": 20, "ms": 0.4, "max": 1}
+ 491.3 combo ["b.mu.f43.k43.dm2", 22.1, 14.9, "Fuerza de cada hombroEl pico son 142 N·m, en back lever. Con tu fuerza de hoy llegarías al", [53, 53, 53, 53], true]
+ 491.3   ok    safari: el combo corre, mide la fuerza y cabe 
+ 508.5 lector ok
+ 537.9 motor listo ["cuenta", 133, "Front lever\n"]
+ 542.4     ["cuenta", "f41.mu1", 184, 3.7, false]
+ 555.2     ["cuenta", "f41.mu1.mu1.f43.k42", 136, 16.6, false]
+ 558.7     ["cuenta", "f41.mu1.mu1.f43.k43", 127, 20, false]
+ 562.3     ["cuenta", "f41.mu1.mu1.f43.k43", 114, 23.7, false]
+ 566.0     ["cuenta", "f41.mu1.mu1.f43.k43", 120, 25.8, true]
+ 570.9 LEÍDO ["b.f41.mu.mu.f43.k43", ["f4 0.9 null", "mu 0.0 null", "mu 0.0 null", "f4 2.9 6", "k4 2.9 9"]]
+ 586.1   FALLA safari: la cámara lee el combo ["b.f41.mu.mu.f43.k43", ["f4 0.9 null", "mu 0.0 null", "mu 0.0 null", "f4 2.9 6", "k4 2.9 9"]]
+ 589.3   calibrado safari [0, 0, 402, 874] [0.0, 61.9666666666667] true
+ 614.3 con teclado {"w": 402, "h": 377, "vv": 377, "sx": 402, "y": 337, "sa": "0px 0px 0px 0px", "scr": [402, 874], "cl": "ya ios d3"}
+ 642.4   ok    al cerrar el teclado la página vuelve a su sitio 
+ 655.3   calibrado safari [0, 0, 402, 874] [0.0, 61.9666666666667] false
+ 719.0   ok    serie: la figura sale grande 
+ 719.6   ok    serie: nada se sale de lado 
+ 719.8 interruptores de toque [7, true, true]
+ 724.1   ok    Hecho apunta la serie 
+ 725.4 interruptor tras tocar true
+ 726.2 descanso sonando [true, "playback", "Descanso"]
+ 802.4 tras bloquear [true, 9579, "visible"]
+ 812.3   ok    serie apaisada: nada se sale de lado 
+ 815.4   ok    hoy apaisado: nada se sale de lado 
+ 815.7 medidas apaisado {"w": 874, "h": 338, "vv": 338, "sx": 874, "y": 0, "sa": "0px 62px 20px 62px", "scr": [402, 874], "cl": "ya ios d3 lat tum ap"}
+ 819.8 pasos safari 397.8 página nueva /index.html · 398.6 > persist · 398.6 < persist 0 · 410.3 PARADA de 3590 ms · 413.4 click Encogimientos cruzados r  (js) · 416.4 click Cerrar  (js) · 419.2 click Mapa  (js) · 428.9 click   (js) · 470.3 > blob · 470.3 < blob 0 · 475.4 click Cerrar  (js) · 491.4 click Añadir elemento  (js) · 498.1 click Cerrar  (js) · 504.9 > blob · 504.9 < blob 0 · 504.9 > audio.play · 505.0 < audio.play 1 · 505.3 > audio.pause · 505.3 < audio.pause 1 · 512.4 click Barra  (js) · 512.4 > luz · 512.4 < luz 1 · 512.4 > sesion=ambient · 512.4 < sesion 1 · 512.4 > AudioContext · 512.5 < AudioContext 9 · 512.5 > ctx.resume · 512.5 < ctx.resume 0 · 512.5 > audio.play · 512.5 < audio.play 0 · 514.8 > blob · 514.9 < blob 0 · 536.1 > ctx.resume · 536.1 < ctx.resume 0 · 536.2 PARADA de 21246 ms · 536.5 > ctx.resume · 536.5 < ctx.resume 0 · 537.2 > ctx.resume · 537.2 < ctx.resume 0 · 538.4 > audio.play · 538.4 < audio.play 2 · 538.9 > ctx.resume · 538.9 < ctx.resume 0 · 543.6 > ctx.resume · 543.6 < ctx.resume 0 · 547.8 > ctx.resume · 547.8 < ctx.resume 0 · 550.5 > ctx.resume · 550.5 < ctx.resume 0 · 553.1 > ctx.resume · 553.1 < ctx.resume 0 · 555.6 > ctx.resume · 555.6 < ctx.resume 0 · 566.3 click Ya está  (js) · 566.4 > ctx.resume · 566.4 < ctx.resume 1 · 589.4 click Cómo instala (js) · 598.5 click Cerrar  (js) · 599.0 click Habla con tu entrenador charla (js) · 601.5 click INPUT · 618.1 click   · 640.7 click Cerrar  (js) · 654.3 click SECTION · 656.3 click   · 656.4 > ctx.resume · 656.4 < ctx.resume 16 · 656.5 > luz · 656.5 < luz 0 · 656.9 click INPUT · 686.1 click No: voz y campana son · 686.2 > sesion=playback · 686.3 < sesion 3 · 686.4 > voz.getVoices · 686.8 < voz.getVoices 360 · 686.9 > voz.speak · 687.2 < voz.speak 2 · 693.4 click Ya vengo caliente ca-no · 693.8 > voz.getVoices · 694.3 < voz.getVoices 4 · 694.5 > voz.cancel · 694.9 < voz.cancel 8 · 695.3 PARADA de 2813 ms · 695.8 > voz.speak · 696.3 < voz.speak 0 · 721.5 click   · 721.9 > voz.speak · 722.0 < voz.speak 2 · 722.2 > blob · 722.2 < blob 3 · 722.3 > audio.play · 722.4 < audio.play 14 · 722.9 > media=Descanso · 722.9 < media 1 · 723.0 > media.estado=playing · 723.0 < media.estado 0 · 799.2 > luz · 799.2 < luz 3 · 801.9 > voz.speak · 801.9 < voz.speak 1 · 802.5 click Seguir ya rest-skip (js) · 802.5 > audio.pause · 802.7 < audio.pause 2 · 802.8 > media=null · 802.8 < media 0 · 802.8 > media.estado=none · 802.8 < media.estado 0
+ 820.0   ok    sin errores en la página (safari) 
+ 820.0 == instala
+ 831.9   toca ["ShareButton", "Compartir"] NO
+ 836.1   toca ["MoreMenuButton", "PageFormatMenuButton", "Más", "Menú de la página", "Page Menu", "menú"] {"label": "Más", "tipo": 9, "id": "MoreMenuButton", "caja": [320, 792, 48, 48]}
+ 845.6   toca ["Compartir", "Share"] {"caja": [126, 501, 250, 42], "tipo": 9, "label": "Compartir", "id": "ShareButton"}
+ 859.7   toca ["Ver más", "Más opciones", "View More"] {"label": "Ver más", "tipo": 75, "id": "actionGroupCell", "caja": [292.3333333333333, 710.3333333333334, 82, 138.33333333333326]}
+ 865.5   toca ["Añadir a pantalla de inicio", "Add to Home Screen", "Añadir a inicio"] {"label": "Añadir a pantalla de inicio", "tipo": 75, "caja": [16, 631.3333333333333, 370, 50.33333333333337], "id": "actionGroupCell"}
+ 881.5   toca ["Añadir", "Add"] {"id": "", "tipo": 9, "label": "Añadir", "caja": [305.6666666666667, 92, 76.33333333333331, 36]}
+ 893.2 == app
+ 942.4 icono {"id": "Kinetic Pro", "caja": [298.33333333333326, 188.33333333333334, 83, 90.66666666666671], "label": "Kinetic Pro", "tipo": 44}
+ 988.6 procesos ["24919\t0\tUIKitApplication:com.apple.webapp[1967][rb-legacy]"]
+ 996.0   ok    bienvenida: la figura sale grande 
+ 996.6   ok    bienvenida: nada se sale de lado 
+ 996.6 medidas app {"w": 402, "h": 812, "vv": 812, "sx": 402, "y": 0, "sa": "0px 0px 34px 0px", "scr": [402, 874], "cl": "ya ios enapp d3"}
+ 996.9 estado [true, true, 1, 0]
+ 997.1   ok    empieza vacía: bienvenida 
+ 997.2 com.apple.webapp [4]
+ 999.6   calibrado app [0, 0, 402, 874] [0.0, 61.9666666666667] true
+1013.1 tras teclado {"w": 402, "h": 812, "vv": 812, "sx": 402, "y": 0, "sa": "0px 0px 34px 0px", "scr": [402, 874], "cl": "ya ios enapp d3"}
+1028.1   página: sin respuesta const d=await (await fetch('/datos.json')).json();localStorage.clear();const p=(k,v)=>loca
+1028.1 siembra null
+1029.9 plan 38
+1032.3   ok    app_hoy: nada se sale de lado 
+1037.3   ok    app_ejercicios: nada se sale de lado 
+1040.4   ok    app_ficha: nada se sale de lado 
+1047.7   ok    app_plan: nada se sale de lado 
+1050.9   ok    app_mapa: nada se sale de lado 
+1058.3   ok    app_perfil: nada se sale de lado 
+1062.2 3D [true, true, null]
+1093.7   ok    app: el atleta en 3D se ve 
+1096.5 3D ficha {"cuadros_s": 0, "ms": 0, "max": 0}
+1096.8 3D sigue [false, null]
+1106.1   FALLA app: la serie en 3D se ve null
+1108.9 3D serie {"cuadros_s": 0, "ms": 0, "max": 0}
+1109.2 vídeo en video/mp4;codecs=avc1.42E01F
+1128.6 vídeo hecho [["video/mp4", 4834007, 720, 1280, 13.1], "Vídeo listo: enviar"]
+1128.6   ok    app: el vídeo sale y se puede ver 
+1128.9   FALLA app: las barras de velocidad tienen ancho []
+1151.8   FALLA app: el combo en 3D se ve null
+1154.6 3D combo {"cuadros_s": 0, "ms": 0, "max": 0}
+1154.9   página: TypeError: null is not an object (evaluating 'w.tx') const w=KPCombos._w(),f=document.querySelector('.cb3-f'),q=[...document.querySelectorAll('
+1154.9 combo null
+1154.9   FALLA app: el combo corre, mide la fuerza y cabe null
+1155.2   página: TypeError: null is not an object (evaluating 'document.querySelector('.cb3 .es3-p').scrollTop=330') document.querySelector('.cb3 .es3-p').scrollTop=330;document.querySelector('[data-cb=anade
+1176.0   página: TypeError: null is not an object (evaluating 'document.querySelector('.cb3 [data-cb=x]').click') document.querySelector('.cb3 [data-cb=x]').click();return 1
+1186.2   calibrado app [0, 0, 402, 874] [0.0, 61.9666666666667] true
+1205.0   ok    app serie: la figura sale grande 
+1205.7   ok    app serie: nada se sale de lado 
+1210.5   ok    app: Hecho apunta la serie 
+1210.8 app descanso [true, "playback", "Descanso", 1]
+1304.3 icono {"caja": [104.33333333333333, 13.999999999999995, 189.33333333333337, 36.666666666666664], "id": "regular.view", "label": "Hoy · Kinetic Pro, volumen alto", "tipo": 1}
+1309.1 procesos ["24919\t0\tUIKitApplication:com.apple.webapp[1967][rb-legacy]"]
+1309.3 al volver [false, -1798825365183, 38]
+1313.1   calibrado app [0, 0, 402, 874] [0.0, 61.9666666666667] true
+1315.5   ok    menú abierto 
+1320.3 gesto atrás [true, true, 2, 11]
+1326.9   ok    app serie ap: nada se sale de lado 
+1327.2 medidas ap {"w": 874, "h": 402, "vv": 402, "sx": 874, "y": 0, "sa": "0px 62px 20px 62px", "scr": [402, 874], "cl": "ya ios enapp lat tum ap"}
+1329.9   ok    app_ap_hoy: nada se sale de lado 
+1333.3   ok    app_ap_ejercicios: nada se sale de lado 
+1336.4   ok    app_ap_ficha: nada se sale de lado 
+1340.1   ok    app_ap_plan: nada se sale de lado 
+1343.3   ok    app_ap_mapa: nada se sale de lado 
+1347.8   ok    app_ap_perfil: nada se sale de lado 
+1354.5   ok    app serie v: nada se sale de lado 
+1354.8 medidas v {"w": 402, "h": 812, "vv": 812, "sx": 402, "y": 0, "sa": "0px 0px 34px 0px", "scr": [402, 874], "cl": "ya ios enapp"}
+1356.0 pasos app 960.2 página nueva / · 1000.6 click Ya tengo cuenta  · 1007.5 click INPUT · 1014.0 página nueva / · 1015.0 > persist · 1015.0 < persist 0 · 1038.6 click Encogimientos cruzados r  (js) · 1045.9 click Cerrar  (js) · 1049.0 click Mapa  (js) · 1062.3 click   (js) · 1123.4 > blob · 1123.4 < blob 0 · 1187.5 click   · 1187.5 > sesion=ambient · 1187.5 < sesion 1 · 1187.5 > AudioContext · 1187.5 < AudioContext 6 · 1187.6 > ctx.resume · 1187.7 < ctx.resume 104 · 1187.7 > luz · 1187.7 < luz 1 · 1187.7 click INPUT · 1192.2 click No: voz y campana son · 1192.2 > sesion=playback · 1192.2 < sesion 0 · 1192.3 > voz.getVoices · 1192.4 < voz.getVoices 137 · 1192.5 > voz.speak · 1192.5 < voz.speak 1 · 1201.2 click Ya vengo caliente ca-no · 1201.3 > voz.getVoices · 1201.3 < voz.getVoices 7 · 1201.4 > voz.cancel · 1201.5 < voz.cancel 2 · 1201.5 > voz.speak · 1201.6 < voz.speak 0 · 1208.1 click   · 1208.1 > voz.speak · 1208.2 < voz.speak 0 · 1208.5 > blob · 1208.5 < blob 1 · 1208.5 > audio.play · 1208.6 < audio.play 10 · 1209.4 > media=Descanso · 1209.4 < media 1 · 1209.4 > media.estado=playing · 1209.4 < media.estado 0 · 1278.7 > luz · 1278.9 < luz 11 · 1279.0 PARADA de 2761 ms · 1288.1 > voz.speak · 1288.1 < voz.speak 0 · 1298.1 > voz.speak · 1298.1 < voz.speak 0 · 1301.2 > media=null · 1301.3 < media 1 · 1301.3 > media.estado=none · 1301.3 < media.estado 0 · 1314.1 click  menu · 1327.3 click Cerrar  (js) · 1334.6 click Encogimientos cruzados r  (js) · 1338.5 click Cerrar  (js) · 1341.6 click Mapa  (js)
+1356.2   ok    sin errores en la página (app) 
+1356.2 RESULTADO 47/52
