@@ -2,7 +2,7 @@
 
 - En móviles que van justos, el 3D ya no se apaga por unos tirones sueltos: baja la calidad y sigue.
 - Si aun así tiene que volver a las figuras planas, te lo dice y te recuerda dónde se enciende.
-- La cámara sigue mejor tu combo cuando el móvil se salta imágenes.
+- La cámara ya no pierde segundos cuando el móvil se atasca un momento, ni en los combos ni con el juez de los estáticos.
 
 ---
 

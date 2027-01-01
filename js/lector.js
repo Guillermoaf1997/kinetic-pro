@@ -80,12 +80,12 @@ L.rep=function(k,ev){if(!this.E[k])return;var fa={fr:'f',ft:'f',pf:'q',hp:'hs'}[
 function firme(b){
   if(b.length<4)return null;function md(i){var l=b.slice(M.floor(b.length*.3),M.ceil(b.length*.9)+1).map(function(x){return x[i];}).sort(function(x,y){return x-y;});return l[l.length>>1];}
   var c=[0,md(1),md(2),md(3),md(4)],to=[0,9,15,20,.17];function bien(x){for(var i=1;i<5;i++)if(M.abs(x[i]-c[i])>to[i])return false;return true;}
-  /* el trozo seguido más largo, perdonando parpadeos de un tercio de segundo */
-  var me=[0,0],a=null,z=0;b.forEach(function(x){if(!bien(x))return;if(a==null||x[0]-z>330)a=x[0];z=x[0];if(z-a>me[1]-me[0])me=[a,z];});return me[1]?me:null;
+  /* el trozo seguido más largo, perdonando parpadeos de un tercio de segundo. Si lo que falta son imágenes (el móvil se atasca) y a la vuelta sigue igual, también cuenta */
+  var me=[0,0],a=null,z=0,mal=false;b.forEach(function(x){if(!bien(x)){mal=true;return;}if(a==null||x[0]-z>(mal?330:1000))a=x[0];z=x[0];mal=false;if(z-a>me[1]-me[0])me=[a,z];});return me[1]?me:null;
 }
 /* Se acaba lo que se estaba aguantando */
 L.cierra=function(ev){
-  var h=this.h;this.h=null;if(!h||!h.x)return;var w=firme(h.b)||[h.t0,h.tu],s=(w[1]-w[0])/1000,x=h.x,lg=h.b.filter(function(q){return q[5]!=null&&q[0]>=w[0]&&q[0]<=w[1];});x.seg=s;x.t1=h.tu;x.v=M.max(1,M.floor(s+.42));x.k=this.mejor(h);x.n=this.E[x.k][0];x.g=null;x.lim=null;if(lg.length>5){x.g=M.round(lg.reduce(function(a,q){return a+q[5];},0)/lg.length);x.lim=s*lg.filter(function(q){return q[5]<=15;}).length/lg.length;}this.tu=h.tu;this.aguanto=1;if(ev)ev.push({e:'fin',k:x.k,n:x.n,v:x.v,g:x.g,lim:x.lim});
+  var h=this.h;this.h=null;if(!h||!h.x)return;var w=firme(h.b)||[h.t0,h.tu],s=(w[1]-w[0])/1000,x=h.x,lg=h.b.filter(function(q){return q[5]!=null&&q[0]>=w[0]&&q[0]<=w[1];});x.seg=s;x.t1=h.tu;x.v=M.max(1,M.floor(s+.42));x.k=this.mejor(h);x.n=this.E[x.k][0];x.g=null;x.lim=null;if(lg.length>3){x.g=M.round(lg.reduce(function(a,q){return a+q[5];},0)/lg.length);x.lim=s*lg.filter(function(q){return q[5]<=15;}).length/lg.length;}this.tu=h.tu;this.aguanto=1;if(ev)ev.push({e:'fin',k:x.k,n:x.n,v:x.v,g:x.g,lim:x.lim});
 };
 L.mejor=function(h){var k=null,m=0,q;for(q in h.tal)if(h.tal[q]>m){m=h.tal[q];k=q;}return k;};
 L.pon=function(f){
