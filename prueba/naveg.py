@@ -11,7 +11,7 @@ TAM=[(390,844,1),(375,667,1),(844,390,1),(768,1024,1),(1180,820,1),(1366,768,0),
 DES="""()=>{const L=innerWidth+1,r=[];document.querySelectorAll('body *').forEach(e=>{const b=e.getBoundingClientRect();if(!b.width||!b.height||b.right<=L||b.left>=L)return;let q=e.parentElement,ok=false;while(q){const s=getComputedStyle(q);if(/auto|scroll|hidden|clip/.test(s.overflowX)&&q!==document.body&&q!==document.documentElement){ok=true;break}q=q.parentElement}if(!ok&&!e.closest('svg'))r.push((e.className||e.tagName)+' '+Math.round(b.right))});return r.slice(0,5)}"""
 S,W=atleta();RES=[]
 async def uno(pw,mo):
-    b=await getattr(pw,mo).launch();print(mo,b.version,flush=True);RES.append(mo+' '+b.version)
+    b=await getattr(pw,mo).launch(**({'firefox_user_prefs':{'webgl.force-enabled':True,'webgl.disabled':False,'webgl.enable-webgl2':True,'gfx.webrender.software':True}} if mo=='firefox' else {}));print(mo,b.version,flush=True);RES.append(mo+' '+b.version)
     for w,h,mov in TAM:
         k=dict(viewport={'width':w,'height':h},locale='es-ES',timezone_id='Europe/Madrid',device_scale_factor=1)
         if mov and mo!='firefox':k.update(has_touch=True,is_mobile=True)
