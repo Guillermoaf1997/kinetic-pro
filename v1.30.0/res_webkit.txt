@@ -1,0 +1,8 @@
+webkit 16.4
+webkit 390x844 3D=[False, False, None, False, []] errores=[] mal=[]
+webkit 375x667 3D=[False, False, None, False, []] errores=[] mal=[]
+webkit 844x390 3D=[False, False, None, False, []] errores=[] mal=[]
+webkit 768x1024 3D=[False, False, None, False, []] errores=[] mal=[]
+webkit 1180x820 3D=[False, False, None, False, []] errores=[] mal=[]
+webkit 1366x768 3D=[False, False, None, False, []] errores=[] mal=[]
+webkit 1920x1080 3D=[False, False, None, False, []] errores=[] mal=[('EXC', 'Timeout 30000ms exceeded.\n=========================== logs ===========================\nnavigating to "http://127.0.0.1:45499/index.html", waiting until "load"\n============================================================')]
