@@ -42,7 +42,26 @@ async def uno(pw,mo):
             x=0
             for i in f:M.paste(i,(x,y*(al+6)));x+=i.width+6
         M.save('%s/%s_%dx%d.jpg'%(SAL,mo,w,h),quality=80)
+    if float(b.version.split('.')[0])>=20:await lector(b,mo)
     await b.close()
+# La cámara lee un combo: un lienzo con los fotogramas de nuestro atleta hace de cámara
+async def lector(b,mo):
+    r='nada'
+    try:
+        c=await b.new_context(viewport={'width':844,'height':390},locale='es-ES');p=await c.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)[:200]));await p.goto(U)
+        await p.evaluate("""t=>{const [s,w]=JSON.parse(t);localStorage.clear();const q=(k,v)=>localStorage.setItem('cal1.'+k,JSON.stringify(v));q('localOnly',true);q('visto2',1);q('visto3',1);q('visto4',1);q('state',s);w.forEach(x=>q('w-'+x.id,x))}""",json.dumps([S,W]))
+        await p.goto(U);await p.wait_for_selector('#main h1');await p.wait_for_timeout(1500)
+        r=await p.evaluate("""async()=>{const fs=await (await fetch('prueba/combo_f.json')).json(),c=document.createElement('canvas');if(!c.captureStream||!navigator.mediaDevices)return 'sin cámara en este motor';const I=await Promise.all(fs.map(async b=>{const i=new Image();i.src='data:image/jpeg;base64,'+b;await i.decode();return i}));c.width=640;c.height=480;const g=c.getContext('2d'),pinta=k=>g.drawImage(I[Math.min(I.length-1,k)],0,0,640,480);pinta(0);setInterval(()=>{if(!window.__t0)pinta(0)},100);const st=c.captureStream(15);MediaDevices.prototype.getUserMedia=async()=>st.clone();window.__va=()=>{window.__t0=performance.now();setInterval(()=>pinta(Math.floor((performance.now()-__t0)/1000*12)),60)};KPCombos.hazlo('b');document.querySelector('#modal [data-va=b]').click();return 'ok'}""")
+        if r=='ok':
+            for _ in range(60):
+                await p.wait_for_timeout(1000)
+                if await p.evaluate("()=>!KPCamara._v()||KPCamara._v().est!=='carga'"):break
+            e=await p.evaluate("()=>{const v=KPCamara._v();return v&&[v.est,document.querySelector('.cam-aviso').innerText.slice(0,120)]}");print(mo,'motor',e,flush=True);RES.append(mo+' motor '+str(e));await p.evaluate('()=>__va()');await p.wait_for_timeout(27500)
+            r=await p.evaluate("()=>{const v=KPCamara._v();if(!v)return 'cerrada';const l=v.k.fin();return [KPLector.texto('b',l),l.map(x=>x.k+' '+x.seg.toFixed(1)+' '+x.g).join(', '),Math.round(v.ms)+' ms']}")
+            await p.screenshot(path=SAL+'/lector_%s.png'%mo)
+        l='%s LECTOR %s errores=%s'%(mo,r,er[:3])
+    except Exception as e:l='%s LECTOR EXC %s %s'%(mo,str(e)[:300],r)
+    print(l,flush=True);RES.append(l)
 async def main():
     async with async_playwright() as pw:
         for m in MO:
