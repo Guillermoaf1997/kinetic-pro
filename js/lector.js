@@ -65,7 +65,7 @@ var TOPE=2.35;
 
 /* ---------- El lector ---------- */
 function Lector(ap){
-  this.ap=ap;this.E=C3.EL[ap];this.ref=referencias(ap);this.lista=[];this.r=null;this.t=0;this.T=0;this.mir=0;this.fre=null;this.sy=null;this.aire=0;this.otra=0;this.fr0=9;this.st=null;this.h=null;this.est='busca';this.dm=0;this.fo=0;this.pi=0;this.fx=0;this.tb=0;this.tu=0;this.trMin=90;this.col=0;this.apo=0;this.vtr=0;this.vca=0;this.n=0;
+  this.ap=ap;this.E=C3.EL[ap];this.ref=referencias(ap);this.lista=[];this.r=null;this.t=0;this.T=0;this.mir=0;this.fre=null;this.sy=null;this.aire=0;this.otra=0;this.fr0=9;this.st=null;this.hmi=9;this.tcu=0;this.dcu=0;this.h=null;this.est='busca';this.dm=0;this.fo=0;this.pi=0;this.fx=0;this.tb=0;this.tu=0;this.trMin=90;this.col=0;this.apo=0;this.vtr=0;this.vca=0;this.n=0;
 }
 var L=Lector.prototype;
 /* El aparato manda en el nombre de los fondos */
@@ -107,16 +107,18 @@ L.pon=function(f){
 L.reps=function(z,p,dt,ev,q){
   var h=z.hv,ap=this.ap,t=this.t,cu=ap==='b'||ap==='a',de=z.tr>38,tum=M.abs(z.tr)<40,E=this.T,R={x:(p[15].x+p[16].x)/2,y:(p[15].y+p[16].y)/2},Q={x:(p[23].x+p[24].x)/2,y:(p[23].y+p[24].y)/2},H={x:(p[11].x+p[12].x)/2,y:(p[11].y+p[12].y)/2};
   if(cu){
-    /* la barra está donde agarras cuando cuelgas quieto: si las dos manos se van y vuelven, has soltado */
+    /* la barra está donde agarras cuando cuelgas o te apoyas quieto */
     if((h>.72||h<-.72&&this.aire>.3)&&de&&M.abs(this.vtr)<40&&z.vm>.5){if(!this.ba||dis(this.ba,R)>.9*E)this.ba=R;else this.ba={x:this.ba.x+(R.x-this.ba.x)*M.min(1,dt/600),y:this.ba.y+(R.y-this.ba.y)*M.min(1,dt/600)};}
-    if(this.ba&&de&&M.min(p[15].v,p[16].v)>.3&&M.abs(this.mir)>.3){var su=dis(this.ba,R)>.55*E;if(su){this.su=(this.su||0)+dt;if(this.su>90&&!this.tsu)this.tsu=t;}else{if(this.tsu&&t-this.tsu<1500&&h>.1)this.rep('g3',ev);this.su=0;this.tsu=0;}if(this.tsu){this.dm=0;this.col=0;if(t-this.tsu>1500)this.tsu=this.su=0;}}
     /* giro completo del tronco desde el colgado: 0 colgado, 90 boca arriba, 180 invertido, 270 boca abajo */
     if(this.mir&&h>.2){var g=M.atan2((Q.x-H.x)*(this.mir>0?1:-1),Q.y-H.y)*G;if(this.gi==null)this.gi=g;else{while(g-this.gi>180)g-=360;while(g-this.gi<-180)g+=360;this.gi+=(g-this.gi)*M.min(1,dt/70);}this.giM=M.max(this.giM||0,this.gi);}
     if(de&&h>.84&&M.abs(this.vtr)<70){if(this.giM>232&&M.abs(this.gi)<50&&!this.aguanto)this.rep('sc',ev);this.gi=null;this.giM=0;this.aguanto=0;}
     if(h>.5){if(!this.col){this.col=1;this.trMin=90;this.tcol=t;}}else if(h<-.42&&this.col&&t-this.tcol<350)this.col=0; /* un salto de un instante es un punto mal visto, no un muscle-up */if(this.col)this.trMin=M.min(this.trMin,z.tr);
     /* un 360 de perfil: al subir, los hombros se abren de golpe (estás de espaldas y luego de frente) y vuelven a cerrarse. En una dominada, no */
     if(h>.8&&de&&this.otra<2)this.fr0=this.fre==null?9:this.fre;else if(h<.72&&de&&(this.giM||0)<70&&this.fr0<.35&&q.fr>M.max(.56,this.fr0+.28))this.otra++;
-    if(de&&h>.84){if(this.otra>1&&this.dm)this.rep('g3',ev);else if(this.dm===2)this.rep('dm',ev);this.otra=0;this.dm=1;this.trMin=90;}
+    /* y tiene que salir de estar colgado quieto y subir de verdad: volver de un back lever también abre los hombros */
+    if(h>.8&&de&&M.abs(this.vtr)<40){if(!this.tcu)this.tcu=t;}else if(this.tcu&&(h<.72||!de)){this.dcu=t-this.tcu;this.tcu=0;}
+    this.hmi=M.min(this.hmi,h);
+    if(de&&h>.84){if(this.otra>1&&this.dm&&this.hmi<.42&&this.dcu>380)this.rep('g3',ev);else if(this.dm===2)this.rep('dm',ev);this.otra=0;this.hmi=9;this.dm=1;this.trMin=90;}
     else if(de&&h<.48&&h>-.3&&this.dm===1&&(z.co<150||h<.42))this.dm=2;
     else if(!de&&h>.3)this.dm=0;
     if(h<-.42&&z.tr>10&&this.col){ /* ha pasado de debajo a encima */
