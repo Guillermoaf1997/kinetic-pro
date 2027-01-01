@@ -75,7 +75,7 @@ L.mete=function(k,x){var u=this.lista[this.lista.length-1],e=Object.assign({k:k,
 L.rep=function(k,ev){if(!this.E[k])return;var fa={fr:'f',ft:'f',pf:'q',hp:'hs'}[k],h0=this.h;
   /* el instante en la postura antes de la primera repetición es parte de la repetición, no un elemento */
   if(fa){if(h0&&h0.x&&h0.fam===fa)this.cierra(ev);var p0=this.lista[this.lista.length-1];if(p0&&!p0.r&&p0.fam===fa&&p0.seg<1.5)this.lista.pop();}
-  var u=this.lista[this.lista.length-1],e=u&&u.ab&&u.k===k&&this.t-(u.tr||0)<9000?u:null;if(e)e.v++;else e=this.mete(k,{r:1});e.tr=this.t;this.tu=this.t;this.cierra(ev);ev.push({e:'rep',k:k,n:e.n,v:e.v,una:this.E[k][2]==='u'});};
+  var u=this.lista[this.lista.length-1],e=u&&u.ab&&u.k===k&&this.E[k][2]!=='u'&&this.t-(u.tr||0)<9000?u:null;if(e)e.v++;else e=this.mete(k,{r:1});e.tr=this.t;this.tu=this.t;this.cierra(ev);ev.push({e:'rep',k:k,n:e.n,v:e.v,una:this.E[k][2]==='u'});};
 /* Los segundos que valen: desde que la postura está colocada hasta que se deshace, comparándote contigo */
 function firme(b){
   if(b.length<4)return null;function md(i){var l=b.slice(M.floor(b.length*.3),M.ceil(b.length*.9)+1).map(function(x){return x[i];}).sort(function(x,y){return x-y;});return l[l.length>>1];}
@@ -113,7 +113,7 @@ L.reps=function(z,p,dt,ev,q){
     /* giro completo del tronco desde el colgado: 0 colgado, 90 boca arriba, 180 invertido, 270 boca abajo */
     if(this.mir&&h>.2){var g=M.atan2((Q.x-H.x)*(this.mir>0?1:-1),Q.y-H.y)*G;if(this.gi==null)this.gi=g;else{while(g-this.gi>180)g-=360;while(g-this.gi<-180)g+=360;this.gi+=(g-this.gi)*M.min(1,dt/70);}this.giM=M.max(this.giM||0,this.gi);}
     if(de&&h>.84&&M.abs(this.vtr)<70){if(this.giM>232&&M.abs(this.gi)<50&&!this.aguanto)this.rep('sc',ev);this.gi=null;this.giM=0;this.aguanto=0;}
-    if(h>.5&&!this.col){this.col=1;this.trMin=90;}if(this.col)this.trMin=M.min(this.trMin,z.tr);
+    if(h>.5){if(!this.col){this.col=1;this.trMin=90;this.tcol=t;}}else if(h<-.42&&this.col&&t-this.tcol<350)this.col=0; /* un salto de un instante es un punto mal visto, no un muscle-up */if(this.col)this.trMin=M.min(this.trMin,z.tr);
     /* un 360 de perfil: al subir, los hombros se abren de golpe (estás de espaldas y luego de frente) y vuelven a cerrarse. En una dominada, no */
     if(h>.8&&de&&this.otra<2)this.fr0=this.fre==null?9:this.fre;else if(h<.72&&de&&(this.giM||0)<70&&this.fr0<.35&&q.fr>M.max(.56,this.fr0+.28))this.otra++;
     if(de&&h>.84){if(this.otra>1&&this.dm)this.rep('g3',ev);else if(this.dm===2)this.rep('dm',ev);this.otra=0;this.dm=1;this.trMin=90;}
