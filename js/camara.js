@@ -66,7 +66,7 @@ function abre(o){
   if(v)cierra();var cf=cfg(),h=document.createElement('div');h.id='camara';h.className='cam';
   v={h:h,o:o,on:true,aj:0,ms:0,est:'carga',err:0,tl:0,rep:0};
   /* o.ap: no se cuenta un ejercicio, se lee un combo entero en ese aparato (js/lector.js) */
-  v.com=o.ap||'';v.seg=!v.com&&o.tipo.charAt(0)==='=';v.P=v.seg||v.com?null:C.PERF[o.tipo];nuevo();if(v.com)h.classList.add('com');
+  v.com=o.ap||'';v.seg=!v.com&&o.tipo.charAt(0)==='=';v.P=v.seg||v.com?null:C.PERF[o.tipo];nuevo();if(v.com)h.classList.add('cam-com');
   h.innerHTML='<div class="cam-img"><video playsinline muted autoplay></video><canvas></canvas><div class="cam-prof" aria-hidden="true"><u></u><i></i></div><div class="cam-aviso" role="status"></div><div class="cam-fig"></div></div><div class="cam-mar"><div class="cam-num num" aria-live="off">0</div><div class="cam-sub"></div><div class="cam-vel" aria-hidden="true" hidden></div></div><div class="cam-top"><button data-cam="cierra" aria-label="Cerrar la cámara">✕</button><div class="grow"><b>'+(v.com?'Tu combo':K.esc(K.spoken(o.slug)))+'</b><span class="num">'+(v.com?'En '+raiz.KPCombo3D.AP[v.com].n.toLowerCase():K.esc(o.serie||'')+(o.meta?' · objetivo '+o.meta+(v.seg?' s':''):''))+'</span></div>'+(raiz.KPSerie&&(v.com?raiz.KPVisor.hay():raiz.KPSerie.puede(o.slug))?'<button data-cam="rx" class="cam-rx" aria-pressed="'+(cf.rx===0?'false':'true')+'" aria-label="Rayos X: ver tus músculos en directo">Rayos X</button>':'')+'<button data-cam="gira" aria-label="Cambiar de cámara"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4M4 4v4h4M4 13a8 8 0 0 0 14.3 4M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'+
     '<div class="cam-pie">'+(v.seg||v.com?'':'<button data-cam="menos" aria-label="Quitar una repetición">−1</button>')+'<button class="ppal" data-cam="fin">'+(v.com?'Ya está':'Terminar serie')+'</button>'+(v.seg||v.com?'':'<button data-cam="mas" aria-label="Añadir una repetición">+1</button>')+'</div>';
   if(v.com){if(raiz.KPCaptura)raiz.KPCaptura.olvida();}else if(raiz.KPSerie)raiz.KPSerie.empieza(o);
@@ -83,7 +83,7 @@ function nuevo(){v.vel=[];v.alFallo=0;v.jz=juez();v.j=null;v.jm=0;if(v.com){v.k=
 function estado(e){
   if(!v)return;v.est=e;v.h.setAttribute('data-est',e);var a=$1('.cam-aviso'),f=$1('.cam-fig');
   if(e==='carga')a.innerHTML='<b>Preparando el entrenador…</b>';
-  if(e==='busca'){a.innerHTML='<b>Colócate</b><span>'+K.esc(v.com?'De lado, y que quepas entero también colgado o en el pino. Haz tu combo: voy diciendo lo que veo.':v.seg?'Que se te vea el cuerpo entero, de lado. En cuanto te quedes quieto en la postura, empiezo a contar.':v.P.ver)+'</span>';if(!v.com){f.innerHTML=raiz.KPVistas.figura(v.o.slug,1.5);raiz.KPFigura.anima(f);}}else f.innerHTML='';
+  if(e==='busca'){a.innerHTML='<b>Colócate</b><span>'+K.esc(v.com?'De perfil, y que quepas entero también colgado o en el pino. Haz tu combo: voy diciendo lo que veo.':v.seg?'Que se te vea el cuerpo entero, de lado. En cuanto te quedes quieto en la postura, empiezo a contar.':v.P.ver)+'</span>';if(!v.com){f.innerHTML=raiz.KPVistas.figura(v.o.slug,1.5);raiz.KPFigura.anima(f);}}else f.innerHTML='';
   if(e==='listo')a.innerHTML='<b class="ok">Listo. Cuando quieras.</b>';
   if(e==='cuenta')a.innerHTML='';
 }
@@ -139,8 +139,8 @@ function tira(s){
   var a=s.act,t=v.tl,h=$1('.cam-vel'),l=v.k.lista;if(v.est==='busca'&&s.est==='listo'&&!l.length){estado('listo');K.tone(880,.12);habla('Te veo. Cuando quieras.');}
   /* de frente no se distinguen las figuras */
   if(s.frente&&!v.cierre&&t-(v.tfr||0)>9000&&(v.est==='listo'||v.est==='cuenta')&&!a){v.tfr=t;dice('Ponte más de perfil','mal',3500);habla('Ponte más de perfil.');}
-  if(l.length&&t-(v.tj||0)>150||v.ln!==l.length){v.tj=t;v.ln=l.length;num(a?(a.seg!=null?Math.floor(a.seg+.05):a.rep||'✓'):l.length);$1('.cam-num').style.color=a&&a.g!=null?TINTE[C.nivel(a.g)]:'';$1('.cam-sub').textContent=a?a.n:K.plural(l.length,'elemento','elementos');
-    h.hidden=!l.length;h.classList.add('com');h.innerHTML=l.slice(-7).map(function(x){return '<i>'+K.esc(x.n)+'<b class="num">'+valorDe(x)+'</b></i>';}).join('');}
+  if(l.length&&t-(v.tj||0)>150||v.ln!==l.length){v.tj=t;v.ln=l.length;num(a?(a.seg!=null?Math.floor(a.seg+.05):a.rep||'✓'):l.length);$1('.cam-num').style.color=a&&a.g!=null?TINTE[C.nivel(a.g)]:'';$1('.cam-sub').textContent=a?a.n:l.length===1?'elemento':'elementos';
+    h.hidden=!l.length;h.innerHTML=l.slice(-7).map(function(x){return '<i>'+K.esc(x.n)+'<b class="num">'+valorDe(x)+'</b></i>';}).join('');}
   /* si llevas un rato sin hacer nada, se guarda solo */
   if(!v.cierre&&s.ocio>7500)v.cierre=t+6000;
   if(v.cierre){var q=Math.ceil((v.cierre-t)/1000);if(q<=0){termina();return;}$1('.cam-aviso').innerHTML='<b>Guardo tu combo en '+q+'</b><span>Si sigues, sigo mirando.</span><button class="btn sm" data-cam="repite">Repetir</button>';}

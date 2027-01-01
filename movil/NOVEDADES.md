@@ -2,6 +2,7 @@
 
 - **Un atleta en 3D para cada ejercicio.** Los 722, cada uno con su agarre, su material y su ritmo. Gíralo con el dedo, páralo donde quieras y mira qué músculos trabajan.
 - **Combos.** Junta elementos en la barra, las anillas, las paralelas o el suelo y el atleta los hace seguidos, con sus enlaces. Ves cuánta fuerza pide cada momento y hasta qué segundo llegarías hoy, entrenas las piezas que te faltan y lo mandas en vídeo o con un enlace que se abre en cualquier móvil.
+- **Haz el combo tú y la cámara lo reconoce.** Apoya el móvil, haz tu línea en la barra, las anillas, las paralelas o el suelo y la app va diciendo lo que ve: muscle-up, front lever, 3 segundos, back lever… Al acabar lo tienes en 3D, con los segundos y los grados de cada figura, para guardarlo o mandarlo con un «¿te sale?».
 - **Delante de ti, a tamaño real.** Apunta al suelo con la cámara, toca y el atleta aparece ahí, con su sombra, haciendo el ejercicio o tu combo entero. Mueve el móvil y se queda en su sitio; gíralo con el dedo, hazle una foto o grábalo.
 - **Cuánta fuerza haces de verdad.** Con tu peso y tu altura: los kilos que lleva cada mano, lo que hace cada articulación y en qué punto cuesta más.
 - **Cuánta te falta.** Con tus segundos en cualquier paso de la plancha, el front lever, el back lever o la bandera, te dice cuánto aguantarías los demás y qué marca necesitas para pasar al siguiente.
