@@ -16,9 +16,9 @@ function vacia(){ult=null;memo=null;return Promise.race([bd().then(function(d){r
 /* ---------- Durante la serie ---------- */
 function puede(slug){return V3.hay()&&raiz.KPVistas.hayFig(slug);}
 function empieza(o){if(!puede(o.slug)){C3.olvida();return;}C3.empieza({slug:o.slug,cod:raiz.KPVistas.cod(o.slug),tipo:o.tipo.charAt(0)==='='?o.tipo.slice(1):o.tipo});}
-function acaba(cont,seg){
+function acaba(cont,seg,jz){
   var to=null;try{to=C3.procesa(C3.corta(C3.rec(),cont,seg));}catch(e){if(raiz.console)console.warn('serie 3D',e);}C3.olvida();
-  if(to){to.t=Date.now();ult=to;guarda(to);}else ult=null;return to;
+  if(to){to.t=Date.now();if(jz)to.jz=jz;ult=to;guarda(to);}else ult=null;return to;
 }
 /* Con 5 repeticiones o más, la caída de velocidad dice cómo de cerca del fallo has llegado mejor que la sensación */
 function sensacion(to){var m=to&&to.m;if(!m||to.seg||!m.mejor||to.rep.length<5)return null;return {f:m.cae<.10?'f':m.cae>.50?'x':'j',cae:m.cae,res:C3.reserva(m.cae)};}
@@ -62,7 +62,7 @@ function cuadroA(v,ts){
 /* Repetición en pequeño, para el descanso y las listas */
 var TO={},nn=0;
 function mini(to,cl){var id='s'+(nn++);TO[id]=to;return '<div class="se3-mi '+(cl||'')+'"><canvas data-s3="'+id+'" role="img" aria-label="Tu última serie en 3D"></canvas></div>';}
-function anima(cont){if(!V3.hay())return;(cont||document).querySelectorAll('canvas[data-s3]').forEach(function(c){if(c._v)return;var to=TO[c.getAttribute('data-s3')];if(!to)return;V3.alta({c:c,to:to,i:0,vel:1,mece:1,est:1,zoom:1,propia:cuadroA});});}
+function anima(cont){if(!V3.hay())return;(cont||document).querySelectorAll('canvas[data-s3]').forEach(function(c){if(c._v)return;var to=TO[c.getAttribute('data-s3')];if(!to)return;V3.alta({c:c,to:to,i:0,vel:1,mece:1,est:to.seg?0:1,zoom:1,propia:cuadroA});});}
 function tarjeta(to){
   if(!to)return '';var n=to.seg?M.round(to.n/C3.FPS)+' s':K.plural(to.rep.length,'repetición','repeticiones');
   return '<button class="se3-ca" data-se="abre" data-t="'+to.t+'">'+mini(to)+'<span><b>Tu serie en 3D</b><span class="small muted num">'+n+(to.m&&to.m.mejor?' · '+K.fmtN(M.round(to.m.mejor*escala()*100)/100)+' m/s':'')+'</span><span class="se3-ve">Ver y compartir</span></span></button>';
@@ -75,9 +75,9 @@ function abre(to){
   h.innerHTML='<div class="es3-c"><div class="grow"><b>'+esc(K.spoken(to.slug))+'</b><span class="small muted num">'+(sg?M.round(to.n/C3.FPS)+' segundos':K.plural(n,'repetición','repeticiones'))+' · '+K.fmtDate(to.t)+'</span></div><button class="btn sm ghost" data-se="x">Cerrar</button></div>'+
     '<div class="v3 v3-gr on"><div class="v3-e"><canvas class="v3-c" tabindex="0" role="img" aria-label="Tu serie en 3D. Arrastra para girarla."></canvas><div class="se3-n num" aria-hidden="true"></div><span class="v3-h" aria-hidden="true">'+V3.IC.giro+'Arrastra para girar</span></div>'+
     '<div class="v3-m"><button class="v3-i" data-se="play" aria-label="Pausar">'+V3.IC.pausa+'</button><div class="se3-t"><input class="v3-r" type="range" min="0" max="'+(to.n-1)+'" value="0" aria-label="Momento de la serie">'+to.rep.map(function(z){return '<i style="left:'+(z.b/(to.n-1)*100).toFixed(1)+'%"></i>';}).join('')+'</div><button class="v3-i num" data-se="vel" aria-label="Velocidad 1×">1×</button></div>'+
-    '<div class="v3-o" role="group" aria-label="Qué se ve"><button data-se="ideal" aria-pressed="false">Ideal</button>'+(sg||n<2?'':'<button data-se="mejor" aria-pressed="false">Tu mejor</button>')+'<button data-se="est" aria-pressed="true">Estela</button><button data-se="fue" aria-pressed="false">Fuerzas</button></div></div><div class="es3-p"><p class="se3-f small muted" hidden></p>'+informe(to)+'</div>';
+    '<div class="v3-o" role="group" aria-label="Qué se ve"><button data-se="ideal" aria-pressed="false">Ideal</button>'+(sg||n<2?'':'<button data-se="mejor" aria-pressed="false">Tu mejor</button>')+(sg?'':'<button data-se="est" aria-pressed="true">Estela</button>')+'<button data-se="fue" aria-pressed="false">Fuerzas</button></div></div><div class="es3-p"><p class="se3-f small muted" hidden></p>'+informe(to)+'</div>';
   document.body.appendChild(h);document.documentElement.classList.add('es3-on');
-  var cv=h.querySelector('.v3-c'),q=cuadro(to),v=V3.alta({c:cv,to:to,i:0,vel:1,az:q.az,el:q.el,zoom:1,vaz:0,toca:1,mece:1,est:1,propia:cuadroA}),ra=h.querySelector('.v3-r'),nu=h.querySelector('.se3-n'),el=h.querySelector('.v3'),P={},dist=0,ur=-2;
+  var cv=h.querySelector('.v3-c'),q=cuadro(to),v=V3.alta({c:cv,to:to,i:0,vel:1,az:q.az,el:q.el,zoom:1,vaz:0,toca:1,mece:1,est:sg?0:1,propia:cuadroA}),ra=h.querySelector('.v3-r'),nu=h.querySelector('.se3-n'),el=h.querySelector('.v3'),P={},dist=0,ur=-2;
   v.luego=function(){if(!v.ra)ra.value=M.round(v.i);var r=sg?-3:repDe(to,v.i);if(sg)nu.textContent=M.floor(v.i/C3.FPS)+' s';else if(r!==ur){ur=r;nu.innerHTML=r<0?'':'<b>'+(r+1)+'</b><small>'+(to.rep[r].v?K.fmtN(M.round(to.rep[r].v*escala()*100)/100)+' m/s':'')+'</small>';h.querySelectorAll('.ba3 button').forEach(function(b,k){b.classList.toggle('ya',k===r);});}};
   if(!sg)lista().then(function(l){var f=fantasma(to,l);if(!f||!h.isConnected)return;v.fan=f;h.querySelector('.se3-f').innerHTML='El fantasma es tu repetición más rápida'+((to.kg||0)>0?' con +'+K.fmtN(to.kg)+' kg':'')+': <b class="num">'+K.fmtN(M.round(f.z.v*escala()*100)/100)+' m/s</b>, '+(f.to===to?'la '+(f.k+1)+'.ª de esta serie.':'del '+K.fmtDate(f.to.t)+'.');var pf=perfilHTML(to.slug,l);if(pf)h.querySelector('.es3-p .btn.primary').insertAdjacentHTML('beforebegin',pf);});
   function bo(){var b=h.querySelector('[data-se=play]');b.innerHTML=v.pau?V3.IC.play:V3.IC.pausa;b.setAttribute('aria-label',v.pau?'Reproducir':'Pausar');}
@@ -100,12 +100,19 @@ function abre(to){
   });
   return h;
 }
+/* Lo que ha visto el juez: cuántos grados se ha apartado lo peor de la postura en cada medio segundo */
+var JT=['#7FC26B','#E3B341','#FF8A65','#EB4332'];
+function juezHTML(j){
+  if(!j||!j.his||!j.his.length)return '';var C=raiz.KPContador,n=j.his.length,W=300,H=78,b=W/n,y=function(g){return H-M.min(45,g)/45*(H-6);},seg=M.round(n/2),p=j.peor,l='';
+  l+='<svg class="jz3" viewBox="0 0 '+W+' '+(H+14)+'" role="img" aria-label="Desvío de la línea a lo largo de la postura">'+j.his.map(function(h,i){var t=y(M.max(1.5,h[0]));return '<rect x="'+(i*b+.6).toFixed(1)+'" y="'+t.toFixed(1)+'" width="'+M.max(1,b-1.2).toFixed(1)+'" height="'+(H-t).toFixed(1)+'" fill="'+JT[C.nivel(h[0])]+'"/>';}).join('')+[15,30].map(function(g){return '<path d="M0 '+y(g).toFixed(1)+'H'+W+'"/><text x="'+W+'" y="'+(y(g)-3).toFixed(1)+'" text-anchor="end">'+g+'°</text>';}).join('')+'<text x="0" y="'+(H+12)+'">0 s</text><text x="'+W+'" y="'+(H+12)+'" text-anchor="end">'+seg+' s</text></svg>';
+  return '<section><div class="label">Juez: cuánto te apartas de la línea</div>'+l+'<dl class="da3">'+da(j.limpio+'<small> s</small>','con la línea limpia')+da(j.media+'<small>°</small>','de desvío medio')+(p&&p.g>=5?da(p.g+'<small>°</small>','lo peor: '+C.TJ[p.q]):'')+'</dl><p class="small muted">Los cortes son los de la gimnasia olímpica: hasta 15°, falta leve; hasta 30°, media; más de 30°, grave.</p></section>';
+}
 function informe(to){
   var m=to.m||{},es=escala(),h='',n=to.rep.length,F2=function(x){return K.fmtN(M.round(x*100)/100);};
   if(to.seg){
     var r=X.resumen(X.calcula(C3.poseDe(to,to.n*.5),V3.cuerpoDe(to.cod))),p=V3.palancas(to.cod),j=p?p.j:Object.keys(r).filter(function(k){return k!=='tobillo';}).sort(function(a,b){return r[b]-r[a];})[0],NO={hombro:'Cada hombro',codo:'Cada codo',cadera:'Cada cadera',rodilla:'Cada rodilla',core:'El tronco'};
-    h+='<section><dl class="da3">'+da(M.round(to.n/C3.FPS)+'<small> s</small>','aguantados')+(m.inc!=null&&/^(pl|fl|bl|pla|lean)/.test(to.cod)?da(M.abs(M.round(m.inc))+'<small>°</small>',M.abs(m.inc)<4?'casi horizontal':m.inc>0?'pies por encima':'pies por debajo'):'')+(m.cad!=null&&/^(pl|fl|bl|hs|pla)(:|$)/.test(to.cod.split(',')[0])&&m.cad<60?da(M.round(m.cad)+'<small>°</small>','de ángulo en la cadera'):'')+da(M.round(r[j])+'<small> N·m</small>',NO[j].toLowerCase())+'</dl>';
-    if(p)h+='<p>En esta postura, '+NO[j].toLowerCase()+' ha hecho el <b class="num">'+M.round(r[j]/p.l[p.l.length-1].v*100)+' %</b> de la fuerza que pide '+({pl:'la plancha completa',fl:'el front lever completo',bl:'el back lever completo',hf:'la bandera completa'})[to.cod.split(':')[0]]+'.</p>';
+    h+=juezHTML(to.jz)+'<section><dl class="da3">'+da(M.round(to.n/C3.FPS)+'<small> s</small>','aguantados')+(to.jz?'':m.inc!=null&&/^(pl|fl|bl|pla|lean)/.test(to.cod)?da(M.abs(M.round(m.inc))+'<small>°</small>',M.abs(m.inc)<4?'casi horizontal':m.inc>0?'pies por encima':'pies por debajo'):'')+(!to.jz&&m.cad!=null&&/^(pl|fl|bl|hs|pla)(:|$)/.test(to.cod.split(',')[0])&&m.cad<60?da(M.round(m.cad)+'<small>°</small>','de ángulo en la cadera'):'')+da(M.round(r[j])+'<small> N·m</small>',NO[j].toLowerCase())+'</dl>';
+    var pcf=p?M.round(r[j]/p.l[p.l.length-1].v*100):0;if(p)h+='<p>En esta postura, '+NO[j].toLowerCase()+' ha hecho '+(pcf>=93?'<b>toda la fuerza</b>':'el <b class="num">'+pcf+' %</b> de la fuerza')+' que pide '+({pl:'la plancha completa',fl:'el front lever completo',bl:'el back lever completo',hf:'la bandera completa'})[to.cod.split(':')[0]]+'.</p>';
     h+='</section>';
   }else if(n){
     var mx=M.max.apply(null,to.rep.map(function(z){return z.v||0;}).concat([.1]));
@@ -231,7 +238,7 @@ function novedades(){
     '<section><h2>Tu serie, en 3D</h2><p>Haz una serie con la cámara. Al acabar la verás desde cualquier lado, con la velocidad de cada repetición, dónde has frenado y cuántas te quedaban. Y la compartes en vídeo. La imagen no sale de tu móvil.</p><div class="nov4-e"></div></section>'+
     '<section><h2>Y además</h2><ul><li><b>Rayos X en directo:</b> tus músculos encendidos encima de la imagen de la cámara, y la velocidad de cada repetición.</li><li><b>Tu máximo en dominadas</b> sin probarlo: con dos cargas distintas, te lo calcula.</li><li><b>Reta a un amigo:</b> le mandas un enlace con tu marca y la cámara le cuenta a él, sin instalar nada.</li><li><b>Mapa del cuerpo en 3D</b> en Perfil › Cuerpo: gíralo y toca un músculo.</li><li><b>En el descanso</b> ves lo que llevas trabajado.</li></ul><p class="small muted">Si tu móvil va justo, en Perfil › Ajustes puedes volver a las figuras planas.</p></section></div><div class="nov4-b"><button class="btn primary big" data-n4="x">A entrenar</button></div>';
   document.body.appendChild(h);document.documentElement.classList.add('es3-on');var C=h.querySelector.bind(h);V3.heroe(C('.nov4-f'),'fl:',{zoom:.93});
-  function pal(){C('.nov4-p').innerHTML=V3.palancasHTML('fl:');}pal();ejemplo(C('.nov4-e'));
+  function pal(){C('.nov4-p').innerHTML=V3.palancasHTML('fl:',true);}pal();ejemplo(C('.nov4-e'));
   function mide(){V3.medidas(C('#n4-kg').value,C('#n4-cm').value);pal();}
   h.addEventListener('change',mide);
   function cierra(){mide();h.remove();document.documentElement.classList.remove('es3-on');document.removeEventListener('keydown',tec,true);K.render();}function tec(e){if(e.key==='Escape'){e.stopPropagation();cierra();}}document.addEventListener('keydown',tec,true);h._cierra=cierra;

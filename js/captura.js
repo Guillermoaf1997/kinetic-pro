@@ -170,6 +170,15 @@ function corta(rec_,cont,seg){
   else{var l=cont.rep;if(!l.length)return null;r.rep=l;r.t0=l[0].t-l[0].dur-500;r.t1=l[l.length-1].t+M.max(l[l.length-1].vuelta||0,600)+500;}
   return r;
 }
+/* La postura ideal vista desde el lado bueno, en la imagen: x hacia los pies (tumbado) o hacia delante (de pie), y hacia abajo. Es lo que compara el juez */
+function ideal(cod){
+  var x=F.parte(cod),d=F.MOV[x[0]];if(!d)return null;var P=S3.pose(x[0],x[1],d.iso?.5:1),tum=M.abs(P.up[1])<.72,h=tum?V.por(P.up,-1):P.fro,e=[h[0],0,h[2]];if(V.lar(e)<.2)return null;e=V.uni(e);
+  function q(p){return [V.esc(p,e),-p[1]];}function an(a,b,c){var u=[a[0]-b[0],a[1]-b[1]],v=[c[0]-b[0],c[1]-b[1]];return M.acos(M.max(-1,M.min(1,(u[0]*v[0]+u[1]*v[1])/M.max(1e-6,M.hypot(u[0],u[1])*M.hypot(v[0],v[1])))))*180/M.PI;}
+  function di(a,b){var u=[b[0]-a[0],b[1]-a[1]],l=M.hypot(u[0],u[1])||1;return [u[0]/l,u[1]/l];}
+  var H=q(mitad(P.shL,P.shR)),C_=q(mitad(P.hipL,P.hipR)),o={tum:tum,fre:M.abs(V.esc(P.izq,[0,1,0]))>.7,tr:M.atan2(C_[1]-H[1],M.abs(C_[0]-H[0]))*180/M.PI,ca:[],ro:[],co:[],t:di(H,C_),m:[],e:[]};
+  ['L','R'].forEach(function(s){var sh=q(P['sh'+s]),hi=q(P['hip'+s]),kn=q(P['kn'+s]),a=q(P['an'+s]);o.ca.push(an(sh,hi,kn));o.ro.push(an(hi,kn,a));o.co.push(an(sh,q(P['el'+s]),q(P['wr'+s])));o.m.push(di(hi,kn));o.e.push(di(kn,a));});
+  return o;
+}
 /* Una serie de ejemplo, para enseñar qué se ve: repeticiones cada vez más lentas con la técnica de la ficha */
 function muestra(cod,tipo,du){
   var x=F.parte(cod),PP=[],rep=[],i,k;function mete(t,n,jit){for(k=0;k<n;k++){var u=typeof t==='function'?t(k/n):t,P=S3.pose(x[0],x[1],u);PP.push(P);}}
@@ -177,6 +186,6 @@ function muestra(cod,tipo,du){
   du.forEach(function(d,j){var a=PP.length,n=M.round(d*FPS),tope=1-.05*M.max(0,j-du.length+2);mete(function(u){return s_(u)*tope;},n);var b=PP.length;mete(tope,4);mete(function(u){return (1-s_(u))*tope;},30);rep.push({a:a,b:b,c:PP.length-1,p:tope});mete(0,7+j);});
   var P0=PP[0],to={v:1,slug:'dominadas-pronas-clasicas-pull-ups',cod:cod,tipo:tipo,seg:false,t:Date.now(),n:PP.length,g:P0.g,d:guardaP(PP),rep:rep,sim:true,ej:1};mide(to);return to;
 }
-var API={viva:viva,perfil:perfil,VMAX:VMAX,muestra:muestra,guardaP:guardaP,usa:usa,empieza:empieza,graba:graba,corta:corta,procesa:procesa,poseDe:poseDe,base:base,mide:mide,reserva:reserva,punto:punto,altura:altura,mitad:mitad,angulo:angulo,FPS:FPS,TAM:TAM,rec:function(){return rec;},olvida:function(){rec=null;}};
+var API={ideal:ideal,viva:viva,perfil:perfil,VMAX:VMAX,muestra:muestra,guardaP:guardaP,usa:usa,empieza:empieza,graba:graba,corta:corta,procesa:procesa,poseDe:poseDe,base:base,mide:mide,reserva:reserva,punto:punto,altura:altura,mitad:mitad,angulo:angulo,FPS:FPS,TAM:TAM,rec:function(){return rec;},olvida:function(){rec=null;}};
 if(nodo)module.exports=API;else{raiz.KPCaptura=API;usa({F:raiz.KPFigura,K3:raiz.KP3D,S3:raiz.KPPose,X:raiz.KPFisica,C:raiz.KPContador});}
 })(typeof window!=='undefined'?window:this);

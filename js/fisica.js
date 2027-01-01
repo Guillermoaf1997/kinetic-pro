@@ -65,6 +65,13 @@ function calcula(P,o){
 }
 /* Lo que más pide: el par mayor de cada articulación, con los dos lados juntos */
 function resumen(r){var o={};['hombro','codo','cadera','rodilla','tobillo'].forEach(function(j){o[j]=M.max(r.n[j+'L'],r.n[j+'R']);});o.core=r.n.core;return o;}
-var API={usa:usa,centro:centro,trozos:trozos,apoyos:apoyos,calcula:calcula,resumen:resumen,cinto:cinto,G:G};
+/* ---------- Cuánto se aguanta una postura ----------
+   Cuanto más cerca de tu máximo, menos segundos. f = parte de tu fuerza que pide (1 = toda). Dos curvas publicadas y la más corta de las dos:
+   la del hombro de Frey Law y Avin (Ergonomics, 2010; 194 estudios), que manda hasta el 80 %, y la de Rohmert (1960), que manda cerca del máximo.
+   Por encima del 100 % quedan un par de segundos hasta que no sale. */
+function aguanta(f){if(f<=.4)f=.4;return f>=1?M.max(0,6*(1.06-f)/.06):M.min(14.86*M.pow(f,-1.83),60*(-1.5+2.1/f-.6/(f*f)+.1/(f*f*f)));}
+/* Al revés: si has aguantado s segundos, qué parte de tu fuerza era */
+function parteDe(s){var a=.4,b=1.06,i,m;for(i=0;i<26;i++){m=(a+b)/2;if(aguanta(m)>s)a=m;else b=m;}return (a+b)/2;}
+var API={usa:usa,centro:centro,trozos:trozos,apoyos:apoyos,calcula:calcula,resumen:resumen,cinto:cinto,aguanta:aguanta,parteDe:parteDe,G:G};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else{raiz.KPFisica=API;usa(raiz.KP3D);}
 })(typeof window!=='undefined'?window:this);

@@ -246,6 +246,53 @@ Aguante.prototype.pon=function(f){
 Aguante.prototype.fin=function(ev){if(this.est==='fin')return;this.est='fin';this.seg=Math.max(0,Math.round((this.tMal-this.t0)/1000));ev.push({e:'fin',seg:this.seg});};
 Aguante.prototype.sal=function(ev,t){return {est:this.est,seg:this.seg,ms:this.est==='serie'?(this.tMal||t)-this.t0:this.seg*1000,dif:lim(this.dif||0,0,1.2),ev:ev};};
 
-var API={Contador:Contador,Aguante:Aguante,PERF:PERF,PUERTAS:PUERTAS,linea:linea,tronco:tronco};
+/* ---------- Juez de posturas ----------
+   Compara la postura que aguantas con la ideal del ejercicio y dice cuántos grados se aparta lo que peor está: tronco, cadera, rodillas o codos.
+   Los cortes son los de la gimnasia olímpica (código FIG 2025-2028): hasta 15 grados, falta leve; hasta 30, media; más de 30, grave.
+   id = lo que da KPCaptura.ideal: tr inclinación del tronco, ca, ro y co los ángulos de cada lado, de cara a la cámara (fre) o de lado.
+   f.ro = cuánto está torcido el móvil. HOL es lo que bailan los puntos de la cámara con el cuerpo perfecto */
+var HOL={tr:3,ca:5,ro:8,co:10};
+function Juez(id){this.i=id;this.fil={};this.his=[];this.limpio=0;this.t=0;this.g=null;this.q='';this.s=0;this.sum=0;this.n=0;this.peor=null;this.de=0;this.tCue=0;
+  var mn=Math.min;this.recta=Math.max(id.ca[0],id.ca[1])>=150;this.ele=!this.recta&&mn(id.ca[0],id.ca[1])>=70&&mn(id.ro[0],id.ro[1])>=155;}
+Juez.prototype.v=function(k,x,t){return (this.fil[k]=this.fil[k]||new Euro(1,.015)).v(x,t);};
+/* cuenta = si en este momento corre el reloj de la postura */
+Juez.prototype.pon=function(f,cuenta){
+  var l=f.l,id=this.i,t=f.t,dt=this.t?Math.min(250,t-this.t):0;this.t=t;this.fuera='';if(!l){this.g=null;return this.sal();}
+  var ar=f.ar,co=Math.cos(f.ro||0),si=Math.sin(f.ro||0),p=l.map(function(a){var x=(a.x-.5)*ar,y=a.y-.5;return {x:x*co+y*si,y:y*co-x*si,v:a.v};});
+  var z=Math.min(p[HOM[0]].v,p[CAD[0]].v)>=Math.min(p[HOM[1]].v,p[CAD[1]].v)?0:1,h=p[HOM[z]],c=p[CAD[z]],T;if(id.fre){var me=function(q){return {x:(p[q[0]].x+p[q[1]].x)/2,y:(p[q[0]].y+p[q[1]].y)/2,v:Math.max(p[q[0]].v,p[q[1]].v)};};h=me(HOM);c=me(CAD);}T=Math.hypot(h.x-c.x,h.y-c.y);
+  if(Math.min(h.v,c.v)<.5||T<.03){this.g=null;return this.sal();}
+  /* de frente no se ve si el cuerpo va recto: hombros casi tan anchos como el tronco */
+  this.fr=this.fr==null?Math.hypot(p[11].x-p[12].x,p[11].y-p[12].y)/T:this.fr+Math.min(1,dt/900)*(Math.hypot(p[11].x-p[12].x,p[11].y-p[12].y)/T-this.fr);if(!id.fre&&this.fr>.68){this.fuera='lado';this.g=null;return this.sal();}
+  var D=[],self=this,A=function(a,b,c){return ang2(p[a],p[b],p[c],1);},tr=this.v('tr',Math.atan2(c.y-h.y,Math.abs(c.x-h.x))*G,t);
+  D.push(['tr',tr-id.tr]);
+  var lados=[z,1-z].filter(function(i){return Math.min(p[CAD[i]].v,p[ROD[i]].v)>.45;}),pi=function(i){return p[TOB[i]].v>.4;};
+  function dos(k,ix,ide,min,f2){ /* con una pierna recogida no se sabe cuál es cuál: se compara ordenando */
+    var m=lados.filter(ix).map(function(i){return self.v(k+i,f2(i),t);}).sort(function(a,b){return b-a;}),q=ide.slice().sort(function(a,b){return b-a;}),mx=0;m.forEach(function(x,j){var y=q[m.length===1?0:j];if(y>=min)mx=Math.max(mx,Math.abs(180-x)-Math.abs(180-y));});return mx;}
+  if(this.recta){var dc=dos('ca',function(){return true;},id.ca,150,function(i){return A(HOM[i],CAD[i],ROD[i]);}),cu=0;
+    if(id.tum&&lados.length){ /* ¿es el tronco el que se inclina o son las piernas las que caen? */
+      var ie=Math.max(id.ca[0],id.ca[1])===id.ca[0]?0:1,le=lados.map(function(i){var a=p[pi(i)?TOB[i]:ROD[i]],b=id.fre?c:p[CAD[i]];return {a:A(HOM[i],CAD[i],ROD[i]),x:Math.atan2(a.y-b.y,(a.x-b.x)*(c.x>h.x?1:-1))*G};}).sort(function(a,b){return b.a-a.a;})[0].x-Math.atan2(id.m[ie][1],Math.abs(id.m[ie][0]))*G,dt2=tr-id.tr;
+      cu=Math.abs(le)>Math.abs(dt2)?(le>0?3:-3):(dt2>0?1:-1);}
+    D.push(['ca',dc,cu]);}
+  else if(this.ele&&lados.length){var an=0;lados.forEach(function(i){an+=self.v('ca'+i,A(HOM[i],CAD[i],ROD[i]),t)/lados.length;});D.push(['ca',Math.max(0,an-Math.min(id.ca[0],id.ca[1])),2]);}
+  if(Math.max(id.ro[0],id.ro[1])>=155)D.push(['ro',dos('ro',pi,id.ro,155,function(i){return A(CAD[i],ROD[i],TOB[i]);})]);
+  if(Math.min(id.co[0],id.co[1])>=158){var b=[z,1-z].filter(function(i){return Math.min(p[COD[i]].v,p[MUN[i]].v)>.5;})[0];if(b!=null)D.push(['co',Math.max(0,Math.abs(180-this.v('co'+b,A(HOM[b],COD[b],MUN[b]),t))-Math.abs(180-id.co[b]))]);}
+  var g=0,q='',s=0;D.forEach(function(d){var x=Math.max(0,Math.abs(d[1])-HOL[d[0]]);if(x>g){g=x;q=d[0];s=d[2]||(d[1]>0?1:-1);}});
+  this.g=g;this.q=q;this.s=s;this.tr=tr;this.z=z;
+  if(cuenta&&dt){this.de+=dt;if(g<=15)this.limpio+=dt;this.sum+=g*dt;this.n+=dt;if(!this.peor||g>this.peor.g)this.peor={g:Math.round(g),q:q,s:s,t:Math.round(this.de/1000)};
+    var j=Math.floor(this.de/500);if(!this.his[j])this.his[j]={g:g,q:q};else if(g>this.his[j].g)this.his[j]={g:g,q:q};}
+  return this.sal();
+};
+Juez.prototype.sal=function(){return {g:this.g,q:this.q,s:this.s,n:nivel(this.g),fuera:this.fuera||''};};
+function nivel(g){return g==null?-1:g<5?0:g<=15?1:g<=30?2:3;}
+var TJ={tr:'línea',ca:'cadera',ro:'rodillas',co:'codos'};
+/* Qué decir: una orden corta */
+Juez.prototype.orden=function(){var i=this.i;
+  if(this.q==='co')return 'Estira los codos';if(this.q==='ro')return 'Estira las rodillas';if(this.q==='ca'&&this.s===2)return 'Sube las piernas';
+  if(Math.abs(i.tr)>50)return i.tr<0?(this.q==='ca'?'Cuerpo recto: aprieta el abdomen':'Más vertical'):'Pecho arriba';
+  if(this.q==='ca'&&Math.abs(this.s)===3)return this.s>0?'Sube las piernas':'Baja las piernas';return this.s>0?'Sube la cadera':'Baja la cadera';};
+/* limpio: segundos con 15 grados o menos · media: desviación media · his: lo peor de cada medio segundo */
+Juez.prototype.resumen=function(){if(this.n<1200)return null;for(var i=0;i<this.his.length;i++)if(!this.his[i])this.his[i]=this.his[i-1]||{g:0,q:''};return {limpio:Math.round(this.limpio/1000),media:Math.round(this.sum/this.n),peor:this.peor,his:this.his.map(function(h){return [Math.round(h.g),h.q];})};};
+
+var API={Juez:Juez,nivel:nivel,TJ:TJ,Contador:Contador,Aguante:Aguante,PERF:PERF,PUERTAS:PUERTAS,linea:linea,tronco:tronco};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else raiz.KPContador=API;
 })(typeof window!=='undefined'?window:this);
