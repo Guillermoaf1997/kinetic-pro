@@ -128,6 +128,19 @@ def tres(modo,pre=''):
     r=pag("const w=KPCombos._w(),f=document.querySelector('.cb3-f'),q=[...document.querySelectorAll('.cb3-i')].map(e=>Math.round(e.getBoundingClientRect().height));return [w.tx,+w.v.cb.T.toFixed(1),+w.v.i.toFixed(1),f?f.textContent.slice(0,90):'',q,document.documentElement.scrollWidth<=innerWidth+1]",modo);di('combo',r);T(modo+': el combo corre, mide la fuerza y cabe',bool(r) and r[2]>1 and 'N·m' in r[3] and min(r[4])>40 and r[5],r)
     pag("document.querySelector('.cb3 .es3-p').scrollTop=330;document.querySelector('[data-cb=anade]').click();return 1",modo);time.sleep(2.5);foto(pre+'3d_combo2');pag("document.querySelector('.cb3 [data-cb=x]').click();return 1",modo);time.sleep(.5)
     pag("KPMotor._k().closeModal();location.hash='#perfil';return 1",modo);time.sleep(2);foto(pre+'3d_cuerpo');pag("location.hash='#hoy';return 1",modo);time.sleep(.5)
+    if modo=='safari':lector(modo,pre)
+# ---------- la cámara lee un combo: vídeo de nuestro atleta, pintado en un lienzo que hace de cámara ----------
+def lector(modo,pre):
+    pag("""window.__r='';(async()=>{try{const b=await (await fetch('/combo.mp4')).blob(),v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));await v.play();v.pause();v.currentTime=0;const c=document.createElement('canvas');c.width=640;c.height=480;const g=c.getContext('2d');g.fillStyle='#888';g.fillRect(0,0,640,480);const st=c.captureStream(20);window.__vid=v;const f=()=>{if(window.__para)return;g.drawImage(v,0,0,640,480);requestAnimationFrame(f)};f();navigator.mediaDevices.getUserMedia=async()=>st.clone();KPCombos.hazlo('b');__r='ok'}catch(e){__r='ERR '+e}})();return 1""",modo);time.sleep(3);di('lector',pag("return window.__r",modo));foto(pre+'lector0')
+    pag("document.querySelector('#modal [data-va=b]').click();return 1",modo);fin=time.time()+100
+    while time.time()<fin and pag("return !KPCamara._v()||KPCamara._v().est==='carga'",modo,calla=True)!=False:time.sleep(1)
+    di('motor listo',pag("const v=KPCamara._v();return v&&[v.est,Math.round(v.ms),document.querySelector('.cam-aviso').innerText.slice(0,120)]",modo));pag("__vid.play();return 1",modo);t0=time.time();k=0
+    while time.time()-t0<32:
+        time.sleep(3);r=pag("const v=KPCamara._v();return v?[v.est,v.k.lista.map(x=>x.k+x.v).join('.'),Math.round(v.ms),+__vid.currentTime.toFixed(1),__vid.ended]:null",modo,calla=True);di('   ',r)
+        if r and r[1] and not k:k=1;foto(pre+'lector1')
+        if not r or r[4]:break
+    pag("const b=document.querySelector('[data-cam=fin]');if(b)b.click();window.__para=1;return 1",modo);time.sleep(4);r=pag("const w=KPCombos._w();return w?[KPCombo3D.texto(w.o),(w.vis||[]).map(x=>x.k+' '+x.seg.toFixed(1)+' '+x.g)]:null",modo);di('LEÍDO',r);foto(pre+'lector2')
+    T(modo+': la cámara lee el combo',bool(r) and bool(re.match(r'b\.mu\.f4\d\.k4\d\.dm\d$',r[0])),r);pag("KPCombos.cierra();return 1",modo)
 # ---------- partes ----------
 def web():
     sim('openurl',UD,'http://localhost:8123/index.html')

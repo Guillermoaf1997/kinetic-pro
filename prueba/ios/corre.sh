@@ -4,7 +4,7 @@ set -u; RAIZ=$(pwd); D=$RAIZ/prueba/ios; mkdir -p salida; export HOMEBREW_NO_AUT
 (curl -sSL -o /tmp/xg.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q -o /tmp/xg.zip -d /tmp/xg) ; XG=$(find /tmp/xg -name xcodegen -type f | head -1); chmod +x "$XG"
 cd "$D" && "$XG" generate 2>&1 | tail -2; xcodebuild -version | tr '\n' ' '; xcrun simctl list runtimes | tee "$RAIZ/salida/runtimes.txt"; xcrun simctl list devices available > "$RAIZ/salida/aparatos.txt"
 xcodebuild build-for-testing -project P.xcodeproj -scheme P -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > "$RAIZ/salida/compila.txt" 2>&1; tail -3 "$RAIZ/salida/compila.txt"
-cd "$RAIZ"; rm -rf /tmp/web; mkdir /tmp/web; cp -R index.html sw.js manifest.json firebase-bundle.js firebase-config.js css js data fonts icons img ia atleta /tmp/web/ 2>/dev/null
+cd "$RAIZ"; rm -rf /tmp/web; mkdir /tmp/web; cp prueba/combo.mp4 /tmp/web/; cp -R index.html sw.js manifest.json firebase-bundle.js firebase-config.js css js data fonts icons img ia atleta /tmp/web/ 2>/dev/null
 python3 - <<'P'
 import json,sys;sys.path.insert(0,'prueba');import datos
 p='/tmp/web/index.html';s=open(p,encoding='utf-8').read();a='<meta charset="utf-8">\n';assert s.count(a)==1
