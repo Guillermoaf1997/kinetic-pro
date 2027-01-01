@@ -11,6 +11,8 @@ function guarda(to){
 }
 function lista(){if(memo)return Promise.resolve(memo);return bd().then(function(d){return new Promise(function(ok){var q=d.transaction('tomas').objectStore('tomas').getAll();q.onsuccess=function(){d.close();memo=q.result.sort(function(a,b){return b.t-a.t;});ok(memo);};q.onerror=function(){d.close();ok([]);};});}).catch(function(){return [];});}
 function borra(t){return bd().then(function(d){return new Promise(function(ok){var x=d.transaction('tomas','readwrite');x.objectStore('tomas').delete(t);x.oncomplete=function(){d.close();memo=null;ok();};});}).catch(function(){});}
+/* Al cerrar sesión o entrar otra persona no puede quedar nada de la anterior */
+function vacia(){ult=null;memo=null;return Promise.race([bd().then(function(d){return new Promise(function(ok){var x=d.transaction('tomas','readwrite');x.objectStore('tomas').clear();x.oncomplete=x.onerror=function(){d.close();ok();};});}).catch(function(){}),new Promise(function(ok){setTimeout(ok,1500);})]);}
 /* ---------- Durante la serie ---------- */
 function puede(slug){return V3.hay()&&raiz.KPVistas.hayFig(slug);}
 function empieza(o){if(!puede(o.slug)){C3.olvida();return;}C3.empieza({slug:o.slug,cod:raiz.KPVistas.cod(o.slug),tipo:o.tipo.charAt(0)==='='?o.tipo.slice(1):o.tipo});}
@@ -235,5 +237,5 @@ function novedades(){
   function cierra(){mide();h.remove();document.documentElement.classList.remove('es3-on');document.removeEventListener('keydown',tec,true);K.render();}function tec(e){if(e.key==='Escape'){e.stopPropagation();cierra();}}document.addEventListener('keydown',tec,true);h._cierra=cierra;
   h.addEventListener('click',function(e){var b=e.target.closest('[data-n4]');if(!b)return;if(b.getAttribute('data-n4')==='x')cierra();else{K.S.state.aj.cuerpo=b.getAttribute('data-v');K.saveState();h.querySelectorAll('[data-n4=sx]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});pal();}});
 }
-raiz.KPSerie={videoRecord:videoRecord,cartelRec:cartelRec,anota:anota,perfilHTML:perfilHTML,guarda:guarda,novedades:novedades,ejemplo:ejemplo,sensacion:sensacion,inicia:function(k){K=k;esc=k.esc;},empieza:empieza,acaba:acaba,ultima:ultima,abre:abre,tarjeta:tarjeta,anima:function(c){anima(c);enganchaH(c);},lista:lista,vivo:vivo,video:video,tipoVideo:tipoVideo,cartel:cartel,escena:escena,puede:puede,guarda:guarda,_pon:function(t){ult=t;},informe:informe};
+raiz.KPSerie={vacia:vacia,videoRecord:videoRecord,cartelRec:cartelRec,anota:anota,perfilHTML:perfilHTML,guarda:guarda,novedades:novedades,ejemplo:ejemplo,sensacion:sensacion,inicia:function(k){K=k;esc=k.esc;},empieza:empieza,acaba:acaba,ultima:ultima,abre:abre,tarjeta:tarjeta,anima:function(c){anima(c);enganchaH(c);},lista:lista,vivo:vivo,video:video,tipoVideo:tipoVideo,cartel:cartel,escena:escena,puede:puede,guarda:guarda,_pon:function(t){ult=t;},informe:informe};
 })(window);

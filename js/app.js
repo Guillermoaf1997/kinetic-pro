@@ -113,10 +113,10 @@ var Store={
   },
   /* Si la última en guardar fue una versión antigua de la app, se averigua qué cambió */
   deNube:function(b){if(!b)return b;if(b.m){this.lsSet('base',KPSync.base(b));return b;}return KPSync.deVieja(b,this.lsGet('base'));},
-  clearLocal:function(){var all=this.lsAll();var self=this;Object.keys(all).forEach(function(k){self.lsDel(k);});this.mem={};},
+  clearLocal:function(){var all=this.lsAll();var self=this;Object.keys(all).forEach(function(k){self.lsDel(k);});this.mem={};return window.KPSerie?window.KPSerie.vacia():Promise.resolve();},
   signOut:function(){
     var self=this,fb=this.fb;if(!fb)return Promise.resolve();
-    return Promise.race([Promise.all([fb.F.waitForPendingWrites(fb.db),self.pendiente?new Promise(function(r){self.empuja();setTimeout(r,3500);}):null]),new Promise(function(r){setTimeout(r,6000);})]).then(function(){if(self.unsub)try{self.unsub();}catch(e){}return fb.F.signOut(fb.auth);}).then(function(){self.clearLocal();});
+    return Promise.race([Promise.all([fb.F.waitForPendingWrites(fb.db),self.pendiente?new Promise(function(r){self.empuja();setTimeout(r,3500);}):null]),new Promise(function(r){setTimeout(r,6000);})]).then(function(){if(self.unsub)try{self.unsub();}catch(e){}return fb.F.signOut(fb.auth);}).then(function(){return self.clearLocal();});
   },
   save:function(key,obj){
     var self=this;
@@ -1716,7 +1716,7 @@ function mainAction(el){
   else if(/^login-(google|email|new|reset|skip|ver|inicio|portada|vuelve)$/.test(a)){loginAction(a);}
   else if(a==='login-open'){closeModal();Store.lista.then(renderLogin);}
   else if(a==='sin-esperar'){arranca({state:null,open:null,workouts:[]});}
-  else if(a==='logout'){ask('¿Cerrar sesión?','Tus datos siguen en la nube. En '+AQUI+' se borrará la copia local hasta que vuelvas a entrar.','Cerrar sesión',true).then(function(ok){if(ok){toast('Guardando y cerrando sesión…');Store.signOut().then(function(){location.reload();});}});}
+  else if(a==='logout'){ask('¿Cerrar sesión?','Tus datos siguen en la nube. En '+AQUI+' se borrará la copia local hasta que vuelvas a entrar. Las series en 3D solo se guardan aquí: esas se borran del todo.','Cerrar sesión',true).then(function(ok){if(ok){toast('Guardando y cerrando sesión…');Store.signOut().then(function(){location.reload();});}});}
   else if(a==='lt-skip'){S.state.onboarded=true;S.state.aj.libre=1;saveState();render();}
   else if(a==='ver-coach'){S.ui.verCoach=true;render();}
   else if(a==='lt-save'){saveLevelTest();}
